@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-11-28T02:59:32.903Z",
+  "checkedAt": "2026-11-29T01:53:55.274Z",
   "reviews": {
     "daejeon-wood-indoor-playground": {
-      "status": "verified",
+      "status": "review-required",
       "closedWeekdays": [
         1
       ],
@@ -35,17 +35,17 @@
           "url": "https://www.jbchild.kr/index.9is?contentUid=4b75a91e6d1f0cbc016d4705dd6809b0",
           "mode": "page",
           "reviewedHash": "db554dc0e4a95afa27f2260a82b6a1eecfd9afba5b5605e1682f9906c16e64e5",
-          "lastCheckedAt": "2026-11-28T02:59:32.903Z"
+          "lastCheckedAt": "2026-11-29T01:53:55.274Z"
         },
         {
           "url": "https://www.jbchild.kr/index.9is?contentUid=ff80808169dbbbcd0169dc94767e007b",
           "mode": "jeonbuk-notices",
           "reviewedHash": "480cefc9040db012319516bb30c94b4e184fdb9e5241117e78928165a308a2a4",
-          "lastCheckedAt": "2026-11-28T02:59:32.903Z"
+          "lastCheckedAt": "2026-11-29T01:53:55.274Z"
         }
       ],
       "reviewedAt": "2026-11-16T13:47:39.586Z",
-      "checkedAt": "2026-11-28T02:59:32.903Z"
+      "checkedAt": "2026-11-29T01:53:55.274Z"
     },
     "gimhae-wood-indoor-playground": {
       "status": "review-required",
@@ -88,17 +88,17 @@
           "url": "https://www.cuc.or.kr/ggumjaramPark2.do",
           "mode": "chuncheon-facility",
           "reviewedHash": "80c237f357bae3b46e2b0ac401da0e558231141877c4c7333bd3facebf8d832f",
-          "lastCheckedAt": "2026-11-28T02:59:32.903Z"
+          "lastCheckedAt": "2026-11-29T01:53:55.274Z"
         },
         {
           "url": "https://www.cuc.or.kr/listBoard.do?divId=110",
           "mode": "chuncheon-park-notices",
           "reviewedHash": "830a92e88c3d15f166bae7897a2227bd7403bfaa5afaac34811e8e1ccb741bfc",
-          "lastCheckedAt": "2026-11-28T02:59:32.903Z"
+          "lastCheckedAt": "2026-11-29T01:53:55.274Z"
         }
       ],
       "reviewedAt": "2026-11-25T13:32:10.506Z",
-      "checkedAt": "2026-11-28T02:59:32.903Z"
+      "checkedAt": "2026-11-29T01:53:55.274Z"
     },
     "gumi-saemaul-free-indoor-playground": {
       "status": "review-required",
