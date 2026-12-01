@@ -33,3 +33,19 @@ test('a failed detail lookup never stamps old prices with a new verification tim
   onVerified:()=>assert.fail('unexpected publish'),onIssue:()=>assert.fail('unexpected recovery')
  }),/detail unavailable/);
 });
+test('stock check omits unavailable, missing and mismatched products before later collector failures',async()=>{
+ const foodLinks=[1,2,3,4,5].map(id=>({id,name:'상품 '+id,image:'https://example.com/'+id}));
+ let stock;
+ await assert.rejects(refreshProducts({foodLinks,previous:{products:[]},publisherId:'test',
+  async request(path){
+   if(path==='/products/detail?tacaItemIds=1,2,3,4,5')return {items:foodLinks.slice(0,4).map(p=>({
+    tacaItemId:p.id,displayName:p.id===3?'다른 구성':p.name,thumbnailUrl:p.id===4?'다른 사진':p.image,
+    isSoldOut:p.id===2,displayPrice:5000
+   }))};
+   throw Error('later request failed');
+  },
+  onFoodStock(value){stock=value;},onVerified(){},onIssue(){}
+ }),/later request failed/);
+ assert.deepEqual(stock.prices,{1:5000});
+ assert.ok(Number.isFinite(Date.parse(stock.checkedAt)));
+});

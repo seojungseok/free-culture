@@ -6,7 +6,7 @@ import {SharelinkError} from './client.mjs';
 
 const originalLink=url=>typeof url==='string'&&url.startsWith('https://toss.shopping/');
 
-export async function refreshProducts({request,publisherId,previous,onVerified,onIssue}){
+export async function refreshProducts({request,publisherId,previous,onVerified,onIssue,foodLinks=[],onFoodStock}){
  const checkedAt=new Date().toISOString();
  const products=new Map();
  const previousById=new Map((previous?.products||[]).map(p=>[p.id,p]));
@@ -31,7 +31,19 @@ export async function refreshProducts({request,publisherId,previous,onVerified,o
   if(!originalLink(result?.shortUrl))throw new Error('Invalid original Sharelink');
   return result.shortUrl;
  }
- const reviewed=await details(selections.map(choice=>choice.id));
+ const foodDetails=await details(foodLinks.map(p=>p.id));
+ if(foodLinks.length){
+  const prices={};
+  for(const card of foodLinks){
+   const item=foodDetails.get(card.id);
+   if(item?.isSoldOut===false&&Number.isFinite(item.displayPrice)&&item.displayPrice>0&&
+      matchesReviewedProduct({id:card.id,expectedName:card.name,imageUrl:card.image},item))prices[card.id]=item.displayPrice;
+  }
+  onFoodStock({checkedAt,prices});
+ }
+ const inspectedIds=new Set(foodLinks.map(p=>p.id));
+ const remaining=selections.filter(p=>!inspectedIds.has(p.id));
+ const reviewed=new Map([...foodDetails,...await details(remaining.map(p=>p.id))]);
  for(const choice of selections){
   const p=reviewed.get(choice.id);
   if(!matchesReviewedProduct(choice,p)||!Number.isFinite(p.displayPrice))continue;

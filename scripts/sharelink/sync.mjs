@@ -28,7 +28,14 @@ try {
    fs.writeFileSync(output+'.tmp',JSON.stringify(feed,null,2),{mode:0o644});
    fs.renameSync(output+'.tmp',output);
   }
-  const result=await refreshProducts({request,publisherId,previous,
+  const foodLinks=JSON.parse(fs.readFileSync(process.env.TOSS_FOOD_LINKS_FILE||'data/home-food-links.json','utf8'));
+  const result=await refreshProducts({request,publisherId,previous,foodLinks,
+   onFoodStock(stock){
+    const file=path.join(path.dirname(output),'home-food-stock.json');
+    fs.mkdirSync(path.dirname(file),{recursive:true});
+    fs.writeFileSync(file+'.tmp',JSON.stringify(stock),{mode:0o644});
+    fs.renameSync(file+'.tmp',file);
+   },
    onVerified(snapshot){
     if(!Number.isFinite(previousCheck)||cacheAge>=6*3600000||!previous?.products?.length)publish({...snapshot,partial:true});
    },
