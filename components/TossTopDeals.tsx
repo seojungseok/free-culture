@@ -7,7 +7,7 @@ import {freshnessMs} from '@/lib/sharelink-policy.mjs';
 import {articleDealSelection,selectTopDeals,topDealGroups,topDealGroup} from '@/lib/toss-top-deals.mjs';
 import {useTossFeed} from './TossFeedProvider';
 import styles from './TossTopDeals.module.css';
-import ArticleProducts from './ArticleProducts';
+import homeFoodLinks from '@/data/home-food-links.json';
 import {isShoppingArticle} from '@/lib/article-products.mjs';
 const priceFormat=new Intl.NumberFormat('ko-KR');
 const deadlineFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -20,7 +20,7 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  const meals=/^\/(camping|weekend-prep|food)(?:\/|$)/.test(page);
  const [title,setTitle]=useState('');
  useEffect(()=>{setTitle(article?document.querySelector('h1')?.textContent||'':'');},[article,page]);
- const heading=article?(meals?'식사 준비 하루특가':'나들이 먹거리 하루특가'):'오늘의 먹거리 특가';
+ const dealHeading=article?(meals?'식사 준비 하루특가':'나들이 먹거리 하루특가'):'오늘의 먹거리 특가';
  const {feed,now}=useTossFeed();
  const [expiryClock,setExpiryClock]=useState(0);
  const [group,setGroup]=useState('all');
@@ -31,7 +31,21 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  const seen=useRef(new Set<string>());
  const effectiveNow=Math.max(now,expiryClock);
  const eligible=useMemo(()=>effectiveNow>0?selectTopDeals(feed,effectiveNow,{isHome:page==='/'}):[],[feed,effectiveNow,page]);
- const relevant=useMemo(()=>article?articleDealSelection(eligible,title,meals?'meal':'snack'):eligible,[eligible,article,meals,title]);
+ const relevant=useMemo(()=>{
+  const deals=article?articleDealSelection(eligible,title,meals?'meal':'snack'):eligible;
+  const cards=deals.map(p=>{
+   const tagged=p.links[p.topic];
+   const href=article&&tagged&&/^https:\/\/toss\.shopping\/_m\/[a-zA-Z0-9_-]+$/.test(tagged)?tagged:p.links.home;
+   return {id:p.id,name:p.name,image:p.image,href,deal:p as typeof p | null};
+  });
+  if(page==='/'&&cards.length<homeFoodLinks.length){
+   const supplied=new Set(feed.products.map(p=>p.id));
+   const extra=homeFoodLinks.filter(p=>!supplied.has(p.id)).slice(0,homeFoodLinks.length-cards.length);
+   cards.push(...extra.map(p=>({...p,deal:null})));
+  }
+  return cards;
+ },[eligible,article,meals,title,page,feed.products]);
+ const heading=relevant.some(p=>!p.deal)?'주말 나들이 먹거리':dealHeading;
  const groups=topDealGroups.filter(g=>g.id==='all'||relevant.some(p=>topDealGroup(p)===g.id));
  const activeGroup=!article&&groups.some(g=>g.id===group)?group:'all';
  const matching=useMemo(()=>activeGroup==='all'?relevant:relevant.filter(p=>topDealGroup(p)===activeGroup),[relevant,activeGroup]);
@@ -92,26 +106,22 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
   return()=>observer.disconnect();
  },[shown,page,placement]);
 
- function articleHref(p:(typeof shown)[number]){
-  const tagged=p.links[p.topic];
-  return article&&tagged&&/^https:\/\/toss\.shopping\/_m\/[a-zA-Z0-9_-]+$/.test(tagged)?tagged:p.links.home;
- }
- if(!shown.length)return page==='/'?<ArticleProducts/>:article?<span hidden data-article-deal-slot=""/>:null;
+ if(!shown.length)return article?<span hidden data-article-deal-slot=""/>:null;
  return <section className={`${styles.wrap} ${contained?styles.contained:''} ${compact?styles.compact:''} ${page.startsWith('/game')?styles.game:''}`} data-nosnippet="" data-article-products={article?"":undefined} aria-label={heading}>
    <div className={styles.heading}><h2>{heading}</h2><span className={styles.count} role="status" aria-live="polite">{article?'토스쇼핑':groups.find(g=>g.id===activeGroup)?.label} · {shown.length}개</span></div>
    {!compact&&groups.length>2&&<div className={styles.filters} role="group" aria-label="먹거리 종류">{groups.map(g=><button type="button" key={g.id} aria-pressed={activeGroup===g.id} aria-controls={railId} onClick={()=>setGroup(g.id)}>{g.label}</button>)}</div>}
    <p className={styles.disclosure}>[광고] 토스쇼핑 쉐어링크 활동으로, 링크 구매 시 수수료를 지급받습니다.</p>
-   <div id={railId} ref={strip} className={styles.rail} role="region" aria-label={`${groups.find(g=>g.id===activeGroup)?.label} 특가 ${shown.length}개`} aria-describedby={railId+'-hint'} tabIndex={0} data-overflow={overflow} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={finishDrag} onDragStart={event=>event.preventDefault()} onKeyDown={moveWithKeyboard} onClickCapture={event=>{if(suppressClick.current){suppressClick.current=false;if(event.detail>0){event.preventDefault();event.stopPropagation();}}}}>
+   <div id={railId} ref={strip} className={styles.rail} role="region" aria-label={`${groups.find(g=>g.id===activeGroup)?.label} 상품 ${shown.length}개`} aria-describedby={railId+'-hint'} tabIndex={0} data-overflow={overflow} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={finishDrag} onDragStart={event=>event.preventDefault()} onKeyDown={moveWithKeyboard} onClickCapture={event=>{if(suppressClick.current){suppressClick.current=false;if(event.detail>0){event.preventDefault();event.stopPropagation();}}}}>
     {shown.map(p=><article className={styles.card} data-product={p.id} key={p.id}>
-     <a href={articleHref(p)} target="_blank" rel="sponsored noopener noreferrer" draggable={false} onClick={event=>{
+     <a href={p.href} target="_blank" rel="sponsored noopener noreferrer" draggable={false} onClick={event=>{
        const clickedAt=Date.now();
-       if(!selectTopDeals(feed,clickedAt).some(item=>item.id===p.id)){event.preventDefault();setExpiryClock(clickedAt);return;}
+       if(p.deal&&!selectTopDeals(feed,clickedAt).some(item=>item.id===p.id)){event.preventDefault();setExpiryClock(clickedAt);return;}
        affiliateTrack('affiliate_click','toss',placement,page,p.id);
-      }} aria-label={`${p.name}, ${priceFormat.format(p.price)}원. 최대할인가 확인 (새 창)`}>
+      }} aria-label={p.deal?`${p.name}, ${priceFormat.format(p.deal.price)}원. 최대할인가 확인 (새 창)`:`${p.name}, 상품 보기 (새 창)`}>
       <img src={p.image} alt="" width={240} height={180} loading="lazy" decoding="async" draggable={false} />
       <h3 title={p.name}>{p.name}</h3>
-      <p className={styles.price}><span>{p.discountRate}% </span><strong>{priceFormat.format(p.price)}원</strong></p><p className={styles.end}>{article&&Date.parse(p.endAt!)-effectiveNow<=3*3600000?'마감 임박 · ':''}{deadlineFormat.format(new Date(p.endAt!))} 특가 종료</p>
-      <span className={styles.cta}>최대할인가 확인 <span aria-hidden="true">↗</span></span>
+      {p.deal&&<><p className={styles.price}><span>{p.deal.discountRate}% </span><strong>{priceFormat.format(p.deal.price)}원</strong></p><p className={styles.end}>{article&&Date.parse(p.deal.endAt!)-effectiveNow<=3*3600000?'마감 임박 · ':''}{deadlineFormat.format(new Date(p.deal.endAt!))} 특가 종료</p></>}
+      <span className={styles.cta}>{p.deal?'최대할인가 확인':'상품 보기'} <span aria-hidden="true">↗</span></span>
      </a>
     </article>)}
    </div>
