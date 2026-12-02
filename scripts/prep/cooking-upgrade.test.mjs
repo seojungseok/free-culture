@@ -61,7 +61,8 @@ test('ingredient guides show clean ingredient covers and move finished food into
  }
  const fishcake=ingredients.find(article=>article.slug==='camping-fishcake-soup-ingredient-checklist');
  assert.equal(fishcake.cover.url,'/prep-images/camping-fishcake-soup-ingredient-checklist-cover-20261115.webp');
- assert.equal(fishcake.sections[0].image.url,'/prep-images/camp-fishcake-soup-finished.webp');
+ assert.equal(fishcake.sections[0].image.cookingStep,4);
+ assert.match(fishcake.sections[0].image.alt,/어묵.*국물/);
 });
 test('each soup recipe has usable quantities, ingredient order, corrections, alternatives and dated sources',()=>{
  assert.equal(Object.keys(cooking.guides).length,15);

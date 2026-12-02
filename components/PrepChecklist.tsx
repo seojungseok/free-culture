@@ -27,19 +27,19 @@ export default function PrepChecklist({slug,items,dishName,kind='cooking'}:{slug
    const ready=checked.has(item.id);
    const pack = product && prepPackLabel(product.productName);
    return <li key={item.id} className={ready?'is-checked':undefined}>
-    <label className="prep-have">
-     <input type="checkbox" checked={ready} disabled={selection.key!==storageKey} onChange={()=>toggle(item.id)}/>
+    <div className="prep-have">
+     <input id={storageKey+item.id} aria-label={item.label+' 집에 있음'} type="checkbox" checked={ready} disabled={selection.key!==storageKey} onChange={()=>toggle(item.id)}/>
      <span className="prep-ingredient-copy">
-      <strong>{item.label}</strong>
+      <strong>{product ? <PrepAffiliateLink href={product.url} slug={slug} placement="prep_checklist" className="prep-ingredient-link" label={item.label+' 구매하러가기 (새 창)'}>{item.label}</PrepAffiliateLink> : <label htmlFor={storageKey+item.id}>{item.label}</label>}</strong>
       {item.quantity && <span className="prep-ingredient-quantity">{kind==='cooking'?'레시피 분량':'필요한 양'} · {item.quantity}</span>}
       {item.quantity && item.role && <span className="prep-ingredient-role">{item.role}</span>}
       <span className="sr-only"> 집에 있음</span>
      </span>
-    </label>
+    </div>
     {ready ? <span className="prep-done">준비 완료</span> : product && <div className="prep-buy-option">
      {pack && <span>판매 포장 · {pack}</span>}
      <PrepAffiliateLink href={product.url} slug={slug} placement="prep_checklist" className="prep-order"
-      label={item.label + ' 쿠팡에서 가격·옵션 보기 (새 창)'}>가격·옵션 보기 <span aria-hidden="true">↗</span></PrepAffiliateLink>
+      label={item.label + ' 쿠팡에서 구매하러가기 (새 창)'}>구매하러가기 <span aria-hidden="true">↗</span></PrepAffiliateLink>
     </div>}
    </li>;
   })}</ul>

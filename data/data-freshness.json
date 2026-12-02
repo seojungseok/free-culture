@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T09:43:50.654Z",
+  "checkedAt": "2026-12-02T12:44:59.399Z",
   "healthy": false,
   "sources": [
     {
@@ -161,8 +161,8 @@
       "provider": "시설 운영기관",
       "interval": "매일 공식 운영·공지 대조",
       "count": 6,
-      "checkedAt": "2026-11-25T13:32:12.544Z",
-      "status": "stale"
+      "checkedAt": "2026-12-02T12:42:00.585Z",
+      "status": "fresh"
     }
   ]
 }

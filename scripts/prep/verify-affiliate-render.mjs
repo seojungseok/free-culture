@@ -51,13 +51,13 @@ for (const article of store.articles.filter(a => a.status === 'published')) {
     assert.equal(rows.length,items.length,'Every ingredient has one compact purchase row');
     assert.equal($('.prep-photo-tags,.prep-product-pop,.prep-affiliate-product,#prep-checklist img,#prep-checklist small').length,0,'Keep compact ingredient rows without product images or options');
     assert.equal($('#prep-checklist input[type=checkbox]').length,items.length,'Every ingredient can be marked as already at home');
-    rows.forEach((row,index)=>{assert.equal($(row).find('label strong').text(),items[index].label);const product=reviewedPrepAffiliate(items[index]);const link=$(row).find('a');assert.equal(link.length,Number(Boolean(product)));if(product){assert(link.attr('href') === product.url, 'Original reviewed URL is preserved');assert.match(link.text(),/가격·옵션 보기/);const pack=prepPackLabel(product.productName);assert.equal($(row).find('.prep-buy-option>span').text(),pack?'판매 포장 · '+pack:'');}});
+    rows.forEach((row,index)=>{assert.equal($(row).find('.prep-have strong').text(),items[index].label);const product=reviewedPrepAffiliate(items[index]);const link=$(row).find('a.prep-order');const nameLink=$(row).find('.prep-ingredient-link');assert.equal(nameLink.attr('href'),product?.url);assert.equal(link.length,Number(Boolean(product)));if(product){assert(link.attr('href') === product.url, 'Original reviewed URL is preserved');assert.match(link.text(),/구매하러가기/);const pack=prepPackLabel(product.productName);assert.equal($(row).find('.prep-buy-option>span').text(),pack?'판매 포장 · '+pack:'');}});
     assert($('a[href="#prep-checklist"]').length > 0, 'Ingredient shortcut must exist');
     assert(html.indexOf('id="prep-checklist"') < html.indexOf('id="prep-cooking"'), 'Ingredients precede cooking');
   }
   if (article.slug === 'autumn-flower-crab-soup-ingredient-checklist') {
-    assert($('.prep-simple-items>li').first().find('label strong').text().includes('꽃게'),'Crab remains the first ingredient');
-    assert($('.prep-simple-items>li').first().find('a[data-affiliate-placement=prep_checklist]').length===1,'Crab has a reviewed purchase route');
+    assert($('.prep-simple-items>li').first().find('.prep-have strong').text().includes('꽃게'),'Crab remains the first ingredient');
+    assert($('.prep-simple-items>li').first().find('a.prep-order[data-affiliate-placement=prep_checklist]').length===1,'Crab has a reviewed purchase route');
   }
   pages++;
 }

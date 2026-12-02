@@ -19,7 +19,7 @@
 .prep-check-group label{min-height:44px}
 .prep-affiliate-product{display:grid;justify-items:end;gap:6px;width:15rem;max-width:100%;min-width:0;text-align:right}
 .prep-affiliate-name{color:#36554a;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.prep-order{min-height:44px;gap:5px;background:#a3411f}
+.prep-order{min-height:44px;gap:5px;background:#e00000}
 .prep-order:focus-visible{outline:3px solid #173e2e;outline-offset:3px}
 @media(max-width:480px){.prep-check-group li.has-affiliate{grid-template-columns:minmax(0,1fr)}.prep-affiliate-product{width:auto;max-width:none;margin-left:32px;justify-self:stretch}}
 
@@ -40,3 +40,5 @@
 .prep-buy-option>span{font-size:12px;line-height:1.4;color:#52685c;overflow-wrap:anywhere}
 .prep-buy-option .prep-order{white-space:nowrap;gap:4px}
 @media(max-width:360px){.prep-simple-items li{align-items:flex-start}.prep-buy-option{min-width:0}.prep-buy-option .prep-order{margin-left:0}}
+
+.prep-ingredient-link{text-decoration:underline;text-underline-offset:3px}.prep-ingredient-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}

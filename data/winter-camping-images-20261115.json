@@ -1443,6 +1443,38 @@
           "sha256": "1b5b41bc9198fefd49486d31f227ef1efa1ad112bb95c40682bfc92d96fe68cd"
         }
       ]
+    },
+    {
+      "id": "nabe-cross-section-20261202",
+      "slug": "winter-camping-mille-feuille-nabe",
+      "kind": "step",
+      "label": "겹쳐 자른 단면",
+      "source": "ImageGen 2026-12-02",
+      "prompt": "Korean mille-feuille nabe on a clean cutting board outdoors, napa cabbage, perilla and thin raw shabu-shabu beef stacked and cut crosswise; one piece turned upright to show the layers.",
+      "url": "/prep-images/mille-feuille-cross-section-20261202.webp",
+      "variants": [
+        {
+          "url": "/prep-images/mille-feuille-cross-section-20261202.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 101102,
+          "sha256": "bfaff269cec34485f69c7770e4d195050f48db003e5b731034270d2bb4eb7ec9"
+        },
+        {
+          "url": "/prep-images/mille-feuille-cross-section-20261202-w640.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 40286,
+          "sha256": "6cf7c3dd4b6cfb7e805b3754c9b2dae975a7cf01247097c5cc2aab7866df571f"
+        },
+        {
+          "url": "/prep-images/mille-feuille-cross-section-20261202-w320.webp",
+          "width": 320,
+          "height": 213,
+          "bytes": 14550,
+          "sha256": "010f15c1ddd9667ee6394f69f34fcde8b5a4deb4aa0e6c5d51eacedc00b8c0c5"
+        }
+      ]
     }
   ]
 }

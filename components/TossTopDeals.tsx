@@ -46,13 +46,13 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
   if(page==='/'||(campMenu&&!cards.length)){
    const used=new Set(cards.map(p=>p.id));
    const prices:Record<string,number>=stock.prices;
-   const available=homeFoodLinks.filter(p=>!used.has(p.id)&&prices[p.id]>0);
+   const available=homeFoodLinks.filter(p=>!used.has(p.id)&&Number.isSafeInteger(prices[p.id])&&prices[p.id]>0);
    const choices=campMenu?available.filter(p=>/목살|햇반|토시살|핫도그|샘물/.test(p.name)):available;
    const extra=choices.slice(0,Math.max(0,(campMenu?4:12)-cards.length));
-   cards.push(...extra.map(p=>({...p,regularPrice:priceCurrent?prices[p.id]:null,deal:null})));
+   cards.push(...extra.map(p=>({...p,regularPrice:prices[p.id],deal:null})));
   }
   return cards;
- },[eligible,article,meals,title,page,campMenu,stock,priceCurrent]);
+ },[eligible,article,meals,title,page,campMenu,stock]);
  const heading=relevant.some(p=>!p.deal)?(campMenu?'캠핑 식사 준비':'주말 나들이 먹거리'):dealHeading;
  const groups=topDealGroups.filter(g=>g.id==='all'||relevant.some(p=>topDealGroup(p)===g.id));
  const activeGroup=!article&&groups.some(g=>g.id===group)?group:'all';
@@ -125,12 +125,12 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
        const clickedAt=Date.now();
        if(p.deal&&!selectTopDeals(feed,clickedAt).some(item=>item.id===p.id)){event.preventDefault();setExpiryClock(clickedAt);return;}
        affiliateTrack('affiliate_click','toss',placement,page,p.id);
-      }} aria-label={p.deal?`${p.name}, ${priceFormat.format(p.deal.price)}원. 최대할인가 확인 (새 창)`:`${p.name}, 상품 보기 (새 창)`}>
+      }} aria-label={`${p.name}, 확인 가격 ${priceFormat.format(p.deal?.price ?? p.regularPrice ?? 0)}원, 추가 할인가격 확인 (새 창)`}>
       <img src={p.image} alt="" width={240} height={180} loading="lazy" decoding="async" draggable={false} />
       <h3 title={p.name}>{p.name}</h3>
       {p.deal&&<><p className={styles.price}><span>{p.deal.discountRate}% </span><strong>{priceFormat.format(p.deal.price)}원</strong></p><p className={styles.end}>{article&&Date.parse(p.deal.endAt!)-effectiveNow<=3*3600000?'마감 임박 · ':''}{deadlineFormat.format(new Date(p.deal.endAt!))} 특가 종료</p></>}
-      {p.regularPrice!==null&&<p className={styles.price}><strong>{priceFormat.format(p.regularPrice)}원</strong></p>}
-      <span className={styles.cta}>{p.deal?'최대할인가 확인':'토스에서 가격·구성 확인'} <span aria-hidden="true">↗</span></span>
+      {p.regularPrice!==null&&<><p className={styles.price}><strong>{priceFormat.format(p.regularPrice)}원</strong></p><p className={styles.end}><time dateTime={stock.checkedAt}>{deadlineFormat.format(new Date(stock.checkedAt))}</time> {priceCurrent?'확인':'조회 당시 가격'}</p></>}
+      <span className={styles.cta}>추가 할인가격 확인 <span aria-hidden="true">↗</span></span>
      </a>
     </article>)}
    </div>

@@ -7,6 +7,6 @@ export default function PrepImage({photo,priority=false,headline}:{photo:Photo;p
   {headline?<PrepCover photo={photo} label={headline} priority={priority}/>:<div className="prep-image">
    {photo.url?<Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 640px) 100vw, 800px" priority={priority} fetchPriority={priority?'high':undefined} unoptimized={!photo.url.startsWith('/')}/>:<div className="prep-no-image">설명 이미지를 준비하고 있어요</div>}
   </div>}
-  <figcaption>{photo.alt}</figcaption>
+  <figcaption>{photo.alt}{photo.generated&&' · AI 연출 이미지'}</figcaption>
  </figure>;
 }

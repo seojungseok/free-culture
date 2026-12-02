@@ -19,11 +19,11 @@ for(let start=0;start<store.articles.length;start+=4)await Promise.all(store.art
  const recipe=schemas.find(x=>x['@type']==='Recipe');
  if(article.recipe){
   assert.deepEqual(recipe.recipeIngredient,article.recipe.ingredients);assert.deepEqual(recipe.recipeInstructions.map(s=>({title:s.name,text:s.text})),article.recipe.steps);
-  for(const step of recipe.recipeInstructions)assert($('article').text().includes(step.text));
-  assert.equal($('.prep-photo').length,3);assert.equal($('.prep-simple-items li').length,article.shoppingItems.length);
+  for(const step of recipe.recipeInstructions)assert(step.text.split('\n').every(part=>$('article').text().includes(part)));
+  assert.equal($('.prep-photo').length,1+article.sections.filter(section=>section.image).length);assert.equal($('.prep-simple-items li').length,article.shoppingItems.length);
   assert.equal($('.prep-simple-items .prep-order').length,article.shoppingItems.filter(i=>i.affiliate).length);
   for(const item of article.shoppingItems)assert($('.prep-simple-items').text().includes(item.quantity));
-  assert(!/AI 연출|AI로 연출/.test($('article').text()));
+  assert($('.prep-photo figcaption').toArray().every(node=>$(node).text().includes('AI 연출 이미지')));
  }else assert(!recipe);
  results.push({slug:article.slug,status:200,recipe:!!recipe});
 }));
@@ -42,6 +42,6 @@ const xml=await(await get('/sitemap.xml')).text();
 for(const article of store.articles)assert(xml.includes('https://mwohaji.kr/weekend-prep/'+article.slug));
 for(const article of store.articles.filter(a=>a.recipe))for(const photo of [article.cover,...article.sections.flatMap(s=>s.image?[s.image]:[])])assert.match((await get(photo.url)).headers.get('content-type'),/image\/webp/);
 await get('/fonts/weekend-cover-myeongjo-900-v2.woff');
-const report={checkedAt:new Date().toISOString(),origin,articles:results.length,newRecipes:results.filter(r=>r.recipe).length,listPages:7,uniqueListed:listed.length,sitemapArticles:store.articles.length,newPhotos:45,results};
+const report={checkedAt:new Date().toISOString(),origin,articles:results.length,newRecipes:results.filter(r=>r.recipe).length,listPages:7,uniqueListed:listed.length,sitemapArticles:store.articles.length,recipePhotos:store.articles.filter(a=>a.recipe).reduce((n,a)=>n+1+a.sections.filter(s=>s.image).length,0),results};
 await fs.writeFile('output/winter-camping-15-20261115/http-verification.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({...report,results:undefined}));

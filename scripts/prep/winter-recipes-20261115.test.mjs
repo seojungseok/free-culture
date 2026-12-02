@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+const editorialHashes=JSON.parse(fs.readFileSync('data/prep-cooking-revision-20261202.json','utf8'));
 import {publicationErrors,validateShape} from './content.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const store=read('data/weekend-prep.json');
@@ -9,27 +10,27 @@ const review=read('data/winter-camping-publication-review-20261115.json');
 const images=read('data/winter-camping-images-20261115.json');
 const articles=review.recipeSlugs.map(slug=>store.articles.find(a=>a.slug===slug));
 
-test('15 complete new recipes preserve every field of the existing 44 articles',()=>{
+test('winter recipes and the reviewed December cooking revision preserve all published articles',()=>{
  validateShape(store);assert.equal(articles.length,15);assert(articles.every(Boolean));
  assert.equal(new Set(articles.map(a=>a.title)).size,15);
  assert.equal(Object.keys(review.previousArticles).length,44);
  for(const [slug,hash]of Object.entries(review.previousArticles)){
   const old=store.articles.find(a=>a.slug===slug);assert(old,slug);
-  assert.equal(crypto.createHash('sha256').update(JSON.stringify(old)).digest('hex'),hash,slug);
+  assert.equal(crypto.createHash('sha256').update(JSON.stringify(old)).digest('hex'),editorialHashes[slug]??hash,slug);
  }
  for(const article of articles){assert.equal(article.category,'캠핑요리 가이드');assert.deepEqual(publicationErrors(article,store),[],article.slug);assert(article.description.length<=80);}
 });
-test('each recipe has three inspected distinct scenes and responsive compressed files',()=>{
- assert.equal(images.images.length,45);assert.equal(review.visualReview.reviewed,true);
+test('each recipe has three or four inspected distinct scenes and responsive compressed files',()=>{
+ assert.equal(images.images.length,46);assert.equal(review.visualReview.reviewed,true);
  const hashes=new Set();
  for(const article of articles){
-  const photos=[article.cover,...article.sections.flatMap(s=>s.image?[s.image]:[])];assert.equal(photos.length,3);
+  const photos=[article.cover,...article.sections.flatMap(s=>s.image?[s.image]:[])];assert.equal(photos.length,article.slug==='winter-camping-mille-feuille-nabe'?4:3);
   for(const photo of photos){const record=images.images.find(r=>r.url===photo.url);assert(record);assert.equal(photo.reviewed,true);assert(photo.prompt);assert(!/AI 연출|AI로|생성형/.test(photo.alt));
    for(const variant of record.variants){const data=fs.readFileSync('public'+variant.url);assert.equal(crypto.createHash('sha256').update(data).digest('hex'),variant.sha256);}
    assert(!hashes.has(record.variants[0].sha256));hashes.add(record.variants[0].sha256);
   }
  }
- assert.equal(hashes.size,45);
+ assert.equal(hashes.size,46);
 });
 test('visible quantities and all recipe instructions are sourced from the same text as the Recipe schema',()=>{
  for(const article of articles){
