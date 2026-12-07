@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T00:29:02.907Z",
+  "checkedAt": "2026-12-07T02:09:13.711Z",
   "healthy": false,
   "sources": [
     {
@@ -7,8 +7,8 @@
       "label": "문화행사",
       "provider": "한국문화정보원",
       "interval": "매일",
-      "count": 844,
-      "checkedAt": "2026-12-06T01:43:47.999Z",
+      "count": 808,
+      "checkedAt": "2026-12-07T01:54:56.542Z",
       "status": "fresh"
     },
     {
@@ -17,7 +17,7 @@
       "provider": "한국관광공사·지역 관광기관",
       "interval": "매일",
       "count": 468,
-      "checkedAt": "2026-12-06T01:41:32.764Z",
+      "checkedAt": "2026-12-07T01:52:48.133Z",
       "status": "fresh"
     },
     {
@@ -26,7 +26,7 @@
       "provider": "한국관광공사",
       "interval": "매일",
       "count": 535,
-      "checkedAt": "2026-12-07T00:28:48.162Z",
+      "checkedAt": "2026-12-07T01:58:37.480Z",
       "status": "fresh"
     },
     {
@@ -106,8 +106,8 @@
       "label": "문화·취미 강좌",
       "provider": "지방자치단체·교육청",
       "interval": "매일",
-      "count": 2429,
-      "checkedAt": "2026-12-06T01:56:02.389Z",
+      "count": 2425,
+      "checkedAt": "2026-12-07T02:05:39.353Z",
       "status": "fresh"
     },
     {
@@ -125,7 +125,7 @@
       "provider": "한국농어촌공사·한국어촌어항공단",
       "interval": "매일 원자료 확인 · 원문 반기 갱신",
       "count": 1261,
-      "checkedAt": "2026-12-06T01:48:46.798Z",
+      "checkedAt": "2026-12-07T01:58:57.509Z",
       "status": "fresh"
     },
     {
@@ -134,7 +134,7 @@
       "provider": "성평등가족부",
       "interval": "매일",
       "count": 97,
-      "checkedAt": "2026-12-06T01:48:55.598Z",
+      "checkedAt": "2026-12-07T01:59:09.589Z",
       "status": "fresh"
     },
     {
@@ -142,9 +142,9 @@
       "label": "과학관 교육·체험",
       "provider": "국립중앙과학관·인천학생과학관",
       "interval": "매일 공식 교육 일정 확인",
-      "count": 3,
-      "checkedAt": "2026-12-06T01:48:55.829Z",
-      "status": "fresh"
+      "count": 2,
+      "checkedAt": "2026-12-07T01:59:09.821Z",
+      "status": "partial"
     },
     {
       "id": "playgrounds",
@@ -152,7 +152,7 @@
       "provider": "행정안전부",
       "interval": "매일",
       "count": 12564,
-      "checkedAt": "2026-12-06T01:57:30.505Z",
+      "checkedAt": "2026-12-07T02:06:53.971Z",
       "status": "fresh"
     },
     {
