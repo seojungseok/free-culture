@@ -1,3 +1,6 @@
+import skiStays from '@/data/ski-stays.json';
+import skiStories from '@/data/ski-stories.json';
+import {getPublicWinterCourses} from '@/lib/winterCourses';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { search, relatedQueries, KIND_LABEL } from "@/lib/search";
@@ -14,10 +17,26 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const SUGGESTIONS = ["인천 캠핑장", "경기 글램핑", "반려동물 캠핑장", "인천 나들이", "서울 무료 공연", "해운대 가볼만한 곳"];
+const SUGGESTIONS = ["스키장 숙소", "강원도 당일치기", "인천 캠핑장", "경기 글램핑", "반려동물 캠핑장", "인천 나들이", "서울 무료 공연", "해운대 가볼만한 곳"];
+
+function winterMatches(query:string) {
+  const normalize=(s:string)=>s.toLowerCase().replace(/강원(?:특별자치)?도/g,'강원').replace(/경기도/g,'경기').replace(/전북특별자치도/g,'전북').replace(/\s+/g,'').replace(/지산포레스트리조트/g,'지산리조트');
+  const tokens=query.split(/\s+/).map(normalize).filter(Boolean);
+  const matches=(terms:string[])=>tokens.every(t=>normalize(terms.join(' ')).includes(t));
+  if(!tokens.length)return {ski:[],trips:[]};
+  const ski=skiStays.flatMap(stay=>{
+    const story=skiStories[stay.id as keyof typeof skiStories];
+    const fields=[stay.region,stay.city,stay.resort,stay.stay,story.title,'스키장숙소 스키여행 스노보드 보드장 1박2일'];
+    return matches(fields)?[{title:story.title,href:'/ski-stays/'+stay.id}]:[];
+  });
+  const trips=getPublicWinterCourses().filter(c=>matches([c.area,c.city||'',c.title,'겨울여행',c.duration==='당일'?'당일치기':'1박2일',...c.stops.map(s=>s.name)]))
+    .map(c=>({title:c.title,href:'/winter-travel/'+c.slug,gangwon:c.id.startsWith('gangwon-')}));
+  return {ski,trips};
+}
 
 export default function SearchResults({q=""}:{q?:string}) {
   const query = q.trim();
+  const {ski,trips}=winterMatches(query);
   const guides = query ? findCookingGuides(getPrepArticles(), query) : [];
   const res = query ? search(query) : null;
 
@@ -28,7 +47,14 @@ export default function SearchResults({q=""}:{q?:string}) {
         <div className="mx-auto max-w-xl">
           <SearchBox size="lg" defaultValue={query} placeholder="지역·유형으로 검색 (예: 인천 무료 공연)" />
         </div>
-        {query&&/스키|보드장|곤지암|지산리조트|엘리시안|비발디|오크밸리|웰리힐리|휘닉스|평창|용평|하이원|알펜시아|무주|에덴밸리/.test(query.replace(/\s/g,''))&&<Link href="/ski-stays" className="mx-auto mt-4 block max-w-xl rounded-xl bg-sky-50 p-4 font-bold text-sky-900">전국 스키장 숙소 12곳 비교 · 1인당 경비 계산 →</Link>}
+        {[
+          {name:'스키장 숙소와 주변 여행지',items:ski,href:'/ski-stays',all:'전국 12곳 비교와 경비 계산'},
+          {name:'겨울여행 코스',items:trips,href:trips.length&&trips.every(t=>t.gangwon)?'/winter-travel?area=강원&duration=daytrip&collection=gangwon-20':'/winter-travel',all:'겨울여행 코스 더보기'}
+        ].map(group=>group.items.length>0&&<section key={group.href} aria-label={group.name} className="mt-7">
+          <h2 className="font-extrabold text-ink">{group.name} <span className="text-brandblue">{group.items.length}편</span></h2>
+          <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">{group.items.slice(0,6).map(hit=><li key={hit.href}><Link prefetch={false} className="block break-keep border-b border-slate-100 py-3 text-sm leading-6 text-blue-800 hover:underline" href={hit.href}>{hit.title}</Link></li>)}</ul>
+          <Link className="inline-block py-3 text-sm font-bold" href={group.href}>{group.all} →</Link>
+        </section>)}
         <TossTopDeals contained />
         <nav aria-label="새 콘텐츠에서 찾기" className="mt-5 flex flex-wrap justify-center gap-3 text-sm font-bold text-blue-700"><Link href={'/classes'+(query?'?q='+encodeURIComponent(query):'')} className="inline-flex min-h-11 items-center rounded-lg border border-blue-200 px-4">문화·취미 강좌 찾기</Link><Link href={'/accessible-travel'+(query?'?q='+encodeURIComponent(query):'')} className="inline-flex min-h-11 items-center rounded-lg border border-blue-200 px-4">이동·영유아 편의정보 찾기</Link></nav>
 
@@ -86,7 +112,7 @@ export default function SearchResults({q=""}:{q?:string}) {
               ) : null;
             })()}
           </>
-        ) : guides.length ? null : (
+        ) : guides.length || ski.length || trips.length ? null : (
           <div className="mx-auto mt-8 max-w-xl">
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-black/10 py-16 text-center">
               <div className="text-4xl">🔍</div>

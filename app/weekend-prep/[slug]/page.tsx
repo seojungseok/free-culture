@@ -5,6 +5,7 @@ import {notFound} from 'next/navigation';
 import {getPrepArticles,isPrepReview,prepCategoryLabel,cookingCategory,isCookingPrepArticle} from '@/lib/weekend-prep/data';
 import {SITE} from '@/lib/site';
 import PrepArticle from '@/components/PrepArticle';
+import WinterFoodCoupang from '@/components/WinterFoodCoupang';
 import {prepGuideItems} from '@/lib/prep-affiliate';
 import {companionPrepSlug} from '@/lib/weekend-prep/search';
 import '../prep.css';
@@ -60,6 +61,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   return <main className="prep">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\\u003c')}}/>
     <PrepArticle article={a} preview={isPrepReview} shoppingItems={shoppingItems} relatedArticles={articles.map(({slug,title})=>({slug,title}))}/>
+    {!isPrepReview&&isCookingPrepArticle(a)&&<div data-cooking-food-rail="" className="prep-cooking-food-rail"><WinterFoodCoupang slot="rail"/></div>}
     {related.length>0&&<nav className="prep-article prep-directory" aria-label="다른 캠핑요리">
       <h2>함께 볼 캠핑요리</h2>
       <ul>{related.map(b=><li key={b.slug}><Link href={`/weekend-prep/${b.slug}`} prefetch={false}>{b.title}</Link></li>)}</ul>

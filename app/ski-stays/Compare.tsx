@@ -1,16 +1,17 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
+import {usePathname} from 'next/navigation';
 import stays from '@/data/ski-stays.json';
 import {affiliateTrack} from '@/lib/affiliate-track';
 import {useTossFeed} from '@/components/TossFeedProvider';
 import {currentProducts} from '@/lib/sharelink-policy.mjs';
 import styles from './ski.module.css';
 
-const page='/ski-stays';
 const won=(n:number)=>n.toLocaleString('ko-KR')+'원';
 const options=['전체','경기','강원','전북','경남'];
 function Offer({href,id,children}:{href:string;id?:number;children:React.ReactNode}){
+ const page=usePathname()||'/ski-stays';
  const ref=useRef<HTMLAnchorElement>(null);
  const provider=id?'toss':'stay', placement=id?'ski_gear':'ski_booking';
  useEffect(()=>{
@@ -23,12 +24,12 @@ function Offer({href,id,children}:{href:string;id?:number;children:React.ReactNo
   },{threshold:.5});
   observer.observe(ref.current);
   return ()=>observer.disconnect();
- },[provider,placement,id]);
+ },[provider,placement,id,page]);
  return <a ref={ref} href={href} className={styles.offer} target="_blank" rel="sponsored noopener noreferrer" data-affiliate-provider={provider} data-affiliate-placement={placement} onClick={()=>affiliateTrack('affiliate_click',provider,placement,page,id)}>{children}<span aria-hidden="true">↗</span></a>;
 }
-function Gear(){
+export function Gear(){
  const {feed,now}=useTossFeed();
- const items=now?currentProducts(feed,now).filter(p=>[429518365,2664937033].includes(p.id)&&p.links.home?.startsWith('https://toss.shopping/_m/')&&p.price>0):[];
+ const items=now?currentProducts(feed,now).filter(p=>[429518365,2664937033].includes(p.id)&&p.links?.home?.startsWith('https://toss.shopping/_m/')&&p.price>0):[];
  return <section className={styles.gear}>
   <h2>렌털에 포함되지 않은 방한용품</h2>
   <p>장갑이나 얼굴 가리개가 대여 품목에 있는지 먼저 물어보세요. 이미 챙겨 둔 물건은 빼고, 넥워머는 헬멧 턱끈과 겹치지 않는지 확인하세요.</p>
@@ -36,7 +37,7 @@ function Gear(){
   <div>{items.map(p=><Offer key={p.id} id={p.id} href={p.links.home}><img width="70" height="70" loading="lazy" src={p.image} alt=""/><span>{p.name}<b>{won(p.price)} · 최대할인가 확인</b></span></Offer>)}</div></>:<Link href="/shopping/winter-warmers">겨울 방한용품 선택 기준 보기 →</Link>}
  </section>;
 }
-function Cost(){
+export function Cost(){
  const [people,setPeople]=useState(4),[room,setRoom]=useState(''),[lift,setLift]=useState(''),[rent,setRent]=useState('');
  const total=Number(room)+people*(Number(lift)+Number(rent));
  return <section className={styles.cost} id="cost">
@@ -50,24 +51,52 @@ function Cost(){
   <small>입력한 금액만 더합니다. 인원 추가비와 침구 비용은 총 숙박비에 포함해 주세요.</small>
  </section>;
 }
-export default function Compare(){
+export function Booking({city,stay}:{city?:string;stay?:string}){
+ const [feedback,setFeedback]=useState('');
+ const copyName=async()=>{
+   if(!stay)return;
+   try{await navigator.clipboard.writeText(stay);setFeedback('숙소 이름을 복사했어요. 기획전 검색창에 붙여 넣으세요.')}
+   catch{setFeedback('아래 숙소 이름을 길게 눌러 복사해 주세요.')}
+ };
+ return <aside className={styles.booking}>
+  <div><strong>{city?city+' 숙박비 비교하기':'날짜가 정해졌다면'}</strong>
+   <p>{stay?'세시간전 국내 숙소 기획전에서 지역과 날짜를 고른 뒤 ‘'+stay+'’의 판매 여부와 주변 숙소 요금을 비교하세요.':'세시간전 국내 숙소 기획전에서 지역과 인원을 선택하세요. 각 숙소의 객실 조건은 아래 공식 안내에서 확인할 수 있어요.'}</p>
+   {stay&&<div className={styles.copyStay}>
+    <button type="button" onClick={copyName}>숙소 이름 복사</button>
+    <span role="status">{feedback}</span>
+    {feedback.startsWith('아래')&&<span className={styles.copyText}>{stay}</span>}
+   </div>}
+   <small>[광고] 제휴 링크를 통해 예약하면 수수료를 지급받습니다.</small>
+  </div>
+  <Offer href="https://3ha.in/r/722026">{stay?'기획전에서 숙박비 확인':'국내 숙소 기획전 보기'}</Offer>
+ </aside>;
+}
+export default function Compare({titles}:{titles:Record<string,string>}){
  const [region,setRegion]=useState('전체');
  const visible=stays.filter(s=>region==='전체'||s.region===region);
  return <>
-  <section className={styles.directory}>
+  <section className={styles.directory} id="resorts">
    <h2>어느 스키장으로 가세요?</h2>
    <div className={styles.tabs} role="group" aria-label="숙소 지역">{options.map(r=><button key={r} type="button" aria-pressed={region===r} onClick={()=>setRegion(r)}>{r}</button>)}</div>
    <nav aria-label="스키장별 숙소 바로가기">{visible.map(s=><a key={s.id} href={'#'+s.id}>{s.resort}</a>)}</nav>
   </section>
-  <aside className={styles.booking}>
-   <div><strong>날짜가 정해졌다면</strong><p>국내 숙소 기획전에서 지역과 인원을 선택하세요. 개별 객실은 아래 공식 안내에서 확인할 수 있어요.</p></div>
-   <Offer href="https://3ha.in/r/722026">숙소 기획전에서 요금 보기</Offer>
-  </aside>
+  <Booking/>
   <div className={styles.grid}>{visible.map((s,index)=><div key={s.id} className={styles.card} id={s.id}>
-   <span>{s.region} {s.city}　/　{s.resort}</span>
-   <h3>{s.stay}</h3><strong>{s.headline}</strong>
-   <p>{s.detail}</p><p className={styles.tip}>{s.tip}</p>
-   <a href={s.source} rel="noopener noreferrer" target="_blank">{s.id==='high1'?'단지 지도':s.id==='jisan'||s.id==='elysian'?'관광공사 숙소 정보':'공식 객실 안내'} 보기 ↗</a>
+   <Link className={styles.feature} href={'/ski-stays/'+s.id} prefetch={false}>
+    <div className={styles.cover}>
+     <img src={'/ski-photos/'+String(stays.indexOf(s)+1).padStart(2,'0')+'-w640.webp'} alt="" width="640" height="427" loading="lazy"/>
+     <span>AI 연출</span>
+    </div>
+    <span>{s.region} {s.city}　/　{s.resort}</span>
+    <h3>{titles[s.id]}</h3>
+    <strong>1박 2일 코스와 주변 명소 보기 →</strong>
+   </Link>
+   <details className={styles.facts}>
+    <summary>{s.stay} 객실 정보</summary>
+    <strong>{s.headline}</strong>
+    <p>{s.detail}</p><p className={styles.tip}>{s.tip}</p>
+    <a href={s.source} rel="noopener noreferrer" target="_blank">{s.id==='high1'?'단지 지도':s.id==='jisan'||s.id==='elysian'?'관광공사 숙소 정보':'공식 객실 안내'} 보기 ↗</a>
+   </details>
    {index===1&&<a className={styles.jump} href="#cost">경비 계산 ↓</a>}
   </div>)}</div>
   <Cost/><Gear/>

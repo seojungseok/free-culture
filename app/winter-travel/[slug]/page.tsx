@@ -7,6 +7,7 @@ import {SITE} from '@/lib/site';
 import {winterCourseImage} from '@/lib/winterCourseImage.mjs';
 import TossTopDeals from '@/components/TossTopDeals';
 import WinterStay from '@/components/WinterStay';
+import skiStays from '@/data/ski-stays.json';
 
 export const revalidate=3600;
 export const dynamicParams=false;
@@ -26,8 +27,8 @@ function formatDate(value:string){
 }
 function CoursePhoto({photo,priority=false}:{photo:WinterPhoto;priority?:boolean}){
  return <figure className="mt-5">
-  <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':undefined} decoding="async" className="h-auto max-h-[580px] w-full rounded-2xl object-cover"/>
-  <figcaption className="mt-2 text-xs leading-5 text-ink-soft">{photo.caption} · {photo.credit}</figcaption>
+  <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':undefined} decoding="async" className={'h-auto max-h-[580px] w-full rounded-2xl '+(photo.usage==='original-only'?'object-contain bg-slate-50':'object-cover')}/>
+  <figcaption className="mt-2 text-xs leading-5 text-ink-soft">{photo.caption} · {photo.credit}{photo.usage==='original-only'&&photo.sourceUrl&&<a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-2 inline-block py-2 font-semibold underline underline-offset-2">원본 사진 ↗</a>}</figcaption>
  </figure>;
 }
 const regionGroups=[['서울','인천','경기'],['강원'],['대전','세종','충북','충남'],['광주','전북','전남'],['부산','대구','울산','경북','경남'],['제주']];
@@ -51,7 +52,10 @@ export default async function WinterCoursePage({params}:{params:Promise<{slug:st
  const json=(value:object)=>JSON.stringify(value).replace(/</g,'\\u003c');
  const renderedPhotos=new Set<string>(photo?[photo.src]:[]);
  const relatedArea=regionGroups.find(group=>group.includes(course.area))||[course.area];
- const related=getPublicWinterCourses().filter(item=>item.slug!==course.slug).sort((a,b)=>Number(b.area===course.area)-Number(a.area===course.area)||Number(relatedArea.includes(b.area))-Number(relatedArea.includes(a.area))).slice(0,3);
+ const localSki=skiStays.filter(stay=>stay.region===course.area&&stay.city===course.city);
+ const last=course.stops[course.stops.length-1];
+ const distance=(p:{mapx:string|number;mapy:string|number})=>Math.hypot((Number(p.mapx)-Number(last.mapx))*.8,Number(p.mapy)-Number(last.mapy));
+ const related=getPublicWinterCourses().filter(item=>item.slug!==course.slug).sort((a,b)=>Number(!!b.city&&b.city===course.city)-Number(!!a.city&&a.city===course.city)||Number(b.area===course.area)-Number(a.area===course.area)||Number(relatedArea.includes(b.area))-Number(relatedArea.includes(a.area))||distance(a.stops[0])-distance(b.stops[0])).slice(0,3);
  return <article className="mx-auto max-w-[880px] px-4 pb-14 pt-5 sm:px-6">
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(breadcrumbs)}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(article)}}/>
@@ -66,8 +70,8 @@ export default async function WinterCoursePage({params}:{params:Promise<{slug:st
    </dl>
    {course.overnightArea&&<div className="mt-3 rounded-xl border border-slate-200 px-4 py-3 text-sm leading-7 text-ink-soft"><p><strong className="text-ink">숙박 권역</strong> · {course.overnightArea}</p><a href="#winter-stay" className="mt-1 inline-flex min-h-11 items-center font-bold text-brandblue">이 코스에서 숙소 고르기 →</a></div>}
   </header>
-  <TossTopDeals contained compact/>
   {photo&&<CoursePhoto photo={photo} priority/>}
+  <TossTopDeals contained compact/>
   <nav className="mt-7 rounded-2xl border border-slate-200 p-5" aria-label={overnight?'1박 2일 코스 순서':'하루 코스 순서'}>
    <h2 className="text-lg font-black text-ink">{overnight?'1박 2일 일정':'하루 코스'}</h2>
    {(overnight?[1,2]:[1]).map(day=><div key={day} className="mt-4">{overnight&&<h3 className="border-b border-slate-100 pb-2 text-sm font-extrabold text-ink">{day}일차</h3>}<ol className="mt-2 space-y-1">{course.stops.map((stop,index)=>stop.day===day?<li key={stop.placeId}><a href={'#stop-'+(index+1)} className="flex min-h-11 items-center gap-3 text-sm font-bold text-brandblue"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs">{index+1}</span><span className="min-w-0 break-keep">{stop.name}</span><span className="ml-auto shrink-0 text-xs font-normal text-ink-soft">{stop.timeLabel}</span></a></li>:null)}</ol></div>)}
@@ -80,19 +84,25 @@ export default async function WinterCoursePage({params}:{params:Promise<{slug:st
     <h2 className="mt-2 break-keep text-2xl font-black leading-9 tracking-tight text-ink">{index+1}. {stop.name}</h2>
     {stop.description&&<p className="mt-3 whitespace-pre-line text-[15px] leading-8 text-ink-soft">{stop.description}</p>}
     {stopPhotos.map(image=><CoursePhoto key={image.src} photo={image}/>)}
-    <div className="mt-4 rounded-xl bg-slate-50 px-4 py-3">{stop.addr&&<p className="break-words text-sm leading-6 text-ink-soft">{stop.addr}</p>}<div className="flex flex-wrap gap-x-5"><a href={'https://map.naver.com/p/search/'+encodeURIComponent([stop.addr,stop.name].filter(Boolean).join(' '))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-brandblue">네이버 지도 ↗</a>{official&&<a href={official} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-brandblue">공식 안내 ↗</a>}</div></div>
+    <div className="mt-4 rounded-xl bg-slate-50 px-4 py-3">{stop.addr&&<p className="break-words text-sm leading-6 text-ink-soft">{stop.addr}</p>}<div className="flex flex-wrap gap-x-5">{course.stayArea&&<Link href={'/places/spot/'+stop.placeId} prefetch={false} className="inline-flex min-h-11 items-center text-sm font-bold text-sky-900 underline underline-offset-4">주변 명소·맛집 보기 →</Link>}<a href={'https://map.naver.com/p/search/'+encodeURIComponent([stop.addr,stop.name].filter(Boolean).join(' '))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-brandblue">네이버 지도 ↗</a>{official&&<a href={official} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-brandblue">공식 안내 ↗</a>}</div></div>
    </section>{overnight&&stop.day===1&&course.stops[index+1]?.day===2&&<WinterStay slug={course.slug} city={course.city||course.area} area={course.overnightArea||course.area}/>}</div>;
   })}
   {course.sections.map((section,index)=><section key={section.heading+'-'+index} className="mt-10"><h2 className="break-keep text-xl font-black leading-8 text-ink">{section.heading}</h2>{section.paragraphs.map((paragraph,i)=><p key={i} className="mt-3 whitespace-pre-line text-[15px] leading-8 text-ink-soft">{paragraph}</p>)}</section>)}
+  {!overnight&&course.stayArea&&<WinterStay slug={course.slug} city={course.city||course.area} area={course.stayArea}/>}
   <aside className="mt-10 rounded-2xl border border-slate-200 p-5">
    <h2 className="text-base font-extrabold text-ink">출처와 확인일</h2>
    <p className="mt-2 text-sm leading-7 text-ink-soft">체류 시간은 여행 계획용 제안입니다. 휴무·예약·요금과 겨울철 통제 여부는 출발 전 공식 안내를 확인하세요.</p>
    <ul className="mt-3 space-y-2">{(course.sources||[]).map((source,index)=>{const url=safeSourceUrl(source.url);return url?<li key={url+'-'+index} className="text-sm leading-6"><a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brandblue underline underline-offset-4">{source.title} ↗</a>{source.checkedAt&&<time dateTime={source.checkedAt} className="mt-0.5 block text-xs text-ink-soft">{formatDate(source.checkedAt)} 확인</time>}</li>:null;})}</ul>
   </aside>
-  <Link href="/ski-stays" prefetch={false} className="mt-8 flex min-h-12 items-center rounded-xl bg-sky-50 px-5 py-4 font-bold text-sky-900">스키 여행을 계획 중이라면? 전국 숙소 12곳 비교하기 →</Link>
+  {localSki.length>0&&<section className="mt-8 rounded-2xl bg-sky-50 p-5" aria-labelledby="local-ski-heading">
+   <h2 id="local-ski-heading" className="text-lg font-black text-ink">{course.city}에서 스키도 탈 계획이라면</h2>
+   <p className="mt-2 text-sm leading-6 text-ink-soft">같은 시·군 안에서도 산길을 돌아갈 수 있어요. 당일 일정과 나눠 다음 날 들를 스키장과 숙소를 비교해 보세요.</p>
+   <ul className="mt-2">{localSki.map(stay=><li key={stay.id}><Link href={'/ski-stays/'+stay.id} prefetch={false} className="inline-flex min-h-11 items-center font-bold text-sky-900 underline underline-offset-4">{stay.resort} 숙소와 주변 여행지 →</Link></li>)}</ul>
+  </section>}
+  {!course.stayArea&&<Link href="/ski-stays" prefetch={false} className="mt-8 flex min-h-12 items-center rounded-xl bg-sky-50 px-5 py-4 font-bold text-sky-900">스키 여행을 계획 중이라면? 전국 숙소 12곳 비교하기 →</Link>}
   <section className="mt-10" aria-labelledby="related-winter-title">
    <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="related-winter-title" className="text-xl font-black text-ink">다른 겨울여행 코스</h2><Link href={'/winter-travel?area='+encodeURIComponent(course.area)} className="inline-flex min-h-11 items-center text-sm font-bold text-brandblue">{course.area} 코스 보기 →</Link></div>
-   <div className="mt-3 grid gap-4 sm:grid-cols-3">{related.map(item=>{const image=winterCourseImage(item);return <Link key={item.slug} href={'/winter-travel/'+item.slug} prefetch={false} className="overflow-hidden rounded-xl border border-slate-200">{image&&<img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover"/>}<div className="p-4"><p className="text-xs font-semibold text-brandblue">{[item.area,item.city].filter(Boolean).join(' · ')}</p><h3 className="mt-2 break-keep text-sm font-bold leading-6 text-ink">{item.title}</h3></div></Link>;})}</div>
+   <div className="mt-3 grid gap-4 sm:grid-cols-3">{related.map(item=>{const image=winterCourseImage(item);return <Link key={item.slug} href={'/winter-travel/'+item.slug} prefetch={false} className="overflow-hidden rounded-xl border border-slate-200">{image&&<img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" className={'aspect-[16/10] w-full '+(image.usage==='original-only'?'object-contain bg-slate-50':'object-cover')}/>}<div className="p-4">{image?.usage==='original-only'&&<p className="mb-1 text-[11px] text-slate-500">자료 사진 · {image.credit}</p>}<p className="text-xs font-semibold text-brandblue">{[item.area,item.city].filter(Boolean).join(' · ')}</p><h3 className="mt-2 break-keep text-sm font-bold leading-6 text-ink">{item.title}</h3></div></Link>;})}</div>
   </section>
   <Link href="/winter-travel" className="mt-8 inline-flex min-h-11 items-center font-bold text-brandblue">← 전국 겨울여행 코스</Link>
  </article>;

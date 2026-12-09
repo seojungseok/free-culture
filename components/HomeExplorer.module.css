@@ -22,7 +22,7 @@
 .searchForm input::placeholder {color:#64748b;font-size:14px}
 .searchForm button {min-width:64px;min-height:44px;flex-shrink:0;padding:9px 14px;border-radius:11px;background:var(--home-navy);color:#fff;font-size:14px;font-weight:800}
 .categories {padding-block:20px}
-.categoryGrid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 5px}
+.categoryGrid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 5px}
 .category {display:flex;min-width:0;min-height:80px;flex-direction:column;align-items:center;gap:7px;border-radius:12px;color:var(--home-navy);text-align:center;font-size:11px;font-weight:750;line-height:1.45;word-break:keep-all}
 .categoryIcon {display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #e7edf4;border-radius:16px;background:#f5f8fc;font-size:27px}
 .seasonCategory {color:var(--home-blue)}
@@ -88,6 +88,7 @@
 @media(min-width:640px) {
  .searchArea,.categories,.quickNav,.section,.winterSection {padding-inline:24px}
  .searchArea {padding-top:28px;padding-bottom:24px}
+ .categoryGrid {grid-template-columns:repeat(6,minmax(0,1fr))}
  .category {font-size:12px}
  .categoryIcon {width:52px;height:52px;font-size:29px}
  .quickNav {gap:10px}
@@ -106,16 +107,21 @@
 }
 @media(min-width:1024px) {
  .searchArea,.categories,.quickNav,.section,.winterSection {padding-inline:32px}
- .categoryGrid {grid-template-columns:repeat(11,minmax(0,1fr));gap:10px}
+ .categoryGrid {grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
  .cardGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
  .winterGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
  .cardGrid>:nth-child(-n+4),.winterGrid>:nth-child(-n+4) {display:block}
 }
-
-.ski{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 32px);max-width:1088px;margin:14px auto 22px;padding:16px 22px;border-radius:16px;color:white;background:#143657 url('/ski-ridge.svg') right 70px bottom/auto 100% no-repeat;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
-.ski small{font-weight:500;color:#d3eeff;font-size:14px;margin-left:14px}
-.ski b{border-radius:50%;background:#fff;color:#143657;display:grid;place-items:center;width:34px;height:34px}
-@media(max-width:850px){.ski small{display:block;margin:3px 0 0;font-size:13px}.ski{background-position:right bottom;font-size:17px;padding:14px 16px}.ski b{width:27px;height:27px}}
-@media(max-width:425px){.ski{background-size:auto 80%;background-position:right -16px bottom}.ski small{font-size:12px}}
-
-@media(max-width:440px){.ski{background-image:linear-gradient(90deg,#143657 42%,transparent 85%),url('/ski-ridge.svg');background-size:100% 100%,auto 85%;background-position:center,right -22px bottom}.ski small{max-width:175px}}
+.skiFeature{max-width:1120px;margin:0 auto;padding:32px 16px 6px}
+.skiGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skiStory{width:100%;max-width:100%;min-width:0;isolation:isolate;position:relative;display:flex;align-items:flex-end;overflow:hidden;min-height:215px;aspect-ratio:1.32;border-radius:16px;color:white;background:#143556}
+.skiStory img,.skiStory:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.skiStory:before{content:'';z-index:-1;background:linear-gradient(0deg,rgba(3,19,38,.96),rgba(3,19,38,.63) 35%,transparent 75%)}
+.skiStory>div{padding:17px}.skiStory span{font-size:12px;font-weight:650;color:#e3f3ff}.skiStory h3{color:#fff;font-size:clamp(16px,1.45vw,20px);font-weight:800;line-height:1.45;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere;margin-top:3px;text-wrap:pretty}
+.skiCaption{display:block;margin-top:7px;color:#586777;font-size:11px}
+.gangwon{display:inline-flex;gap:12px;align-items:center;min-height:44px;margin:-6px 0 12px;color:#145c99;font-size:15px;font-weight:750}
+@media(min-width:640px){.skiFeature{padding-inline:24px}}
+@media(min-width:1024px){.skiFeature{padding-inline:32px}}
+@media(max-width:840px){.skiGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skiStory:first-child{grid-column:1/-1;aspect-ratio:auto;min-height:clamp(178px,44vw,310px)}.skiStory:not(:first-child){aspect-ratio:auto;min-height:202px}.skiStory>div{padding:13px}.skiStory:not(:first-child) h3{font-size:15px}.skiStory:before{background:linear-gradient(0deg,rgba(3,19,38,.97),rgba(3,19,38,.67) 48%,transparent 87%)}}
+@media(max-width:470px){.skiFeature .sectionHeading h2 span{display:none}.skiStory:not(:first-child)>div{padding:10px}.skiStory:not(:first-child) h3{font-size:14px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.skiStory img{transition:transform .35s ease}.skiStory:hover img{transform:scale(1.045)}}

@@ -20,11 +20,20 @@ for (const article of store.articles.filter(a => a.status === 'published')) {
   const html = await response.text(), $ = load(html);
   assert.equal($('h1').length, 1, 'Exactly one main heading');
   assert.equal($('h1').text(), article.title, 'Heading preserves original title');
+  const isCooking=/요리|재료/.test(article.category);
+  assert.equal($('[data-cooking-food-rail]').length,Number(isCooking),'One lower food rail per cooking guide only: '+article.slug);
+  if(isCooking)assert(html.indexOf('data-cooking-food-rail')>html.indexOf('id="prep-cooking"'),'Food recommendations follow cooking instructions');
   assert.equal($('meta[name=description]').attr('content'), article.description);
   const canonical = 'https://mwohaji.kr' + route;
   assert.equal($('link[rel=canonical]').attr('href'), canonical);
   const schemas = $('script[type="application/ld+json"]').toArray().flatMap(node => JSON.parse($(node).text()));
   const schema = schemas.find(value => value['@type'] === 'Article');
+  if(article.recipe){
+    const recipe=schemas.find(value=>value['@type']==='Recipe');
+    assert(recipe,'Recipe data is required for '+article.slug);
+    assert.deepEqual(recipe.recipeIngredient,article.recipe.ingredients);
+    assert.deepEqual(recipe.recipeInstructions.map(step=>step.text),article.recipe.steps.map(step=>step.text));
+  }
   const breadcrumb = schemas.find(value => value['@type'] === 'BreadcrumbList');
   assert(schema && breadcrumb, 'Article and breadcrumb must be present');
   assert.equal(schema.headline, article.title);

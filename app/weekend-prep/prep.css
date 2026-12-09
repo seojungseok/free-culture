@@ -42,3 +42,13 @@
 @media(max-width:360px){.prep-simple-items li{align-items:flex-start}.prep-buy-option{min-width:0}.prep-buy-option .prep-order{margin-left:0}}
 
 .prep-ingredient-link{text-decoration:underline;text-underline-offset:3px}.prep-ingredient-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.prep-cooking-food-rail{max-width:828px;margin:24px auto 0}
+.prep-cooking-food-rail:empty{display:none}
+.prep-cooking-food-rail h2{margin:0}
+.prep-filters[aria-label="메뉴 종류"]{margin-top:-8px;gap:8px}
+.prep-filters[aria-label="메뉴 종류"] a{font-size:14px;min-height:44px}
+@media(max-width:760px){
+ .prep-filters[aria-label="메뉴 종류"]{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 3px 8px;scrollbar-width:thin}
+ .prep-filters[aria-label="메뉴 종류"] a{flex:none;white-space:nowrap}
+ .prep-cooking-food-rail{margin-inline:-16px}
+}

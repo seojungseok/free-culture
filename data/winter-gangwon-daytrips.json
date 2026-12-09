@@ -1,0 +1,2806 @@
+{
+  "collection": "gangwon-20",
+  "generatedAt": "2026-12-09T11:39:29.197Z",
+  "courses": [
+    {
+      "id": "gangwon-gangneung-gyeongpo-arte",
+      "slug": "gangwon-gangneung-gyeongpo-arte",
+      "title": "경포호 산책 뒤 아르떼뮤지엄으로, 강릉 겨울 실내 여행",
+      "area": "강원",
+      "city": "강릉",
+      "duration": "당일",
+      "intro": "경포에서 보낸 하루를 색으로 기억하고 싶다면 오전에는 호수 위에 비친 하늘을, 오후에는 전시장 벽을 채우는 빛을 만나 보세요. 긴 해안 산책이 부담스럽거나 겨울 강릉을 처음 찾는 두 사람이 함께 보내기 좋은 반나절입니다.",
+      "startPoint": "경포호수광장",
+      "transport": "차량 이동과 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "경포호와 초당동 주변",
+      "stops": [
+        {
+          "name": "경포호수광장",
+          "placeId": "3454461",
+          "sourceTitle": "경포호수광장",
+          "addr": "강원특별자치도 강릉시 해안로 415 (초당동)",
+          "mapx": "128.9095224784",
+          "mapy": "37.7977913781",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=75303bf3-026e-40a0-a9e6-002f5191dc75",
+          "timeLabel": "오전 산책",
+          "stay": "제안 체류 30~45분",
+          "description": "광장에서 호숫가로 나가 물에 비친 나무와 건너편 풍경이 함께 들어오는 자리를 찾아보세요. 호수를 한 바퀴 돌 계획이라면 오후 전시가 촉박해질 수 있습니다. 출발할 때 돌아올 시각을 정하고 같은 길로 광장까지 되짚어 오세요.",
+          "image": "/winter-photos/gw-3454461-5fcb9597bc.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-3454461-5fcb9597bc.jpg",
+            "placeId": "3454461",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/60/3460260_image2_1.jpg",
+            "alt": "경포호수광장 진입부와 주변 나무",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "5fcb9597bce6e1dd0a0d84311a4cf5a33b6028c90011154aedc8fb725fc8172f",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 705
+          }
+        },
+        {
+          "name": "아르떼뮤지엄 강릉",
+          "placeId": "2804197",
+          "sourceTitle": "아르떼뮤지엄 강릉",
+          "addr": "강원특별자치도 강릉시 난설헌로 131",
+          "mapx": "128.9079034181",
+          "mapy": "37.7900894600",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=38fc0d8a-0abc-46e1-a06a-31145a131588",
+          "timeLabel": "점심 뒤 전시",
+          "stay": "제안 체류 80~110분",
+          "description": "경포호 인근의 실내 전시장으로 이동합니다. 강원 지역의 산과 골짜기를 주제로 풀어낸 미디어아트가 이곳의 특징입니다. 영상이 바뀌는 동안 한자리에 잠시 머물러 보세요. 밝은 광장에서 들어온 직후에는 눈이 어두운 공간에 익숙해질 시간이 필요합니다.",
+          "image": "/winter-photos/gw-2804197-dcf28568b0.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2804197-dcf28568b0.jpg",
+            "placeId": "2804197",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/34/3085834_image2_1.jpg",
+            "alt": "아르떼뮤지엄 강릉에 펼쳐진 달과 물결 영상",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "dcf28568b058aca35590e8a68df05d69816c94c189b56098e479014c2e4e2693",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "점심을 넣기 좋은 구간",
+          "paragraphs": [
+            "산책을 마치고 전시장에 들어가기 전에 식사하면 관람 중간에 나올 일이 줄어듭니다. 관람 날짜를 먼저 입력해 입장 조건을 살펴보고, 식사와 주차에 쓸 시간까지 뺀 뒤 호숫가에서 얼마나 더 걸을지 정하세요."
+          ]
+        },
+        {
+          "heading": "호숫바람이 거센 날",
+          "paragraphs": [
+            "물가에 살얼음이 보이면 광장 가까운 쪽만 둘러보고 실내 관람을 앞당기세요. 빛이나 큰 소리에 민감한 아이와 간다면 입장 전에 전시별 연출과 중간에 쉴 수 있는 위치를 문의하는 편이 좋습니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "경포호수광장 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=75303bf3-026e-40a0-a9e6-002f5191dc75",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "아르떼뮤지엄 강릉 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=38fc0d8a-0abc-46e1-a06a-31145a131588",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-gangneung-gyeongpo-arte",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2804197-dcf28568b0.jpg",
+        "placeId": "2804197",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/34/3085834_image2_1.jpg",
+        "alt": "아르떼뮤지엄 강릉에 펼쳐진 달과 물결 영상",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "dcf28568b058aca35590e8a68df05d69816c94c189b56098e479014c2e4e2693",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 626
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0.87
+        ]
+      }
+    },
+    {
+      "id": "gangwon-gangneung-jumunjin-bus-stop",
+      "slug": "gangwon-gangneung-jumunjin-bus-stop",
+      "title": "주문진 겨울 바다 사진 여행, 소돌해변에서 BTS 버스정류장까지",
+      "area": "강원",
+      "city": "강릉",
+      "duration": "당일",
+      "intro": "겨울 바다 앞에서 둘이 찍은 사진 한 장을 남기고 싶어도 정작 유명한 촬영지에 가면 어디에 설지 망설이게 됩니다. 주문진에서는 소돌해변에서 먼저 수평선에 맞춰 구도를 잡아 보고 향호리의 버스정류장으로 넘어가 보세요.",
+      "startPoint": "소돌해수욕장",
+      "transport": "차량 이동과 도보",
+      "durationLabel": "현지 약 2~3시간 제안",
+      "stayArea": "주문진항에서 향호리 사이",
+      "stops": [
+        {
+          "name": "소돌해수욕장",
+          "placeId": "2775500",
+          "sourceTitle": "소돌해수욕장",
+          "addr": "강원특별자치도 강릉시 주문진읍 해안로 1993",
+          "mapx": "128.8272654209",
+          "mapy": "37.9062383246",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=0a99c99c-4681-446b-aa48-a0b1ca76b8df",
+          "timeLabel": "첫 번째 해변",
+          "stay": "제안 체류 40~60분",
+          "description": "바다로 내려가는 길 양쪽의 난간을 사진에 남기면 모래밭 너머로 시선이 이어집니다. 한 사람은 길 가장자리에 서고 다른 사람은 뒤로 물러나 바다가 얼마나 보이는지 비교해 보세요. 바람이 세면 모래사장까지 내려가지 않아도 됩니다.",
+          "image": "/winter-photos/gw-2775500-82a4f60a7a.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2775500-82a4f60a7a.jpg",
+            "placeId": "2775500",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/23/2921823_image2_1.jpg",
+            "alt": "소돌해변 모래사장으로 내려가는 길",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "82a4f60a7ae76e4c8c2ea3f4a6277f796f90c2bb936a59be2a52fd3aa4273f9f",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 625
+          }
+        },
+        {
+          "name": "주문진 BTS 버스정류장",
+          "placeId": "2638566",
+          "sourceTitle": "주문진읍 BTS 앨범사진 촬영지 (버스정류장)",
+          "addr": "강원특별자치도 강릉시 주문진읍 향호리",
+          "mapx": "128.8170522589",
+          "mapy": "37.9125457281",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=bc8d6333-bda7-43c8-a79d-334a607aacda",
+          "timeLabel": "기념 촬영",
+          "stay": "제안 체류 30~45분",
+          "description": "지도에서 향호리의 앨범 촬영지를 선택하세요. 방탄소년단 앨범 사진으로 알려진 정류장은 여행 사진을 찍으러 가는 곳입니다. 돌아갈 때 탈 노선버스 승강장은 따로 찾아야 해요. 먼저 온 사람이 사진을 마친 뒤 짧게 번갈아 찍습니다.",
+          "image": "/winter-photos/gw-2638566-0aeebcb207.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2638566-0aeebcb207.jpg",
+            "placeId": "2638566",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/95/3383895_image2_1.JPG",
+            "alt": "주문진 향호리의 앨범 촬영지 버스정류장 표지",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "0aeebcb207dfbbf64204430d93a41f1828b192e0fda7dc9d990f443aeaf5e3af",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "두 곳을 모두 걸어야 할까",
+          "paragraphs": [
+            "두 지점 사이에는 해변 진입로와 차도가 있습니다. 모래 위를 끝까지 이어 걸을 수 있다고 보고 출발하면 돌아갈 때 힘이 빠집니다. 차를 가져왔다면 각 지점 근처의 주차 가능 구역을 따로 확인하세요."
+          ]
+        },
+        {
+          "heading": "겨울 촬영에서 챙길 한 가지",
+          "paragraphs": [
+            "휴대폰을 꺼낸 채 오래 기다리면 손이 금방 시립니다. 앞사람을 기다리면서 촬영 설정을 미리 맞추고, 얇은 장갑을 낀 상태로 셔터를 누를 수 있는지 확인해 두세요. 강풍이 불면 삼각대는 접어 둡니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "소돌항과 소돌해변 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=0a99c99c-4681-446b-aa48-a0b1ca76b8df",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "주문진 BTS 버스정류장 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=bc8d6333-bda7-43c8-a79d-334a607aacda",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-gangneung-jumunjin-bus-stop",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2775500-82a4f60a7a.jpg",
+        "placeId": "2775500",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/23/2921823_image2_1.jpg",
+        "alt": "소돌해변 모래사장으로 내려가는 길",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "82a4f60a7ae76e4c8c2ea3f4a6277f796f90c2bb936a59be2a52fd3aa4273f9f",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 625
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          1.14
+        ]
+      }
+    },
+    {
+      "id": "gangwon-yangyang-hajodae-view",
+      "slug": "gangwon-yangyang-hajodae-view",
+      "title": "양양 하조대 겨울 산책, 백사장과 전망대에서 보는 두 가지 바다",
+      "area": "강원",
+      "city": "양양",
+      "duration": "당일",
+      "intro": "같은 해변에서도 파도 앞에 섰을 때와 높은 곳에서 해안선을 내려다볼 때는 눈에 들어오는 풍경이 달라집니다. 양양 하조대는 이동 거리를 짧게 잡고 이 두 장면을 차례로 만나고 싶은 날에 어울립니다.",
+      "startPoint": "하조대해수욕장",
+      "transport": "도보 중심",
+      "durationLabel": "현지 약 2~3시간 제안",
+      "stayArea": "현북면 하조대해변 일대",
+      "stops": [
+        {
+          "name": "하조대해수욕장",
+          "placeId": "125701",
+          "sourceTitle": "하조대해수욕장",
+          "addr": "강원특별자치도 양양군 현북면 하조대해안길 35",
+          "mapx": "128.7242655472",
+          "mapy": "38.0229894402",
+          "day": 1,
+          "officialUrl": "https://tour.yangyang.go.kr/pub/yysea?mode=v&page=1&seq=120&sfld=vote",
+          "timeLabel": "모래밭 산책",
+          "stay": "제안 체류 40~60분",
+          "description": "백사장 입구에서 해변 남쪽의 바위 지형을 먼저 찾아보세요. 아래에서는 파도가 바위에 부딪혀 돌아나오는 모양을 볼 수 있습니다. 젖은 모래와 마른 모래의 경계가 수시로 바뀌니 물가에서 한참 물러나 천천히 걷습니다.",
+          "image": "/winter-photos/gw-125701-7bbb797a96.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-125701-7bbb797a96.jpg",
+            "placeId": "125701",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/73/2745273_image2_1.jpg",
+            "alt": "구름 사이로 햇빛이 비치는 하조대해변",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "7bbb797a963b2f63fe1b24efa3e1218a2424a1e916aa899ba607c32c8253a6a8",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 699,
+            "height": 466
+          }
+        },
+        {
+          "name": "하조대전망대",
+          "placeId": "2913906",
+          "sourceTitle": "하조대전망대",
+          "addr": "강원특별자치도 양양군 현북면 하륜길 54",
+          "mapx": "128.7285401922",
+          "mapy": "38.0219924170",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=c8c87d59-14eb-4f50-a8c9-a3310e7d0d12",
+          "timeLabel": "전망대 산책",
+          "stay": "제안 체류 30~45분",
+          "description": "해변 남쪽으로 이동해 전망대 진입 안내를 따릅니다. 바다 쪽으로 뻗은 전망 구간에서는 방금 걸은 모래밭을 돌아보세요. 하조대 정자와 전망대는 서로 다른 지점이니 경로를 찾을 때 목적지 이름부터 대조하면 헤매지 않습니다.",
+          "image": "/winter-photos/gw-2913906-fcc1cab223.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2913906-fcc1cab223.jpg",
+            "placeId": "2913906",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/00/2922200_image2_1.jpg",
+            "alt": "바위 위로 뻗은 하조대전망대",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "fcc1cab223961c3ef667d791765d8eec87be52d8f45dc48914fab820c0de3b23",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "전망대까지 갈지 정하는 기준",
+          "paragraphs": [
+            "해변에서부터 파도가 높고 바람에 모래가 날린다면 전망 구간은 빼세요. 진입이 허용돼도 바닥이 미끄럽거나 일행이 높은 곳을 불편해하면 아래에서 해안선을 보는 것으로 충분합니다."
+          ]
+        },
+        {
+          "heading": "오전 일정 뒤에 남길 여유",
+          "paragraphs": [
+            "해변 근처에서 따뜻한 식사를 하고 발에 들어간 모래를 털어낸 다음 출발하세요. 오후까지 시간이 남는다면 먼 곳으로 서둘러 이동하기 전에 하조대 일대에서 햇빛의 방향이 바뀐 풍경을 한 번 더 볼 수 있습니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "하조대해수욕장 안내",
+          "url": "https://tour.yangyang.go.kr/pub/yysea?mode=v&page=1&seq=120&sfld=vote",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "하조대해변과 남쪽 전망대 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=c8c87d59-14eb-4f50-a8c9-a3310e7d0d12",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-yangyang-hajodae-view",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-125701-7bbb797a96.jpg",
+        "placeId": "125701",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/73/2745273_image2_1.jpg",
+        "alt": "구름 사이로 햇빛이 비치는 하조대해변",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "7bbb797a963b2f63fe1b24efa3e1218a2424a1e916aa899ba607c32c8253a6a8",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 699,
+        "height": 466
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0.39
+        ]
+      }
+    },
+    {
+      "id": "gangwon-yangyang-hyuhyuam-namae",
+      "slug": "gangwon-yangyang-hyuhyuam-namae",
+      "title": "양양 남쪽 드라이브, 휴휴암 바위와 남애항 등대를 잇는 길",
+      "area": "강원",
+      "city": "양양",
+      "duration": "당일",
+      "intro": "동해안 드라이브 중 바닷가에 두 번만 차를 세운다면 양양 현남면의 휴휴암과 남애항을 골라 보세요. 파도에 깎인 바위에서 이야기를 찾은 뒤 어선이 드나드는 항구까지 남쪽으로 내려가는 일정입니다.",
+      "startPoint": "휴휴암",
+      "transport": "자가용과 짧은 산책",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "남애항과 인구해변 사이",
+      "stops": [
+        {
+          "name": "휴휴암",
+          "placeId": "129593",
+          "sourceTitle": "휴휴암(강원)",
+          "addr": "강원특별자치도 양양군 현남면 광진2길 3-16",
+          "mapx": "128.7674802246",
+          "mapy": "37.9612696670",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=f3e9ce4e-987b-4548-b3c0-cd0e13794306",
+          "timeLabel": "오전 참배",
+          "stay": "제안 체류 50~70분",
+          "description": "암자에 들어서면 먼저 예불 공간을 피해 관람 동선을 확인하세요. 휴휴암에는 누운 부처나 거북이 모습을 닮았다고 전해지는 바위가 있습니다. 멀리서 윤곽부터 찾아보고 파도가 치는 날에는 바위 가까이 내려가는 구간을 건너뜁니다.",
+          "image": "/winter-photos/gw-129593-350c5ec5a8.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-129593-350c5ec5a8.jpg",
+            "placeId": "129593",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/38/3490638_image2_1.jpg",
+            "alt": "휴휴암의 단청과 사찰 입구",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "350c5ec5a88af2ba4f3bb289ebf5755405064169e848ef2d14682069512d86a5",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        },
+        {
+          "name": "남애항",
+          "placeId": "126738",
+          "sourceTitle": "남애항",
+          "addr": "강원특별자치도 양양군 현남면 매바위길 138",
+          "mapx": "128.7871622863",
+          "mapy": "37.9449469437",
+          "day": 1,
+          "officialUrl": "https://tour.yangyang.go.kr/pub/yysea?mode=v&seq=142&sfld=hit",
+          "timeLabel": "항구 산책",
+          "stay": "제안 체류 40~60분",
+          "description": "휴휴암에서 나와 남애항으로 이동합니다. 배가 묶인 안쪽 물결과 바다를 향한 등대가 함께 보이는 자리에서 잠시 쉬어 가세요. 어구가 놓인 작업장과 차량이 오가는 길에는 들어가지 말고 보행이 허용된 구역에서 구경합니다.",
+          "image": "/winter-photos/gw-126738-3d3c39c485.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-126738-3d3c39c485.jpg",
+            "placeId": "126738",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/15/2746915_image2_1.jpg",
+            "alt": "남애항에 정박한 어선과 항구 풍경",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "3d3c39c485bfbdad659352cac8407d1c207eabec5539d539e71440a1cb5c0554",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 699,
+            "height": 466
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "남쪽으로 내려가며 점심 먹기",
+          "paragraphs": [
+            "사찰에서 머무는 시간이 짧았다면 남애항을 먼저 둘러보고 식사하세요. 점심이 늦어질 것 같으면 현남면에서 영업 중인 식당을 먼저 확인하고, 항구 산책을 마지막에 남기는 편이 낫습니다."
+          ]
+        },
+        {
+          "heading": "너울 예보가 있는 날",
+          "paragraphs": [
+            "바위에 올라 사진을 찍거나 방파제 끝까지 걸어갈 필요가 없는 코스입니다. 해안 통제 안내가 보이면 진입을 멈추고, 포장된 길에서도 물보라가 닿는 구간은 돌아 나오세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "휴휴암 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=f3e9ce4e-987b-4548-b3c0-cd0e13794306",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "남애항 안내",
+          "url": "https://tour.yangyang.go.kr/pub/yysea?mode=v&seq=142&sfld=hit",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-yangyang-hyuhyuam-namae",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-126738-3d3c39c485.jpg",
+        "placeId": "126738",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/15/2746915_image2_1.jpg",
+        "alt": "남애항에 정박한 어선과 항구 풍경",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "3d3c39c485bfbdad659352cac8407d1c207eabec5539d539e71440a1cb5c0554",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 699,
+        "height": 466
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "gangwon-sokcho-oeongchi-winter",
+      "slug": "gangwon-sokcho-oeongchi-winter",
+      "title": "속초 겨울 바다 걷기, 외옹치에서 속초해수욕장까지 편도로 갈까",
+      "area": "강원",
+      "city": "속초",
+      "duration": "당일",
+      "intro": "속초에서 바다를 따라 걷고 싶은데 다시 주차장까지 돌아올 일이 걱정된다면 도착지부터 정해 보세요. 외옹치의 작은 해변에서 출발해 속초해수욕장 쪽에서 점심을 먹는 편도 산책을 기준으로 짰습니다.",
+      "startPoint": "외옹치해변",
+      "transport": "도보 또는 택시",
+      "durationLabel": "현지 약 2~3시간 제안",
+      "stayArea": "속초해수욕장과 조양동 일대",
+      "stops": [
+        {
+          "name": "외옹치해변",
+          "placeId": "1932003",
+          "sourceTitle": "외옹치해변",
+          "addr": "강원특별자치도 속초시 해오름로 83 (대포동)",
+          "mapx": "128.6076711543",
+          "mapy": "38.1822047750",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=e45ec752-6454-4cb6-86a4-7f094ab860af",
+          "timeLabel": "출발",
+          "stay": "제안 체류 30~50분",
+          "description": "대포항과 속초해수욕장 사이에 있는 외옹치해변에서 바다 쪽으로 나갑니다. 외옹치항과 해변은 출발 위치가 다릅니다. 바다향기로 전체를 걷는 날이 아니라면 지도에서 해오름로 쪽 해변 입구를 선택하세요.",
+          "image": "/winter-photos/gw-1932003-9463a4b85b.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-1932003-9463a4b85b.jpg",
+            "placeId": "1932003",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/66/3492866_image2_1.jpg",
+            "alt": "외옹치 일대에서 바라본 속초 해안선",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "9463a4b85b3b815ed28e3d2aa631a213d3e1f3d7e28cfa778f935a377a9dc6bd",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        },
+        {
+          "name": "속초해수욕장",
+          "placeId": "125707",
+          "sourceTitle": "속초해수욕장",
+          "addr": "강원특별자치도 속초시 해오름로 190 (조양동)",
+          "mapx": "128.6019575219",
+          "mapy": "38.1906064639",
+          "day": 1,
+          "officialUrl": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=12e3b8dc-81ad-44e7-87af-ffd9adb412d6",
+          "timeLabel": "도착",
+          "stay": "제안 체류 40~60분",
+          "description": "북쪽으로 이어지는 해안 풍경을 보며 속초해수욕장 쪽으로 자리를 옮깁니다. 해안 산책로에 개방 안내가 있는 구간만 걷고, 막힌 곳에서는 도로 쪽 보행로로 돌아가세요. 시내 건물과 해변이 함께 보이는 지점이 두 번째 사진 자리입니다.",
+          "image": "/winter-photos/gw-125707-b66851d6c5.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-125707-b66851d6c5.jpg",
+            "placeId": "125707",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/68/2733168_image2_1.jpg",
+            "alt": "속초해수욕장 모래사장의 방향 표지",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "b66851d6c53ae3bd84461180088488fb9bef38a5a46f0eb6fec00d674ad6a7a1",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 699,
+            "height": 466
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "차 한 대를 가져갔다면",
+          "paragraphs": [
+            "귀가할 쪽에 차를 두고 택시로 출발지까지 먼저 이동하면 돌아가는 거리를 따로 걷지 않아도 됩니다. 일행이 많다면 외옹치에서 짧게 왕복하고 모두 함께 차로 이동하는 방식도 편합니다."
+          ]
+        },
+        {
+          "heading": "파도에 따라 길이 바뀝니다",
+          "paragraphs": [
+            "해안 데크는 파도와 결빙에 따라 구간별로 닫힐 수 있습니다. 통제가 있으면 목적지를 속초해수욕장 한 곳으로 줄이고, 귀가 전에 물기 묻은 신발과 여벌 양말을 정리할 시간을 남겨두세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "외옹치해변 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=e45ec752-6454-4cb6-86a4-7f094ab860af",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "속초해수욕장 안내",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=12e3b8dc-81ad-44e7-87af-ffd9adb412d6",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-sokcho-oeongchi-winter",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-1932003-9463a4b85b.jpg",
+        "placeId": "1932003",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/66/3492866_image2_1.jpg",
+        "alt": "외옹치 일대에서 바라본 속초 해안선",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "9463a4b85b3b815ed28e3d2aa631a213d3e1f3d7e28cfa778f935a377a9dc6bd",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 627
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          1.06
+        ]
+      }
+    },
+    {
+      "id": "gangwon-sokcho-mountain-balhae",
+      "slug": "gangwon-sokcho-mountain-balhae",
+      "title": "눈 오는 속초 실내 코스, 국립산악박물관과 발해역사관",
+      "area": "강원",
+      "city": "속초",
+      "duration": "당일",
+      "intro": "설악산을 보러 속초에 왔는데 산길을 걷기 어려운 날이라면 등산가들이 남긴 물건으로 산을 만나 보세요. 노학동에서는 등반의 기록을 본 뒤 발해 사람들의 생활을 짐작할 수 있는 전시까지 가까운 거리에서 이어집니다.",
+      "startPoint": "국립산악박물관",
+      "transport": "차량과 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "노학동에서 미시령로 주변",
+      "stops": [
+        {
+          "name": "국립산악박물관",
+          "placeId": "2513889",
+          "sourceTitle": "국립산악박물관",
+          "addr": "강원특별자치도 속초시 미시령로 3054",
+          "mapx": "128.5404766211",
+          "mapy": "38.2025955406",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=8b42437f-6a3e-404c-9889-4eba5021c079",
+          "timeLabel": "오전 관람",
+          "stay": "제안 체류 70~100분",
+          "description": "상설전시에서 옛 등반 장비 하나를 골라 지금 쓰는 물건과 비교해 보세요. 배낭에 무엇이 들어갔을지, 추위는 어떻게 견뎠을지 짚어 보면 연도별 기록도 조금 다르게 읽힙니다. 체험을 원한다면 전시 입장과 별도로 신청이 필요한지 먼저 살펴보세요.",
+          "image": "/winter-photos/gw-2513889-4e6208b4d0.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2513889-4e6208b4d0.jpg",
+            "placeId": "2513889",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/42/3514742_image2_1.jpg",
+            "alt": "국립산악박물관 정면과 출입구",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "4e6208b4d07c51bdaa358358cf72ab3d99df536fd80864b4434194d25f3f99a5",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "발해역사관",
+          "placeId": "2607179",
+          "sourceTitle": "발해역사관",
+          "addr": "강원특별자치도 속초시 신흥2길 16",
+          "mapx": "128.5396823121",
+          "mapy": "38.2005790927",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=aabd75af-0436-445c-8806-942592f55271",
+          "timeLabel": "두 번째 전시",
+          "stay": "제안 체류 50~70분",
+          "description": "발해역사관은 속초시립박물관 일대에 있습니다. 먼저 발해의 영역을 보여 주는 자료를 보고 전시물 쪽으로 이동하면 낯선 지명이 덜 어렵습니다. 아이와 함께라면 앞서 본 등산가의 물건처럼 옛사람이 실제로 썼을 법한 물건을 하나씩 찾아보세요.",
+          "image": "/winter-photos/gw-2607179-1b9632305f.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2607179-1b9632305f.jpg",
+            "placeId": "2607179",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/63/3374163_image2_1.JPG",
+            "alt": "발해역사관 건물과 앞마당",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "1b9632305f8c1cfdf3ce9a8104187c1c465afe0c9d0ce518029d3646454cd75e",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "가까워 보여도 입구는 따로",
+          "paragraphs": [
+            "두 건물의 주소와 출입구는 다릅니다. 첫 관람을 마치고 지도를 보면서 일반 보행로가 연결되는지 확인하세요. 눈이 쌓였다면 차를 어느 쪽에 둘지보다 일행이 안전하게 내릴 수 있는 지점을 먼저 정하는 편이 좋습니다."
+          ]
+        },
+        {
+          "heading": "월요일 방문이라면",
+          "paragraphs": [
+            "두 기관 모두 월요일 휴관 규정이 있고 공휴일 예외도 다를 수 있습니다. 속초시립박물관과 산악박물관의 공지를 각각 확인하세요. 한 곳만 열면 무리해서 다른 곳을 추가하지 말고 전시 해설에 맞춰 머물러도 좋습니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국립산악박물관 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=8b42437f-6a3e-404c-9889-4eba5021c079",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "발해역사관 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=aabd75af-0436-445c-8806-942592f55271",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-sokcho-mountain-balhae",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2513889-4e6208b4d0.jpg",
+        "placeId": "2513889",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/42/3514742_image2_1.jpg",
+        "alt": "국립산악박물관 정면과 출입구",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "4e6208b4d07c51bdaa358358cf72ab3d99df536fd80864b4434194d25f3f99a5",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 626
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0.23
+        ]
+      }
+    },
+    {
+      "id": "gangwon-goseong-hwajinpo-shells",
+      "slug": "gangwon-goseong-hwajinpo-shells",
+      "title": "고성 화진포에서 아이와 보내는 겨울 반나절, 조개 전시와 바닷가",
+      "area": "강원",
+      "city": "고성",
+      "duration": "당일",
+      "intro": "아이에게 겨울 바다는 금세 춥고 심심해질 수 있습니다. 고성 화진포에서는 따뜻한 실내에서 조개껍데기의 무늬와 모양을 먼저 살펴본 뒤 해변으로 나가 보세요. 모래 한 줌도 눈여겨볼 만한 관찰거리가 됩니다.",
+      "startPoint": "화진포해양박물관",
+      "transport": "도보 중심",
+      "durationLabel": "현지 약 2~3시간 제안",
+      "stayArea": "현내면 화진포와 거진항 주변",
+      "stops": [
+        {
+          "name": "화진포해양박물관",
+          "placeId": "2791407",
+          "sourceTitle": "화진포해양박물관",
+          "addr": "강원특별자치도 고성군 현내면 화진포길 412",
+          "mapx": "128.4357413142",
+          "mapy": "38.4814526489",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=99dd321e-d235-420d-a9de-767d19ccc16f",
+          "timeLabel": "실내 관람",
+          "stay": "제안 체류 60~90분",
+          "description": "패류 전시에서 줄무늬가 선명한 것과 표면이 울퉁불퉁한 것을 하나씩 찾아봅니다. 여러 전시실을 빠르게 지나기보다 아이가 한 가지 모양을 기억할 만큼 천천히 둘러보세요. 어류 전시까지 계획했다면 당일 관람 가능한 범위를 매표 전에 물어보세요.",
+          "image": "/winter-photos/gw-2791407-91b23a8652.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2791407-91b23a8652.jpg",
+            "placeId": "2791407",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/79/2792779_image2_1.jpg",
+            "alt": "배의 앞부분을 닮은 화진포해양박물관 외관",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "91b23a8652b899c0436f670482110bc22b220bf7385f825c212a9c006b90e91a",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 934,
+            "height": 627
+          }
+        },
+        {
+          "name": "화진포해수욕장",
+          "placeId": "2724982",
+          "sourceTitle": "화진포해수욕장",
+          "addr": "강원특별자치도 고성군 현내면 화진포길 386",
+          "mapx": "128.4361968025",
+          "mapy": "38.4822636746",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=00eb329d-23a5-41b2-9dcb-b5a183fcd69c",
+          "timeLabel": "해변 관찰",
+          "stay": "제안 체류 20~40분",
+          "description": "박물관을 나와 화진포길 쪽 해변 출입구로 이동합니다. 모래 위에 남은 조개 조각을 눈으로 찾아 전시장에서 본 모양과 견줘 보세요. 모래를 파거나 물가까지 다가가지 않아도 작은 조각과 파도 자국을 발견할 수 있습니다.",
+          "image": "/winter-photos/gw-2724982-188c3b6b9c.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2724982-188c3b6b9c.jpg",
+            "placeId": "2724982",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/08/3558708_image2_1.JPG",
+            "alt": "화진포해변 백사장과 멀리 보이는 섬",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "188c3b6b9ce2fbd4fa1c60c71b1ea998bc2024e34ea212b7437f1e77c013eaba",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "바다와 호수를 구별해 보기",
+          "paragraphs": [
+            "화진포라는 이름을 지도에서 찾으면 호수와 해변이 함께 나옵니다. 아이에게 어느 쪽에서 파도 소리가 들리는지 물어보고, 호수와 바다 사이에 놓인 모래땅을 지도에서 짚어 보세요. 짧은 바깥 시간이 한 번 더 기억에 남습니다."
+          ]
+        },
+        {
+          "heading": "추위를 많이 타는 아이와 갈 때",
+          "paragraphs": [
+            "차에 두꺼운 외투를 두고 들어갔다면 해변으로 나가기 전에 다시 챙기세요. 손이 시리다고 하면 산책은 거기서 끝내고 실내에서 식사합니다. 방학 중 전시 점검 여부도 출발 전에 살펴보세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "화진포해양박물관 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=99dd321e-d235-420d-a9de-767d19ccc16f",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "화진포해수욕장 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=00eb329d-23a5-41b2-9dcb-b5a183fcd69c",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-goseong-hwajinpo-shells",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2791407-91b23a8652.jpg",
+        "placeId": "2791407",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/79/2792779_image2_1.jpg",
+        "alt": "배의 앞부분을 닮은 화진포해양박물관 외관",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "91b23a8652b899c0436f670482110bc22b220bf7385f825c212a9c006b90e91a",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 934,
+        "height": 627
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0.1
+        ]
+      }
+    },
+    {
+      "id": "gangwon-goseong-songjiho-birds",
+      "slug": "gangwon-goseong-songjiho-birds",
+      "title": "겨울 철새를 기다리는 고성 송지호, 관망타워와 오호리 해변",
+      "area": "강원",
+      "city": "고성",
+      "duration": "당일",
+      "intro": "바다를 보러 간 고성에서 겨울 철새까지 기다려 보고 싶다면 죽왕면 송지호가 좋은 출발점입니다. 한쪽은 물새가 쉬어 가는 석호이고 가까운 다른 쪽은 파도가 밀려오는 해변이라 두 물가의 소리부터 다릅니다.",
+      "startPoint": "송지호관망타워",
+      "transport": "자가용과 도보",
+      "durationLabel": "현지 약 2~3시간 제안",
+      "stayArea": "죽왕면 오호리와 송지호 주변",
+      "stops": [
+        {
+          "name": "송지호관망타워",
+          "placeId": "925616",
+          "sourceTitle": "송지호관망타워",
+          "addr": "강원특별자치도 고성군 죽왕면 동해대로 6021",
+          "mapx": "128.5173717748",
+          "mapy": "38.3359906599",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=c1a081a3-74d6-4d53-bccd-1f43597cd66e",
+          "timeLabel": "호수 관찰",
+          "stay": "제안 체류 45~70분",
+          "description": "관망타워에서는 호수 전체를 먼저 훑고 물결이 유난히 잔잔한 구간을 찾아보세요. 새가 보이면 가까이 다가가는 대신 한자리에서 움직임을 기다립니다. 겨울이라도 관찰할 수 있는 종류와 개체 수는 날마다 달라집니다.",
+          "image": "/winter-photos/gw-925616-905ab4cd39.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-925616-905ab4cd39.jpg",
+            "placeId": "925616",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/76/3338876_image2_1.jpg",
+            "alt": "송지호관망타워와 앞마당",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "905ab4cd3957789baebbf06f10ea99b985a1ff0eff267d9ef109a8eaa42c80e9",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        },
+        {
+          "name": "송지호해수욕장",
+          "placeId": "127874",
+          "sourceTitle": "송지호 해수욕장",
+          "addr": "강원특별자치도 고성군 죽왕면 오호리",
+          "mapx": "128.5279598643",
+          "mapy": "38.3307331455",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=977c5da1-d023-4f83-b2f8-f42b65e13160",
+          "timeLabel": "바다 산책",
+          "stay": "제안 체류 30~45분",
+          "description": "관망타워에서 오호리 해변 입구를 따로 찍어 이동하세요. 모래밭 너머 바위섬을 기준으로 서면 바다 쪽으로 트인 풍경과 조금 전 호수 둘레의 산이 대비됩니다. 바람이 강한 날에는 진입로 가까운 지점에서만 봐도 좋습니다.",
+          "image": "/winter-photos/gw-127874-4916728888.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-127874-4916728888.jpg",
+            "placeId": "127874",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/14/3516814_image2_1.jpg",
+            "alt": "오호리 송지호해변과 바위섬",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "49167288881a27e52bf5a4406de5d8304e9e7fffaa6a3efd52550ebe8d8bb139",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "쌍안경이 하나라면",
+          "paragraphs": [
+            "멀리 있는 새를 먼저 찾은 사람이 물가에 보이는 나무나 건물을 기준으로 위치를 알려 주세요. 새를 따라 계속 움직이기보다 일행이 돌아가며 같은 풍경을 볼 시간을 남겨두면 아이들도 관찰에 참여하기 쉽습니다."
+          ]
+        },
+        {
+          "heading": "철새가 보이지 않는 날의 일정",
+          "paragraphs": [
+            "눈이나 안개로 시야가 짧으면 관망타워 내부의 전시 가능 여부를 확인하세요. 결빙된 호숫가에는 들어가지 말고, 바닷바람도 거세다면 해변 일정을 줄여 오호리에서 점심을 먹고 마무리합니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "송지호관망타워 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=c1a081a3-74d6-4d53-bccd-1f43597cd66e",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "송지호해수욕장 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=977c5da1-d023-4f83-b2f8-f42b65e13160",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-goseong-songjiho-birds",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-127874-4916728888.jpg",
+        "placeId": "127874",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/14/3516814_image2_1.jpg",
+        "alt": "오호리 송지호해변과 바위섬",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "49167288881a27e52bf5a4406de5d8304e9e7fffaa6a3efd52550ebe8d8bb139",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 626
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          1.09
+        ]
+      }
+    },
+    {
+      "id": "gangwon-donghae-mukho-nongol",
+      "slug": "gangwon-donghae-mukho-nongol",
+      "title": "묵호항 아침 풍경에서 논골담길 벽화까지, 동해 겨울 골목 여행",
+      "area": "강원",
+      "city": "동해",
+      "duration": "당일",
+      "intro": "아래에서 본 배와 방파제가 골목을 오를수록 조금씩 작아집니다. 묵호항에서 시작하는 이 길은 높이 오르는 것보다 중간중간 돌아보는 맛이 있어요. 걷는 속도가 다른 일행과 함께라면 벽화 한두 곳을 약속 장소로 정해 보세요.",
+      "startPoint": "묵호항수변공원",
+      "transport": "도보 중심",
+      "durationLabel": "현지 약 2~3시간 제안",
+      "stayArea": "묵호항과 묵호역 주변",
+      "stops": [
+        {
+          "name": "묵호항수변공원",
+          "placeId": "2774728",
+          "sourceTitle": "묵호항수변공원",
+          "addr": "강원특별자치도 동해시 일출로 92-11 (묵호진동)",
+          "mapx": "129.1174169812",
+          "mapy": "37.5509989487",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=7f67f25e-6450-4264-9d23-91a12c208718",
+          "timeLabel": "아침 산책",
+          "stay": "제안 체류 30~45분",
+          "description": "수변공원에서 항구를 바라보며 배가 모인 방향과 방파제 끝을 눈에 담아 두세요. 해가 막 떠오르는 시간을 노린다면 일출 시각과 구름 예보를 따로 확인합니다. 아직 어두울 때는 발밑이 잘 보이는 공원 산책 구간에 머무세요.",
+          "image": "/winter-photos/gw-2774728-0de985a389.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2774728-0de985a389.jpg",
+            "placeId": "2774728",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/42/3573742_image2_1.jpg",
+            "alt": "묵호항수변공원에서 보는 낮은 해와 방파제",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "0de985a3895ef0786fa2e3b5f949738f769bad718c1abc788b3ddad4c366b00d",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "논골담길",
+          "placeId": "1223212",
+          "sourceTitle": "동해 논골담길(등대 담화마을)",
+          "addr": "강원특별자치도 동해시 일출로 97",
+          "mapx": "129.1183390829",
+          "mapy": "37.5522210485",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=7ad8771a-33b9-45dc-84cd-64f1e871298c",
+          "timeLabel": "골목 산책",
+          "stay": "제안 체류 60~90분",
+          "description": "논골담길은 묵호항에서 살아온 사람들의 이야기를 그림으로 만나는 마을입니다. 올라가면서 집과 담에 그려진 장면을 보고, 돌아 내려올 때는 골목 사이로 아까 본 항구를 찾아보세요. 대문 앞이나 창문 쪽은 사진을 찍지 않는 게 좋습니다.",
+          "image": "/winter-photos/gw-1223212-29bade8b69.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-1223212-29bade8b69.jpg",
+            "placeId": "1223212",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/65/1220365_image2_1.jpg",
+            "alt": "논골담길 집 벽에 이어진 그림과 골목",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "29bade8b69ac2ed3e59a785af8883dc2a601da91c81097a525ca0040032eb961",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 699,
+            "height": 466
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "오르막을 얼마나 남길까",
+          "paragraphs": [
+            "골목 입구에서 내려올 길까지 먼저 살펴보세요. 경사가 완만해도 그늘진 곳에 얼음이 남을 수 있습니다. 등대까지 가는 일정을 꼭 채우지 않아도 아래쪽 벽화와 항구 전망을 묶으면 한 코스가 됩니다."
+          ]
+        },
+        {
+          "heading": "사진을 찍고 난 뒤",
+          "paragraphs": [
+            "항구 쪽으로 다시 내려와 점심을 먹으면 식사 후 오르막을 오를 부담이 없습니다. 해 뜨기 전에 도착한다면 일찍 여는 가게를 미리 찾아 두세요. 대기할 곳이 마땅치 않으면 밝아진 뒤 출발하는 편이 낫습니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "묵호항수변공원 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=7f67f25e-6450-4264-9d23-91a12c208718",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "논골담길 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=7ad8771a-33b9-45dc-84cd-64f1e871298c",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-donghae-mukho-nongol",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2774728-0de985a389.jpg",
+        "placeId": "2774728",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/42/3573742_image2_1.jpg",
+        "alt": "묵호항수변공원에서 보는 낮은 해와 방파제",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "0de985a3895ef0786fa2e3b5f949738f769bad718c1abc788b3ddad4c366b00d",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 626
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "gangwon-donghae-chuam-candle",
+      "slug": "gangwon-donghae-chuam-candle",
+      "title": "추암 촛대바위 겨울 일출, 해돋이 뒤 해변까지 걷는 순서",
+      "area": "강원",
+      "city": "동해",
+      "duration": "당일",
+      "intro": "일출 시각만 맞춰 도착하면 어두운 길에서 촛대바위를 찾느라 정작 하늘이 밝아지는 순간을 놓치기 쉽습니다. 추암에서는 바위가 보이는 안전한 자리를 먼저 잡고, 해가 오른 뒤 해변을 느긋하게 걷는 순서가 좋습니다.",
+      "startPoint": "추암 촛대바위",
+      "transport": "도보 중심",
+      "durationLabel": "현지 약 2시간 안팎 제안",
+      "stayArea": "추암해변 또는 동해역 주변",
+      "stops": [
+        {
+          "name": "추암 촛대바위",
+          "placeId": "129000",
+          "sourceTitle": "추암 촛대바위",
+          "addr": "강원특별자치도 동해시 추암동",
+          "mapx": "129.1602292408",
+          "mapy": "37.4794524764",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=3d80ed0f-e004-4032-b0a6-312f218c3d4b",
+          "timeLabel": "해 뜰 무렵",
+          "stay": "제안 체류 40~60분",
+          "description": "입구 안내도에서 촛대바위를 볼 수 있는 개방 구간을 확인합니다. 여러 바위 가운데 가늘고 길게 솟은 기둥을 찾아 왼쪽과 오른쪽의 빈 공간을 달리해 사진을 찍어 보세요. 해가 정확히 바위 끝에 걸리는지는 계절과 서 있는 자리에 따라 달라집니다.",
+          "image": "/winter-photos/gw-129000-26a9bfdc4e.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-129000-26a9bfdc4e.jpg",
+            "placeId": "129000",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/83/2921483_image2_1.jpg",
+            "alt": "추암 앞바다에 솟은 가느다란 촛대바위",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "26a9bfdc4e12bbd1ed49f5ed373a115fd24a53665804fd6eebe3db440225eff3",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "추암해변",
+          "placeId": "127713",
+          "sourceTitle": "추암해변",
+          "addr": "강원특별자치도 동해시 촛대바위길 26",
+          "mapx": "129.1602375728",
+          "mapy": "37.4794635856",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=022727b9-4e80-4e5b-a77f-826fe13ca5dc",
+          "timeLabel": "해가 오른 뒤",
+          "stay": "제안 체류 30~50분",
+          "description": "주변이 밝아지면 계단이나 경사진 구간을 천천히 내려와 해변으로 향합니다. 바위 사이로 보던 수평선이 넓은 모래밭 앞에서 어떻게 달라지는지 살펴보세요. 발이 시리기 시작하면 모래 위를 걷는 구간부터 줄입니다.",
+          "image": "/winter-photos/gw-127713-10a52d17c0.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-127713-10a52d17c0.jpg",
+            "placeId": "127713",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/74/2741874_image2_1.jpg",
+            "alt": "추암해변 일대의 소나무와 한옥 건물",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "10a52d17c00d4dae8ecd05f9a76010db6f6e904a242a8833501fd136fb413ac8",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 699,
+            "height": 466
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "전날 밤에 정해 둘 것",
+          "paragraphs": [
+            "동해의 일출 시각에 주차와 진입 시간을 더해 출발 시각을 거꾸로 계산해 두세요. 해돋이 인파가 몰리는 날에는 임시 교통 안내가 우선입니다. 삼각대를 펼칠 자리가 없으면 통행로를 비워 두고 손으로 촬영하세요."
+          ]
+        },
+        {
+          "heading": "아침에 구름이 가득하다면",
+          "paragraphs": [
+            "바위의 윤곽과 파도만으로도 추암다운 사진이 나옵니다. 높은 파도나 결빙으로 통제된 구간은 기다렸다가 들어갈 계획도 접고, 해변 뒤 안전한 지점에서 바위 군락을 바라본 뒤 아침 식사로 넘어가세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "추암 촛대바위 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=3d80ed0f-e004-4032-b0a6-312f218c3d4b",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "추암해변 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=022727b9-4e80-4e5b-a77f-826fe13ca5dc",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-donghae-chuam-candle",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-129000-26a9bfdc4e.jpg",
+        "placeId": "129000",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/83/2921483_image2_1.jpg",
+        "alt": "추암 앞바다에 솟은 가느다란 촛대바위",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "26a9bfdc4e12bbd1ed49f5ed373a115fd24a53665804fd6eebe3db440225eff3",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 626
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "gangwon-samcheok-chogok-jangho",
+      "slug": "gangwon-samcheok-chogok-jangho",
+      "title": "삼척 겨울 항구 드라이브, 초곡항과 장호의 바위 해안",
+      "area": "강원",
+      "city": "삼척",
+      "duration": "당일",
+      "intro": "한여름 카누 사진을 보고 장호를 저장해 뒀다면 겨울에는 시선을 조금 멀리 둬 보세요. 초곡항에서 어선이 드나드는 모습을 보고 장호에서 물 위에 흩어진 바위와 작은 섬을 찾는 해안 드라이브입니다.",
+      "startPoint": "초곡항",
+      "transport": "자가용과 짧은 산책",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "근덕면 장호항과 용화해변 주변",
+      "stops": [
+        {
+          "name": "초곡항",
+          "placeId": "2715341",
+          "sourceTitle": "초곡항",
+          "addr": "강원특별자치도 삼척시 근덕면 초곡길 236-29",
+          "mapx": "129.2943890947",
+          "mapy": "37.3110300340",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=9bae444e-f890-4ff2-af8d-28b1319a7dfb",
+          "timeLabel": "오전 항구",
+          "stay": "제안 체류 40~70분",
+          "description": "초곡항에서는 항구 입구의 안내판부터 살펴보세요. 가까운 용굴촛대바위길은 개방 여부에 따라 산책 범위가 달라집니다. 길이 열렸다면 돌아올 때의 체력까지 감안해 일부만 걷고, 닫혔다면 항구 안쪽의 배와 부두 풍경을 천천히 봅니다.",
+          "image": "/winter-photos/gw-2715341-ed8a12c7c9.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2715341-ed8a12c7c9.jpg",
+            "placeId": "2715341",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/52/3387152_image2_1.JPG",
+            "alt": "초곡항 부두에 정박한 어선",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "ed8a12c7c915ebfb7c6d6bf84644a406589da6552cc1d6f51821514020ef148b",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        },
+        {
+          "name": "장호어촌체험마을",
+          "placeId": "128604",
+          "sourceTitle": "장호어촌체험마을",
+          "addr": "강원특별자치도 삼척시 근덕면 장호항길 62",
+          "mapx": "129.3182738399",
+          "mapy": "37.2860972550",
+          "day": 1,
+          "officialUrl": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2828d7e9-52cd-46d8-a1bc-b3d90241fc5d",
+          "timeLabel": "오후 바닷가",
+          "stay": "제안 체류 50~70분",
+          "description": "장호항길을 따라 어촌체험마을로 이동합니다. 물 밖으로 솟은 바위들이 작은 만을 어떻게 감싸는지 육지에서 먼저 살펴보세요. 사진에 보이는 카누와 물놀이 체험은 계절과 바다 상태에 따라 운영하므로 겨울 일정에는 넣지 않았습니다.",
+          "image": "/winter-photos/gw-128604-8311016ce8.png",
+          "photo": {
+            "src": "/winter-photos/gw-128604-8311016ce8.png",
+            "placeId": "128604",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/47/3492347_image2_1.png",
+            "alt": "장호 앞바다의 바위와 물놀이 체험 풍경",
+            "caption": "계절 체험 자료 사진 · 겨울 운영 여부 별도 확인",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "8311016ce86cb583ad6694790cbf26fe5a8749e972e4e4f9161d0ee20f5bf05c",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 705
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "내비게이션에서 두 번 찾을 곳",
+          "paragraphs": [
+            "초곡항과 탐방로 출입구는 지도에 따로 나올 수 있습니다. 주차한 뒤 출입 안내를 확인하고, 장호에서는 체험 접수처와 항구를 구분해 목적지를 설정하세요. 어선이 드나드는 작업 구역을 통과해 길을 줄이지 않습니다."
+          ]
+        },
+        {
+          "heading": "파도가 높을 때는 드라이브만",
+          "paragraphs": [
+            "바다 가까운 데크는 바람이 잠잠해져도 통제가 이어질 수 있어요. 난간 너머로 물이 넘어오면 산책을 생략하고, 식사와 휴식은 차를 안전하게 세울 수 있는 마을 쪽에서 해결하세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "초곡항 인근 용굴촛대바위길 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=9bae444e-f890-4ff2-af8d-28b1319a7dfb",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "장호어촌체험마을 안내",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2828d7e9-52cd-46d8-a1bc-b3d90241fc5d",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-samcheok-chogok-jangho",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2715341-ed8a12c7c9.jpg",
+        "placeId": "2715341",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/52/3387152_image2_1.JPG",
+        "alt": "초곡항 부두에 정박한 어선",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "ed8a12c7c915ebfb7c6d6bf84644a406589da6552cc1d6f51821514020ef148b",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 627
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          3.49
+        ]
+      }
+    },
+    {
+      "id": "gangwon-cheorwon-hantan-rocks",
+      "slug": "gangwon-cheorwon-hantan-rocks",
+      "title": "철원 한탄강 겨울 나들이, 고석정 바위에서 직탕폭포까지",
+      "area": "강원",
+      "city": "철원",
+      "duration": "당일",
+      "intro": "높은 바위 하나가 눈길을 끄는 고석정과 강 전체가 턱을 넘어가는 듯한 직탕폭포는 같은 한탄강에 있습니다. 겨울철 긴 트레킹이 부담스러워도 두 지점을 차로 나눠 찾으면 강이 만든 지형의 차이를 가까이서 볼 수 있습니다.",
+      "startPoint": "고석정",
+      "transport": "자가용과 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "동송읍 고석정 일대",
+      "stops": [
+        {
+          "name": "고석정",
+          "placeId": "2615225",
+          "sourceTitle": "고석정 (한탄강 유네스코 세계지질공원)",
+          "addr": "강원특별자치도 철원군 동송읍 태봉로 1825",
+          "mapx": "127.2869221163",
+          "mapy": "38.1860265295",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=d9d03196-76a5-4db8-be94-08effdaf6d4c",
+          "timeLabel": "오전 관람",
+          "stay": "제안 체류 50~80분",
+          "description": "먼저 전망이 트인 곳에서 강 한가운데 선 바위와 양쪽 절벽을 비교해 보세요. 안내판에서 화강암과 현무암 이야기를 읽은 뒤 물길을 다시 보면 바위의 색과 모양이 더 선명하게 구분됩니다. 계단을 내려가기 전에는 돌아올 때의 경사부터 확인하세요.",
+          "image": "/winter-photos/gw-2615225-95c1c2c920.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2615225-95c1c2c920.jpg",
+            "placeId": "2615225",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/67/3351667_image2_1.jpg",
+            "alt": "한탄강 물길 옆으로 솟은 고석정 바위",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "95c1c2c9200d73e54112b0b7408fc297cedce56cf295b8c61b8443417ccd8e0d",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        },
+        {
+          "name": "직탕폭포",
+          "placeId": "125653",
+          "sourceTitle": "직탕폭포 (한탄강 유네스코 세계지질공원)",
+          "addr": "강원특별자치도 철원군 동송읍 장흥리",
+          "mapx": "127.2659177854",
+          "mapy": "38.2097567004",
+          "day": 1,
+          "officialUrl": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=89c656e9-5102-47e8-869c-2bab591fd229",
+          "timeLabel": "오후 산책",
+          "stay": "제안 체류 30~50분",
+          "description": "동송읍 장흥리 쪽으로 차를 옮깁니다. 직탕폭포는 낙차보다 강을 가로지르는 폭이 인상적인 곳입니다. 물이 떨어지는 턱과 그 위로 이어지는 평평한 바닥을 한눈에 볼 수 있도록 조금 물러선 자리에서 풍경을 살펴보세요.",
+          "image": "/winter-photos/gw-125653-7db28130c6.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-125653-7db28130c6.jpg",
+            "placeId": "125653",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/37/3575437_image2_1.jpg",
+            "alt": "강을 가로질러 넓게 떨어지는 직탕폭포",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "7db28130c68660746b1a23afc8bea23f5b04e3f8cdd951b079df2fc3f07c6ccf",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "물윗길을 일정에 넣기 전",
+          "paragraphs": [
+            "두 장소를 찾는 것과 한탄강 물윗길에 입장하는 것은 별개의 계획입니다. 물윗길까지 걷고 싶다면 철원군이 공지한 개방 구간, 발권 마감과 돌아오는 교통편을 먼저 확인하고 두 번째 방문 시간을 조정하세요."
+          ]
+        },
+        {
+          "heading": "폭포 주변에 얼음이 보이면",
+          "paragraphs": [
+            "얼음이 단단해 보여도 강 위로 내려서지 마세요. 직탕폭포 주변은 물보라가 길에 얼어붙을 수 있습니다. 제설된 위쪽 길에서 폭포의 폭을 감상하고 발밑이 불안하면 바로 돌아 나옵니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "고석정 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=d9d03196-76a5-4db8-be94-08effdaf6d4c",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "직탕폭포 안내",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=89c656e9-5102-47e8-869c-2bab591fd229",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-cheorwon-hantan-rocks",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2615225-95c1c2c920.jpg",
+        "placeId": "2615225",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/67/3351667_image2_1.jpg",
+        "alt": "한탄강 물길 옆으로 솟은 고석정 바위",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "95c1c2c9200d73e54112b0b7408fc297cedce56cf295b8c61b8443417ccd8e0d",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 627
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          3.21
+        ]
+      }
+    },
+    {
+      "id": "gangwon-cheorwon-soisan-history",
+      "slug": "gangwon-cheorwon-soisan-history",
+      "title": "철원 노동당사와 소이산, 옛 시가지와 평야를 함께 보는 하루",
+      "area": "강원",
+      "city": "철원",
+      "duration": "당일",
+      "intro": "철원에서 마주치는 낡은 건물 한 채가 예전에는 어떤 동네 한복판에 서 있었을까요. 노동당사 앞에서 옛 철원의 모습을 먼저 읽고 소이산 쪽으로 이동하면, 넓은 평야 안에서 옛 시가지의 자리를 가늠해 볼 수 있습니다.",
+      "startPoint": "철원 노동당사",
+      "transport": "도보와 모노레일 선택",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "철원읍과 동송읍 시내",
+      "stops": [
+        {
+          "name": "철원 노동당사",
+          "placeId": "264485",
+          "sourceTitle": "철원 노동당사",
+          "addr": "강원특별자치도 철원군 철원읍 금강산로 265",
+          "mapx": "127.2019861959",
+          "mapy": "38.2552751974",
+          "day": 1,
+          "officialUrl": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=897e9600-fe3f-424a-bdb3-384eb5e7b3cd",
+          "timeLabel": "옛 시가지",
+          "stay": "제안 체류 30~50분",
+          "description": "건물 앞 안내문에서 옛 철원읍의 지명과 건물이 쓰였던 시기를 읽어 보세요. 멀리 물러나 외벽과 창의 배열을 살펴본 뒤 보존을 위해 막아 둔 구간이 있는지 확인합니다. 내부 입장이 가능하다고 전제하지 않아도 충분히 둘러볼 수 있습니다.",
+          "image": "/winter-photos/gw-264485-3010f89f81.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-264485-3010f89f81.jpg",
+            "placeId": "264485",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/55/3577155_image2_1.jpg",
+            "alt": "철원 노동당사 정면과 계단",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "3010f89f811bcf94fa4e53d06af42b4f819ba2412ef7dd828c7f02a160332817",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 619
+          }
+        },
+        {
+          "name": "소이산",
+          "placeId": "2704788",
+          "sourceTitle": "소이산",
+          "addr": "강원특별자치도 철원군 철원읍 사요리",
+          "mapx": "127.1884152382",
+          "mapy": "38.2546583535",
+          "day": 1,
+          "officialUrl": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=8547f664-6e30-4645-9003-3533ab9bd2d4",
+          "timeLabel": "평야 조망",
+          "stay": "제안 체류 70~100분",
+          "description": "소이산 모노레일을 이용한다면 출발지는 철원역사문화공원 안의 철원역입니다. 산 이름만 입력하면 다른 길이 나올 수 있습니다. 승차 전에 돌아오는 편을 확인하고 전망대 부근에서는 평야와 낮은 산줄기가 만나는 곳을 찾아보세요.",
+          "image": "/winter-photos/gw-2704788-ad57e18c62.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2704788-ad57e18c62.jpg",
+            "placeId": "2704788",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/04/3590304_image2_1.jpg",
+            "alt": "소이산에서 보는 철원평야와 나무 전망길",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "ad57e18c6221b8fbf45cd68c409b7bfd8faf8a680bbd0d1c816b78c6b77db4d7",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "승차 시각을 먼저 정한 날",
+          "paragraphs": [
+            "예약 시각이 이르다면 역사문화공원부터 찾고 내려온 뒤 노동당사를 보는 순서도 좋습니다. 발권 대기와 승강장에서 전망 지점까지의 보행을 고려해 다음 약속을 너무 가까이 잡지 마세요."
+          ]
+        },
+        {
+          "heading": "운행이 멈추면 산행 대신",
+          "paragraphs": [
+            "강풍이나 눈으로 운행하지 않는 날에는 역사문화공원 안에서 옛 거리와 건물을 살펴보며 일정을 마쳐도 좋습니다. 접경 지역에서는 안내된 관람로를 벗어나지 말고 촬영 제한 표지가 있는 방향은 피하세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "철원 노동당사 안내",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=897e9600-fe3f-424a-bdb3-384eb5e7b3cd",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "소이산 모노레일 안내",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=8547f664-6e30-4645-9003-3533ab9bd2d4",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-cheorwon-soisan-history",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-264485-3010f89f81.jpg",
+        "placeId": "264485",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/55/3577155_image2_1.jpg",
+        "alt": "철원 노동당사 정면과 계단",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "3010f89f811bcf94fa4e53d06af42b4f819ba2412ef7dd828c7f02a160332817",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 619
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          1.19
+        ]
+      }
+    },
+    {
+      "id": "gangwon-pyeongchang-bongpyeong-literature",
+      "slug": "gangwon-pyeongchang-bongpyeong-literature",
+      "title": "메밀꽃이 진 뒤의 봉평, 이효석문화마을과 효석달빛언덕 산책",
+      "area": "강원",
+      "city": "평창",
+      "duration": "당일",
+      "intro": "메밀꽃이 피지 않는 겨울에 봉평에 간다면 소설 속 길을 떠올리며 걷는 재미가 있습니다. 장을 떠난 사람들이 어디로 향했을지 마을에서 생각해 보고, 효석달빛언덕에서는 글을 쓴 사람이 살았던 공간을 만나 보세요.",
+      "startPoint": "이효석문화마을",
+      "transport": "도보와 짧은 차량 이동",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "봉평면 창동리와 원길리 주변",
+      "stops": [
+        {
+          "name": "이효석문화마을",
+          "placeId": "126842",
+          "sourceTitle": "이효석문화마을",
+          "addr": "강원특별자치도 평창군 봉평면 원길리",
+          "mapx": "128.3711100072",
+          "mapy": "37.6132523521",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=f6ed4c90-f7e0-464e-ad03-ce6f47cabb74",
+          "timeLabel": "오전 산책",
+          "stay": "제안 체류 40~60분",
+          "description": "먼저 마을 안내도에서 봉평장과 문학관, 생가로 이어지는 방향을 짚어봅니다. 소설 속 장돌뱅이들이 밤길을 걸었던 장면을 기억한다면 낮은 집들과 그 뒤로 이어지는 산을 눈에 담아 보세요. 눈 쌓인 밭은 밖에서만 바라봅니다.",
+          "image": "/winter-photos/gw-126842-e3add53d8c.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-126842-e3add53d8c.jpg",
+            "placeId": "126842",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/14/3501914_image2_1.jpg",
+            "alt": "이효석문화마을의 낮은 지붕과 산자락",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "e3add53d8c04151706ba562b2cd227f430ab928f39a717908a21cb2235140c92",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "효석달빛언덕",
+          "placeId": "3352979",
+          "sourceTitle": "효석달빛언덕",
+          "addr": "강원특별자치도 평창군 봉평면 효석문학길 54",
+          "mapx": "128.3669270822",
+          "mapy": "37.6122357235",
+          "day": 1,
+          "officialUrl": "https://tour.pc.go.kr/Home/H30000/H30200/placeDetail?order_column=1&page=1&pageSize=12&place_no=266&search_column=2&search_keyword=%EB%AC%B8%ED%95%99&viewType=gallery",
+          "timeLabel": "오후 관람",
+          "stay": "제안 체류 60~90분",
+          "description": "달빛언덕에는 복원한 생가와 작가가 평양에서 지내던 집을 재현한 푸른집이 있습니다. 소개 글에서 어느 시기의 집인지 읽은 뒤 두 건물의 창과 지붕을 비교해 보세요. 야외 공간이 넓어 실내 전시만 예상하고 가면 추울 수 있습니다.",
+          "image": "/winter-photos/gw-3352979-34da7ad6c2.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-3352979-34da7ad6c2.jpg",
+            "placeId": "3352979",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/90/3384890_image2_1.jpg",
+            "alt": "효석달빛언덕 잔디밭에 세운 말 조형물",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "34da7ad6c210d3e62f3162a1ee8f56cb10c1ac076e6a47a7be1f6167f19928b1",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 529
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "소설을 다 읽지 않아도 좋은 이유",
+          "paragraphs": [
+            "여행을 떠나기 전 장터가 나오는 앞부분만 읽어도 마을을 보는 재미가 생깁니다. 함께 간 사람이 고른 한 장면을 듣고 서로 떠올린 풍경이 어떻게 달랐는지 점심을 먹으며 이야기해 보세요."
+          ]
+        },
+        {
+          "heading": "봉평에서 점심을 먹는 순서",
+          "paragraphs": [
+            "마을을 보고 메밀 음식으로 점심을 먹은 뒤 달빛언덕으로 넘어가면 바깥에 계속 머무는 시간을 나눌 수 있습니다. 휴관일에는 야외 시설까지 들어갈 수 있는지 확인하고 마을길에 얼음이 남으면 차로 이동하세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "이효석문화마을 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=f6ed4c90-f7e0-464e-ad03-ce6f47cabb74",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "효석달빛언덕 안내",
+          "url": "https://tour.pc.go.kr/Home/H30000/H30200/placeDetail?order_column=1&page=1&pageSize=12&place_no=266&search_column=2&search_keyword=%EB%AC%B8%ED%95%99&viewType=gallery",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-pyeongchang-bongpyeong-literature",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-3352979-34da7ad6c2.jpg",
+        "placeId": "3352979",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/90/3384890_image2_1.jpg",
+        "alt": "효석달빛언덕 잔디밭에 세운 말 조형물",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "34da7ad6c210d3e62f3162a1ee8f56cb10c1ac076e6a47a7be1f6167f19928b1",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 529
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0.39
+        ]
+      }
+    },
+    {
+      "id": "gangwon-pyeongchang-woljeongsa-pagoda",
+      "slug": "gangwon-pyeongchang-woljeongsa-pagoda",
+      "title": "오대산 월정사 겨울 여행, 성보박물관에서 팔각구층석탑까지",
+      "area": "강원",
+      "city": "평창",
+      "duration": "당일",
+      "intro": "탑 앞에는 왜 한쪽 무릎을 세운 보살상이 있을까요. 월정사에서는 박물관에서 그 자세와 의미를 읽고 절 마당으로 옮겨 실제 석탑을 마주할 수 있습니다. 눈길에 오래 걷지 않아도 오대산에서 한나절을 보낼 만한 이유입니다.",
+      "startPoint": "월정사 성보박물관",
+      "transport": "자가용과 경내 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "진부면 오대산로와 진부 시내",
+      "stops": [
+        {
+          "name": "월정사 성보박물관",
+          "placeId": "2563078",
+          "sourceTitle": "월정사 성보박물관(평창)",
+          "addr": "강원특별자치도 평창군 진부면 오대산로 176",
+          "mapx": "128.6029303306",
+          "mapy": "37.7188584582",
+          "day": 1,
+          "officialUrl": "https://tour.pc.go.kr/Home/H30000/H30200/placeDetail?order_column=1&page=1&pageSize=12&place_no=188&search_column=2&search_keyword=%EB%B6%88%EA%B5%90&viewType=gallery",
+          "timeLabel": "오전 전시",
+          "stay": "제안 체류 50~80분",
+          "description": "성보박물관에서는 월정사와 강원 지역 사찰에 전해지는 불교 문화유산을 살펴볼 수 있습니다. 석조보살좌상의 원본 전시 여부를 안내 데스크에 문의해 보세요. 보살상의 손과 무릎이 향하는 방향을 기억하면 다음 장소를 보는 눈이 달라집니다.",
+          "image": "/winter-photos/gw-2563078-a9e5833bc6.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2563078-a9e5833bc6.jpg",
+            "placeId": "2563078",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/62/2563062_image2_1.jpg",
+            "alt": "월정사 성보박물관 전시실의 서예 자료",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "a9e5833bc63e702165247387822fd47e3d787eeae5b7bff6b20ae15ad48e11fb",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 700,
+            "height": 525
+          }
+        },
+        {
+          "name": "월정사 팔각구층석탑",
+          "placeId": "2799214",
+          "sourceTitle": "월정사 팔각구층석탑",
+          "addr": "강원특별자치도 평창군 진부면 오대산로 374-8",
+          "mapx": "128.5931613749",
+          "mapy": "37.7317317795",
+          "day": 1,
+          "officialUrl": "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_20&levelId=kc_r200367",
+          "timeLabel": "경내 산책",
+          "stay": "제안 체류 50~80분",
+          "description": "박물관에서 경내로 이동해 탑을 조금 떨어진 곳에서 바라봅니다. 아래쪽의 여덟 모서리를 확인하고 위층으로 갈수록 지붕의 너비가 어떻게 달라지는지 따라가 보세요. 탑 앞 보살상과 석탑의 배치를 함께 볼 수 있는 곳에서는 참배 동선을 비워 둡니다.",
+          "image": "/winter-photos/gw-2799214-a858a2a1d6.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2799214-a858a2a1d6.jpg",
+            "placeId": "2799214",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/74/2799174_image2_1.JPG",
+            "alt": "월정사 마당에 선 팔각구층석탑",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "a858a2a1d64f7e68a8998073581719f88f666758430a2a78acc1790208aa2295",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 467,
+            "height": 700
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "주소가 다른 두 지점",
+          "paragraphs": [
+            "박물관과 탑은 모두 월정사 이름을 쓰지만 오대산로에서 찾아가는 지점이 다릅니다. 겨울에는 두 곳 사이를 전부 걷는다고 생각하지 말고 주차 구역과 경내까지 들어가는 길을 각각 확인하세요."
+          ]
+        },
+        {
+          "heading": "전나무숲까지 걸을 수 있을까",
+          "paragraphs": [
+            "두 곳을 다 본 뒤에도 해가 충분히 남고 탐방로가 열려 있다면 전나무숲 입구 쪽에서 짧게 왕복하세요. 눈이 다져진 길이나 그늘진 나무다리가 미끄러우면 숲길을 빼고 진부면으로 내려가 쉬는 편이 좋습니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "월정사 성보박물관 안내",
+          "url": "https://tour.pc.go.kr/Home/H30000/H30200/placeDetail?order_column=1&page=1&pageSize=12&place_no=188&search_column=2&search_keyword=%EB%B6%88%EA%B5%90&viewType=gallery",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "월정사 팔각구층석탑 안내",
+          "url": "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_20&levelId=kc_r200367",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-pyeongchang-woljeongsa-pagoda",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2799214-a858a2a1d6.jpg",
+        "placeId": "2799214",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/74/2799174_image2_1.JPG",
+        "alt": "월정사 마당에 선 팔각구층석탑",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "a858a2a1d64f7e68a8998073581719f88f666758430a2a78acc1790208aa2295",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 467,
+        "height": 700
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          1.67
+        ]
+      }
+    },
+    {
+      "id": "gangwon-chuncheon-forest-sculpture",
+      "slug": "gangwon-chuncheon-forest-sculpture",
+      "title": "춘천 아이와 겨울 당일치기, 산림박물관과 공지천 조각공원",
+      "area": "강원",
+      "city": "춘천",
+      "duration": "당일",
+      "intro": "박물관에서는 설명을 읽어 줘야 할 것 같고 공원에서는 뭘 하며 놀아야 할지 고민된다면, 아이와 닮은꼴 찾기를 해보세요. 춘천 화목원에서 동물과 나무의 모습을 보고 공지천에서는 그 모양을 닮은 조각을 찾는 하루입니다.",
+      "startPoint": "강원특별자치도산림박물관",
+      "transport": "자가용 또는 택시와 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "공지천에서 춘천역 사이",
+      "stops": [
+        {
+          "name": "강원특별자치도산림박물관",
+          "placeId": "130728",
+          "sourceTitle": "강원특별자치도산림박물관",
+          "addr": "강원특별자치도 춘천시 화목원길 24 (사농동)",
+          "mapx": "127.7242510239",
+          "mapy": "37.9242985075",
+          "day": 1,
+          "officialUrl": "https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=179",
+          "timeLabel": "오전 관람",
+          "stay": "제안 체류 70~100분",
+          "description": "강원특별자치도립화목원 안 산림박물관부터 찾아갑니다. 숲에 사는 동물과 식물을 소개하는 전시에서 아이가 마음에 들어 하는 모양 두 가지를 골라 보세요. 종이에 간단히 그려 두면 다음 장소에서 그림을 꺼내 비교하는 재미도 있습니다.",
+          "image": "/winter-photos/gw-130728-1ebb0212ba.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-130728-1ebb0212ba.jpg",
+            "placeId": "130728",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/76/3562176_image2_1.jpg",
+            "alt": "화목원 안 산림박물관 건물과 입구",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "1ebb0212baad3e483bdfe138b8e5b22a9ee430f602c012431618e9fa76bcbd89",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "공지천 조각공원",
+          "placeId": "129004",
+          "sourceTitle": "공지천 조각공원",
+          "addr": "강원특별자치도 춘천시 옛경춘로 880 (근화동)",
+          "mapx": "127.7126813699",
+          "mapy": "37.8732986704",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3df60531-4739-4156-92ec-89cc29ce09c4",
+          "timeLabel": "점심 뒤 산책",
+          "stay": "제안 체류 40~60분",
+          "description": "점심을 먹은 뒤 근화동 공지천 조각공원으로 건너갑니다. 잔디밭 주변 조각을 멀리서 한 번, 옆으로 돌아서 한 번 살펴보세요. 같은 작품이 나무나 동물처럼 다르게 보이는지 이야기하며 걷다 보면 짧은 산책으로도 놀이가 됩니다.",
+          "image": "/winter-photos/gw-129004-92e6a87208.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-129004-92e6a87208.jpg",
+            "placeId": "129004",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/31/3072531_image2_1.jpg",
+            "alt": "공지천 조각공원의 나무와 야외 작품",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "92e6a87208f2f9d2a9782762226ec2de23b0341d36cfc25db7b92aeb2fa1e18b",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 705
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "차로 옮길 때 나눠 둘 짐",
+          "paragraphs": [
+            "오전 전시 관람에는 작은 가방만 들고, 장갑과 귀마개는 오후에 바로 꺼낼 수 있게 두세요. 두 장소 사이 이동에 시간이 걸리므로 공지천에 다 와서 점심을 먹을지, 화목원 근처에서 먼저 먹을지도 정해 둡니다."
+          ]
+        },
+        {
+          "heading": "공지천 바람이 강할 때",
+          "paragraphs": [
+            "공원 전체를 도는 대신 입구에서 가까운 작품 세 점만 골라보세요. 바닥이 얼었다면 물가로 내려가는 길은 빼고 실내에서 오전에 그린 그림을 완성해도 좋습니다. 화목원과 박물관 운영 공지도 함께 살펴보세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "강원특별자치도산림박물관 안내",
+          "url": "https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=179",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "공지천 조각공원 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3df60531-4739-4156-92ec-89cc29ce09c4",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-chuncheon-forest-sculpture",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-129004-92e6a87208.jpg",
+        "placeId": "129004",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/31/3072531_image2_1.jpg",
+        "alt": "공지천 조각공원의 나무와 야외 작품",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "92e6a87208f2f9d2a9782762226ec2de23b0341d36cfc25db7b92aeb2fa1e18b",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 705
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          5.76
+        ]
+      }
+    },
+    {
+      "id": "gangwon-hongcheon-sutasa-forest",
+      "slug": "gangwon-hongcheon-sutasa-forest",
+      "title": "홍천 수타사 겨울 산책, 절 마당과 공작산생태숲을 천천히",
+      "area": "강원",
+      "city": "홍천",
+      "duration": "당일",
+      "intro": "겨울 산을 오르기는 부담스럽지만 나무 사이로 난 길을 밟고 싶을 때가 있습니다. 홍천 수타사 일대는 절 마당에서 잠시 숨을 고른 뒤 공작산 자락의 숲을 걷고, 그날 발밑 상태에 맞춰 돌아올 지점을 정하기 좋습니다.",
+      "startPoint": "수타사",
+      "transport": "도보 중심",
+      "durationLabel": "현지 약 2~3시간 제안",
+      "stayArea": "영귀미면과 홍천읍 일대",
+      "stops": [
+        {
+          "name": "수타사",
+          "placeId": "125764",
+          "sourceTitle": "수타사",
+          "addr": "강원특별자치도 홍천군 영귀미면 수타사로 473",
+          "mapx": "127.9592113786",
+          "mapy": "37.6987235582",
+          "day": 1,
+          "officialUrl": "https://www.hongcheon.go.kr/tour/contents.do?key=1818",
+          "timeLabel": "절 마당",
+          "stay": "제안 체류 40~60분",
+          "description": "수타사로를 따라 도착하면 주차 구역에서 경내와 생태숲으로 갈라지는 길을 먼저 살펴보세요. 절에서는 전각 사이로 보이는 나뭇가지와 기와지붕의 선을 따라 천천히 걸어봅니다. 기도 중인 분이 있다면 법당 앞을 비켜 바깥에서 바라봅니다.",
+          "image": "/winter-photos/gw-125764-3594f94c05.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-125764-3594f94c05.jpg",
+            "placeId": "125764",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/82/3532982_image2_1.jpg",
+            "alt": "나무에 둘러싸인 수타사 전각과 기와지붕",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "3594f94c05651e28178f9fb9decedada3726d659ab99a5a2f6ca74164cbdab42",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 705
+          }
+        },
+        {
+          "name": "공작산생태숲",
+          "placeId": "3036718",
+          "sourceTitle": "공작산생태숲",
+          "addr": "강원특별자치도 홍천군 영귀미면 수타사로 409",
+          "mapx": "127.9547146295",
+          "mapy": "37.6965320616",
+          "day": 1,
+          "officialUrl": "https://www.hongcheon.go.kr/tour/selectTourCntntsWebView.do?ctgry=10&key=2039&pageIndex=2&pageUnit=10&searchCnd=all&searchShowAt=Y&sortTy=HIT&tourNo=2555",
+          "timeLabel": "숲길 산책",
+          "stay": "제안 체류 50~80분",
+          "description": "생태숲은 수타사 주변의 자생식물과 지역 수종을 살펴볼 수 있도록 조성된 공간입니다. 겨울에는 꽃을 찾기보다 나무껍질이나 가지가 갈라지는 모양을 보세요. 연못 주변에서 다음 갈림길까지 걸어 본 뒤 더 이어 갈지 결정합니다.",
+          "image": "/winter-photos/gw-3036718-8a5fc92b26.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-3036718-8a5fc92b26.jpg",
+            "placeId": "3036718",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/96/3036696_image2_1.jpg",
+            "alt": "공작산생태숲 일대의 물길과 바위",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "8a5fc92b26aa78c01f23fa5e936989c8c12fa3b09c6e9bcdc600c37d21626f9b",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "산소길까지 이어 갈 때",
+          "paragraphs": [
+            "생태숲 산책과 계곡을 따라가는 긴 길은 필요한 시간과 신발이 달라집니다. 주차장으로 돌아와야 하는 시각을 정하고, 그 절반이 지나기 전에 지나온 길의 경사와 남은 거리를 다시 확인하세요."
+          ]
+        },
+        {
+          "heading": "물소리가 나는 그늘길",
+          "paragraphs": [
+            "햇빛을 받는 절 마당이 말라 있어도 계곡 쪽은 얼음이 남아 있을 수 있습니다. 눈이 내린 다음 날은 나무다리와 바위 구간을 피하고 안내도에 표시된 짧은 숲길만 이용하세요. 돌아오는 길에 따뜻한 차를 마실 시간을 남겨두면 좋습니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "수타사 안내",
+          "url": "https://www.hongcheon.go.kr/tour/contents.do?key=1818",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "공작산생태숲 안내",
+          "url": "https://www.hongcheon.go.kr/tour/selectTourCntntsWebView.do?ctgry=10&key=2039&pageIndex=2&pageUnit=10&searchCnd=all&searchShowAt=Y&sortTy=HIT&tourNo=2555",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-hongcheon-sutasa-forest",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-125764-3594f94c05.jpg",
+        "placeId": "125764",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/82/3532982_image2_1.jpg",
+        "alt": "나무에 둘러싸인 수타사 전각과 기와지붕",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "3594f94c05651e28178f9fb9decedada3726d659ab99a5a2f6ca74164cbdab42",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 705
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          0.46
+        ]
+      }
+    },
+    {
+      "id": "gangwon-jeongseon-arirang-byeongbangchi",
+      "slug": "gangwon-jeongseon-arirang-byeongbangchi",
+      "title": "정선 아리랑박물관에서 병방치까지, 노래와 굽이치는 동강",
+      "area": "강원",
+      "city": "정선",
+      "duration": "당일",
+      "intro": "정선아리랑 노랫말에 강과 고개가 자주 나오는 까닭이 궁금하다면 박물관을 먼저 들러 보세요. 오후에 병방치에서 동강이 산을 휘돌아 가는 모습을 내려다보면 오전에 들여다본 노랫말이 구체적인 풍경으로 남습니다.",
+      "startPoint": "아리랑박물관",
+      "transport": "자가용과 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "정선읍 아리랑시장과 터미널 주변",
+      "stops": [
+        {
+          "name": "아리랑박물관",
+          "placeId": "2783023",
+          "sourceTitle": "아리랑박물관",
+          "addr": "강원특별자치도 정선군 정선읍 애산로 51",
+          "mapx": "128.6716067538",
+          "mapy": "37.3761771346",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b24a02d0-2793-4887-a584-0782d99e8db9",
+          "timeLabel": "오전 전시",
+          "stay": "제안 체류 60~90분",
+          "description": "아리랑박물관에서는 노래가 기록되고 여러 지역에 전해진 과정을 살펴볼 수 있습니다. 제목이 비슷한 자료를 둘 골라 어느 지역의 어떤 이야기가 담겼는지 읽어 보세요. 일행과 기억에 남은 지명을 하나씩 골라두면 이동 중 대화거리가 됩니다.",
+          "image": "/winter-photos/gw-2783023-d0279be8a2.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2783023-d0279be8a2.jpg",
+            "placeId": "2783023",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/14/3584614_image2_1.jpg",
+            "alt": "아리랑박물관 전시 자료에 적힌 아리랑 글자",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "d0279be8a2dea49c46c345afb7b38d464e4c1a5d8c64df49f6d361f3751c6b82",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "병방치 스카이워크",
+          "placeId": "1842210",
+          "sourceTitle": "병방치 스카이워크",
+          "addr": "강원특별자치도 정선군 정선읍 병방치길 225",
+          "mapx": "128.6354715236",
+          "mapy": "37.3623780337",
+          "day": 1,
+          "officialUrl": "https://www.jeongseon.go.kr/tour/jeongseontour/attractions?contentSeq=314&mode=read",
+          "timeLabel": "오후 조망",
+          "stay": "제안 체류 30~50분",
+          "description": "정선읍에서 병방치길로 이동합니다. 전망대에서는 강이 크게 돌아나가며 한반도를 닮은 지형을 만드는 모습을 볼 수 있습니다. 유리 바닥이 부담스럽다면 무리해 끝까지 나가지 말고, 입장 전 직원에게 주변에서 조망할 수 있는 구역을 문의하세요.",
+          "image": "/winter-photos/gw-1842210-ed961a6b2b.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-1842210-ed961a6b2b.jpg",
+            "placeId": "1842210",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/97/1690997_image2_1.jpg",
+            "alt": "병방치에서 내려다본 산줄기와 동강 물길",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "ed961a6b2bc886a296a4710b8f92f280820f23191acaf36b3d916d3a8eca6e90",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 699,
+            "height": 466
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "전망대는 날씨를 보고 출발",
+          "paragraphs": [
+            "눈이 오거나 낮은 구름이 낀 날에는 위까지 가도 물길을 보기 어려울 수 있습니다. 출발 전에 전망대 운영과 진입 차량 통제 공지를 읽어 보세요. 산길이 얼었다면 박물관 관람 뒤 정선읍에서 식사를 하며 마무리합니다."
+          ]
+        },
+        {
+          "heading": "가장 먼저 챙길 귀갓길",
+          "paragraphs": [
+            "전망대에서 내려와 다시 큰길을 만날 때까지의 시간을 고려해 해가 지기 전에 돌아서세요. 주말에는 주차 위치와 셔틀 운행 여부도 달라질 수 있으니 예매 화면과 현장 교통 안내를 함께 확인합니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "아리랑박물관 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b24a02d0-2793-4887-a584-0782d99e8db9",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "병방치 스카이워크 안내",
+          "url": "https://www.jeongseon.go.kr/tour/jeongseontour/attractions?contentSeq=314&mode=read",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-jeongseon-arirang-byeongbangchi",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-1842210-ed961a6b2b.jpg",
+        "placeId": "1842210",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/97/1690997_image2_1.jpg",
+        "alt": "병방치에서 내려다본 산줄기와 동강 물길",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "ed961a6b2bc886a296a4710b8f92f280820f23191acaf36b3d916d3a8eca6e90",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 699,
+        "height": 466
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          3.54
+        ]
+      }
+    },
+    {
+      "id": "gangwon-taebaek-hwangji-cheoram",
+      "slug": "gangwon-taebaek-hwangji-cheoram",
+      "title": "태백 겨울 여행, 황지연못에서 철암의 까치발 건물까지",
+      "area": "강원",
+      "city": "태백",
+      "duration": "당일",
+      "intro": "태백의 겨울을 산 정상까지 가지 않고 만나는 방법도 있습니다. 도심 한복판에서 낙동강의 발원지로 알려진 물길을 들여다보고 철암천을 따라 서 있는 옛 상가에서 탄광 마을 사람들의 하루를 상상해 보세요.",
+      "startPoint": "황지연못",
+      "transport": "자가용 또는 택시와 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "황지동과 태백역 주변",
+      "stops": [
+        {
+          "name": "황지연못",
+          "placeId": "125740",
+          "sourceTitle": "황지연못",
+          "addr": "강원특별자치도 태백시 황지연못길 12 (황지동)",
+          "mapx": "128.9910509427",
+          "mapy": "37.1727622365",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=dc00415b-0a94-4639-a6a4-c7b78d1c4b1f",
+          "timeLabel": "시내 산책",
+          "stay": "제안 체류 30~45분",
+          "description": "황지연못은 주변에 건물이 들어선 도심에 있어 물이 솟는 곳과 생활 공간이 얼마나 가까운지 실감할 수 있습니다. 연못에 얽힌 황부자 전설을 읽은 뒤 물이 흘러 나가는 방향을 찾아보세요. 물가에 내려서지 않고 산책로에서 보면 됩니다.",
+          "image": "/winter-photos/gw-125740-0cc64924f1.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-125740-0cc64924f1.jpg",
+            "placeId": "125740",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/02/3564402_image2_1.jpg",
+            "alt": "태백 시내 황지연못 둘레의 산책 공간",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "0cc64924f102b276c440fd2dce49c93e2af8fb6e8ba701ebe6d9d98051bbb028",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "철암탄광역사촌",
+          "placeId": "2524183",
+          "sourceTitle": "철암탄광역사촌",
+          "addr": "강원특별자치도 태백시 동태백로 406 (철암동)",
+          "mapx": "129.0372457998",
+          "mapy": "37.1144170486",
+          "day": 1,
+          "officialUrl": "https://tour.taebaek.go.kr/tour/go/experience?cid=254340&mode=read",
+          "timeLabel": "오후 전시",
+          "stay": "제안 체류 70~100분",
+          "description": "동태백로를 따라 철암으로 이동합니다. 하천 쪽으로 건물 바닥을 넓히기 위해 기둥을 받친 모습을 두고 까치발 건물이라 부릅니다. 먼저 외관을 본 뒤 공개된 전시 공간에서 상점과 집이 어떻게 쓰였는지 살펴보세요.",
+          "image": "/winter-photos/gw-2524183-e297bc98c4.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2524183-e297bc98c4.jpg",
+            "placeId": "2524183",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/33/3498233_image2_1.jpg",
+            "alt": "광부와 아이 조형물이 있는 철암탄광역사촌",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "e297bc98c4e694fe5157f7a92471633e4e01194d84bf3f167bb226ba80b65728",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 625
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "옛 상가를 보는 두 방향",
+          "paragraphs": [
+            "길 앞쪽에서는 간판과 출입문을 보고 하천 쪽에서는 건물의 뒷모습을 바라보세요. 같은 건물이 앞뒤로 전혀 다르게 보입니다. 보존 구역이나 사유지에 들어가지 않고 공개된 관람 위치에서만 비교합니다."
+          ]
+        },
+        {
+          "heading": "눈이 내린 뒤 철암으로 간다면",
+          "paragraphs": [
+            "고지대인 태백에서는 시내와 철암 쪽 도로 사정이 다를 수 있습니다. 이동 전 도로 상황과 전시관 휴관 여부를 확인하고 눈길 운전이 부담스러우면 황지연못 근처에서 식사한 뒤 일정을 줄이세요."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "황지연못 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=dc00415b-0a94-4639-a6a4-c7b78d1c4b1f",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "철암탄광역사촌 안내",
+          "url": "https://tour.taebaek.go.kr/tour/go/experience?cid=254340&mode=read",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-taebaek-hwangji-cheoram",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-2524183-e297bc98c4.jpg",
+        "placeId": "2524183",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/33/3498233_image2_1.jpg",
+        "alt": "광부와 아이 조형물이 있는 철암탄광역사촌",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "e297bc98c4e694fe5157f7a92471633e4e01194d84bf3f167bb226ba80b65728",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 625
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          7.67
+        ]
+      }
+    },
+    {
+      "id": "gangwon-yeongwol-gwanpungheon-center",
+      "slug": "gangwon-yeongwol-gwanpungheon-center",
+      "title": "단종의 영월을 걷다, 자규루와 관풍헌에서 영월관광센터까지",
+      "area": "강원",
+      "city": "영월",
+      "duration": "당일",
+      "intro": "영월의 단종 유적을 모두 둘러볼 시간이 없다면 읍내 한복판에 남은 두 건물에 집중해 보세요. 관풍헌과 자규루에서 단종의 마지막 시기를 따라간 뒤 영월관광센터에서 지금의 영월이 어떤 고장인지 살펴보는 겨울 일정입니다.",
+      "startPoint": "자규루와 관풍헌",
+      "transport": "자가용과 도보",
+      "durationLabel": "현지 약 3~4시간 제안",
+      "stayArea": "영월읍 중앙로와 영월역 일대",
+      "stops": [
+        {
+          "name": "자규루와 관풍헌",
+          "placeId": "250294",
+          "sourceTitle": "자규루 및 관풍헌",
+          "addr": "강원특별자치도 영월군 영월읍 중앙로 61",
+          "mapx": "128.4705055391",
+          "mapy": "37.1836427012",
+          "day": 1,
+          "officialUrl": "https://www.yw.go.kr/tour/selectTourCntntsWebView.do?ctgry=16&key=587&pageIndex=1&pageUnit=9&searchCnd=all&tourNo=224",
+          "timeLabel": "오전 답사",
+          "stay": "제안 체류 40~60분",
+          "description": "중앙로에서 관풍헌을 찾고 동쪽에 자리한 자규루의 위치를 확인합니다. 청령포에 유배됐던 단종이 홍수를 피해 옮겨 왔다는 이야기를 읽고 나면 두 건물이 한 자리에 있는 이유가 더 궁금해집니다. 누각은 출입이 허용된 범위에서 올려다보세요.",
+          "image": "/winter-photos/gw-250294-4db0cb198a.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-250294-4db0cb198a.jpg",
+            "placeId": "250294",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/12/3493412_image2_1.jpg",
+            "alt": "자규루와 관풍헌 앞마당의 은행나무",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "4db0cb198a07c4b1f86e0bb9b18338aa095e058f3aeffb6ac736df5cbbba5c19",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 626
+          }
+        },
+        {
+          "name": "영월관광센터",
+          "placeId": "2812256",
+          "sourceTitle": "영월관광센터",
+          "addr": "강원특별자치도 영월군 영월읍 청령포로 126-3",
+          "mapx": "128.4463217149",
+          "mapy": "37.1796565918",
+          "day": 1,
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=1650eb92-b9b7-4231-8c69-d7617ff37a6d",
+          "timeLabel": "오후 관람",
+          "stay": "제안 체류 60~90분",
+          "description": "청령포로에 있는 영월관광센터로 이동해 지역의 관광 지도와 문화유산 자료를 펼쳐 보세요. 방금 들른 읍내와 청령포의 위치를 찾아보면 물길이 도시를 어떻게 감싸는지 짐작할 수 있습니다. 당일 진행 중인 전시는 센터 안내를 따릅니다.",
+          "image": "/winter-photos/gw-2812256-e0f8c2995d.jpg",
+          "photo": {
+            "src": "/winter-photos/gw-2812256-e0f8c2995d.jpg",
+            "placeId": "2812256",
+            "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/06/3544506_image2_1.jpg",
+            "alt": "영월관광센터의 붉은색 입구와 광장",
+            "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+            "credit": "한국관광공사 TourAPI",
+            "kind": "tour-api",
+            "usage": "original-only",
+            "originalSha256": "e0f8c2995de46c72e3c99c7cd79996866a687ffe5d12dd71e8dbc00918f9562f",
+            "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+            "reviewed": true,
+            "reviewedAt": "2026-12-09T11:39:29.197Z",
+            "width": 940,
+            "height": 627
+          }
+        }
+      ],
+      "sections": [
+        {
+          "heading": "역사에 익숙하지 않은 일행과",
+          "paragraphs": [
+            "건물 이름을 외우기보다 누가 어디서 왜 옮겨 왔는지 한 가지 이야기로 연결해 보세요. 읍내에서 점심을 먹고 같은 길을 다시 지나며 자규루의 위치를 가리켜 보는 것도 기억에 남는 방법입니다."
+          ]
+        },
+        {
+          "heading": "청령포까지 더 가고 싶다면",
+          "paragraphs": [
+            "관광센터와 청령포 관람 입구는 같은 장소가 아닙니다. 겨울에는 강 상태에 따라 배를 이용하기 어려울 수 있어 운항과 마지막 입장 안내를 확인한 뒤 결정하세요. 늦은 오후라면 다음 방문을 위해 위치만 표시해 둡니다."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "자규루와 관풍헌 안내",
+          "url": "https://www.yw.go.kr/tour/selectTourCntntsWebView.do?ctgry=16&key=587&pageIndex=1&pageUnit=9&searchCnd=all&tourNo=224",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        },
+        {
+          "title": "영월관광센터 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=1650eb92-b9b7-4231-8c69-d7617ff37a6d",
+          "checkedAt": "2026-12-09T11:39:29.197Z"
+        }
+      ],
+      "sourceCourseId": "gangwon-yeongwol-gwanpungheon-center",
+      "status": "published",
+      "publishedAt": "2026-12-09T11:39:29.197Z",
+      "updatedAt": "2026-12-09T11:39:29.197Z",
+      "lastReviewedAt": "2026-12-09T11:39:29.197Z",
+      "image": {
+        "src": "/winter-photos/gw-250294-4db0cb198a.jpg",
+        "placeId": "250294",
+        "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/12/3493412_image2_1.jpg",
+        "alt": "자규루와 관풍헌 앞마당의 은행나무",
+        "caption": "한국관광공사 자료 사진 · 방문 계절과 다를 수 있습니다",
+        "credit": "한국관광공사 TourAPI",
+        "kind": "tour-api",
+        "usage": "original-only",
+        "originalSha256": "4db0cb198a07c4b1f86e0bb9b18338aa095e058f3aeffb6ac736df5cbbba5c19",
+        "licenseUrl": "https://www.data.go.kr/data/15101578/openapi.do",
+        "reviewed": true,
+        "reviewedAt": "2026-12-09T11:39:29.197Z",
+        "width": 940,
+        "height": 626
+      },
+      "validation": {
+        "version": 5,
+        "sourceKind": "official-tour-api-original",
+        "checkedAt": "2026-12-09T11:39:29.197Z",
+        "checks": [
+          "identity",
+          "coordinates",
+          "route",
+          "text",
+          "official-sources",
+          "photos",
+          "daytrip",
+          "original-sha256"
+        ],
+        "straightLineLegsKm": [
+          2.19
+        ]
+      }
+    }
+  ]
+}

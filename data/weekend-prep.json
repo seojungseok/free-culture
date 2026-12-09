@@ -1,6 +1,1328 @@
 {
-  "version": 54,
+  "version": 55,
   "articles": [
+    {
+      "slug": "camp-potato-pancake",
+      "title": "감자채전 바삭하게 부치는 법 | 캠핑 팬 하나로 두 장 굽기",
+      "description": "감자 300g으로 감자채전 두 장을 부칩니다. 채 써는 굵기부터 전이 흩어지지 않게 뒤집는 시점까지 살펴보세요.",
+      "category": "캠핑요리 가이드",
+      "cookingCategory": "기타 요리",
+      "coverLabel": "가장자리부터 바삭한 감자채전",
+      "dishName": "감자채전",
+      "status": "published",
+      "publishAt": "2026-12-09T11:39:40.308Z",
+      "updatedAt": "2026-12-09T11:39:40.308Z",
+      "reviewed": true,
+      "cover": {
+        "url": "/prep-images/camp-potato-pancake-cover-20261209.webp",
+        "alt": "얇게 부쳐 감자채 가장자리가 노릇한 감자채전",
+        "width": 1200,
+        "height": 800,
+        "generated": true,
+        "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Inviting hero beauty shot of the finished dish, generous portion artfully presented, close 45 degree angle, entire dish centered and in focus, blurred tent and wintry forest behind. Crispy Korean gamja-chae-jeon, a SINGLE thin round pancake made of visible fine matchstick shreds of potato with a little onion. Golden lacy crisp edges and pale gold potato strands, served on a dark enamel plate on a light folding slat table. No cheese, herbs or garnishes. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+        "reviewed": true
+      },
+      "shoppingItems": [
+        {
+          "id": "camp-1",
+          "label": "감자",
+          "quantity": "껍질 벗긴 뒤 300g",
+          "role": "단단한 감자를 골라 비슷한 굵기로 채 썰면 가장자리와 가운데가 고르게 익어요.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=7708669850&itemId=2281123044&vendorItemId=70278244188&traceid=V0-153-e69de6af89e106db&requestid=20261111231723685082500339&token=31850C%7CGM&pt=0&slot=1",
+            "productName": "국내산 햇 감자",
+            "checkedAt": "2026-11-11T14:17:25.268Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/7708669850.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-2",
+          "label": "양파",
+          "quantity": "40g",
+          "role": "감자보다 가늘게 썰어야 뒤집을 때 긴 양파가 걸리지 않아요.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9635751358&itemId=29035883642&vendorItemId=95963254256&traceid=V0-153-ef465036a481e2df&clickBeacon=af722090-ddd9-11f1-896f-14daa80aa2a8%7E3&requestid=20261111231044575151561303&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "[시골담다]국내산 단단한 햇양파 산지직송 3kg 5kg 10kg, 1박스, 3kg (중)",
+            "checkedAt": "2026-11-11T14:10:46.065Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9635751358.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-3",
+          "label": "감자전분",
+          "quantity": "1큰술",
+          "role": "감자채를 서로 붙여 줍니다. 연결 상품은 감자맛전분이에요. 감자 100% 전분이 필요하면 원재료를 먼저 확인하세요.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=7170089341&itemId=18061828421&vendorItemId=85215587234&traceid=V0-153-d100028a4f21229f&requestid=20261111232401571082502171&token=31850C%7CGM&pt=0&slot=1",
+            "productName": "오뚜기 감자맛전분",
+            "checkedAt": "2026-11-11T14:24:03.245Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/7170089341.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-4",
+          "label": "소금",
+          "quantity": "1/4작은술",
+          "role": "반죽에 미리 섞어 두면 물이 생겨요. 부치기 직전에 나눠 넣습니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9351513094&itemId=24117978324&vendorItemId=91137208715&traceid=V0-153-30bb42c9965ee331&requestid=20261111232327826230839237&token=31850C%7CCMG&pt=0&slot=1",
+            "productName": "해표 꽃소금",
+            "checkedAt": "2026-11-11T14:23:29.730Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9351513094.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-5",
+          "label": "식용유",
+          "quantity": "2큰술",
+          "role": "한 장에 1큰술씩 나눠 쓰세요. 팬을 기울여 가장자리까지 골고루 보냅니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=8238933717&itemId=25438083317&vendorItemId=92431005348&traceid=V0-153-51fc2601add9d19e&clickBeacon=b61642f0-ddd9-11f1-85c7-1e88e6581cc0%7E3&requestid=20261111231055700299493970&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "위드쿡 순식물성 콩식용유, 2개, 1.8L",
+            "checkedAt": "2026-11-11T14:10:57.429Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/8238933717.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        }
+      ],
+      "recipe": {
+        "servings": "2인분 · 작은 전 2장",
+        "ingredients": [
+          "감자 껍질 벗긴 뒤 300g",
+          "양파 40g",
+          "감자전분 1큰술",
+          "소금 1/4작은술",
+          "식용유 2큰술"
+        ],
+        "steps": [
+          {
+            "title": "채 썰기 전에 팬 크기부터 살펴보세요",
+            "text": "작은 캠핑 팬을 가득 채워 전을 부치면 뒤집개를 넣을 틈이 부족합니다. 뒤집개 두 개로 받칠 수 있는 지름 15cm 정도의 전을 두 차례로 나눠 부칠 거예요. 먼저 씻은 감자의 껍질을 벗기고 한쪽 면을 살짝 잘라 도마 위에서 흔들리지 않게 놓으세요."
+          },
+          {
+            "title": "감자채 표면에 전분 남기기",
+            "text": "감자를 2~3mm 두께로 저민 다음 두세 장씩 포개 같은 굵기로 채 썹니다. 양파는 그보다 얇게 썰어 짧게 자르세요. 감자채는 다시 물에 헹구지 않습니다. 씻으면서 표면에 묻은 전분이 빠지면 채가 서로 잘 붙지 않아요."
+          },
+          {
+            "title": "한 장 분량만 버무리기",
+            "text": "감자와 양파를 섞어 볼 두 개에 반씩 담습니다. 한 볼에만 소금과 감자전분을 각각 절반씩 넣고 아래에서 위로 가볍게 뒤집어 묻히세요. 남은 한 볼은 간을 하지 않은 상태로 덮어 두면 두 번째 장도 물기 없이 부칠 수 있습니다."
+          },
+          {
+            "title": "가장자리가 갈색으로 변할 때 뒤집기",
+            "text": "중불에 데운 팬에 식용유 1큰술을 둘러 첫 반죽을 올립니다. 가운데만 두껍지 않게 펴고 뒤집개로 한 번 눌러 주세요. 가장자리의 감자채가 노릇해지고 팬을 살짝 흔들었을 때 전이 한 덩어리로 움직이면 밑을 넓게 받쳐 뒤집습니다."
+          },
+          {
+            "title": "속을 확인한 뒤 바로 덜기",
+            "text": "불을 중약불로 줄이고 가운데 감자채 하나를 꺼내 잘라 보세요. 속에 단단한 심이 남지 않고 양면이 고르게 노릇하면 접시로 옮깁니다. 남은 반죽에 나머지 소금과 전분을 버무리고 식용유 1큰술로 한 장 더 부치세요. 접시 위에서 두 장을 겹치면 밑의 전이 금세 눅눅해집니다."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "2인분 · 작은 전 2장 기준으로 준비할 것",
+          "text": "24cm 코팅 팬과 넓은 뒤집개 두 개, 작은 볼 두 개를 준비하세요. 얇게 부친 전은 바로 먹어야 하니 둘이 한 장을 나눠 먹고 다음 장을 부치면 좋습니다.\n1큰술은 15mL, 1작은술은 5mL입니다. 버너는 취사가 허용된 야외의 평평한 곳에 놓고, 텐트 안에서는 사용하지 마세요."
+        },
+        {
+          "heading": "1단계 · 채 썰기 전에 팬 크기부터 살펴보세요",
+          "text": "작은 캠핑 팬을 가득 채워 전을 부치면 뒤집개를 넣을 틈이 부족합니다. 뒤집개 두 개로 받칠 수 있는 지름 15cm 정도의 전을 두 차례로 나눠 부칠 거예요. 먼저 씻은 감자의 껍질을 벗기고 한쪽 면을 살짝 잘라 도마 위에서 흔들리지 않게 놓으세요.",
+          "image": {
+            "url": "/prep-images/camp-potato-pancake-ingredients-20261209.webp",
+            "alt": "감자와 양파, 전분과 소금, 식용유를 나눠 준비한 모습",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Top-down natural-light flat lay showing all and only the unbranded pre-cooking ingredients on a clean outdoor camping table in small minimal dishes. No cooked dish. Two whole yellow potatoes and a peeled half potato, a quarter of an onion, a tiny bowl of fine white potato starch, a pinch dish of salt, small glass of cooking oil. A few cut matchstick shreds of potato on a wooden chopping board. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "2단계 · 감자채 표면에 전분 남기기",
+          "text": "감자를 2~3mm 두께로 저민 다음 두세 장씩 포개 같은 굵기로 채 썹니다. 양파는 그보다 얇게 썰어 짧게 자르세요. 감자채는 다시 물에 헹구지 않습니다. 씻으면서 표면에 묻은 전분이 빠지면 채가 서로 잘 붙지 않아요."
+        },
+        {
+          "heading": "3단계 · 한 장 분량만 버무리기",
+          "text": "감자와 양파를 섞어 볼 두 개에 반씩 담습니다. 한 볼에만 소금과 감자전분을 각각 절반씩 넣고 아래에서 위로 가볍게 뒤집어 묻히세요. 남은 한 볼은 간을 하지 않은 상태로 덮어 두면 두 번째 장도 물기 없이 부칠 수 있습니다."
+        },
+        {
+          "heading": "4단계 · 가장자리가 갈색으로 변할 때 뒤집기",
+          "text": "중불에 데운 팬에 식용유 1큰술을 둘러 첫 반죽을 올립니다. 가운데만 두껍지 않게 펴고 뒤집개로 한 번 눌러 주세요. 가장자리의 감자채가 노릇해지고 팬을 살짝 흔들었을 때 전이 한 덩어리로 움직이면 밑을 넓게 받쳐 뒤집습니다.",
+          "image": {
+            "url": "/prep-images/camp-potato-pancake-step-20261209.webp",
+            "alt": "팬에 둥글게 펼친 감자채전의 가장자리가 익어 가는 모습",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. In-progress practical recipe photograph at an outdoor campsite on a stable small camping stove, clean surroundings, no people, crisp focus on the cooking stage. Close overhead: a broad metal spatula pressing a single thin layer of very finely shredded raw potato and thin onion slivers into a neat circle in a shallow black skillet, beginning to fry golden at edges, lightly coated in oil. No batter puddle. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "5단계 · 속을 확인한 뒤 바로 덜기",
+          "text": "불을 중약불로 줄이고 가운데 감자채 하나를 꺼내 잘라 보세요. 속에 단단한 심이 남지 않고 양면이 고르게 노릇하면 접시로 옮깁니다. 남은 반죽에 나머지 소금과 전분을 버무리고 식용유 1큰술로 한 장 더 부치세요. 접시 위에서 두 장을 겹치면 밑의 전이 금세 눅눅해집니다."
+        },
+        {
+          "heading": "뒤집개를 넣을 때 채가 흩어진다면",
+          "text": "아직 바닥에 껍질이 생기지 않은 상태예요. 억지로 들어 올리지 말고 흩어진 가장자리를 안으로 모아 조금 더 익히세요. 먼저 탄 부분이 보인다면 불을 줄이고 팬을 돌려 뜨거운 자리를 바꿔 주세요."
+        },
+        {
+          "heading": "채칼이 없으면 감자 폭을 줄이세요",
+          "text": "감자를 길게 세우지 말고 반으로 자른 단면을 도마에 붙입니다. 짧은 채로 썰면 굵기를 맞추기 쉽고, 작은 팬에서는 한입 크기 여러 장으로 부쳐도 뒤집기가 편합니다."
+        },
+        {
+          "heading": "기름 묻은 팬 정리",
+          "text": "먹을 만큼만 채 썰고 남은 통감자는 물기 없이 그늘에 보관합니다. 남은 전은 얕은 용기에 나눠 바로 냉장하세요. 식은 팬에 남은 기름은 종이로 닦아 캠핑장 분리배출 기준에 맞게 버리고 지정된 세척장에서 설거지합니다."
+        }
+      ],
+      "sources": [
+        {
+          "title": "만개의레시피 · 밀가루 없이 부치는 감자채전",
+          "url": "https://www.10000recipe.com/recipe/6833496",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        },
+        {
+          "title": "FoodSafety.gov · 손 씻기와 식재료 분리, 조리 후 신속한 냉장",
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        }
+      ],
+      "internalLinks": [
+        {
+          "href": "/weekend-prep/camp-tomato-eggs",
+          "label": "토마토 달걀볶음 레시피 | 물이 흥건하지 않은 캠핑 아침"
+        },
+        {
+          "href": "/weekend-prep/winter-camping-sweet-potato-cheese",
+          "label": "고구마치즈구이 만들기 | 프라이팬 겨울 간식"
+        },
+        {
+          "href": "/camping",
+          "label": "캠핑장 찾아보기"
+        }
+      ]
+    },
+    {
+      "slug": "camp-butter-udon",
+      "title": "간장버터 볶음우동 만들기 | 새송이버섯을 먼저 굽는 순서",
+      "description": "새송이버섯은 노릇하게, 우동은 끊어지지 않게 볶아 보세요. 두 봉지에 맞춘 간장 양과 마지막에 버터를 넣는 순서를 담았습니다.",
+      "category": "캠핑요리 가이드",
+      "cookingCategory": "볶음요리",
+      "coverLabel": "고소한 버섯 볶음우동",
+      "dishName": "간장버터 볶음우동",
+      "status": "published",
+      "publishAt": "2026-12-09T11:39:40.308Z",
+      "updatedAt": "2026-12-09T11:39:40.308Z",
+      "reviewed": true,
+      "cover": {
+        "url": "/prep-images/camp-butter-udon-cover-20261209.webp",
+        "alt": "노릇한 새송이버섯과 대파를 곁들인 간장버터 볶음우동",
+        "width": 1200,
+        "height": 800,
+        "generated": true,
+        "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Inviting hero beauty shot of the finished dish, generous portion artfully presented, close 45 degree angle, entire dish centered and in focus, blurred tent and wintry forest behind. Soy butter yaki udon served in a small brushed steel camping pan with a folding handle. Thick white udon noodles glossy and lightly stained by soy, sliced king oyster mushrooms browned on broad sides, fine green scallion rounds, no other foods. Warm sunset amber side light. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+        "reviewed": true
+      },
+      "shoppingItems": [
+        {
+          "id": "camp-1",
+          "label": "우동 사리",
+          "quantity": "200g씩 2봉",
+          "role": "양념이 들지 않은 익힌 우동면 기준입니다. 국물용 액상 소스는 쓰지 않아요.",
+          "group": "main",
+          "required": true
+        },
+        {
+          "id": "camp-2",
+          "label": "새송이버섯",
+          "quantity": "150g",
+          "role": "두툼한 줄기를 길게 썰면 면과 함께 집기 좋습니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9606199788&itemId=28677590981&vendorItemId=95619327800&traceid=V0-153-b46cf98f48b4717a&clickBeacon=6987c2f0-ddda-11f1-a764-22bcf38f92eb%7E3&requestid=20261111231556740199519372&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "국내산 새송이 버섯 특품 가정용 업소용, 3개, 새송이 400g",
+            "checkedAt": "2026-11-11T14:15:58.747Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9606199788.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-3",
+          "label": "대파",
+          "quantity": "30g",
+          "role": "흰 부분은 버섯과 볶고 초록 부분은 면을 마무리할 때 씁니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=8586686206&itemId=24893464003&vendorItemId=90679524102&traceid=V0-153-3d2df4af4ced2b00&clickBeacon=a95e0930-ddd9-11f1-b3c2-2c98cc1dec53%7E3&requestid=20261111231034369069596732&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "[아리파머스] 당일손질 국내산 세척 깐대파, 5kg, 1박스",
+            "checkedAt": "2026-11-11T14:10:35.774Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/8586686206.webp",
+            "optionNote": "판매 단위는 5kg 1박스입니다. 한 번 조리할 분량과 구분해 필요한 만큼만 준비하세요."
+          }
+        },
+        {
+          "id": "camp-4",
+          "label": "무염 버터",
+          "quantity": "20g",
+          "role": "처음에 5g, 마지막에 15g을 넣어 향을 남겨요.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=7847571181&itemId=22121486341&vendorItemId=94140450677&traceid=V0-153-69a2abffccb9d5d1&requestid=20261111233108652069592481&token=31850C%7CCMG&pt=0&slot=1",
+            "productName": "앵커 앵커버터 (anchor, 무염) 454g",
+            "checkedAt": "2026-11-11T14:31:10.235Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/7847571181.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-5",
+          "label": "진간장",
+          "quantity": "1큰술 반",
+          "role": "처음에는 1큰술만 넣고 면에 남은 간에 따라 나머지를 더하세요.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9202399563&itemId=26924164463&vendorItemId=95970032953&traceid=V0-153-5cfa986a693f4072&clickBeacon=bd105810-ddda-11f1-9e19-1fcc42f20f06%7E3&requestid=20261111231816880190259553&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "청정원 햇살담은 진간장 골드 1.7L+500ml(증정용), 3개, 2.2L",
+            "checkedAt": "2026-11-11T14:18:18.909Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9202399563.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        }
+      ],
+      "recipe": {
+        "servings": "2인분",
+        "ingredients": [
+          "우동 사리 200g씩 2봉",
+          "새송이버섯 150g",
+          "대파 30g",
+          "무염 버터 20g",
+          "진간장 1큰술 반",
+          "면 데칠 물은 포장 안내량",
+          "간장에 섞을 물 3큰술"
+        ],
+        "steps": [
+          {
+            "title": "버터부터 두 덩이로 나누기",
+            "text": "버터는 보냉 가방에서 꺼내 5g과 15g으로 나누고 큰 쪽은 다시 차갑게 보관합니다. 진간장 1큰술에 물 3큰술을 섞어 두세요. 면을 볶기 시작하면 팬에서 수분이 금방 날아가므로 양념을 먼저 계량해 두는 편이 좋습니다."
+          },
+          {
+            "title": "면은 힘으로 떼지 마세요",
+            "text": "팬에 물을 끓여 우동 사리를 포장 조리법대로 익힙니다. 차가울 때 집게로 잡아당기면 면 가운데가 끊어져요. 바깥 면이 저절로 풀리기 시작하면 집게를 살짝 넣어 안쪽까지 벌려 주세요. 체에 받쳐 물을 빼고 팬의 물기를 닦습니다."
+          },
+          {
+            "title": "버섯 단면을 넓게 펴서 굽기",
+            "text": "밑동을 다듬은 새송이버섯은 길이로 반 갈라 5mm 두께로 썹니다. 대파는 송송 썰어 흰 부분과 초록 부분을 나눕니다. 중불로 달군 코팅 팬에 버섯을 겹치지 않게 펼치고 한쪽 면에 갈색 자국이 생길 때까지 그대로 둡니다."
+          },
+          {
+            "title": "파 향을 내고 면에 간장 입히기",
+            "text": "버섯을 뒤집고 불을 중약불로 낮춥니다. 버터 5g과 대파 흰 부분을 빈 곳에 넣고 파 향이 올라오면 면을 더하세요. 준비해 둔 간장물을 면 위에 고루 부어 팬 바닥을 훑듯 집게로 들어 섞습니다."
+          },
+          {
+            "title": "불을 끄고 버터를 녹이세요",
+            "text": "팬을 기울여 바닥에 국물이 조금만 고일 때 면 한 가닥을 덜어 간을 봅니다. 싱거울 때만 남은 간장 반 큰술을 조금씩 더하세요. 불을 끄고 버터 15g과 대파 초록 부분을 넣은 뒤 면을 아래에서 위로 들어 올려 윤기가 돌게 섞습니다."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "2인분 기준으로 준비할 것",
+          "text": "깊이 있는 26cm 팬과 집게, 물을 뺄 체가 있으면 버너 한 개로도 면을 데치고 버섯을 구울 수 있습니다. 팬이 작으면 면과 양념을 반씩 나눠 두 번 볶으세요.\n면 데칠 물은 포장 안내량\n간장에 섞을 물 3큰술\n1큰술은 15mL, 1작은술은 5mL입니다. 버너는 취사가 허용된 야외의 평평한 곳에 놓고, 텐트 안에서는 사용하지 마세요."
+        },
+        {
+          "heading": "1단계 · 버터부터 두 덩이로 나누기",
+          "text": "버터는 보냉 가방에서 꺼내 5g과 15g으로 나누고 큰 쪽은 다시 차갑게 보관합니다. 진간장 1큰술에 물 3큰술을 섞어 두세요. 면을 볶기 시작하면 팬에서 수분이 금방 날아가므로 양념을 먼저 계량해 두는 편이 좋습니다.",
+          "image": {
+            "url": "/prep-images/camp-butter-udon-ingredients-20261209.webp",
+            "alt": "우동면과 새송이버섯, 대파, 버터와 간장을 나눠 놓은 모습",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Top-down natural-light flat lay showing all and only the unbranded pre-cooking ingredients on a clean outdoor camping table in small minimal dishes. No cooked dish. Only a nest of thick soft white Japanese-style udon noodles, two whole king oyster mushrooms, a long green onion, a small yellow cube of unsalted butter on a saucer, small cup of dark soy sauce. Cool gray folding camp table. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "2단계 · 면은 힘으로 떼지 마세요",
+          "text": "팬에 물을 끓여 우동 사리를 포장 조리법대로 익힙니다. 차가울 때 집게로 잡아당기면 면 가운데가 끊어져요. 바깥 면이 저절로 풀리기 시작하면 집게를 살짝 넣어 안쪽까지 벌려 주세요. 체에 받쳐 물을 빼고 팬의 물기를 닦습니다."
+        },
+        {
+          "heading": "3단계 · 버섯 단면을 넓게 펴서 굽기",
+          "text": "밑동을 다듬은 새송이버섯은 길이로 반 갈라 5mm 두께로 썹니다. 대파는 송송 썰어 흰 부분과 초록 부분을 나눕니다. 중불로 달군 코팅 팬에 버섯을 겹치지 않게 펼치고 한쪽 면에 갈색 자국이 생길 때까지 그대로 둡니다."
+        },
+        {
+          "heading": "4단계 · 파 향을 내고 면에 간장 입히기",
+          "text": "버섯을 뒤집고 불을 중약불로 낮춥니다. 버터 5g과 대파 흰 부분을 빈 곳에 넣고 파 향이 올라오면 면을 더하세요. 준비해 둔 간장물을 면 위에 고루 부어 팬 바닥을 훑듯 집게로 들어 섞습니다."
+        },
+        {
+          "heading": "5단계 · 불을 끄고 버터를 녹이세요",
+          "text": "팬을 기울여 바닥에 국물이 조금만 고일 때 면 한 가닥을 덜어 간을 봅니다. 싱거울 때만 남은 간장 반 큰술을 조금씩 더하세요. 불을 끄고 버터 15g과 대파 초록 부분을 넣은 뒤 면을 아래에서 위로 들어 올려 윤기가 돌게 섞습니다.",
+          "image": {
+            "url": "/prep-images/camp-butter-udon-step-20261209.webp",
+            "alt": "우동면과 구운 버섯 위에서 버터가 녹는 팬",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. In-progress practical recipe photograph at an outdoor campsite on a stable small camping stove, clean surroundings, no people, crisp focus on the cooking stage. A small pat of yellow butter just beginning to melt on thick white udon noodles nestled among slices of golden pan-browned king oyster mushroom and chopped green onion in a camping skillet. Thin soy glaze, close side angle showing thickness of noodles. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "면이 팬에 붙고 간장 냄새가 진해질 때",
+          "text": "팬을 불에서 내려 바닥을 먼저 확인하세요. 눌어붙기 시작한 정도라면 물 한 숟가락을 면 쪽에 더해 살살 풉니다. 검게 탄 부분은 긁어 섞지 말고 면만 다른 그릇에 옮겨 주세요."
+        },
+        {
+          "heading": "가염 버터를 챙겼다면",
+          "text": "처음 섞어 둔 간장물을 절반만 사용하세요. 버터까지 녹인 다음 짠맛이 부족할 때 남은 간장물을 더합니다. 면이 충분히 촉촉하면 물을 추가로 붓지 않아도 됩니다."
+        },
+        {
+          "heading": "남은 면과 버터 보관",
+          "text": "뜯지 않은 면은 포장에 적힌 온도대로, 남은 버터는 냄새가 배지 않게 밀폐해 보냉합니다. 익힌 면을 나중에 먹으려면 얕은 용기에 나눠 즉시 냉장하고, 보냉이 어려운 날에는 처음부터 필요한 봉지만 열어 주세요."
+        }
+      ],
+      "sources": [
+        {
+          "title": "간장버터 볶음우동 · 면을 데친 뒤 팬에서 볶는 방법",
+          "url": "https://lushlemonade.tistory.com/30",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        },
+        {
+          "title": "FoodSafety.gov · 손 씻기와 식재료 분리, 조리 후 신속한 냉장",
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        }
+      ],
+      "internalLinks": [
+        {
+          "href": "/weekend-prep/winter-camping-kimchi-udon",
+          "label": "김치우동 레시피 | 어묵 넣는 캠핑 국물요리"
+        },
+        {
+          "href": "/weekend-prep/camp-potato-pancake",
+          "label": "감자채전 바삭하게 부치는 법 | 캠핑 팬 하나로 두 장 굽기"
+        },
+        {
+          "href": "/camping",
+          "label": "캠핑장 찾아보기"
+        }
+      ]
+    },
+    {
+      "slug": "camp-tomato-eggs",
+      "title": "토마토 달걀볶음 레시피 | 물이 흥건하지 않은 캠핑 아침",
+      "description": "토마토를 한입 크기로 썰고 달걀은 따로 익혀 마지막에 합칩니다. 잘 익은 토마토에서도 국물이 덜 생기게 볶는 방법입니다.",
+      "category": "캠핑요리 가이드",
+      "cookingCategory": "간편식·아침",
+      "coverLabel": "아침 팬에 토마토와 달걀",
+      "dishName": "토마토 달걀볶음",
+      "status": "published",
+      "publishAt": "2026-12-09T11:39:40.308Z",
+      "updatedAt": "2026-12-09T11:39:40.308Z",
+      "reviewed": true,
+      "cover": {
+        "url": "/prep-images/camp-tomato-eggs-cover-20261209.webp",
+        "alt": "붉은 토마토와 큼직하게 익힌 노란 달걀볶음",
+        "width": 1200,
+        "height": 800,
+        "generated": true,
+        "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Inviting hero beauty shot of the finished dish, generous portion artfully presented, close 45 degree angle, entire dish centered and in focus, blurred tent and wintry forest behind. Bright red juicy fresh tomato wedges gently stir-fried with fluffy, fully cooked tender yellow folds of scrambled egg, a little chopped scallion, no other vegetables. Served in a white blue-rimmed camping bowl, vivid morning light. No bread. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+        "reviewed": true
+      },
+      "shoppingItems": [
+        {
+          "id": "camp-1",
+          "label": "토마토",
+          "quantity": "300g",
+          "role": "손으로 살짝 눌렀을 때 모양이 유지되는 완숙 토마토를 고릅니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9765006392&itemId=29225605939&vendorItemId=96145004957&traceid=V0-153-50d015a186c1701a&clickBeacon=b747b6b0-dddc-11f1-854b-ae1ddaca4e86%7E3&requestid=20261111233226203260436537&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "50박스한정 대형마트납품 완숙 토마토 경매직송 당일배송, 1박스, 5kg",
+            "checkedAt": "2026-11-11T14:32:28.334Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9765006392.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-2",
+          "label": "달걀",
+          "quantity": "3개",
+          "role": "깨진 달걀은 쓰지 마세요. 조리 직전에 껍데기를 깹니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9812880535&itemId=29388044873&vendorItemId=96299483487&traceid=V0-153-353977ce36020081&requestid=20261111233013240310481106&token=31850C%7CGM&pt=0&slot=1",
+            "productName": "[대한민국일등란] 농장직송 신선 왕란(XXL)계란",
+            "checkedAt": "2026-11-11T14:30:15.412Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9812880535.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-3",
+          "label": "대파",
+          "quantity": "20g",
+          "role": "흰 부분을 잘게 썰어 토마토를 볶을 때 향을 냅니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=8586686206&itemId=24893464003&vendorItemId=90679524102&traceid=V0-153-3d2df4af4ced2b00&clickBeacon=a95e0930-ddd9-11f1-b3c2-2c98cc1dec53%7E3&requestid=20261111231034369069596732&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "[아리파머스] 당일손질 국내산 세척 깐대파, 5kg, 1박스",
+            "checkedAt": "2026-11-11T14:10:35.774Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/8586686206.webp",
+            "optionNote": "판매 단위는 5kg 1박스입니다. 한 번 조리할 분량과 구분해 필요한 만큼만 준비하세요."
+          }
+        },
+        {
+          "id": "camp-4",
+          "label": "식용유",
+          "quantity": "1큰술",
+          "role": "달걀에 2작은술, 파에 1작은술을 나눠 사용합니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=8238933717&itemId=25438083317&vendorItemId=92431005348&traceid=V0-153-51fc2601add9d19e&clickBeacon=b61642f0-ddd9-11f1-85c7-1e88e6581cc0%7E3&requestid=20261111231055700299493970&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "위드쿡 순식물성 콩식용유, 2개, 1.8L",
+            "checkedAt": "2026-11-11T14:10:57.429Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/8238933717.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-5",
+          "label": "소금",
+          "quantity": "1/4작은술 이내",
+          "role": "달걀을 풀 때 반만 쓰고 나머지는 마지막 간에 사용해요.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9351513094&itemId=24117978324&vendorItemId=91137208715&traceid=V0-153-30bb42c9965ee331&requestid=20261111232327826230839237&token=31850C%7CCMG&pt=0&slot=1",
+            "productName": "해표 꽃소금",
+            "checkedAt": "2026-11-11T14:23:29.730Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9351513094.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        }
+      ],
+      "recipe": {
+        "servings": "2인분",
+        "ingredients": [
+          "토마토 300g",
+          "달걀 3개",
+          "대파 20g",
+          "식용유 1큰술",
+          "소금 1/4작은술 이내"
+        ],
+        "steps": [
+          {
+            "title": "토마토부터 썰고 달걀은 마지막에 깨세요",
+            "text": "달걀은 원래 포장에 담아 냉장 상태로 옮깁니다. 먼저 손과 조리대를 깨끗이 씻고 토마토와 대파를 흐르는 깨끗한 물로 씻으세요. 토마토는 꼭지를 도려낸 뒤 두께 2cm 남짓한 쐐기 모양으로 썰고, 대파는 얇게 썰어 둡니다."
+          },
+          {
+            "title": "달걀을 굵게 접어 익히기",
+            "text": "달걀을 볼에 깨고 소금의 절반을 넣어 흰자와 노른자가 섞일 만큼 풉니다. 껍데기를 만진 손은 비누로 씻으세요. 중약불에 팬을 데워 식용유 2작은술을 두르고 달걀을 붓습니다. 바깥쪽부터 굳기 시작할 때 주걱으로 가장자리를 가운데로 밀어 큼직한 주름을 만드세요."
+          },
+          {
+            "title": "깨끗한 접시에 덜어 두기",
+            "text": "달걀물이 흐르는 곳이 없도록 두꺼운 부분을 뒤집어 익힙니다. 미국 FoodSafety.gov의 달걀 요리 기준에 따라 가장 두툼하게 접힌 부분의 중심이 71℃ 이상인지 식품용 온도계로 확인하세요. 익은 달걀을 담을 때는 날달걀을 풀었던 볼과 도구를 그대로 쓰지 않습니다."
+          },
+          {
+            "title": "토마토 단면을 팬에 붙이기",
+            "text": "같은 팬에 남은 식용유 1작은술과 대파를 넣으세요. 대파 향이 올라오면 중불로 올리고 토마토의 자른 면이 팬에 닿도록 펼칩니다. 뚜껑은 열어 두세요. 조각을 자꾸 누르지 말고 아랫면이 살짝 무를 때 한 번만 뒤집습니다."
+          },
+          {
+            "title": "달걀을 넣고 가볍게 두 번 섞기",
+            "text": "팬 가장자리에 토마토즙이 조금 남아 있을 때 익힌 달걀을 되돌려 넣습니다. 주걱으로 아래에서부터 크게 뒤집어 달걀에 토마토즙이 묻게 하세요. 전체가 다시 뜨거워지면 간을 보고 필요할 때만 남은 소금을 더한 뒤 불을 끕니다."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "2인분 기준으로 준비할 것",
+          "text": "24cm 코팅 팬과 부드러운 주걱, 달걀을 풀 그릇, 익힌 달걀을 덜어 놓을 깨끗한 접시를 준비합니다. 빵에 곁들일 때는 토마토를 조금 작게 썰면 먹기 편해요.\n1큰술은 15mL, 1작은술은 5mL입니다. 버너는 취사가 허용된 야외의 평평한 곳에 놓고, 텐트 안에서는 사용하지 마세요."
+        },
+        {
+          "heading": "1단계 · 토마토부터 썰고 달걀은 마지막에 깨세요",
+          "text": "달걀은 원래 포장에 담아 냉장 상태로 옮깁니다. 먼저 손과 조리대를 깨끗이 씻고 토마토와 대파를 흐르는 깨끗한 물로 씻으세요. 토마토는 꼭지를 도려낸 뒤 두께 2cm 남짓한 쐐기 모양으로 썰고, 대파는 얇게 썰어 둡니다.",
+          "image": {
+            "url": "/prep-images/camp-tomato-eggs-ingredients-20261209.webp",
+            "alt": "토마토와 달걀, 대파와 양념을 준비한 모습",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Top-down natural-light flat lay showing all and only the unbranded pre-cooking ingredients on a clean outdoor camping table in small minimal dishes. No cooked dish. Only two ripe whole bright red tomatoes, three uncracked brown eggs, one long green onion, a small glass of plain cooking oil and a tiny pinch bowl of salt, natural pine picnic board. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "2단계 · 달걀을 굵게 접어 익히기",
+          "text": "달걀을 볼에 깨고 소금의 절반을 넣어 흰자와 노른자가 섞일 만큼 풉니다. 껍데기를 만진 손은 비누로 씻으세요. 중약불에 팬을 데워 식용유 2작은술을 두르고 달걀을 붓습니다. 바깥쪽부터 굳기 시작할 때 주걱으로 가장자리를 가운데로 밀어 큼직한 주름을 만드세요."
+        },
+        {
+          "heading": "3단계 · 깨끗한 접시에 덜어 두기",
+          "text": "달걀물이 흐르는 곳이 없도록 두꺼운 부분을 뒤집어 익힙니다. 미국 FoodSafety.gov의 달걀 요리 기준에 따라 가장 두툼하게 접힌 부분의 중심이 71℃ 이상인지 식품용 온도계로 확인하세요. 익은 달걀을 담을 때는 날달걀을 풀었던 볼과 도구를 그대로 쓰지 않습니다."
+        },
+        {
+          "heading": "4단계 · 토마토 단면을 팬에 붙이기",
+          "text": "같은 팬에 남은 식용유 1작은술과 대파를 넣으세요. 대파 향이 올라오면 중불로 올리고 토마토의 자른 면이 팬에 닿도록 펼칩니다. 뚜껑은 열어 두세요. 조각을 자꾸 누르지 말고 아랫면이 살짝 무를 때 한 번만 뒤집습니다."
+        },
+        {
+          "heading": "5단계 · 달걀을 넣고 가볍게 두 번 섞기",
+          "text": "팬 가장자리에 토마토즙이 조금 남아 있을 때 익힌 달걀을 되돌려 넣습니다. 주걱으로 아래에서부터 크게 뒤집어 달걀에 토마토즙이 묻게 하세요. 전체가 다시 뜨거워지면 간을 보고 필요할 때만 남은 소금을 더한 뒤 불을 끕니다.",
+          "image": {
+            "url": "/prep-images/camp-tomato-eggs-step-20261209.webp",
+            "alt": "팬에서 익힌 달걀과 토마토를 함께 섞는 과정",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. In-progress practical recipe photograph at an outdoor campsite on a stable small camping stove, clean surroundings, no people, crisp focus on the cooking stage. A realistic wooden spatula bringing yellow soft scrambled egg curds on one side of a silver skillet together with hot red tomato wedges on the other side, a little scallion visible. The two ingredients still distinguishable, overhead shot. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "접시에 국물이 많이 남는다면",
+          "text": "달걀을 넣기 전 토마토 조각만 한쪽에 밀고 빈 곳에서 즙을 더 졸이세요. 이미 두 재료를 섞었다면 건더기부터 덜고 남은 국물만 줄여 그 위에 끼얹으면 달걀이 질겨지는 걸 줄일 수 있습니다."
+        },
+        {
+          "heading": "큰 토마토 대신 방울토마토를 쓸 때",
+          "text": "같은 무게로 준비해 길게 반 가릅니다. 통째로 뜨거운 기름에 넣으면 껍질이 터지며 즙이 튈 수 있어요. 씻은 물기를 닦고 자른 면부터 익히세요."
+        },
+        {
+          "heading": "철수 전 달걀 그릇 정리",
+          "text": "날달걀이 닿은 볼과 젓가락은 다른 식기와 구분해 세제로 씻습니다. 남은 볶음은 얕은 용기에 나눠 바로 냉장하세요. 냉장 상태를 유지하기 어렵거나 얼마나 오래 밖에 있었는지 모르면 남겨 두지 않습니다."
+        }
+      ],
+      "sources": [
+        {
+          "title": "만개의레시피 · 토마토와 달걀을 따로 볶는 방법",
+          "url": "https://www.10000recipe.com/recipe/7056232",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        },
+        {
+          "title": "FoodSafety.gov · 손 씻기와 식재료 분리, 조리 후 신속한 냉장",
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        },
+        {
+          "title": "FoodSafety.gov · 달걀 요리의 안전한 중심온도",
+          "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        }
+      ],
+      "internalLinks": [
+        {
+          "href": "/weekend-prep/camp-morning-sandwich",
+          "label": "햄치즈 샌드위치 만들기 | 캠핑 아침 토스트"
+        },
+        {
+          "href": "/weekend-prep/winter-camping-steamed-eggs",
+          "label": "계란찜 만들기 | 캠핑 냄비 물 비율과 불 조절"
+        },
+        {
+          "href": "/camping",
+          "label": "캠핑장 찾아보기"
+        }
+      ]
+    },
+    {
+      "slug": "camp-cabbage-soup",
+      "title": "알배추 된장국 끓이는 법 | 줄기부터 넣어 시원한 아침 국물",
+      "description": "알배추 200g과 육수 700mL로 두 그릇을 끓입니다. 된장의 짠맛을 조절하고 두꺼운 줄기와 여린 잎을 따로 익혀 보세요.",
+      "category": "캠핑요리 가이드",
+      "cookingCategory": "국물요리",
+      "coverLabel": "아침을 여는 배추된장국",
+      "dishName": "배추된장국",
+      "status": "published",
+      "publishAt": "2026-12-09T11:39:40.308Z",
+      "updatedAt": "2026-12-09T11:39:40.308Z",
+      "reviewed": true,
+      "cover": {
+        "url": "/prep-images/camp-cabbage-soup-cover-20261209.webp",
+        "alt": "부드럽게 익은 알배추와 대파가 든 구수한 배추된장국",
+        "width": 1200,
+        "height": 800,
+        "generated": true,
+        "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Inviting hero beauty shot of the finished dish, generous portion artfully presented, close 45 degree angle, entire dish centered and in focus, blurred tent and wintry forest behind. Light Korean napa cabbage doenjang soup in a modest camping pot. Translucent light brown soybean paste broth, abundant soft pale crinkled napa cabbage leaves and whitish stems, thin green onion rounds. No tofu, no chili, no meat. Curl of steam in crisp cold air. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+        "reviewed": true
+      },
+      "shoppingItems": [
+        {
+          "id": "camp-1",
+          "label": "알배추",
+          "quantity": "손질한 것 200g",
+          "role": "잎이 연하고 흰 줄기가 단단한 것을 골라 두 부분을 나눠 쓰세요.",
+          "group": "main",
+          "required": true
+        },
+        {
+          "id": "camp-2",
+          "label": "육수용 다시팩",
+          "quantity": "완성 육수 700mL 분량",
+          "role": "멸치·해물 다시팩은 포장의 물 분량과 끓이는 방법을 따릅니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=6213409020&itemId=12396546323&vendorItemId=79666122163&traceid=V0-153-b565dd3495d7e056&clickBeacon=bc62f680-ddd9-11f1-8424-fe67ebd5c9b5%7E3&requestid=20261111231106268300445691&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "[삼대원] 간편하게 찐한 국물내기 멸치 해물 다시팩, 1개, 10팩 (180g)",
+            "checkedAt": "2026-11-11T14:11:07.733Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/6213409020.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-3",
+          "label": "재래식 된장",
+          "quantity": "1~1.5큰술",
+          "role": "첫 한 숟가락을 풀고 배추가 익은 뒤 남은 양으로 간을 맞춥니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9736311249&itemId=29138103826&vendorItemId=95299305178&traceid=V0-153-998a787c0b2c6815&clickBeacon=904a6640-ddda-11f1-9156-83a3332d5d83%7E3&requestid=20261111231701744226537770&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "부여외갓집 재래된장 전통된장 재래된장 500g 국산콩 100% 재래식 2년 이상 숙성, 500g, 2개",
+            "checkedAt": "2026-11-11T14:17:03.582Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9736311249.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-4",
+          "label": "대파",
+          "quantity": "20g",
+          "role": "어슷하게 썰어 마지막에 넣으면 파 향이 또렷해져요.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=8586686206&itemId=24893464003&vendorItemId=90679524102&traceid=V0-153-3d2df4af4ced2b00&clickBeacon=a95e0930-ddd9-11f1-b3c2-2c98cc1dec53%7E3&requestid=20261111231034369069596732&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "[아리파머스] 당일손질 국내산 세척 깐대파, 5kg, 1박스",
+            "checkedAt": "2026-11-11T14:10:35.774Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/8586686206.webp",
+            "optionNote": "판매 단위는 5kg 1박스입니다. 한 번 조리할 분량과 구분해 필요한 만큼만 준비하세요."
+          }
+        },
+        {
+          "id": "camp-5",
+          "label": "다진 마늘",
+          "quantity": "1작은술",
+          "role": "된장을 푼 뒤 두꺼운 배추 줄기와 함께 넣습니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=7673804291&itemId=20478447891&vendorItemId=87557501063&traceid=V0-153-06820c706a9db2cc&clickBeacon=89a0ecb0-ddda-11f1-9e56-1bd8d66ddf8d%7E3&requestid=20261111231650602014365062&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "조양FNG HACCP인증 국산 다진마늘, 1kg, 1개",
+            "checkedAt": "2026-11-11T14:16:52.258Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/7673804291.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        }
+      ],
+      "recipe": {
+        "servings": "2인분",
+        "ingredients": [
+          "알배추 손질한 것 200g",
+          "육수용 다시팩 완성 육수 700mL 분량",
+          "재래식 된장 1~1.5큰술",
+          "대파 20g",
+          "다진 마늘 1작은술",
+          "다시팩 포장에 적힌 음용수 분량으로 육수 700mL 준비"
+        ],
+        "steps": [
+          {
+            "title": "배추의 흰 줄기와 노란 잎을 나누세요",
+            "text": "알배추를 한 장씩 떼어 겹친 부분과 밑동의 흙을 깨끗한 물로 씻습니다. 잎을 가로로 잘라 흰 줄기와 부드러운 잎을 나누세요. 줄기는 결을 가로질러 폭 1cm로 썰고 잎은 숟가락에 걸리는 정도로 큼직하게 뜯습니다. 대파는 얇게 어슷썰기 합니다."
+          },
+          {
+            "title": "다시팩을 건져 낸 뒤 국물 양 맞추기",
+            "text": "음용수에 다시팩을 넣고 제품이 안내한 방식대로 육수를 냅니다. 포장에 적힌 시간에 맞춰 팩을 건져내고 국물을 계량하세요. 양이 많으면 700mL만 덜어 쓰고, 조금 모자라면 음용수를 더해 맞춘 뒤 다시 끓입니다."
+          },
+          {
+            "title": "된장 한 숟가락 풀기",
+            "text": "불을 잠시 낮추고 된장 1큰술을 국자에 담아 뜨거운 육수로 조금씩 개어 풉니다. 매끈한 국물을 원한다면 작은 체를 냄비 위에 걸고 숟가락 뒷면으로 문지르세요. 처음부터 준비한 된장을 모두 넣으면 국물이 줄면서 간이 세질 수 있어요."
+          },
+          {
+            "title": "줄기가 휘어질 때 잎을 넣으세요",
+            "text": "된장 국물이 끓으면 흰 줄기와 다진 마늘을 먼저 넣습니다. 국물이 다시 끓어오르면 중불로 낮춰 줄기 가장자리가 반투명해질 때까지 익히세요. 국자로 눌렀을 때 뻣뻣하지 않고 휘어지면 남겨 둔 배춧잎을 넣어 국물 속으로 살짝 눌러 줍니다."
+          },
+          {
+            "title": "한 숟가락 식혀 간 보기",
+            "text": "잎이 숨을 죽이면 국물 한 숟가락을 작은 그릇에 덜어 조금 식혀 맛을 봅니다. 싱거울 때만 남은 된장 반 큰술을 나눠 풀고 대파를 넣어 한소끔 더 끓입니다. 두 그릇에 줄기와 잎을 먼저 고루 나눠 담고 국물을 부어 주세요."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "2인분 기준으로 준비할 것",
+          "text": "1.5L 이상 냄비와 국자, 작은 체를 챙기세요. 여기서 700mL는 다시팩을 건져 낸 뒤의 육수 양입니다. 팩마다 권장하는 물의 양이 달라 먼저 포장 뒷면을 확인합니다.\n다시팩 포장에 적힌 음용수 분량으로 육수 700mL 준비\n1큰술은 15mL, 1작은술은 5mL입니다. 버너는 취사가 허용된 야외의 평평한 곳에 놓고, 텐트 안에서는 사용하지 마세요."
+        },
+        {
+          "heading": "1단계 · 배추의 흰 줄기와 노란 잎을 나누세요",
+          "text": "알배추를 한 장씩 떼어 겹친 부분과 밑동의 흙을 깨끗한 물로 씻습니다. 잎을 가로로 잘라 흰 줄기와 부드러운 잎을 나누세요. 줄기는 결을 가로질러 폭 1cm로 썰고 잎은 숟가락에 걸리는 정도로 큼직하게 뜯습니다. 대파는 얇게 어슷썰기 합니다.",
+          "image": {
+            "url": "/prep-images/camp-cabbage-soup-ingredients-20261209.webp",
+            "alt": "알배추와 된장, 다시팩, 대파와 다진 마늘",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Top-down natural-light flat lay showing all and only the unbranded pre-cooking ingredients on a clean outdoor camping table in small minimal dishes. No cooked dish. Only a halved small napa cabbage with white stems and yellow centers, a small dish of rustic brown Korean soybean paste, one plain porous filter stock pouch, a long green onion and a small spoon of minced garlic. Unpackaged. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "2단계 · 다시팩을 건져 낸 뒤 국물 양 맞추기",
+          "text": "음용수에 다시팩을 넣고 제품이 안내한 방식대로 육수를 냅니다. 포장에 적힌 시간에 맞춰 팩을 건져내고 국물을 계량하세요. 양이 많으면 700mL만 덜어 쓰고, 조금 모자라면 음용수를 더해 맞춘 뒤 다시 끓입니다."
+        },
+        {
+          "heading": "3단계 · 된장 한 숟가락 풀기",
+          "text": "불을 잠시 낮추고 된장 1큰술을 국자에 담아 뜨거운 육수로 조금씩 개어 풉니다. 매끈한 국물을 원한다면 작은 체를 냄비 위에 걸고 숟가락 뒷면으로 문지르세요. 처음부터 준비한 된장을 모두 넣으면 국물이 줄면서 간이 세질 수 있어요."
+        },
+        {
+          "heading": "4단계 · 줄기가 휘어질 때 잎을 넣으세요",
+          "text": "된장 국물이 끓으면 흰 줄기와 다진 마늘을 먼저 넣습니다. 국물이 다시 끓어오르면 중불로 낮춰 줄기 가장자리가 반투명해질 때까지 익히세요. 국자로 눌렀을 때 뻣뻣하지 않고 휘어지면 남겨 둔 배춧잎을 넣어 국물 속으로 살짝 눌러 줍니다.",
+          "image": {
+            "url": "/prep-images/camp-cabbage-soup-step-20261209.webp",
+            "alt": "된장 육수에 배추 줄기와 잎을 차례로 넣어 익히는 냄비",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. In-progress practical recipe photograph at an outdoor campsite on a stable small camping stove, clean surroundings, no people, crisp focus on the cooking stage. Steaming pot with pale chopped napa cabbage stems already simmering in thin light brown doenjang broth; stainless tongs gently adding tender yellow crinkled napa leaves on top. No hand visible. Light steam, close high angle. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "5단계 · 한 숟가락 식혀 간 보기",
+          "text": "잎이 숨을 죽이면 국물 한 숟가락을 작은 그릇에 덜어 조금 식혀 맛을 봅니다. 싱거울 때만 남은 된장 반 큰술을 나눠 풀고 대파를 넣어 한소끔 더 끓입니다. 두 그릇에 줄기와 잎을 먼저 고루 나눠 담고 국물을 부어 주세요."
+        },
+        {
+          "heading": "국물이 짜고 줄기가 아직 단단할 때",
+          "text": "뜨거운 음용수 50mL를 보충하고 뚜껑을 살짝 덮어 약불에서 줄기를 더 익힙니다. 반대로 간은 맞는데 배추 맛이 약하다면 된장을 더 풀지 말고 줄기 한 조각을 국물과 함께 떠서 익은 정도부터 확인하세요."
+        },
+        {
+          "heading": "다시팩이 없다면",
+          "text": "물 700mL에 흰 줄기를 먼저 넣어 끓인 다음 된장을 풀고 마늘과 잎을 더합니다. 멸치 육수와 맛이 달라지므로 마지막 반 숟가락은 남겨 두고 그릇에 덜기 직전에 간을 보세요."
+        },
+        {
+          "heading": "국물은 작은 용기에 나눠 담기",
+          "text": "남은 국을 큰 냄비에 둔 채 오래 식히지 마세요. 재빨리 얕은 용기에 나누어 냉장할 수 없다면 먹을 양만 끓이세요. 젖은 다시팩은 물기를 빼고 포장재와 내용물을 캠핑장 안내에 따라 구분해 버립니다."
+        }
+      ],
+      "sources": [
+        {
+          "title": "만개의레시피 · 알배기배추된장국",
+          "url": "https://www.10000recipe.com/recipe/6980906",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        },
+        {
+          "title": "FoodSafety.gov · 손 씻기와 식재료 분리, 조리 후 신속한 냉장",
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        }
+      ],
+      "internalLinks": [
+        {
+          "href": "/weekend-prep/winter-camping-mille-feuille-nabe",
+          "label": "밀푀유나베 레시피 | 겨울 캠핑 육수와 소스"
+        },
+        {
+          "href": "/weekend-prep/camp-tofu-rice",
+          "label": "간장 두부조림 덮밥 | 밥에 비빌 양념을 남기는 법"
+        },
+        {
+          "href": "/camping",
+          "label": "캠핑장 찾아보기"
+        }
+      ]
+    },
+    {
+      "slug": "camp-tofu-rice",
+      "title": "간장 두부조림 덮밥 | 밥에 비빌 양념을 남기는 법",
+      "description": "두부 한 모로 두 그릇을 만듭니다. 두부가 부서지지 않게 조리고, 밥에 비빌 만큼 자작하게 간장 양념을 남겨 보세요.",
+      "category": "캠핑요리 가이드",
+      "cookingCategory": "간편식·아침",
+      "coverLabel": "따뜻한 밥 위에 간장 두부조림",
+      "dishName": "두부조림 덮밥",
+      "status": "published",
+      "publishAt": "2026-12-09T11:39:40.308Z",
+      "updatedAt": "2026-12-09T11:39:40.308Z",
+      "reviewed": true,
+      "cover": {
+        "url": "/prep-images/camp-tofu-rice-cover-20261209.webp",
+        "alt": "따뜻한 흰밥에 간장으로 조린 두부와 대파를 얹은 덮밥",
+        "width": 1200,
+        "height": 800,
+        "generated": true,
+        "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Inviting hero beauty shot of the finished dish, generous portion artfully presented, close 45 degree angle, entire dish centered and in focus, blurred tent and wintry forest behind. Korean dubu jorim deopbap. A deep bowl of white rice topped with five thick flat rectangular slices of golden seared soft tofu glazed in light soy sauce and thin sliced fresh scallion rings. Some white rice clearly visible, no chili, no meat. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+        "reviewed": true
+      },
+      "shoppingItems": [
+        {
+          "id": "camp-1",
+          "label": "두부",
+          "quantity": "300g 1모",
+          "role": "단단한 두부를 8조각으로 썰어 한 사람당 4조각씩 담습니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9029744526&itemId=26485311504&vendorItemId=92499417865&traceid=V0-153-249d385c2cb919bb&clickBeacon=7d051490-ddda-11f1-b9bd-585941decabe%7E3&requestid=20261111231629470321879269&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "[정담두부집] 옛날맛 그대로 100% 국산콩 수제두부, 300g, 5개",
+            "checkedAt": "2026-11-11T14:16:30.952Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9029744526.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-2",
+          "label": "즉석밥",
+          "quantity": "210g씩 2개",
+          "role": "캠핑장에서 쓸 수 있는 가열 방식이 포장에 표시된 제품으로 준비하세요.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9523516060&itemId=29195293189&vendorItemId=96115971055&traceid=V0-153-9d2d1c73ac720594&clickBeacon=28f8f790-ddda-11f1-932a-1d8da666d9fe%7E3&requestid=20261111231408460301134686&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "햇반 백미밥, 210g, 32개",
+            "checkedAt": "2026-11-11T14:14:09.856Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9523516060.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-3",
+          "label": "대파",
+          "quantity": "30g",
+          "role": "잘게 썰어 절반은 팬 바닥에 깔고 나머지는 조림 위에 얹습니다.",
+          "group": "main",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=8586686206&itemId=24893464003&vendorItemId=90679524102&traceid=V0-153-3d2df4af4ced2b00&clickBeacon=a95e0930-ddd9-11f1-b3c2-2c98cc1dec53%7E3&requestid=20261111231034369069596732&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "[아리파머스] 당일손질 국내산 세척 깐대파, 5kg, 1박스",
+            "checkedAt": "2026-11-11T14:10:35.774Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/8586686206.webp",
+            "optionNote": "판매 단위는 5kg 1박스입니다. 한 번 조리할 분량과 구분해 필요한 만큼만 준비하세요."
+          }
+        },
+        {
+          "id": "camp-4",
+          "label": "진간장",
+          "quantity": "1.5큰술",
+          "role": "물을 섞어 양념이 두부 전체에 연하게 배도록 합니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9202399563&itemId=26924164463&vendorItemId=95970032953&traceid=V0-153-5cfa986a693f4072&clickBeacon=bd105810-ddda-11f1-9e19-1fcc42f20f06%7E3&requestid=20261111231816880190259553&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "청정원 햇살담은 진간장 골드 1.7L+500ml(증정용), 3개, 2.2L",
+            "checkedAt": "2026-11-11T14:18:18.909Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9202399563.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-5",
+          "label": "설탕",
+          "quantity": "1작은술",
+          "role": "간장물에 미리 녹여 두면 팬 바닥에 설탕 알갱이가 눌어붙지 않아요.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9498948789&itemId=28297228501&vendorItemId=95250040708&traceid=V0-153-5691002da3738f85&requestid=20261111232255982251671870&token=31850C%7CCMG&pt=0&slot=1",
+            "productName": "백설 하얀설탕",
+            "checkedAt": "2026-11-11T14:22:57.454Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9498948789.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-6",
+          "label": "참기름",
+          "quantity": "1작은술",
+          "role": "불을 끈 뒤 두 그릇에 반씩 나누어 향을 더합니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9281327687&itemId=29232680184&vendorItemId=96151626236&traceid=V0-153-2de7a42ada58648c&clickBeacon=7d003d20-dddb-11f1-a2f6-19d675ef391a%7E3&requestid=20261111232338916205471547&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "동명 저온 압착 통참깨100% 방앗간 참기름 선물세트, 1세트, 700ml",
+            "checkedAt": "2026-11-11T14:23:40.519Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9281327687.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        }
+      ],
+      "recipe": {
+        "servings": "2인분",
+        "ingredients": [
+          "두부 300g 1모",
+          "즉석밥 210g씩 2개",
+          "대파 30g",
+          "진간장 1.5큰술",
+          "설탕 1작은술",
+          "참기름 1작은술",
+          "양념용 물 120mL",
+          "즉석밥을 중탕할 경우 포장에 안내된 양의 물"
+        ],
+        "steps": [
+          {
+            "title": "밥을 데우는 동안 두부 물기 빼기",
+            "text": "즉석밥은 포장에 적힌 방법으로 가열하세요. 중탕이 허용된 제품만 안내에 따라 중탕하고, 전자레인지 전용 용기는 끓는 물에 넣지 않습니다. 두부는 포장 속 물을 버리고 깨끗한 키친타월 위에 올려 표면 물기만 살짝 닦습니다."
+          },
+          {
+            "title": "두부를 여덟 조각으로 나누세요",
+            "text": "두부를 넓은 면이 아래로 가게 놓고 길게 반으로 가릅니다. 각 덩어리를 다시 네 조각으로 썰어 비슷한 두께로 맞추세요. 대파는 잘게 썰어 절반을 차가운 팬 바닥에 흩어 놓고 그 위에 두부를 한 겹으로 놓습니다."
+          },
+          {
+            "title": "간장물을 가장자리로 붓기",
+            "text": "물 120mL에 진간장 1.5큰술과 설탕 1작은술을 녹입니다. 양념을 팬 가장자리로 돌려 부은 뒤 중불에 올리세요. 팬이 넓어 양념이 한쪽에만 모이면 두부를 뒤적이지 말고 팬 손잡이를 잡아 살짝 기울여 국물을 고루 보냅니다."
+          },
+          {
+            "title": "뒤집지 말고 국물을 끼얹으세요",
+            "text": "가장자리부터 보글보글 끓으면 중약불로 줄이고 남은 대파를 얹습니다. 뚜껑을 열어 둔 채 숟가락으로 국물을 떠 두부 위에 여러 번 끼얹으세요. 가운데 조각도 속까지 뜨겁게 익히고, 팬을 기울여 양념이 네 숟가락 정도 모일 때 불을 끕니다."
+          },
+          {
+            "title": "밥 위에 얹은 뒤 국물을 나누기",
+            "text": "따뜻한 밥을 두 그릇에 나누고 넓은 숟가락을 두부 밑으로 깊게 넣어 네 조각씩 옮기세요. 조림 국물은 먼저 한 숟가락씩만 둘러 간을 확인하고 더합니다. 참기름은 그릇마다 반 작은술씩 떨어뜨려 마무리합니다."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "2인분 기준으로 준비할 것",
+          "text": "두부 여덟 조각을 한 겹으로 놓을 수 있는 22~24cm 팬과 넓은 숟가락을 준비하세요. 밥을 데우는 동안 두부를 손질해 두면 버너 하나로도 순서가 꼬이지 않습니다.\n양념용 물 120mL\n즉석밥을 중탕할 경우 포장에 안내된 양의 물\n1큰술은 15mL, 1작은술은 5mL입니다. 버너는 취사가 허용된 야외의 평평한 곳에 놓고, 텐트 안에서는 사용하지 마세요."
+        },
+        {
+          "heading": "1단계 · 밥을 데우는 동안 두부 물기 빼기",
+          "text": "즉석밥은 포장에 적힌 방법으로 가열하세요. 중탕이 허용된 제품만 안내에 따라 중탕하고, 전자레인지 전용 용기는 끓는 물에 넣지 않습니다. 두부는 포장 속 물을 버리고 깨끗한 키친타월 위에 올려 표면 물기만 살짝 닦습니다.",
+          "image": {
+            "url": "/prep-images/camp-tofu-rice-ingredients-20261209.webp",
+            "alt": "두부와 밥, 대파, 간장과 설탕, 참기름",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Top-down natural-light flat lay showing all and only the unbranded pre-cooking ingredients on a clean outdoor camping table in small minimal dishes. No cooked dish. Only a rectangular block of firm white tofu on a small board, a bowl of cooked white rice, a long green onion, and tiny distinct cups of soy sauce, white sugar and amber sesame oil. No packets. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "2단계 · 두부를 여덟 조각으로 나누세요",
+          "text": "두부를 넓은 면이 아래로 가게 놓고 길게 반으로 가릅니다. 각 덩어리를 다시 네 조각으로 썰어 비슷한 두께로 맞추세요. 대파는 잘게 썰어 절반을 차가운 팬 바닥에 흩어 놓고 그 위에 두부를 한 겹으로 놓습니다."
+        },
+        {
+          "heading": "3단계 · 간장물을 가장자리로 붓기",
+          "text": "물 120mL에 진간장 1.5큰술과 설탕 1작은술을 녹입니다. 양념을 팬 가장자리로 돌려 부은 뒤 중불에 올리세요. 팬이 넓어 양념이 한쪽에만 모이면 두부를 뒤적이지 말고 팬 손잡이를 잡아 살짝 기울여 국물을 고루 보냅니다."
+        },
+        {
+          "heading": "4단계 · 뒤집지 말고 국물을 끼얹으세요",
+          "text": "가장자리부터 보글보글 끓으면 중약불로 줄이고 남은 대파를 얹습니다. 뚜껑을 열어 둔 채 숟가락으로 국물을 떠 두부 위에 여러 번 끼얹으세요. 가운데 조각도 속까지 뜨겁게 익히고, 팬을 기울여 양념이 네 숟가락 정도 모일 때 불을 끕니다.",
+          "image": {
+            "url": "/prep-images/camp-tofu-rice-step-20261209.webp",
+            "alt": "얕은 팬에 네모난 두부를 펼쳐 간장 양념으로 조리는 과정",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. In-progress practical recipe photograph at an outdoor campsite on a stable small camping stove, clean surroundings, no people, crisp focus on the cooking stage. Rectangular thick white tofu slices browning along their edges while gently braising in a shallow layer of bubbling translucent light brown soy sauce in a flat camp skillet. Some chopped scallion rings on top. No rice in the skillet. Close angle. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "5단계 · 밥 위에 얹은 뒤 국물을 나누기",
+          "text": "따뜻한 밥을 두 그릇에 나누고 넓은 숟가락을 두부 밑으로 깊게 넣어 네 조각씩 옮기세요. 조림 국물은 먼저 한 숟가락씩만 둘러 간을 확인하고 더합니다. 참기름은 그릇마다 반 작은술씩 떨어뜨려 마무리합니다."
+        },
+        {
+          "heading": "양념이 먼저 졸아 버렸다면",
+          "text": "불을 낮추고 팬 한쪽에 물 2큰술을 넣어 바닥에 남은 양념을 풉니다. 국물을 두부에 다시 끼얹고 충분히 뜨거워지면 바로 덜어 내세요. 짠맛이 진해진 국물은 밥에 전부 붓지 않는 게 좋습니다."
+        },
+        {
+          "heading": "부드러운 두부뿐일 때",
+          "text": "단단한 두부처럼 작게 썰면 옮길 때 잘 부서져요. 두부를 숟가락으로 큼직하게 떠서 끓는 양념에 넣고 아래를 긁지 말고 익히세요. 그릇으로 옮길 때도 국물과 함께 떠내면 모양을 살릴 수 있습니다."
+        },
+        {
+          "heading": "밥과 두부는 먹을 만큼만 섞으세요",
+          "text": "오래 두었다 먹을 밥은 처음부터 포장을 열지 말고 따로 두세요. 익힌 밥이나 두부를 남겼다면 각각 얕은 용기에 나눠 신속히 냉장합니다. 보냉이 어려우면 남은 덮밥을 차 안에 두었다가 다시 먹지 마세요."
+        }
+      ],
+      "sources": [
+        {
+          "title": "만개의레시피 · 두부간장조림 덮밥",
+          "url": "https://www.10000recipe.com/recipe/7021263",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        },
+        {
+          "title": "FoodSafety.gov · 손 씻기와 식재료 분리, 조리 후 신속한 냉장",
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        }
+      ],
+      "internalLinks": [
+        {
+          "href": "/weekend-prep/camp-cabbage-soup",
+          "label": "알배추 된장국 끓이는 법 | 줄기부터 넣어 시원한 아침 국물"
+        },
+        {
+          "href": "/weekend-prep/winter-camping-sundubu-jjigae",
+          "label": "순두부찌개 끓이는 법 | 돼지고기 양념과 재료"
+        },
+        {
+          "href": "/camping",
+          "label": "캠핑장 찾아보기"
+        }
+      ]
+    },
+    {
+      "slug": "camp-honey-rice-cakes",
+      "title": "남은 떡국떡 요리 | 팬에 굽는 버터 떡국떡 간식",
+      "description": "떡국떡을 겹치지 않게 굽고 불을 끈 다음 올리고당과 통깨를 버무립니다. 딱딱한 떡을 부드럽게 준비하는 방법도 담았습니다.",
+      "category": "캠핑요리 가이드",
+      "cookingCategory": "장작·불멍 간식",
+      "coverLabel": "노릇노릇 버터 떡국떡구이",
+      "dishName": "버터 떡국떡구이",
+      "status": "published",
+      "publishAt": "2026-12-09T11:39:40.308Z",
+      "updatedAt": "2026-12-09T11:39:40.308Z",
+      "reviewed": true,
+      "cover": {
+        "url": "/prep-images/camp-honey-rice-cakes-cover-20261209.webp",
+        "alt": "올리고당을 얇게 입히고 통깨를 뿌린 납작한 버터 떡국떡구이",
+        "width": 1200,
+        "height": 800,
+        "generated": true,
+        "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Inviting hero beauty shot of the finished dish, generous portion artfully presented, close 45 degree angle, entire dish centered and in focus, blurred tent and wintry forest behind. A small enamel plate of lightly toasted tteokguk-tteok: thin, flat Korean oval slices of white rice cake, warm slightly brown blistered patches, lightly glossy with melted butter and clear oligosaccharide syrup, dusted with a few whole sesame seeds. No cylinders, no honey, no sticks. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+        "reviewed": true
+      },
+      "shoppingItems": [
+        {
+          "id": "camp-1",
+          "label": "떡국떡",
+          "quantity": "200g",
+          "role": "얇고 타원형인 흰 떡국떡을 사용합니다. 굵은 떡볶이떡과 익는 속도가 달라요.",
+          "group": "main",
+          "required": true
+        },
+        {
+          "id": "camp-2",
+          "label": "무염 버터",
+          "quantity": "12g",
+          "role": "두 번에 나눠 구우므로 6g씩 덜어 놓습니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=7847571181&itemId=22121486341&vendorItemId=94140450677&traceid=V0-153-69a2abffccb9d5d1&requestid=20261111233108652069592481&token=31850C%7CCMG&pt=0&slot=1",
+            "productName": "앵커 앵커버터 (anchor, 무염) 454g",
+            "checkedAt": "2026-11-11T14:31:10.235Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/7847571181.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-3",
+          "label": "올리고당",
+          "quantity": "2작은술",
+          "role": "불에서 내린 떡에 얇게 입혀 표면이 눅눅해지지 않게 합니다.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=8989661619&itemId=26331201270&vendorItemId=93308462313&traceid=V0-153-fdf169b004dc4ac8&requestid=20261111232412216274072428&token=31850C%7CCMG&pt=0&slot=1",
+            "productName": "백설 요리 올리고당",
+            "checkedAt": "2026-11-11T14:24:13.572Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/8989661619.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        },
+        {
+          "id": "camp-4",
+          "label": "통깨",
+          "quantity": "1작은술",
+          "role": "먹기 직전에 살짝 으깨 뿌립니다. 연결 상품은 대용량 묶음이니 집에 있는 깨를 먼저 챙기세요.",
+          "group": "seasoning",
+          "required": true,
+          "affiliate": {
+            "url": "https://link.coupang.com/re/AFFSDP?lptag=AF0215515&pageKey=9559541190&itemId=28526697994&vendorItemId=94074583311&traceid=V0-153-2125e5ccf363e006&clickBeacon=8452ef00-dddb-11f1-9f3f-16deffa16f80%7E3&requestid=20261111232351165147514358&token=31850C%7CCMG&pt=1&slot=1",
+            "productName": "수환 볶음참깨 통깨, 1kg, 10개",
+            "checkedAt": "2026-11-11T14:23:53.075Z",
+            "source": "coupang-api",
+            "reviewed": true,
+            "image": "/prep-products/9559541190.webp",
+            "optionNote": "요리에 필요한 양과 판매 포장 단위를 구분해 준비하세요. 묶음 수량은 상품명과 판매 페이지에서 확인할 수 있어요."
+          }
+        }
+      ],
+      "recipe": {
+        "servings": "간식 2인분",
+        "ingredients": [
+          "떡국떡 200g",
+          "무염 버터 12g",
+          "올리고당 2작은술",
+          "통깨 1작은술",
+          "굳은 떡을 데칠 때는 떡이 잠길 만큼의 물"
+        ],
+        "steps": [
+          {
+            "title": "떡의 단단한 정도부터 확인하기",
+            "text": "보관 방법과 가열 안내를 포장에서 확인하세요. 서로 붙어 있는 떡은 한 장씩 떼어 냅니다. 부드럽게 휘는 떡은 표면의 물기만 제거하고, 냉동 떡은 포장에 적힌 해동·조리 방법을 따릅니다. 얼음이 붙은 채로 뜨거운 팬에 올리지 마세요."
+          },
+          {
+            "title": "굳은 떡은 물에서 먼저 부드럽게",
+            "text": "손으로 살짝 구부렸을 때 부러질 정도로 단단한 떡이라면 물에 넣어 포장 안내에 따라 먼저 속까지 익힙니다. 체에 밭친 뒤 깨끗한 접시에 겹치지 않게 펴고 겉에 맺힌 물을 닦아 주세요. 데칠 때 쓴 팬도 물기를 닦은 뒤 사용합니다."
+          },
+          {
+            "title": "버터를 녹여 한 겹으로 펼치기",
+            "text": "약불에 팬을 올리고 버터 6g을 녹이세요. 버터가 갈색이 되기 전에 떡 100g을 서로 닿지 않게 펼칩니다. 팬이 좁으면 양을 줄여 나누어 구우세요. 기름에 잠기도록 튀기지 않고 적은 버터로 표면만 노릇하게 굽습니다."
+          },
+          {
+            "title": "옅은 갈색 점이 생기면 뒤집기",
+            "text": "집게로 한 장을 들어 밑면을 살펴봅니다. 작은 갈색 점이 드문드문 보이면 차례로 뒤집고 반대쪽도 익혀 주세요. 두꺼운 한 장을 꺼내 조금 식힌 뒤 가운데까지 말랑해졌는지 잘라 봅니다. 부풀어 딱딱해지기 전에 덜고 남은 버터와 떡으로 한 번 더 굽습니다."
+          },
+          {
+            "title": "불을 끄고 그릇에서 버무리기",
+            "text": "구운 떡을 넓은 그릇에 담고 올리고당을 한 작은술씩 나누어 가볍게 섞습니다. 통깨를 살짝 으깨 뿌리고 겹친 조각은 집게로 떼어 두세요. 속이 뜨겁고 끈기가 있으니 한 김 식혀 한 장씩 잘 씹어 드세요."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "간식 2인분 기준으로 준비할 것",
+          "text": "24cm 코팅 팬에 얇게 썬 떡국떡을 한 겹씩 놓고 두 번 굽습니다. 뜨거운 팬에 시럽을 붓지 않도록 버무릴 넓은 그릇과 집게를 먼저 옆에 두세요.\n굳은 떡을 데칠 때는 떡이 잠길 만큼의 물\n1큰술은 15mL, 1작은술은 5mL입니다. 버너는 취사가 허용된 야외의 평평한 곳에 놓고, 텐트 안에서는 사용하지 마세요."
+        },
+        {
+          "heading": "1단계 · 떡의 단단한 정도부터 확인하기",
+          "text": "보관 방법과 가열 안내를 포장에서 확인하세요. 서로 붙어 있는 떡은 한 장씩 떼어 냅니다. 부드럽게 휘는 떡은 표면의 물기만 제거하고, 냉동 떡은 포장에 적힌 해동·조리 방법을 따릅니다. 얼음이 붙은 채로 뜨거운 팬에 올리지 마세요.",
+          "image": {
+            "url": "/prep-images/camp-honey-rice-cakes-ingredients-20261209.webp",
+            "alt": "타원형 떡국떡과 무염 버터, 올리고당과 통깨",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. Top-down natural-light flat lay showing all and only the unbranded pre-cooking ingredients on a clean outdoor camping table in small minimal dishes. No cooked dish. Only a small bowl filled with individual thin FLAT oblong oval white Korean sliced rice cakes for tteokguk, yellow butter in a saucer, tiny glass cup of clear oligosaccharide syrup, and small dish of sesame seeds. No honey, no other food. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "2단계 · 굳은 떡은 물에서 먼저 부드럽게",
+          "text": "손으로 살짝 구부렸을 때 부러질 정도로 단단한 떡이라면 물에 넣어 포장 안내에 따라 먼저 속까지 익힙니다. 체에 밭친 뒤 깨끗한 접시에 겹치지 않게 펴고 겉에 맺힌 물을 닦아 주세요. 데칠 때 쓴 팬도 물기를 닦은 뒤 사용합니다."
+        },
+        {
+          "heading": "3단계 · 버터를 녹여 한 겹으로 펼치기",
+          "text": "약불에 팬을 올리고 버터 6g을 녹이세요. 버터가 갈색이 되기 전에 떡 100g을 서로 닿지 않게 펼칩니다. 팬이 좁으면 양을 줄여 나누어 구우세요. 기름에 잠기도록 튀기지 않고 적은 버터로 표면만 노릇하게 굽습니다.",
+          "image": {
+            "url": "/prep-images/camp-honey-rice-cakes-step-20261209.webp",
+            "alt": "팬에 떡국떡을 겹치지 않게 펴서 굽는 모습",
+            "width": 1200,
+            "height": 800,
+            "generated": true,
+            "prompt": "A single horizontal 3:2 ultra-realistic professional Korean cooking blog photograph in a real outdoor winter campsite during daylight. In-progress practical recipe photograph at an outdoor campsite on a stable small camping stove, clean surroundings, no people, crisp focus on the cooking stage. Macro top view of a single well spaced layer of thin, flat, oblong white oval Korean tteokguk rice cake slices toasting in a little foamy butter in a camp skillet. Some turned over with small golden patches. Not potatoes. No garnish. No captions, collage, hands, typography, watermark, packaging, logos or text. Authentic textures. Single clear composition.",
+            "reviewed": true
+          }
+        },
+        {
+          "heading": "4단계 · 옅은 갈색 점이 생기면 뒤집기",
+          "text": "집게로 한 장을 들어 밑면을 살펴봅니다. 작은 갈색 점이 드문드문 보이면 차례로 뒤집고 반대쪽도 익혀 주세요. 두꺼운 한 장을 꺼내 조금 식힌 뒤 가운데까지 말랑해졌는지 잘라 봅니다. 부풀어 딱딱해지기 전에 덜고 남은 버터와 떡으로 한 번 더 굽습니다."
+        },
+        {
+          "heading": "5단계 · 불을 끄고 그릇에서 버무리기",
+          "text": "구운 떡을 넓은 그릇에 담고 올리고당을 한 작은술씩 나누어 가볍게 섞습니다. 통깨를 살짝 으깨 뿌리고 겹친 조각은 집게로 떼어 두세요. 속이 뜨겁고 끈기가 있으니 한 김 식혀 한 장씩 잘 씹어 드세요."
+        },
+        {
+          "heading": "겉은 갈색인데 속이 딱딱하다면",
+          "text": "팬에서 더 오래 구우면 바깥만 질겨지기 쉽습니다. 불을 끄고 딱딱한 떡을 덜어 별도 냄비의 뜨거운 물에서 부드럽게 익히세요. 물기를 닦고 다시 팬에 올립니다. 뜨거운 버터 위로 물을 붓지 마세요."
+        },
+        {
+          "heading": "단맛을 줄이거나 생략할 때",
+          "text": "올리고당을 따로 담아 찍어 먹어도 좋습니다. 단맛을 아예 빼려면 버터가 표면에 남아 있을 때 바로 통깨를 묻히세요. 떡이 식은 뒤보다 깨가 고루 붙습니다."
+        },
+        {
+          "heading": "시럽 묻은 도구는 물에 불리세요",
+          "text": "남은 떡국떡은 포장 표시대로 밀봉해 보관하고 구운 떡은 한 번에 먹을 만큼만 만듭니다. 사용한 팬이 식으면 남은 버터를 닦고, 시럽이 붙은 그릇과 집게는 미지근한 물에 잠시 담갔다가 지정된 곳에서 씻어 주세요."
+        }
+      ],
+      "sources": [
+        {
+          "title": "만개의레시피 · 남은 떡국떡으로 만드는 떡국떡구이",
+          "url": "https://www.10000recipe.com/recipe/7042976",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        },
+        {
+          "title": "FoodSafety.gov · 손 씻기와 식재료 분리, 조리 후 신속한 냉장",
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "checkedAt": "2026-12-09T11:39:40.308Z"
+        }
+      ],
+      "internalLinks": [
+        {
+          "href": "/weekend-prep/winter-camping-tteok-mandu-soup",
+          "label": "떡만둣국 끓이는 법 | 멸치육수 캠핑 아침"
+        },
+        {
+          "href": "/weekend-prep/winter-camping-sweet-potato-cheese",
+          "label": "고구마치즈구이 만들기 | 프라이팬 겨울 간식"
+        },
+        {
+          "href": "/camping",
+          "label": "캠핑장 찾아보기"
+        }
+      ]
+    },
     {
       "slug": "winter-camping-mille-feuille-nabe",
       "title": "밀푀유나베 레시피 | 겨울 캠핑 육수와 소스",
