@@ -66,7 +66,7 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
   const preview=new Image();
   preview.fetchPriority='low';
   preview.sizes='(max-width:599px) 95vw, (max-width:799px) 84vw, 46vw';
-  preview.srcset='/ads/winter-editorial/'+nextArt+'-480.webp 480w, /ads/winter-editorial/'+nextArt+'-960.webp 960w';
+  preview.srcset='/ads/winter-pick/'+nextArt+'-480.webp 480w, /ads/winter-pick/'+nextArt+'-960.webp 960w';
  },[nextArt,visible,foreground,reduced,paused]);
  useEffect(()=>{
   const m=matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(m.matches),visibility=()=>setForeground(!document.hidden);
@@ -105,7 +105,7 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
  },[navKey,foreground,page]);
  function choose(next:number){setPaused(true);setIndex((next+count)%count);}
  return <div className={styles.wrap} data-seasonal-hero>
-  {active&&<section ref={node} className={styles.hero} data-tone={active.art} role="region" aria-roledescription="캐러셀" aria-label="토스쇼핑 겨울 추천 상품"
+  {active&&<section ref={node} className={styles.hero} data-tone={active.art} data-wide={active.wide} role="region" aria-roledescription="캐러셀" aria-label="토스쇼핑 겨울 추천 상품"
    onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true);}} onPointerLeave={()=>setHover(false)}
    onFocusCapture={()=>setPaused(true)}
    onKeyDown={e=>{
@@ -146,9 +146,9 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
     </div>
     <div className={styles.visual}>
      <img key={active.id} className={styles.scene} draggable={false}
-      src={'/ads/winter-editorial/'+active.art+'-480.webp'}
-      srcSet={'/ads/winter-editorial/'+active.art+'-480.webp 480w, /ads/winter-editorial/'+active.art+'-960.webp 960w'}
-      sizes="(max-width:599px) 95vw, (max-width:799px) 84vw, 46vw" width={960} height={384}
+      src={'/ads/winter-pick/'+active.art+'-480.webp'}
+      srcSet={'/ads/winter-pick/'+active.art+'-480.webp 480w, /ads/winter-pick/'+active.art+'-960.webp 960w'}
+      sizes="(max-width:599px) 95vw, (max-width:799px) 84vw, 46vw" width={960} height={active.wide?384:640}
       alt={active.scene} loading="eager" fetchPriority="high" decoding="async"/>
     </div>
    </Link>

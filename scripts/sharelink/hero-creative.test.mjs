@@ -82,8 +82,8 @@ test('all seven winter offers stay in editorial order and retain their exact spo
   assert.equal($('a[href*="src=hero"]').length,0);
  }
 });
-test('both WebP sizes preserve each winter editorial photo’s proportions in the banner',async()=>{
- assert.doesNotMatch(source,/\/ads\/winter-(?:market|comedy)\//,'do not preload retired creatives');
+test('both WebP sizes preserve each selected winter photo’s proportions in the banner',async()=>{
+ assert.doesNotMatch(source,/\/ads\/winter-(?:market|comedy|editorial)\//,'do not preload retired creatives');
  for(const [i,ad] of winterOffers.entries()){
   const $=render(i),image=$('.bannerLink img.scene');
   assert.equal(image.length,1);
@@ -93,11 +93,12 @@ test('both WebP sizes preserve each winter editorial photo’s proportions in th
   const candidates=[image.attr('src'),image.attr('srcset'),...$('.bannerLink source').map((_,s)=>$(s).attr('srcset')).get()]
    .filter(Boolean).flatMap(value=>value.split(',').map(part=>part.trim().split(/\s+/)[0]));
   for(const size of [480,960]){
-   const path='/ads/winter-editorial/'+ad.art+'-'+size+'.webp';
+   const path='/ads/winter-pick/'+ad.art+'-'+size+'.webp';
    assert.ok(candidates.includes(path),'missing responsive source '+path);
    const {width,height,format}=await sharp(fs.readFileSync(new URL('../../public'+path,import.meta.url))).metadata();
    assert.deepEqual([width,format],[size,'webp'],path);
-   const ratio=width/height;
+   const ratio=width/height,expectedRatio=['yuja','coffee'].includes(ad.art)?2.5:1.5;
+   assert.equal(ratio,expectedRatio,'unexpected selected photo ratio for '+path);
    assert.ok(ratio>=1.45&&ratio<=3.1,'unexpected landscape ratio for '+path);
    assert.ok(Math.abs(displayRatio/ratio-1)<=.01,'HTML proportions diverge from '+path);
    ratios.push(ratio);
