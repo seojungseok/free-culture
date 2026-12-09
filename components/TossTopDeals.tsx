@@ -102,16 +102,15 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
        const clickedAt=Date.now();
        if(p.deal&&!selectTopDeals(feed,clickedAt).some(item=>item.id===p.id)){event.preventDefault();setExpiryClock(clickedAt);return;}
        affiliateTrack('affiliate_click','toss',placement,page,p.id);
-      }} aria-label={`${p.name}, ${p.deal||priceCurrent?'확인 가격':deadlineFormat.format(new Date(stock.checkedAt))+' 조회 당시 가격'} ${priceFormat.format(p.deal?.price ?? p.regularPrice ?? 0)}원, ${p.deal?p.deal.discountRate+'% 할인, '+deadlineFormat.format(new Date(p.deal.endAt!))+' 종료, 마감 전 특가 확인하기':'토스에서 가격 확인하기'} (새 창)`}>
+      }} aria-label={`${p.name}, ${p.deal||priceCurrent?'확인 가격':deadlineFormat.format(new Date(stock.checkedAt))+' 조회 당시 가격'} ${priceFormat.format(p.deal?.price ?? p.regularPrice ?? 0)}원, ${p.deal?p.deal.discountRate+'% 할인, '+deadlineFormat.format(new Date(p.deal.endAt!))+' 종료, 마감 전 특가 확인하기':'상품 자세히 보기'} (새 창)`}>
       <img src={p.image} alt="" width={240} height={180} loading="lazy" decoding="async" draggable={false} />
       <h3 title={p.name}>{p.name}</h3>
       {p.deal&&<><p className={styles.price}><span>{p.deal.discountRate}% </span><strong>{priceFormat.format(p.deal.price)}원</strong></p><p className={styles.end}><time dateTime={p.deal.endAt}>{deadlineFormat.format(new Date(p.deal.endAt!))}</time> 특가 종료</p></>}
       {p.regularPrice!==null&&<><p className={styles.price}><strong>{priceFormat.format(p.regularPrice)}원</strong></p><p className={styles.end}><time dateTime={stock.checkedAt}>{deadlineFormat.format(new Date(stock.checkedAt))}</time> {priceCurrent?'확인':'조회 당시 가격'}</p></>}
-      <span className={styles.cta} data-deal={!!p.deal}>{p.deal?'마감 전 특가 확인하기':'토스에서 가격 확인하기'} <span aria-hidden="true">↗</span></span>
+      <span className={styles.cta} data-deal={!!p.deal}>{p.deal?'마감 전 특가 확인하기':'상품 자세히 보기'} <span aria-hidden="true">↗</span></span>
      </a>
     </article>)}
    </div>
    <p id={railId+'-hint'} className={styles.swipeHint} data-overflow={overflow}>좌우로 밀어 더 보기 · PC에서는 마우스로 끌거나 방향키를 사용하세요.</p>
-   {shown.some(p=>p.deal)&&<div className={styles.footer}><p className={styles.dealHint}><time dateTime={feed.checkedAt}>{deadlineFormat.format(new Date(feed.checkedAt))}</time> 확인 · 할인율은 토스 표시 기준 · 배송비·옵션은 구매 화면 기준입니다.<span className={styles.desktopHint}> PC에서는 연결 화면의 QR코드를 스캔하세요.</span></p></div>}
  </section>;
 }

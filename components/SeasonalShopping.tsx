@@ -51,13 +51,13 @@ export default function SeasonalShopping({collection,initialFeed,initialTime}:{c
    <Suspense fallback={null}><CollectionViews grid={grid} cards={visible} page={page}/></Suspense>
    <div className={styles.grid} ref={grid}>
     {visible.map(p=><article key={p.id} data-product={p.id} id={'product-'+p.id} className={styles.product}>
-     <a href={p.links.home} target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label={p.name+' · 토스에서 가격 보기 (새 창)'} onClick={event=>{
+     <a href={p.links.home} target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label={p.name+' · 상품 자세히 보기 (새 창)'} onClick={event=>{
       const clickedAt=Date.now();
       if(p.expiresAt<=clickedAt){event.preventDefault();setClock(clickedAt);return;}
       affiliateTrack('affiliate_click','toss',currentPlacement(),page,p.id);
      }}>
       <div className={styles.productImage}><img src={p.image} alt={p.name} width={400} height={400} loading="lazy" decoding="async"/></div>
-      <div className={styles.productCopy}><span className={styles.kind}>{p.label} · 토스쇼핑</span><h2>{p.name}</h2><div className={styles.price}>{Number.isFinite(p.discountRate)&&Number(p.discountRate)>0&&Number(p.discountRate)<=100&&<span>{p.discountRate}%</span>}<strong>{p.price.toLocaleString('ko-KR')}원</strong></div><time dateTime={p.checkedAt}>{stamp(p.checkedAt)} 확인</time><span className={styles.buy}>토스에서 가격 보기 <span aria-hidden="true">↗</span></span></div>
+      <div className={styles.productCopy}><span className={styles.kind}>{p.label} · 토스쇼핑</span><h2>{p.name}</h2><div className={styles.price}>{Number.isFinite(p.discountRate)&&Number(p.discountRate)>0&&Number(p.discountRate)<=100&&<span>{p.discountRate}%</span>}<strong>{p.price.toLocaleString('ko-KR')}원</strong></div><time dateTime={p.checkedAt}>{stamp(p.checkedAt)} 확인</time><span className={styles.buy}>상품 자세히 보기 <span aria-hidden="true">↗</span></span></div>
      </a>
     </article>)}
    </div>

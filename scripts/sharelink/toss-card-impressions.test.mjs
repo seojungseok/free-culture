@@ -69,6 +69,10 @@ test('seasonal cards read the current source on direct clicks and preserve the o
  const collection=catalogue.collections[0],tree=SeasonalShopping({collection,initialFeed:feed,initialTime:now});
  const section=tree.props.children[0],views=section.props.children.find(child=>child.type===React.Suspense).props.children;
  const grid=section.props.children.find(child=>child.props.className==='grid'),card=grid.props.children[0],link=card.props.children;
+ assert.match(link.props['aria-label'],/상품 자세히 보기/);
+ const rendered=load(renderToStaticMarkup(link));
+ assert.match(rendered('a').text(),/상품 자세히 보기/);
+ assert.doesNotMatch(rendered.html(),/토스에서/);
  assert.equal(card.props['data-product'],product.id);assert.equal(link.props.href,product.links.home);
  for(const [query,placement] of [['?src=hero','seasonal_from_hero'],['?src=nav','seasonal_from_nav'],['?src=other','seasonal_product_list'],['','seasonal_product_list'],['?src=hero','seasonal_from_hero']]){
   location.search=query;views.type(views.props);link.props.onClick({});
@@ -98,7 +102,11 @@ test('the same rail distinguishes verified deals and ordinary food on home and a
   assert.match(promo.text(),/20%/);assert.match(promo.text(),/마감 전 특가 확인하기/);
   assert.equal(promo.find('time').attr('datetime'),endAt);
   assert.match(promo.find('a').attr('aria-label'),/20% 할인/);
-  assert.match(ordinary.text(),/토스에서 가격 확인하기/);assert.doesNotMatch(ordinary.text(),/특가|할인|마감/);
+  assert.match(ordinary.text(),/상품 자세히 보기/);
+  assert.match(ordinary.find('a').attr('aria-label'),/상품 자세히 보기/);
+  assert.doesNotMatch(ordinary.text(),/특가|할인|마감/);
+  assert.doesNotMatch($.html(),/토스에서|QR코드|할인율은 토스 표시 기준|배송비·옵션은 구매 화면 기준/);
+  assert.match($.text(),/링크 구매 시 수수료/);
   assert.equal(ordinary.find('a').attr('href'),standard.href);
  }
  assert.deepEqual(views,[['/','food_deal_rail'],['/winter-travel/example','article']]);
