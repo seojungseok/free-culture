@@ -117,5 +117,10 @@ async function main() {
   console.log(`겨울 먹거리 상품 ${feed.products.length}개 갱신`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  main().catch(() => {console.error('겨울 먹거리 갱신 보류: 기존 자료 유지'); process.exitCode=1;});
+  main().catch((err) => {
+    const reason=/공용 잠금|소유권|완료 기록/.test(err.message)?'공용 기록 수동 점검 필요':
+      /429/.test(err.message)?'요청 대기 중':/상품 이미지/.test(err.message)?'이미지 검증 실패':
+      /채널|상품 링크|옵션/.test(err.message)?'제휴 링크 검증 실패':'상품 조회 또는 인증 점검 필요';
+    console.error('겨울 먹거리 갱신 보류 · 기존 자료 유지 · '+reason); process.exitCode=1;
+  });
 }

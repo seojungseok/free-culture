@@ -118,3 +118,11 @@ test('새 공지 제목 변경은 감지하고 단순 조회수 변동은 추천
   assert.notEqual(operationFingerprint(html,mode),operationFingerprint(html.replace('휴관일 안내','임시휴장 안내'),mode));
  }
 });
+test('김해목재문화박물관 공지 목록은 폼 안에서 실제 글만 대조한다',()=>{
+ const nav='<a class="a1" href="/other">홈 사이트맵 시정포털 관광포털 분성산 생태숲 생태체험관 공지와 무관한 메뉴</a>';
+ const posts='<form><a class="a1" href="?gcode=1435&amp;idx=123&amp;amode=view"><strong class="t1">12월 꿈크는 나무 놀이터 교구재 정기소독 작업 및 회차별 이용 안내<i class="new">새 글</i></strong>조회수 43</a></form>';
+ const hash=html=>operationFingerprint(html,'kimhae-notices');
+ assert.throws(()=>hash(nav),/공지 제목 미확인/);
+ assert.equal(hash(nav+posts),hash(posts.replace('새 글','').replace('조회수 43','조회수 90')));
+ assert.notEqual(hash(nav+posts),hash(nav+posts.replace('정기소독','임시휴관')));
+});

@@ -11,13 +11,14 @@ export function unwrap(response,body){
   if(!response.ok||body?.resultType!=='SUCCESS')throw new SharelinkError(response.status,String(body?.error?.errorCode||'REQUEST_FAILED').replace(/[^A-Z0-9_]/gi,'').slice(0,80),response.headers.get('Retry-After')||0);
   return body.success;
 }
-export async function withClient(work,{fetchImpl=fetch,stateDir=process.env.TOSS_SHARELINK_STATE_DIR||'.cache/sharelink'}={}){
+export async function withClient(work,{signal,fetchImpl=fetch,stateDir=process.env.TOSS_SHARELINK_STATE_DIR||'.cache/sharelink'}={}){
   if(isSharelinkMaintenance())throw new Error('Sharelink scheduled maintenance');
   fs.mkdirSync(stateDir,{recursive:true,mode:0o700});
   const lock=path.join(stateDir,'operation.lock');
   let fd;try{fd=fs.openSync(lock,'wx',0o600);}catch{throw new Error('Sharelink operation already running; inspect before manual recovery');}
-  fs.writeFileSync(fd,JSON.stringify({pid:process.pid,startedAt:new Date().toISOString()}));
   try{
+    fs.writeFileSync(fd,JSON.stringify({pid:process.pid,startedAt:new Date().toISOString()}));
+    signal?.throwIfAborted();
     const access=process.env.TOSS_SHARELINK_ACCESS_KEY,secret=process.env.TOSS_SHARELINK_SECRET_KEY;
     if(!access||!secret)throw new Error('Missing private Sharelink credentials');
     const fingerprint=crypto.createHash('sha256').update(access+secret).digest('hex');
@@ -41,6 +42,7 @@ export async function withClient(work,{fetchImpl=fetch,stateDir=process.env.TOSS
     let lastRequest=0;
     const request=async(endpoint,{method='GET',body}={})=>{
       if(isSharelinkMaintenance())throw new Error('Sharelink scheduled maintenance');
+      signal?.throwIfAborted();
       if(!endpoint.startsWith('/')||endpoint.startsWith('//')||endpoint.includes('://'))throw new Error('Invalid Sharelink endpoint');
       const query=new URL(endpoint,base).searchParams;
       const productCount=endpoint.startsWith('/products/detail')?(query.get('tacaItemIds')||'').split(',').filter(Boolean).length: /^\/products\/(today-deals|best-categories)/.test(endpoint)?Number(query.get('size')||10):0;
@@ -51,10 +53,12 @@ export async function withClient(work,{fetchImpl=fetch,stateDir=process.env.TOSS
         let history;try{history=JSON.parse(fs.readFileSync(budgetPath,'utf8'));}catch{history=[];}
         const now=Date.now();history=history.filter(r=>Number.isFinite(r.at)&&r.at>now-60000);
         if(history.length<10&&history.reduce((n,r)=>n+r.products,0)+productCount<=10){history.push({at:now,products:productCount});fs.writeFileSync(budgetPath,JSON.stringify(history),{mode:0o600});break;}
-        await new Promise(r=>setTimeout(r,Math.max(1100,history[0].at+60100-now)));
+        await new Promise(r=>setTimeout(r,Math.min(signal?2000:Infinity,Math.max(1100,history[0].at+60100-now))));
+        signal?.throwIfAborted();
       }
       const delay=1100-(Date.now()-lastRequest);if(delay>0)await new Promise(r=>setTimeout(r,delay));
       if(isSharelinkMaintenance())throw new Error('Sharelink scheduled maintenance');
+      signal?.throwIfAborted();
       lastRequest=Date.now();
       const response=await fetchImpl(base+endpoint,{method,headers:{Authorization:`Bearer ${token.accessToken}`,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(30000)});
       if(response.status===429){const raw=response.headers.get('Retry-After');const seconds=Number(raw);const until=Number.isFinite(seconds)&&seconds>0?Date.now()+seconds*1000:Math.max(Date.now()+60000,Date.parse(raw)||0);fs.writeFileSync(cooldownPath,JSON.stringify({until}),{mode:0o600});}

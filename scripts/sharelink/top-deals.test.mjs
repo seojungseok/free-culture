@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {articleDealSelection,selectTopDeals,topDealGroup,topDealOption,topDealPreparation} from '../../lib/toss-top-deals.mjs';
+import {articleDealSelection,latestFoodStock,selectFoodCards,selectTopDeals,topDealGroup,topDealOption,topDealPreparation} from '../../lib/toss-top-deals.mjs';
+import {readFileSync} from 'node:fs';
 import {winterCampaignVersion} from '../../data/toss-winter-reviewed.mjs';
 import {homeDealGroup} from './home-deals.mjs';
 
@@ -96,4 +97,42 @@ test('상세 글은 제목과 용도에 맞는 상품부터 나머지 특가로 
  assert.deepEqual(cards.slice(1,4).map(p=>p.name),['두유','두유','두유']);
  assert.equal(new Set(cards.map(p=>p.id)).size,10);
  assert.equal(articleDealSelection(eligible.slice(0,2),'','meal').length,2);
+});
+
+const catalog=JSON.parse(readFileSync(new URL('../../data/home-food-links.json',import.meta.url)));
+const bundled=JSON.parse(readFileSync(new URL('../../data/home-food-stock.json',import.meta.url)));
+const outing={page:'/event/383591',article:true,title:'겨울 축제',meals:false,products:[]};
+test('새 재고에 없는 상품은 과거 가격으로 복구하지 않고, 미래·이전·잘못된 재고는 무시한다',()=>{
+ const now=Date.parse(bundled.checkedAt)+60000;
+ const live={checkedAt:new Date(now).toISOString(),prices:{}};
+ assert.equal(latestFoodStock(bundled,live,now),live);
+ assert.deepEqual(selectFoodCards([],catalog,live,outing),[]);
+ for(const candidate of [undefined,{...live,prices:[]},{...live,checkedAt:'bad'},{...live,checkedAt:new Date(now-61000).toISOString()},{...live,checkedAt:new Date(now+1).toISOString()}]){
+  assert.equal(latestFoodStock(bundled,candidate,now),bundled);
+ }
+});
+test('특가가 없는 상세 글은 원본 링크와 검토 가격을 유지하고 나들이·숙박·캠핑 용도에 맞게 채운다',()=>{
+ const cards=selectFoodCards([],catalog,bundled,outing);
+ assert.equal(cards.length,10);
+ assert.equal(new Set(cards.map(p=>p.id)).size,10);
+ assert.equal(topDealGroup(cards[0]),'snack');
+ for(const p of cards){
+  assert.equal(p.href,catalog.find(source=>source.id===p.id).href);
+  assert.equal(p.regularPrice,bundled.prices[p.id]);
+  assert.equal(p.deal,null);
+ }
+ const stay=selectFoodCards([],catalog,bundled,{...outing,page:'/winter-travel/trip',title:'1박 2일 리조트 예약'});
+ assert.ok(stay.slice(0,3).every(p=>/식빵|두유|샘물|생수|과자/.test(p.name)));
+ const meat=selectFoodCards([],catalog,bundled,{...outing,page:'/camping/123',title:'목살 구이',meals:true});
+ assert.match(meat[0].name,/목살/);
+ assert.equal(selectFoodCards([],catalog,bundled,{...outing,page:'/',article:false}).length,12);
+});
+test('가격 0원, 품절, 잘못된 링크와 중복을 제외하고 실제 특가의 채널 링크를 유지한다',()=>{
+ const promo={...deal,id:catalog[0].id,topic:'snack',links:{home:catalog[0].href,snack:'https://toss.shopping/_m/channel'}};
+ const source=[...catalog.slice(0,4),catalog[3],{...catalog[4],href:'https://toss.shopping.evil/_m/not-issued'}];
+ const prices=Object.fromEntries(source.map((p,index)=>[p.id,index===1?0:5500]));
+ const cards=selectFoodCards([promo],source,{...bundled,prices},{...outing,products:[{...catalog[2],isSoldOut:true}]});
+ assert.deepEqual(cards.map(p=>p.id),[promo.id,catalog[3].id]);
+ assert.equal(cards[0].href,promo.links.snack);
+ assert.equal(cards[0].regularPrice,null);
 });

@@ -36,7 +36,13 @@ export async function sharedProductRequest(cacheKey,run,{backend=githubBackend,s
   if(!await backend.write(snap,acquired)){await sleep(1000);waited+=1000;if(waited>maxWait)throw Error('공용 제한 기록 경쟁: 대기');continue;}
   // Never run before the durable CAS succeeds. Unknown network outcomes retain the lock.
   const response=await run();const body=await response.clone().text();
-  const done=await backend.read();if(done.state.lock!==owner)throw Error('공용 요청 소유권 불일치: 후속 조회 금지');
+  // A replica may still return the exact pre-CAS snapshot. Only re-read the ledger, never repeat the product call.
+  let done=await backend.read();
+  for(const delay of [1000,2000,4000]){
+   if(done.state.lock===owner||done.sha!==snap.sha||done.state.revision!==snap.state.revision||done.state.lock!==null)break;
+   await sleep(delay);done=await backend.read();
+  }
+  if(done.state.lock!==owner||!done.state.events.some(event=>event.id===owner&&event.count===count))throw Error('공용 요청 소유권 불일치: 후속 조회 금지');
   const end=done.now+2000;
   const cooldown=response.status===429?retryDelay(response.headers.get('retry-after'),done.now):0;
   const cache=Object.fromEntries(Object.entries(done.state.cache).filter(([,v])=>v.until>done.now).slice(-127));

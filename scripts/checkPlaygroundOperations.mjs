@@ -1,7 +1,16 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import {load} from 'cheerio';
 export function operationFingerprint(html,mode='page'){
- const $=load(html);$('script,style,header,footer,nav,form,#evaluation,.satisfaction_box').remove();
- const text=mode==='chuncheon-facility'?$('.sub_container').text():mode==='hwapo-program'?$('.substance').text():mode==='chuncheon-park-notices'?$('a[data-id] .tit').map((_,el)=>$(el).text().trim().replace(/\s+New$/i,'')).get().filter(title=>/꿈자람|전시설|전체시설|전체 휴|전 시설/.test(title)).join(' '):mode==='chuncheon-notices'?$('a[data-id] .tit').text():mode==='kimhae-notices'?$('a.a1').map((_,el)=>$(el).find('.h1,.tit,.t1').first().text()||$(el).text().split('조회수')[0]).get().join(' '):mode==='jeonbuk-notices'?$('a[href*=dataUid]').text():mode==='daejeon-notices'?$('tbody a[href*=fn_call]').text():mode==='gumi-notices'?$('tbody a[href*=B_NUM]').text():mode==='hwapo-notices'?$('a').filter((_,el)=>($(el).attr('href')||'').includes('gcode=1366')).text():$('body').text();
+ const $=load(html);
+ // The museum wraps its notice list in a form. The top menu also uses a.a1.
+ $('script,style,header,footer,nav,#evaluation,.satisfaction_box').remove();
+ if(mode!=='kimhae-notices')$('form').remove();
+ const museumTitles=()=>{
+  const titles=$('a[href*="gcode=1435"][href*="amode=view"] strong.t1');
+  if(!titles.length)throw Error('김해목재문화박물관 공지 제목 미확인');
+  titles.find('.new').remove();
+  return titles.map((_,el)=>$(el).text().trim()).get().join(' ');
+ };
+ const text=mode==='chuncheon-facility'?$('.sub_container').text():mode==='hwapo-program'?$('.substance').text():mode==='chuncheon-park-notices'?$('a[data-id] .tit').map((_,el)=>$(el).text().trim().replace(/\s+New$/i,'')).get().filter(title=>/꿈자람|전시설|전체시설|전체 휴|전 시설/.test(title)).join(' '):mode==='chuncheon-notices'?$('a[data-id] .tit').text():mode==='kimhae-notices'?museumTitles():mode==='jeonbuk-notices'?$('a[href*=dataUid]').text():mode==='daejeon-notices'?$('tbody a[href*=fn_call]').text():mode==='gumi-notices'?$('tbody a[href*=B_NUM]').text():mode==='hwapo-notices'?$('a').filter((_,el)=>($(el).attr('href')||'').includes('gcode=1366')).text():$('body').text();
  const normalized=text.replace(/조회(?:수)?\s*:?\s*[\d,]+/g,'').replace(/\s+/g,' ').trim();if(normalized.length<(mode==='chuncheon-park-notices'?10:30))throw Error('공식 운영안내 본문 미확인');
  return createHash('sha256').update(normalized).digest('hex');
 }

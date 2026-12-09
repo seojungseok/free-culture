@@ -12,3 +12,18 @@ test('429 cooldown is persisted and not automatically retried',async()=>{const b
 test('ten product units allowed, eleventh waits through the window',async()=>{const b=fake();await sharedProductRequest('a',b.run,{...options(b),count:10});await sharedProductRequest('b',b.run,options(b));assert(b.starts[1]>=62000);await assert.rejects(sharedProductRequest('c',b.run,{...options(b),count:11}));});
 test('state corruption, stale CAS, and backend outage fail closed',async()=>{assert.throws(()=>validateBudget({}));let calls=0;await assert.rejects(sharedProductRequest('a',async()=>{calls++;},{backend:{read:async()=>{throw Error('offline');}}}));assert.equal(calls,0);const b=fake();b.backend.write=async()=>false;await assert.rejects(sharedProductRequest('x',b.run,{...options(b),maxWait:1000}));assert.equal(b.starts.length,0);});
 test('completion-time accounting and stricter account settings survive restart',async()=>{const b=fake();await sharedProductRequest('a',async()=>{b.advance(100000);return new Response('');},{...options(b),count:10});const next=fake(structuredClone(b.state));await sharedProductRequest('b',next.run,options(next));assert(next.starts[0]>=162000);const strict=fake({...b.state,lock:null,events:[],cache:{},nextAt:0,cap:1,window:120000,interval:15000});await sharedProductRequest('c',strict.run,options(strict));await sharedProductRequest('d',strict.run,options(strict));assert(strict.starts[1]>=122000);});
+
+test('only an identical pre-CAS replica read retries, without a second product request',async()=>{
+ const b=fake(),read=b.backend.read,old=await read();let reads=0;
+ b.backend.read=async()=>++reads===2?old:read();
+ await sharedProductRequest('stale',b.run,options(b));
+ assert.equal(b.starts.length,1);assert.equal(b.state.lock,null);assert.equal(b.state.events.length,1);
+});
+test('an unknown owner or persistently stale read always stops with the reservation retained',async()=>{
+ for(const foreign of [true,false]){
+  const b=fake(),read=b.backend.read,old=await read();let reads=0;
+  b.backend.read=async()=>++reads===1?old:foreign?{...old,state:{...old.state,lock:'foreign'}}:old;
+  await assert.rejects(sharedProductRequest('unknown',b.run,options(b)),/소유권/);
+  assert.equal(reads,foreign?2:5);assert.equal(b.starts.length,1);assert.ok(b.state.lock);
+ }
+});

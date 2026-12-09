@@ -18,6 +18,9 @@ if(previous?.version===1&&previous.winterCampaignVersion===winterCampaignVersion
  console.log(`SHARELINK_SYNC_CACHED products=${previous.products.length}`);
  process.exit(previous.partial?1:0);
 }
+// Let an in-flight response finish and let withClient release only its own lock.
+const stop=new AbortController();
+for(const name of ['SIGTERM','SIGINT'])process.once(name,()=>stop.abort());
 try {
  await withClient(async({request})=>{
   const publisherId=process.env.TOSS_SHARELINK_PUBLISHER_ID;
@@ -44,5 +47,5 @@ try {
   publish(result);
   console.log('SHARELINK_SYNC_'+(result.partial?'PARTIAL':'OK')+' products='+result.products.length+' verifiedTimedDeals='+result.products.filter(p=>p.endAt).length);
   if(result.partial)process.exitCode=1;
- });
+ },{signal:stop.signal});
 }catch(e){console.error(e instanceof Error?e.message:'Sharelink sync failed');process.exitCode=1;}

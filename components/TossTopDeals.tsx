@@ -4,7 +4,7 @@ import {useEffect, useId, useMemo, useRef, useState,type PointerEvent,type Keybo
 import {usePathname} from 'next/navigation';
 import {affiliateTrack} from '@/lib/affiliate-track';
 import {freshnessMs} from '@/lib/sharelink-policy.mjs';
-import {articleDealSelection,selectTopDeals,topDealGroups,topDealGroup} from '@/lib/toss-top-deals.mjs';
+import {latestFoodStock,selectFoodCards,selectTopDeals,topDealGroups,topDealGroup} from '@/lib/toss-top-deals.mjs';
 import {useTossFeed} from './TossFeedProvider';
 import styles from './TossTopDeals.module.css';
 import initialFoodStock from '@/data/home-food-stock.json';
@@ -32,28 +32,15 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  const seen=useRef(new Set<string>());
  const effectiveNow=Math.max(now,expiryClock);
  const eligible=useMemo(()=>effectiveNow>0?selectTopDeals(feed,effectiveNow,{isHome:page==='/'}):[],[feed,effectiveNow,page]);
- const stock=feed.foodStock||initialFoodStock;
+ // The server has already excluded future snapshots from the initial feed.
+ const stock=latestFoodStock(initialFoodStock,feed.foodStock,effectiveNow||Infinity);
  const stockAge=effectiveNow-Date.parse(stock.checkedAt);
  const priceCurrent=stockAge>=0&&stockAge<freshnessMs;
  const campMenu=/^\/camping(?:$|\/)/.test(page);
- const relevant=useMemo(()=>{
-  const deals=article?articleDealSelection(eligible,title,meals?'meal':'snack'):eligible;
-  const cards=deals.map(p=>{
-   const tagged=p.links[p.topic];
-   const href=article&&tagged&&/^https:\/\/toss\.shopping\/_m\/[a-zA-Z0-9_-]+$/.test(tagged)?tagged:p.links.home;
-   return {id:p.id,name:p.name,image:p.image,href,regularPrice:null as number|null,deal:p as typeof p | null};
-  });
-  if(page==='/'||(campMenu&&!cards.length)){
-   const used=new Set(cards.map(p=>p.id));
-   const prices:Record<string,number>=stock.prices;
-   const available=homeFoodLinks.filter(p=>!used.has(p.id)&&Number.isSafeInteger(prices[p.id])&&prices[p.id]>0);
-   const choices=campMenu?available.filter(p=>/목살|햇반|토시살|핫도그|샘물/.test(p.name)):available;
-   const extra=choices.slice(0,Math.max(0,(campMenu?4:12)-cards.length));
-   cards.push(...extra.map(p=>({...p,regularPrice:prices[p.id],deal:null})));
-  }
-  return cards;
- },[eligible,article,meals,title,page,campMenu,stock]);
- const heading=relevant.some(p=>!p.deal)?(campMenu?'캠핑 식사 준비':'주말 나들이 먹거리'):dealHeading;
+ const relevant=useMemo(()=>selectFoodCards(eligible,homeFoodLinks,stock,{page,article,title,meals,products:feed.products}),
+  [eligible,article,meals,title,page,stock,feed.products]);
+ const regularHeading=campMenu?'캠핑 식사 준비':article&&/숙소|숙박|리조트|호텔|펜션|1박|스키장|콘도/.test(title)?'숙소에서 먹기 좋은 간식과 아침거리':meals?'주말 식사 준비':'주말 나들이 먹거리';
+ const heading=relevant.some(p=>!p.deal)?regularHeading:dealHeading;
  const groups=topDealGroups.filter(g=>g.id==='all'||relevant.some(p=>topDealGroup(p)===g.id));
  const activeGroup=!article&&groups.some(g=>g.id===group)?group:'all';
  const matching=useMemo(()=>activeGroup==='all'?relevant:relevant.filter(p=>topDealGroup(p)===activeGroup),[relevant,activeGroup]);
@@ -125,12 +112,12 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
        const clickedAt=Date.now();
        if(p.deal&&!selectTopDeals(feed,clickedAt).some(item=>item.id===p.id)){event.preventDefault();setExpiryClock(clickedAt);return;}
        affiliateTrack('affiliate_click','toss',placement,page,p.id);
-      }} aria-label={`${p.name}, 확인 가격 ${priceFormat.format(p.deal?.price ?? p.regularPrice ?? 0)}원, 추가 할인가격 확인 (새 창)`}>
+      }} aria-label={`${p.name}, ${p.deal||priceCurrent?'확인 가격':deadlineFormat.format(new Date(stock.checkedAt))+' 조회 당시 가격'} ${priceFormat.format(p.deal?.price ?? p.regularPrice ?? 0)}원, 최대할인가 확인 (새 창)`}>
       <img src={p.image} alt="" width={240} height={180} loading="lazy" decoding="async" draggable={false} />
       <h3 title={p.name}>{p.name}</h3>
       {p.deal&&<><p className={styles.price}><span>{p.deal.discountRate}% </span><strong>{priceFormat.format(p.deal.price)}원</strong></p><p className={styles.end}>{article&&Date.parse(p.deal.endAt!)-effectiveNow<=3*3600000?'마감 임박 · ':''}{deadlineFormat.format(new Date(p.deal.endAt!))} 특가 종료</p></>}
       {p.regularPrice!==null&&<><p className={styles.price}><strong>{priceFormat.format(p.regularPrice)}원</strong></p><p className={styles.end}><time dateTime={stock.checkedAt}>{deadlineFormat.format(new Date(stock.checkedAt))}</time> {priceCurrent?'확인':'조회 당시 가격'}</p></>}
-      <span className={styles.cta}>추가 할인가격 확인 <span aria-hidden="true">↗</span></span>
+      <span className={styles.cta}>최대할인가 확인 <span aria-hidden="true">↗</span></span>
      </a>
     </article>)}
    </div>

@@ -111,3 +111,11 @@
  .winterGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
  .cardGrid>:nth-child(-n+4),.winterGrid>:nth-child(-n+4) {display:block}
 }
+
+.ski{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 32px);max-width:1088px;margin:14px auto 22px;padding:16px 22px;border-radius:16px;color:white;background:#143657 url('/ski-ridge.svg') right 70px bottom/auto 100% no-repeat;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
+.ski small{font-weight:500;color:#d3eeff;font-size:14px;margin-left:14px}
+.ski b{border-radius:50%;background:#fff;color:#143657;display:grid;place-items:center;width:34px;height:34px}
+@media(max-width:850px){.ski small{display:block;margin:3px 0 0;font-size:13px}.ski{background-position:right bottom;font-size:17px;padding:14px 16px}.ski b{width:27px;height:27px}}
+@media(max-width:425px){.ski{background-size:auto 80%;background-position:right -16px bottom}.ski small{font-size:12px}}
+
+@media(max-width:440px){.ski{background-image:linear-gradient(90deg,#143657 42%,transparent 85%),url('/ski-ridge.svg');background-size:100% 100%,auto 85%;background-position:center,right -22px bottom}.ski small{max-width:175px}}

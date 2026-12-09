@@ -1,0 +1,134 @@
+[
+  {
+    "id": "konjiam",
+    "region": "경기",
+    "city": "광주",
+    "resort": "곤지암리조트",
+    "stay": "곤지암리조트 프라임",
+    "headline": "세 식구라면 주방부터 확인하세요",
+    "detail": "프라임은 취사형과 미취사형 모두 정원 3명에 더블침대와 싱글침대가 하나씩 있어요. 미취사형에도 주방 공간이 있어 사진만으로는 구분하기 어렵습니다.",
+    "tip": "다음 날 아침에 직접 밥을 지을 계획이라면 예약 옵션에 ‘취사형’이라고 적혀 있는지 보세요.",
+    "source": "https://m.konjiamresort.co.kr/condo/condoPrime.dev"
+  },
+  {
+    "id": "jisan",
+    "region": "경기",
+    "city": "이천",
+    "resort": "지산 포레스트 리조트",
+    "stay": "차담한옥",
+    "headline": "일행끼리 한옥 한 채를 쓰고 싶다면",
+    "detail": "이천시 마장면에 있는 차담한옥은 하루 한 팀, 최대 6명이 묵는 독채예요. 따로 마련된 다도 공간에서 차를 마시거나 빔프로젝터로 영화를 볼 수 있습니다.",
+    "tip": "스키장 밖에 있는 ‘이천 차담한옥’은 마도로248번길 32-101에 있으니 눈이 올 때는 이동 시간을 넉넉히 잡으세요.",
+    "source": "https://safestay.visitkorea.or.kr/usr/main/news.kto?currentMenuSn=260&pageNum=44"
+  },
+  {
+    "id": "elysian",
+    "region": "강원",
+    "city": "춘천",
+    "resort": "엘리시안 강촌",
+    "stay": "엘리시안 강촌 콘도",
+    "headline": "저녁에 함께 영화를 보려면 시네마 룸",
+    "detail": "엘리시안 강촌 단지 안에는 일반 객실 외에 시네마 룸을 갖춘 콘도가 있어요. 영화를 보며 저녁을 보내려면 예약할 날짜에 이 테마 객실을 따로 선택할 수 있는지 살펴보세요.",
+    "tip": "차 없이 간다면 경춘선 백양리역에 내리는 시간과 리조트 셔틀 시간표를 맞춰 보세요.",
+    "source": "https://access.visitkorea.or.kr/acm/detail.do?cotId=5746e3fe-163d-49d0-9fe9-4c6e25833e54"
+  },
+  {
+    "id": "vivaldi",
+    "region": "강원",
+    "city": "홍천",
+    "resort": "비발디파크",
+    "stay": "소노벨 비발디파크",
+    "headline": "파크뷰는 취사 여부에 따라 침대가 달라요",
+    "detail": "소노벨 패밀리 파크뷰는 취사 여부에 따라 침대 구성이 달라요. 취사형에는 더블 한 개 또는 싱글 두 개, 미취사형에는 더블 한 개와 싱글 한 개가 안내돼 있습니다.",
+    "tip": "침대를 따로 쓰고 싶다면 파크뷰와 스탠다드 중 전망을 고르기 전에 싱글 두 개를 지정할 수 있는지 물어보세요.",
+    "source": "https://www.sonohotelsresorts.com/complex_vp/roomsviewall"
+  },
+  {
+    "id": "oakvalley",
+    "region": "강원",
+    "city": "원주",
+    "resort": "오크밸리",
+    "stay": "오크밸리 스키빌리지",
+    "headline": "골프빌리지와 스키빌리지 구별하기",
+    "detail": "오크밸리 콘도 A·B동은 골프빌리지에, C·D동은 스키빌리지에 있어요. 스키빌리지 중에서도 C동은 25·35·45형, D동은 37·48형으로 나뉩니다.",
+    "tip": "장비를 싣고 이동할 때는 내비게이션 목적지를 예약한 동의 체크인 장소로 맞춰 두세요.",
+    "source": "https://app.oakvalley.co.kr/mobileapp/guide/condo/list.do"
+  },
+  {
+    "id": "wellihilli",
+    "region": "강원",
+    "city": "횡성",
+    "resort": "웰리힐리파크",
+    "stay": "웰리힐리파크 콘도",
+    "headline": "셋이 한 방에서 자도 괜찮을 때",
+    "detail": "동관과 서관의 스탠다드 A는 주방이 딸린 44㎡ 원룸으로 정원은 3명이에요. 잠자리를 따로 나눠야 하는 일행이라면 침실이 분리된 객실을 살펴보세요.",
+    "tip": "슬로프 쪽을 바라보는 방을 원한다면 겨울철 전망 추가 요금까지 더해 비교하세요.",
+    "source": "https://mapi.wellihillipark.com/webpage/condo/condo_standardA.asp"
+  },
+  {
+    "id": "phoenix",
+    "region": "강원",
+    "city": "평창",
+    "resort": "휘닉스 평창",
+    "stay": "휘닉스 평창 그린동",
+    "headline": "아이를 재운 뒤 거실을 쓰고 싶다면",
+    "detail": "그린동 스탠다드는 정원 4명에 방과 거실이 하나씩 있어요. 주방에서 조리할 수 있어 아침에 일찍 나가는 일행이 따로 식사를 챙기기 좋습니다.",
+    "tip": "욕실은 한 곳이니 네 명이 같은 시간에 강습을 받는다면 씻고 옷 갈아입는 순서를 미리 정해 두세요.",
+    "source": "https://phoenixhnr.co.kr/static/pyeongchang/room/green/standard"
+  },
+  {
+    "id": "yongpyong",
+    "region": "강원",
+    "city": "평창",
+    "resort": "모나 용평",
+    "stay": "모나 용평 타워콘도",
+    "headline": "4인 가족이 고를 수 있는 온돌방",
+    "detail": "타워콘도 스탠다드는 온돌이 4인, 트윈이 3인이라 같은 등급이라도 정원이 달라요. 여섯 명이 함께 간다면 침실과 욕실이 각각 두 개인 타워 스위트도 비교해 보세요.",
+    "tip": "셋이 트윈을 고른다면 싱글침대 두 개와 바닥에 펼치는 한실 침구 한 채를 어떻게 나눠 쓸지 먼저 정해 보세요.",
+    "source": "https://www.yongpyong.co.kr/mobile/kor/room/info/condoTower.do"
+  },
+  {
+    "id": "alpensia",
+    "region": "강원",
+    "city": "평창",
+    "resort": "알펜시아 리조트",
+    "stay": "홀리데이 인 앤 스위트 알펜시아 평창",
+    "headline": "2~3인 객실에 퀸 침대는 한 개",
+    "detail": "홀리데이 인 앤 스위트 스탠다드는 침실과 거실이 분리돼 있고 인덕션과 전자레인지가 있어요. 투숙 인원은 2~3명이지만 침대는 퀸 한 개라 세 명이라면 추가 침구부터 확인하세요.",
+    "tip": "빌리지 뷰와 스키점프 뷰 중 어느 쪽이 예약한 객실에 해당하는지 살펴보세요.",
+    "source": "https://m.alpensia.com/accomm/his/room-standard.do?lang=ko"
+  },
+  {
+    "id": "high1",
+    "region": "강원",
+    "city": "정선",
+    "resort": "하이원리조트",
+    "stay": "하이원리조트 마운틴콘도",
+    "headline": "강습을 어디서 시작하는지 먼저 보세요",
+    "detail": "하이원에는 마운틴콘도와 밸리콘도가 있고 스키하우스도 마운틴과 밸리 두 곳으로 나뉘어요. 숙소를 정하기 전에 공식 지도에서 강습 집결지와 장비를 빌릴 곳을 함께 찾아보세요.",
+    "tip": "이튿날 아침 강습이 있다면 체크아웃 후 짐을 맡길 곳과 집결지까지 가는 방법도 전날 확인해 두세요.",
+    "source": "https://kangwonland.high1.com/common/fullmap.html"
+  },
+  {
+    "id": "muju",
+    "region": "전북",
+    "city": "무주",
+    "resort": "무주덕유산리조트",
+    "stay": "무주덕유산리조트 가족호텔",
+    "headline": "한 방에서 잘지, 침실을 나눌지",
+    "detail": "가족호텔 실버는 4인 원룸이고, 골드는 5인 기준으로 침대방과 작은 온돌방이 하나씩 있어요. 여섯 명이 잠자리를 세 곳으로 나누고 싶다면 침대방 하나와 온돌방 두 개가 있는 로얄이 맞습니다.",
+    "tip": "실버는 건물에 따라 퀸 한 개 또는 싱글 두 개가 놓여 있어 침대 배정을 확인해 두는 게 좋아요.",
+    "source": "https://www.mdysresort.com/accom/family_hotel.asp"
+  },
+  {
+    "id": "edenvalley",
+    "region": "경남",
+    "city": "양산",
+    "resort": "에덴밸리리조트",
+    "stay": "에덴밸리 화이트팰리스 콘도",
+    "headline": "16형과 23형은 모두 4인 기준",
+    "detail": "화이트팰리스 콘도는 16형과 23형의 기본 정원이 같아요. 여섯 명이라면 4인 객실에 인원과 침구를 추가한 금액을 정원 6명인 32형과 비교해 보세요.",
+    "tip": "밤 10시 전에 입실하기 어렵다면 저녁 8시 전에 프런트에 연락해야 예약이 자동으로 취소되는 일을 피할 수 있어요.",
+    "source": "https://edenvalley.co.kr/Condo/01.asp"
+  }
+]

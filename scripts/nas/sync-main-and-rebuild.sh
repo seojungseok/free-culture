@@ -65,6 +65,50 @@ SHA256SUM="$(find_cmd /usr/bin/sha256sum /bin/sha256sum)"
 STEP="locate docker"
 DOCKER="$(find_cmd /var/packages/ContainerManager/target/usr/bin/docker /usr/local/bin/docker /usr/bin/docker)"
 
+# Keep the deployment lock through the single bounded collector run. Its own
+# client owns operation.lock, maintenance, cooldown and the rolling budget.
+refresh_and_check() {
+  STEP="refresh sharelink feed"
+  printf '%s sharelink refresh: trigger=%s\n' "$(timestamp)" "$1" >> "$LOG"
+  refresh_status=0
+  if [ -f "$APP/scripts/nas/refresh-sharelink.sh" ]; then
+    refresh_report="$(/bin/sh "$APP/scripts/nas/refresh-sharelink.sh" 2>&1)" || refresh_status=$?
+  else
+    refresh_status=78
+    refresh_report="SHARELINK_SYNC_FAILED reason=script_missing exit=78"
+  fi
+  # A previous release may still be installed when GitHub is unavailable.
+  # Only pass known, non-sensitive status lines to DSM and the persistent log.
+  safe_report="$(printf '%s\n' "$refresh_report" | awk '/^SHARELINK_SYNC_(OK|PARTIAL) products=[0-9]+ verifiedTimedDeals=[0-9]+$/ || /^SHARELINK_SYNC_CACHED products=[0-9]+$/ || /^SHARELINK_SYNC_FAILED reason=[a-z_]+ exit=[0-9]+$/ || /^SHARELINK_SYNC_SKIPPED scheduled maintenance$/')"
+  printf '%s\n' "$safe_report" >> "$LOG"
+  printf '%s\n' "$safe_report"
+  if [ "$refresh_status" -eq 0 ] && [ "$safe_report" = "SHARELINK_SYNC_SKIPPED scheduled maintenance" ]; then
+    return 0
+  fi
+  STEP="check affiliate display and feed"
+  ads_status=0
+  "$DOCKER" compose -p free-culture-nas -f "$APP/compose.yaml" exec -T web node scripts/nas/smoke.mjs --ads-only >> "$LOG" 2>&1 || ads_status=$?
+  if [ "$refresh_status" -ne 0 ] || [ "$ads_status" -ne 0 ]; then
+    printf '%s sharelink failed: collector=%s ads=%s\n' "$(timestamp)" "$refresh_status" "$ads_status" >> "$LOG"
+    printf 'Sharelink check failed: collector=%s ads=%s\n' "$refresh_status" "$ads_status" >&2
+    if [ "$refresh_status" -ne 0 ]; then STEP="refresh sharelink feed"; return "$refresh_status"; fi
+    return "$ads_status"
+  fi
+}
+
+defer_source_update() {
+  failed_step="$STEP"
+  printf '%s update deferred: step=%s; existing service retained\n' "$(timestamp)" "$failed_step" >> "$LOG"
+  printf 'Source update deferred: %s\n' "$failed_step" >&2
+  if [ -s "$APP/compose.yaml" ] && [ -s "$APP/scripts/sharelink/sync.mjs" ] && [ -s "$APP/scripts/nas/smoke.mjs" ]; then
+    refresh_and_check source-unavailable || :
+  else
+    printf '%s sharelink deferred: no installed application\n' "$(timestamp)" >> "$LOG"
+  fi
+  STEP="$failed_step"
+  exit 1
+}
+
 # Hourly checks download one small public ref response. Unchanged commits do
 # not download the archive or rebuild. Pin the archive to that verified SHA so
 # a concurrent data commit cannot be recorded as a different deployment.
@@ -72,23 +116,15 @@ STEP="check main commit"
 REMOTE_SHA=""
 if "$CURL" --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 45 \
   --output "$STATE/main-ref.json.tmp" "$REPOSITORY_REF"; then
-  REMOTE_SHA="$(sed -n 's/^[[:space:]]*"sha": "\([0-9a-f]\{40\}\)".*/\1/p' "$STATE/main-ref.json.tmp" | sed -n '1p')"
+  REMOTE_SHA="$(sed -n 's/^.*"sha"[[:space:]]*:[[:space:]]*"\([0-9a-f]\{40\}\)".*/\1/p' "$STATE/main-ref.json.tmp" | sed -n '1p')"
 fi
 if [ -z "$REMOTE_SHA" ]; then
-  printf '%s update deferred: could not verify main commit; existing service retained\n' "$(timestamp)" >> "$LOG"
-  exit 1
+  defer_source_update
 fi
 STAMP_MATCH=0
 if [ -f "$APP/data/site-release.json" ] && grep -Fq "\"commit\":\"$REMOTE_SHA\"" "$APP/data/site-release.json"; then STAMP_MATCH=1; fi
 if [ "$STAMP_MATCH" = "1" ] && [ -f "$COMMIT_FILE" ] && [ "$REMOTE_SHA" = "$(sed -n '1p' "$COMMIT_FILE")" ]; then
-  refresh_status=0
-  if [ -f "$APP/scripts/nas/refresh-sharelink.sh" ]; then
-    STEP="refresh sharelink feed"
-    /bin/sh "$APP/scripts/nas/refresh-sharelink.sh" >> "$LOG" 2>&1 || refresh_status=$?
-  fi
-  STEP="check affiliate display and feed"
-  "$DOCKER" compose -p free-culture-nas -f "$APP/compose.yaml" exec -T web node scripts/nas/smoke.mjs --ads-only >> "$LOG" 2>&1
-  if [ "$refresh_status" -ne 0 ]; then STEP="refresh sharelink feed"; exit "$refresh_status"; fi
+  refresh_and_check unchanged-commit
   printf '%s update skipped: main commit unchanged\n' "$(timestamp)" >> "$LOG"
   exit 0
 fi
@@ -99,7 +135,7 @@ fi
 
 STEP="download main"
 "$CURL" --fail --silent --show-error --location --retry 3 --connect-timeout 20 \
-  --output "$ARCHIVE.tmp" "$REPOSITORY_ARCHIVE"
+  --output "$ARCHIVE.tmp" "$REPOSITORY_ARCHIVE" || defer_source_update
 NEW_HASH="$("$SHA256SUM" "$ARCHIVE.tmp" | awk '{print $1}')"
 OLD_HASH=""
 if [ -f "$HASH_FILE" ]; then
@@ -107,6 +143,7 @@ if [ -f "$HASH_FILE" ]; then
 fi
 if [ "$STAMP_MATCH" = "1" ] && [ "$NEW_HASH" = "$OLD_HASH" ]; then
   if [ -n "$REMOTE_SHA" ]; then printf '%s\n' "$REMOTE_SHA" > "$COMMIT_FILE"; fi
+  refresh_and_check unchanged-archive
   printf '%s update skipped: main unchanged\n' "$(timestamp)" >> "$LOG"
   exit 0
 fi
@@ -145,8 +182,7 @@ if [ ! -f "$APP/runtime/sharelink/public/editorial.json" ] && [ -f "$APP/data/sh
   cp "$APP/data/sharelink-editorial.json" "$APP/runtime/sharelink/public/editorial.json"
 fi
 [ ! -f "$APP/runtime/sharelink/public/editorial.json" ] || chmod 644 "$APP/runtime/sharelink/public/editorial.json"
-# Code releases reuse the verified public feed. The unchanged-commit hourly
-# path owns product refreshes; do not delay a site fix on their API budget.
+# Publish and verify the site before spending any time on the feed budget.
 cd "$APP"
 STEP="build containers"
 "$DOCKER" compose -p free-culture-nas -f compose.yaml up -d --build
@@ -189,3 +225,4 @@ fi
 printf '%s\n' "$NEW_HASH" > "$HASH_FILE"
 if [ -n "$REMOTE_SHA" ]; then printf '%s\n' "$REMOTE_SHA" > "$COMMIT_FILE"; fi
 printf '%s update complete: commit=%s public TourAPI mode=stored\n' "$(timestamp)" "${REMOTE_SHA:-archive-hash}" >> "$LOG"
+refresh_and_check deployed

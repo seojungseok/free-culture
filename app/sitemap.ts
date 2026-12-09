@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const MAJOR = new Set(["/events", "/festivals", "/places", "/course", "/camping", "/food"]);
   const LOW = new Set(["/about", "/privacy", "/terms", "/contact"]);
   const staticRoutes = [
-    '/playgrounds',
+    '/ski-stays', '/playgrounds',
     '/experiences', '/experiences/family', '/experiences/science', '/experiences/rural',
     '/classes', '/classes/free', '/classes/weekend', '/classes/family', '/accessible-travel',
     '/shopping/winter-warmers', '/shopping/kimjang', '/shopping/winter-snacks', '/shopping/winter-drinks',

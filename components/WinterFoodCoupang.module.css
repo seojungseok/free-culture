@@ -28,3 +28,5 @@
 .motion{animation:winterPhotoDrift 5s ease-out both;transform-origin:65% 50%;will-change:transform}
 @keyframes winterPhotoDrift{from{transform:scale(1.015) translateX(0)}to{transform:scale(1.07) translateX(-.5%)}}
 @media(prefers-reduced-motion:reduce){.motion{animation:none;will-change:auto}}
+
+.shopping .disclosure{font-size:12px;line-height:1.6}.shopping .card>span{font-size:12px}.shopping .card h3{font-size:13px}.shopping{max-width:1120px}.railHeading button{min-height:40px;min-width:40px}

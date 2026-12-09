@@ -28,6 +28,7 @@ export default function SearchResults({q=""}:{q?:string}) {
         <div className="mx-auto max-w-xl">
           <SearchBox size="lg" defaultValue={query} placeholder="지역·유형으로 검색 (예: 인천 무료 공연)" />
         </div>
+        {query&&/스키|보드장|곤지암|지산리조트|엘리시안|비발디|오크밸리|웰리힐리|휘닉스|평창|용평|하이원|알펜시아|무주|에덴밸리/.test(query.replace(/\s/g,''))&&<Link href="/ski-stays" className="mx-auto mt-4 block max-w-xl rounded-xl bg-sky-50 p-4 font-bold text-sky-900">전국 스키장 숙소 12곳 비교 · 1인당 경비 계산 →</Link>}
         <TossTopDeals contained />
         <nav aria-label="새 콘텐츠에서 찾기" className="mt-5 flex flex-wrap justify-center gap-3 text-sm font-bold text-blue-700"><Link href={'/classes'+(query?'?q='+encodeURIComponent(query):'')} className="inline-flex min-h-11 items-center rounded-lg border border-blue-200 px-4">문화·취미 강좌 찾기</Link><Link href={'/accessible-travel'+(query?'?q='+encodeURIComponent(query):'')} className="inline-flex min-h-11 items-center rounded-lg border border-blue-200 px-4">이동·영유아 편의정보 찾기</Link></nav>
 
