@@ -12,6 +12,8 @@ function component(file,mocks={}){
  const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
  const exports={};vm.runInNewContext(compiled,{exports,require:name=>{
   if(name in mocks)return mocks[name];
+  if(name==='next/navigation')return {useSearchParams:()=>new URLSearchParams()};
+  if(name==='./useTossCardImpressions')return {useTossCardImpressions:()=>{}};
   if(name==='next/link')return {__esModule:true,default:({children,prefetch,...props})=>React.createElement('a',props,children)};
   if(name==='@/data/seasonal-shopping.json')return catalogue;
   if(name==='@/lib/seasonal-shopping.mjs')return {selectSeasonalProducts};

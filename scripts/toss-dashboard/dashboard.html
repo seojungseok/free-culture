@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>토스 클릭 현황 · 주말에 뭐하지?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#17273f;font:15px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:36px 26px 60px}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.4px}h2{font-size:20px;letter-spacing:-.65px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header b{color:#195dca;font-size:14px}header small{text-align:right;color:#475f7d}
+.card,.metric{background:white;border:1px solid #dce4ef;border-radius:18px;padding:24px;margin-top:18px}.muted,small{color:#566a84;font-size:13px}.toolbar,nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.toolbar{margin:24px 0 14px}.actions{margin-left:auto}button,input{font:inherit;font-weight:700;background:white;border:1px solid #d3dfef;border-radius:10px;min-height:42px;padding:6px 13px;color:#193354}button{cursor:pointer}button[aria-pressed="true"]{color:white;background:#155ccd;border-color:#155ccd}button:hover{box-shadow:0 0 0 2px #c0d8ff}button:focus-visible,input:focus-visible{outline:3px solid #df8400;outline-offset:2px}input{font-size:14px;font-weight:500;max-width:100%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{margin-top:0}.metric strong{font-size:30px;display:block;line-height:1.5;letter-spacing:-.8px}.metric:first-child{background:#10396d;color:white;border-color:#10396d}.metric:first-child small{color:#cfe9ff}
+#status{font-size:14px;padding:12px 1px 0;color:#465f7d}#leader{font-weight:700;margin-top:8px;color:#0e549a}.card nav{margin:16px 0}.card .top{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}td,th{border-bottom:1px solid #e7edf5;text-align:right;padding:13px 9px}th{font-size:13px;background:#f4f7fb;color:#425c7d}td:first-child,th:first-child{text-align:left;width:51%;overflow-wrap:anywhere}td:first-child strong{display:block}td:first-child small{display:block;overflow-wrap:anywhere}td:nth-child(2){font-weight:800;color:#1757be}td i{margin-top:6px;display:block;max-width:100%;height:5px;border-radius:9px;background:#3888f2}td[colspan]{text-align:center;padding:24px;color:#59708b}#tablebody tr:hover{background:#f6faff}#more{margin:18px auto 0;display:block}#more[hidden]{display:none}
+.guide{margin:19px 2px;color:#4c617c;font-size:13px}.guide p+p{margin-top:5px}.mini{display:flex;align-items:flex-end;gap:6px;height:122px;margin:18px 0 8px;overflow-x:auto}.bar{flex:1;min-width:12px;text-align:center;display:flex;flex-direction:column;height:100%;justify-content:flex-end;align-items:center;gap:4px}.bar i{display:block;background:#226bdd;min-height:2px;border-radius:5px 5px 0 0;width:min(90%,52px)}.bar small{font-size:11px;white-space:nowrap}.bar b{font-size:12px}.bar.empty i{background:#c4d0dc}.mini.wide .bar{min-width:26px}
+@media(max-width:750px){main{padding:18px 12px 40px}.actions{margin-left:0;width:100%}header small{text-align:left}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric,.card{padding:14px}.metric strong{font-size:25px}button,input{font-size:13px;padding:7px 9px}td,th{padding:10px 3px;font-size:12px}td:first-child,th:first-child{width:45%}td:first-child small{font-size:11px}.mini{gap:3px}.bar{min-width:24px}.card nav{gap:5px}.actions input{width:134px}}
+</style></head>
+<body><main>
+<header><div><b>주말에 뭐하지?　/　운영자용</b><h1>토스 클릭 현황</h1></div><small id="stamp"></small></header>
+<div class="toolbar"><nav id="ranges" aria-label="기간 선택"><button data-days="1">오늘</button><button data-days="7">7일</button><button data-days="30">30일</button><button data-days="62">62일</button></nav>
+<div class="actions"><input type="date" aria-label="시작일" id="from"><span>~</span><input type="date" aria-label="종료일" id="to"><button id="apply">조회</button></div></div>
+<div class="metrics"><div class="metric">토스 이동 클릭<strong id="clicks">—</strong><small>상품 링크를 누른 횟수</small></div><div class="metric">상품 노출<strong id="imps">—</strong><small>상품별 기록 합계</small></div><div class="metric">클릭률<strong id="rate">—</strong><small>클릭 ÷ 노출</small></div><div class="metric">모음 열기<strong id="opens">—</strong><small>사이트 안에서 이동</small></div></div>
+<p id="status" role="status"></p>
+<section class="card"><div class="top"><h2>날짜별 토스 이동 클릭</h2><small>한국 시간 기준</small></div><div class="mini" id="trend"></div><p id="leader"></p></section>
+<section class="card"><div class="top"><h2>어디에서 많이 눌렀을까?</h2><input type="search" placeholder="글 제목, 주소, 상품명 검색" id="find" aria-label="표에서 검색"></div>
+<nav id="tabs" aria-label="집계 기준"><button data-view="where">광고 위치</button><button data-view="page">글과 페이지</button><button data-view="product">상품</button><button data-view="detail">위치 × 글 × 상품</button><button data-view="theme">모음 열기</button><button data-view="day">날짜</button></nav>
+<table><thead><tr><th id="label">광고 위치</th><th id="clickLabel">클릭</th><th>노출</th><th>클릭률</th></tr></thead><tbody id="tablebody"></tbody></table><button id="more" hidden>더 보기</button></section>
+<div class="guide"><p>실제 토스 앱 도착·구매·수수료는 토스 쉐어링크 실적에서 확인하세요. 여기서는 사이트에서 누른 횟수만 셉니다. 반복 클릭은 각각 집계하며 집계 전 검수 방문이 포함될 수 있습니다.</p>
+<p>모음 열기는 내부 이동입니다. 모음에서 다시 토스 상품을 누르면 ‘테마 배너 경유’ 또는 ‘바로가기 경유’로 구분합니다. 구분 기능을 적용하기 전의 모음 클릭은 유입 위치가 없으며 과거에 노출이 빠진 구간은 클릭률 해석에 주의하세요.</p>
+<p>방문자별 추적을 하지 않으므로 반복 클릭으로 비율이 100%를 넘을 수 있습니다. 노출이 없으면 —로 표시합니다. 현재 상품 목록에서 빠진 상품은 번호만 보입니다.</p>
+<p>최신 자료는 바탕 화면의 ‘토스 클릭 현황’을 다시 실행해 불러오세요. 이 화면에는 실행 당시의 집계가 저장됩니다.</p></div>
+</main><script>
+'use strict';
+const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('__TOSS_SUMMARY__'),c=>c.charCodeAt(0))));
+const $=id=>document.getElementById(id), nf=n=>n.toLocaleString('ko-KR'), pct=(c,i)=>i?(c*100/i).toFixed(2)+'%':'—';
+const names={home_theme_nav:'홈 · 테마 바로가기',home_theme_hero:'홈 · 테마 배너',home_seasonal_hero:'이전 테마 배너',home_product_hero:'홈 · 개별 상품 배너',home_winter_hero:'이전 겨울 상품 배너',seasonal_product_list:'상품 모음 · 기타 유입',seasonal_from_hero:'상품 모음 · 테마 배너 경유',seasonal_from_nav:'상품 모음 · 바로가기 경유',food_deal_rail:'먹거리 상품 목록',article:'글 안의 상품 추천',ski_gear:'스키장 · 방한용품',top:'상단 상품',home_rail:'홈 · 추천 목록',rail:'추천 목록',popup:'이전 팝업',home_camp:'홈 · 캠핑',home_daily:'홈 · 일상',home_travel:'홈 · 여행',home_stay:'홈 · 숙소',home_plan:'홈 · 여행 준비',article_plan:'글 · 여행 준비'};
+const themes={900001:'방한용품',900002:'겨울간식',900003:'따뜻한 한 잔',900004:'김장재료'};
+const inside=new Set(D.internalRows||[]);const internal=r=>inside.has(r);
+const position=r=>r.placement==='food_deal_rail'?(r.page==='/'?'홈 · 먹거리 특가와 추천':'목록·기타 페이지 · 먹거리'):(names[r.placement]||r.placement);
+const title=r=>D.titles[r.page]||r.page, product=r=>r.productId?(D.products[r.productId]||'상품 '+r.productId):'상품 번호 없음';
+const shift=(d,x)=>new Date(Date.parse(d+'T00:00:00Z')+x*86400000).toISOString().slice(0,10);
+const all=D.rows.concat(D.internalRows||[]);let view='where',limit=25,selected=[],source=[],start,end;
+function grouped(rows,kind){
+ const group=new Map();
+ for(const r of rows){
+ let name,info='',key;
+ if(kind==='where'){name=position(r);key=name}
+ if(kind==='page'){name=title(r);info=name===r.page?'':r.page;key=r.page}
+ if(kind==='product'){name=product(r);info=D.products[r.productId]?'상품 '+r.productId:'';key=r.productId||0}
+ if(kind==='theme'){name=position(r);info=themes[r.productId]||'이전 모음';key=name+'|'+info}
+ if(kind==='day'){name=r.date;key=r.date}
+ if(kind==='detail'){name=position(r)+' · '+product(r);info=title(r)+(title(r)===r.page?'':' · '+r.page)+(r.productId?' · #'+r.productId:'');key=[r.placement,r.page,r.productId].join('|')}
+ if(!group.has(key))group.set(key,{name,info,c:0,i:0});
+ const g=group.get(key);g.c+=r.clicks;g.i+=r.impressions;
+ }
+ return [...group.values()].sort((a,b)=>kind==='day'?b.name.localeCompare(a.name):b.c-a.c||b.i-a.i||a.name.localeCompare(b.name,'ko'));
+}
+function cell(parent,tag,value){const el=document.createElement(tag);if(value!=null)el.textContent=value;parent.append(el);return el}
+function pressed(list,prop,value){for(const b of $(list).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[prop]===String(value)))}
+function table(){
+ pressed('tabs','view',view);$('label').textContent=document.querySelector('#tabs [aria-pressed="true"]').textContent;$('clickLabel').textContent=view==='theme'?'열기':'클릭';
+ const term=$('find').value.toLowerCase().trim();const groups=grouped(view==='theme'?selected.filter(internal):source,view).filter(x=>(x.name+' '+x.info).toLowerCase().includes(term));
+ const body=$('tablebody');body.replaceChildren();const max=Math.max(1,...groups.map(r=>r.c));
+ for(const r of groups.slice(0,limit)){
+ const tr=cell(body,'tr'),td=cell(tr,'td');cell(td,'strong',r.name);if(r.info)cell(td,'small',r.info);
+ if(r.c>0)cell(td,'i').style.width=(100*r.c/max)+'%';
+ cell(tr,'td',nf(r.c));cell(tr,'td',nf(r.i));cell(tr,'td',pct(r.c,r.i));
+ }
+ if(!groups.length){const td=cell(cell(body,'tr'),'td',term?'검색 결과가 없습니다.':'이 기간에 기록된 항목이 없습니다.');td.colSpan=4}
+ $('more').hidden=groups.length<=limit;
+}
+function draw(){
+ start=$('from').value;end=$('to').value;
+ if(!start||!end||start>end||start<D.from||end>D.to){$('status').textContent='조회 가능한 날짜는 '+D.from+' ~ '+D.to+'입니다. 시작일과 종료일을 확인해 주세요. 아래 표에는 이전 조회 결과가 표시됩니다.';return}
+ selected=all.filter(r=>r.date>=start&&r.date<=end);source=selected.filter(r=>!internal(r));let c=0,i=0,o=0;
+ for(const r of selected){if(internal(r))o+=r.clicks;else{c+=r.clicks;i+=r.impressions}}
+ const files=new Set(D.daysWithFiles),days=[];for(let d=start;d<=end;d=shift(d,1))days.push(d);
+ const coverage=days.filter(d=>files.has(d)).length;
+ $('clicks').textContent=coverage?nf(c):'—';$('imps').textContent=coverage?nf(i):'—';$('rate').textContent=pct(c,i);$('opens').textContent=coverage?nf(o):'—';
+ $('status').textContent=(D.truncated?'일부 자료만 집계됐습니다. ':'')+(coverage?start+' ~ '+end+' · 로그 파일이 있는 날짜 '+coverage+'일 / '+days.length+'일'+(coverage<days.length?' · 누락일은 실적 0으로 볼 수 없습니다.':' · 파일이 있어도 일부 시간의 기록이 빠질 수 있습니다.'):'해당 기간에 통계 파일이 없습니다. 실제 클릭이 0회라는 뜻은 아닙니다.');
+ const daymap=new Map(grouped(source,'day').map(r=>[r.name,r.c])),max=Math.max(1,...daymap.values());const t=$('trend');t.replaceChildren();t.classList.toggle('wide',days.length>12);
+ for(const d of days){const n=daymap.get(d)||0,bar=cell(t,'div');bar.className='bar'+(n?'':' empty');bar.title=d+(files.has(d)?' · '+nf(n)+'회':' · 기록 없음');cell(bar,'b',files.has(d)?nf(n):'—');cell(bar,'i').style.height=(n/max*63)+'px';cell(bar,'small',d.slice(5).replace('-','/'))}
+ const top=grouped(source,'where')[0],leaders=grouped(source,'where').filter(g=>g.c===top?.c);
+ $('leader').textContent=top?.c?'최다 클릭  ·  '+leaders.slice(0,2).map(g=>g.name).join(', ')+(leaders.length>2?' 외 '+(leaders.length-2)+'곳':'')+'  ·  '+nf(top.c)+'회':'아직 순위를 매길 클릭 기록이 없습니다.';
+ limit=25;table();
+}
+function range(n){$('from').value=shift(D.to,1-n);$('to').value=D.to;pressed('ranges','days',n);draw()}
+for(const id of ['from','to']){$(id).min=D.from;$(id).max=D.to}
+$('stamp').textContent='집계 시각  '+new Date(D.generatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST';
+$('ranges').onclick=e=>{if(e.target.dataset.days)range(+e.target.dataset.days)};
+$('apply').onclick=()=>{pressed('ranges','days',0);draw()};
+$('tabs').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;limit=25;$('find').value='';table()}};
+$('more').onclick=()=>{limit+=50;table()};$('find').oninput=()=>{limit=25;table()};range(7);
+</script></body></html>

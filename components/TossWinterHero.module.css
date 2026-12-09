@@ -6,10 +6,25 @@
 .hero[data-tone=ochre] { --shade:#412719; --light:#a97843; }
 .bannerLink {
   display:flex; align-items:center; position:relative; width:100%;
-  aspect-ratio:5.6/1; min-height:145px; margin:auto;
-  color:#fff9eb; text-decoration:none;
+  aspect-ratio:5.5/1; min-height:145px; margin:auto;
+  color:#fff9eb; text-decoration:none; touch-action:pan-y pinch-zoom; user-select:none;
   background:radial-gradient(ellipse 57% 160% at 72% 21%,var(--light),transparent 90%),var(--shade);
 }
+.hero[data-tone=winter-warmers] { --shade:#ead4b8; --light:#f6e5cf; }
+.hero[data-tone=winter-drinks] { --shade:#866042; --light:#bb8a5b; }
+.hero[data-tone=winter-snacks] { --shade:#6c3524; --light:#a76038; }
+.themeMedia { position:relative; width:100%; }
+.themeMedia picture,.themeImage { display:block; width:100%; height:auto; }
+.themeImage { aspect-ratio:5.5/1; }
+/* The original artwork has a fixed product list. Replace it with the currently available count. */
+.themeCta {
+  display:flex; align-items:center; justify-content:center; position:absolute;
+  left:8%; top:68%; width:27%; height:24%; border-radius:6px;
+  background:#fff7e7; color:#38251e; font-weight:750; font-size:clamp(12px,1.25vw,22px);
+  white-space:nowrap; letter-spacing:-.035em; line-height:1.2;
+}
+.bannerLink:hover .themeCta,.bannerLink:focus-visible .themeCta { background:#fff; text-decoration:underline; }
+.collectionLinks a:focus-visible { outline:2px solid #165bac; outline-offset:1px; }
 .visual { position:absolute; inset:4% 5% 4% 47%; }
 .visual picture,.scene { display:block; width:100%; height:100%; }
 .scene { object-fit:contain; object-position:center; }
@@ -42,6 +57,10 @@
   .copy { margin-left:5%; width:43%; }
   .visual { left:49%; right:2%; }
   .offer { gap:3px 8px; }
+}
+@media(max-width:799px) {
+  .bannerLink,.themeImage { aspect-ratio:3/1; }
+  .themeCta { top:60%; height:21%; font-size:clamp(11px,2.8vw,16px); border-radius:4px; }
 }
 @media(max-width:599px) {
   .bannerLink { aspect-ratio:2.65/1; min-height:128px; }

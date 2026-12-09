@@ -29,3 +29,9 @@
  .wrap[data-article-products] .rail[data-overflow=medium]{grid-auto-columns:calc((100% - 2 * var(--deal-gap))/2.8)}
  .wrap[data-article-products] .swipeHint[data-overflow=medium]{visibility:visible}
 }
+
+.card .cta{text-align:center;word-break:keep-all;line-height:1.45;letter-spacing:-.025em}
+.card .cta[data-deal=false]{background:#164468}
+.card a:hover .cta[data-deal=false]{background:#0a304e}
+.card .end time{white-space:nowrap}
+@container(max-width:380px){.card .cta{gap:3px;padding-inline:4px}.card .cta>span{display:none}}
