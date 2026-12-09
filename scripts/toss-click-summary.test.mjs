@@ -151,10 +151,11 @@ test('reading a file larger than the receiver limit does not include records pas
 
 test('a high-cardinality log is bounded, marked incomplete, and still increments known groups',async t=>{
   const {dir,write}=await fixture(t);
-  const lines=Array.from({length:25_001},(_,i)=>line({productId:i+1}));
-  await write('2026-12-09',[...lines,line({productId:1})]);
+  const lines=Array.from({length:65_001},(_,i)=>line({productId:i+1}));
+  await write('2026-12-09',lines.slice(0,35_000));
+  await write('2026-12-08',[...lines.slice(35_000).map(raw=>raw.replace(at,'2026-12-08T01:02:03Z')),line({at:'2026-12-08T01:02:03Z',productId:35001})]);
   const summary=await tossClickSummary(dir,now);
-  assert.equal(summary.rows.length,25_000);
+  assert.equal(summary.rows.length,65_000);
   assert.equal(summary.truncated,true);
-  assert.equal(summary.rows[0].clicks,2);
+  assert.equal(summary.rows.find(row=>row.productId===35001).clicks,2);
 });

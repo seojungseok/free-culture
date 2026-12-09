@@ -38,6 +38,8 @@ function labels(rows:Row[]){
   addPages('/event/',read('events')?.events);
   if([...pages].some(p=>p.startsWith('/event/')&&!titles[p]))addPages('/event/',read('events-archive')?.events);
  }
+ if(has('/food/spot/'))addPages('/food/spot/',read('restaurants')?.restaurants);
+ if(has('/camping/'))addPages('/camping/',read('camping')?.camps);
  if(has('/places/spot/'))addPages('/places/spot/',read('places')?.spots);
  if(has('/weekend-prep/'))addPages('/weekend-prep/',read('weekend-prep')?.articles?.filter((a:{status:string})=>a.status==='published'));
  if(has('/ski-stays/'))for(const [slug,value] of Object.entries(read('ski-stories')||{}))addPages('/ski-stays/',[{slug,title:(value as Named).title}]);

@@ -16,6 +16,7 @@ try{
  $payload=@{at=$at;nonce=$nonce;signature=$signature}|ConvertTo-Json -Compress
  $handler=[Net.Http.HttpClientHandler]::new()
  $handler.AllowAutoRedirect=$false
+ $handler.AutomaticDecompression=[Net.DecompressionMethods]::GZip -bor [Net.DecompressionMethods]::Deflate -bor [Net.DecompressionMethods]::Brotli
  $client=[Net.Http.HttpClient]::new($handler)
  $client.Timeout=[TimeSpan]::FromSeconds(90)
  $url=if($LocalTest){'http://127.0.0.1:3197/api/affiliate/toss-report'}else{'https://mwohaji.kr/api/affiliate/toss-report'}

@@ -14,7 +14,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}td,t
 </style></head>
 <body><main>
 <header><div><b>주말에 뭐하지?　/　운영자용</b><h1>토스 클릭 현황</h1></div><small id="stamp"></small></header>
-<div class="toolbar"><nav id="ranges" aria-label="기간 선택"><button data-days="1">오늘</button><button data-days="7">7일</button><button data-days="30">30일</button><button data-days="62">62일</button></nav>
+<div class="toolbar"><nav id="ranges" aria-label="기간 선택"><button data-days="1">오늘</button><button data-days="7">7일</button><button data-days="30">30일</button><button data-days="62">62일</button><button data-days="prev">지난달</button><button data-days="month">이번 달</button></nav>
 <div class="actions"><input type="date" aria-label="시작일" id="from"><span>~</span><input type="date" aria-label="종료일" id="to"><button id="apply">조회</button></div></div>
 <div class="metrics"><div class="metric">토스 이동 클릭<strong id="clicks">—</strong><small>상품 링크를 누른 횟수</small></div><div class="metric">상품 노출<strong id="imps">—</strong><small>상품별 기록 합계</small></div><div class="metric">클릭률<strong id="rate">—</strong><small>클릭 ÷ 노출</small></div><div class="metric">모음 열기<strong id="opens">—</strong><small>사이트 안에서 이동</small></div></div>
 <p id="status" role="status"></p>
@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}td,t
 <table><thead><tr><th id="label">광고 위치</th><th id="clickLabel">클릭</th><th>노출</th><th>클릭률</th></tr></thead><tbody id="tablebody"></tbody></table><button id="more" hidden>더 보기</button></section>
 <div class="guide"><p>실제 토스 앱 도착·구매·수수료는 토스 쉐어링크 실적에서 확인하세요. 여기서는 사이트에서 누른 횟수만 셉니다. 반복 클릭은 각각 집계하며 집계 전 검수 방문이 포함될 수 있습니다.</p>
 <p>모음 열기는 내부 이동입니다. 모음에서 다시 토스 상품을 누르면 ‘테마 배너 경유’ 또는 ‘바로가기 경유’로 구분합니다. 구분 기능을 적용하기 전의 모음 클릭은 유입 위치가 없으며 과거에 노출이 빠진 구간은 클릭률 해석에 주의하세요.</p>
-<p>방문자별 추적을 하지 않으므로 반복 클릭으로 비율이 100%를 넘을 수 있습니다. 노출이 없으면 —로 표시합니다. 현재 상품 목록에서 빠진 상품은 번호만 보입니다.</p>
+<p>방문자별 추적을 하지 않으므로 반복 클릭으로 비율이 100%를 넘을 수 있습니다. 노출이 없으면 —로 표시합니다. 현재 상품 목록에서 빠진 상품은 번호만 보입니다. 맛집·관광지·캠핑장 상세는 예전과 지금의 먹거리 광고를 해당 페이지 기준으로 합산합니다.</p>
 <p>최신 자료는 바탕 화면의 ‘토스 클릭 현황’을 다시 실행해 불러오세요. 이 화면에는 실행 당시의 집계가 저장됩니다.</p></div>
 </main><script>
 'use strict';
@@ -33,7 +33,18 @@ const $=id=>document.getElementById(id), nf=n=>n.toLocaleString('ko-KR'), pct=(c
 const names={home_theme_nav:'홈 · 테마 바로가기',home_theme_hero:'홈 · 테마 배너',home_seasonal_hero:'이전 테마 배너',home_product_hero:'홈 · 개별 상품 배너',home_winter_hero:'이전 겨울 상품 배너',seasonal_product_list:'상품 모음 · 기타 유입',seasonal_from_hero:'상품 모음 · 테마 배너 경유',seasonal_from_nav:'상품 모음 · 바로가기 경유',food_deal_rail:'먹거리 상품 목록',article:'글 안의 상품 추천',ski_gear:'스키장 · 방한용품',top:'상단 상품',home_rail:'홈 · 추천 목록',rail:'추천 목록',popup:'이전 팝업',home_camp:'홈 · 캠핑',home_daily:'홈 · 일상',home_travel:'홈 · 여행',home_stay:'홈 · 숙소',home_plan:'홈 · 여행 준비',article_plan:'글 · 여행 준비'};
 const themes={900001:'방한용품',900002:'겨울간식',900003:'따뜻한 한 잔',900004:'김장재료'};
 const inside=new Set(D.internalRows||[]);const internal=r=>inside.has(r);
-const position=r=>r.placement==='food_deal_rail'?(r.page==='/'?'홈 · 먹거리 특가와 추천':'목록·기타 페이지 · 먹거리'):(names[r.placement]||r.placement);
+const slot=r=>r.placement==='food_deal_rail'?(r.page==='/'?'홈 · 먹거리 특가와 추천':'목록·기타 페이지 · 먹거리'):(names[r.placement]||r.placement);
+function position(r){
+ if(r.placement==='article'||r.placement==='food_deal_rail'){
+  if(r.page.startsWith('/food/spot/'))return '맛집 상세 · 먹거리 추천';
+  if(r.page.startsWith('/places/spot/'))return '관광지 상세 · 먹거리 추천';
+  if(/^\/camping\/\d+$/.test(r.page))return '캠핑장 상세 · 먹거리 추천';
+  if(r.page.startsWith('/camping/cooking/'))return '캠핑요리 · 먹거리 추천';
+  if(r.page.startsWith('/event/'))return '공연·행사 상세 · 먹거리 추천';
+  if(r.page.startsWith('/winter-travel/'))return '겨울여행 상세 · 먹거리 추천';
+ }
+ return slot(r);
+}
 const title=r=>D.titles[r.page]||r.page, product=r=>r.productId?(D.products[r.productId]||'상품 '+r.productId):'상품 번호 없음';
 const shift=(d,x)=>new Date(Date.parse(d+'T00:00:00Z')+x*86400000).toISOString().slice(0,10);
 const all=D.rows.concat(D.internalRows||[]);let view='where',limit=25,selected=[],source=[],start,end;
@@ -46,7 +57,7 @@ function grouped(rows,kind){
  if(kind==='product'){name=product(r);info=D.products[r.productId]?'상품 '+r.productId:'';key=r.productId||0}
  if(kind==='theme'){name=position(r);info=themes[r.productId]||'이전 모음';key=name+'|'+info}
  if(kind==='day'){name=r.date;key=r.date}
- if(kind==='detail'){name=position(r)+' · '+product(r);info=title(r)+(title(r)===r.page?'':' · '+r.page)+(r.productId?' · #'+r.productId:'');key=[r.placement,r.page,r.productId].join('|')}
+ if(kind==='detail'){name=position(r)+' · '+product(r);info=title(r)+(title(r)===r.page?'':' · '+r.page)+(r.productId?' · #'+r.productId:'');key=[position(r),r.page,r.productId].join('|')}
  if(!group.has(key))group.set(key,{name,info,c:0,i:0});
  const g=group.get(key);g.c+=r.clicks;g.i+=r.impressions;
  }
@@ -81,10 +92,14 @@ function draw(){
  $('leader').textContent=top?.c?'최다 클릭  ·  '+leaders.slice(0,2).map(g=>g.name).join(', ')+(leaders.length>2?' 외 '+(leaders.length-2)+'곳':'')+'  ·  '+nf(top.c)+'회':'아직 순위를 매길 클릭 기록이 없습니다.';
  limit=25;table();
 }
-function range(n){$('from').value=shift(D.to,1-n);$('to').value=D.to;pressed('ranges','days',n);draw()}
+function range(n){
+ const first=D.to.slice(0,8)+'01',last=shift(first,-1);
+ $('from').value=n==='prev'?last.slice(0,8)+'01':n==='month'?first:shift(D.to,1-n);
+ $('to').value=n==='prev'?last:D.to;pressed('ranges','days',n);draw();
+}
 for(const id of ['from','to']){$(id).min=D.from;$(id).max=D.to}
 $('stamp').textContent='집계 시각  '+new Date(D.generatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST';
-$('ranges').onclick=e=>{if(e.target.dataset.days)range(+e.target.dataset.days)};
+$('ranges').onclick=e=>{if(e.target.dataset.days)range(e.target.dataset.days)};
 $('apply').onclick=()=>{pressed('ranges','days',0);draw()};
 $('tabs').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;limit=25;$('find').value='';table()}};
 $('more').onclick=()=>{limit+=50;table()};$('find').oninput=()=>{limit=25;table()};range(7);

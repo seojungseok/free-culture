@@ -20,9 +20,10 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  const {contained=false,compact=false}=props;
  const placement=article?'article':'food_deal_rail';
  const meals=/^\/(camping|weekend-prep|food)(?:\/|$)/.test(page);
+ const visit=/^\/(?:food|places)\/spot\//.test(page);
  const [title,setTitle]=useState('');
  useEffect(()=>{setTitle(article?document.querySelector('h1')?.textContent||'':'');},[article,page]);
- const dealHeading=article?(meals?'식사 준비 하루특가':'나들이 먹거리 하루특가'):'오늘의 먹거리 특가';
+ const dealHeading=visit?'나들이 먹거리 하루특가':article?(meals?'식사 준비 하루특가':'나들이 먹거리 하루특가'):'오늘의 먹거리 특가';
  const {feed,now}=useTossFeed();
  const [expiryClock,setExpiryClock]=useState(0);
  const [group,setGroup]=useState('all');
@@ -39,10 +40,10 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  const campMenu=/^\/camping(?:$|\/)/.test(page);
  const relevant=useMemo(()=>selectFoodCards(eligible,homeFoodLinks,stock,{page,article,title,meals,products:feed.products}),
   [eligible,article,meals,title,page,stock,feed.products]);
- const regularHeading=campMenu?'캠핑 식사 준비':article&&/숙소|숙박|리조트|호텔|펜션|1박|스키장|콘도/.test(title)?'숙소에서 먹기 좋은 간식과 아침거리':meals?'주말 식사 준비':'주말 나들이 먹거리';
+ const regularHeading=visit?'나들이에 챙길 먹거리':campMenu?'캠핑 식사 준비':article&&/숙소|숙박|리조트|호텔|펜션|1박|스키장|콘도/.test(title)?'숙소에서 먹기 좋은 간식과 아침거리':meals?'주말 식사 준비':'주말 나들이 먹거리';
  const heading=relevant.some(p=>!p.deal)?regularHeading:dealHeading;
  const groups=topDealGroups.filter(g=>g.id==='all'||relevant.some(p=>topDealGroup(p)===g.id));
- const activeGroup=!article&&groups.some(g=>g.id===group)?group:'all';
+ const activeGroup=(!article||visit)&&groups.some(g=>g.id===group)?group:'all';
  const matching=useMemo(()=>activeGroup==='all'?relevant:relevant.filter(p=>topDealGroup(p)===activeGroup),[relevant,activeGroup]);
  const shown=useMemo(()=>compact&&!article?matching.slice(0,4):matching,[compact,article,matching]);
  const overflow=shown.length>4?'many':shown.length>2?'medium':'few';
@@ -91,9 +92,9 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  useTossCardImpressions(strip,shown,page,placement);
 
  if(!shown.length)return article?<span hidden data-article-deal-slot=""/>:null;
- return <section className={`${styles.wrap} ${contained?styles.contained:''} ${compact?styles.compact:''} ${page.startsWith('/game')?styles.game:''}`} data-nosnippet="" data-article-products={article?"":undefined} aria-label={heading}>
+ return <section className={`${styles.wrap} ${contained?styles.contained:''} ${compact?styles.compact:''} ${page.startsWith('/game')?styles.game:''}`} data-nosnippet="" data-visit-deals={visit?"":undefined} data-article-products={article?"":undefined} aria-label={heading}>
    <div className={styles.heading}><h2>{heading}</h2><span className={styles.count} role="status" aria-live="polite">{article?'토스쇼핑':groups.find(g=>g.id===activeGroup)?.label} · {shown.length}개</span></div>
-   {!article&&!compact&&groups.length>2&&<div className={styles.filters} role="group" aria-label="먹거리 종류">{groups.map(g=><button type="button" key={g.id} aria-pressed={activeGroup===g.id} aria-controls={railId} onClick={()=>setGroup(g.id)}>{g.label}</button>)}</div>}
+   {(!article||visit)&&!compact&&groups.length>2&&<div className={styles.filters} role="group" aria-label="먹거리 종류">{groups.map(g=><button type="button" key={g.id} aria-pressed={activeGroup===g.id} aria-controls={railId} onClick={()=>setGroup(g.id)}>{g.label}</button>)}</div>}
    <p className={styles.disclosure}>[광고] 토스쇼핑 쉐어링크 활동으로, 링크 구매 시 수수료를 지급받습니다.</p>
    <div id={railId} ref={strip} className={styles.rail} role="region" aria-label={`${groups.find(g=>g.id===activeGroup)?.label} 상품 ${shown.length}개`} aria-describedby={railId+'-hint'} tabIndex={0} data-overflow={overflow} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={finishDrag} onDragStart={event=>event.preventDefault()} onKeyDown={moveWithKeyboard} onClickCapture={event=>{if(suppressClick.current){suppressClick.current=false;if(event.detail>0){event.preventDefault();event.stopPropagation();}}}}>
     {shown.map(p=><article className={styles.card} data-product={p.id} key={p.id}>

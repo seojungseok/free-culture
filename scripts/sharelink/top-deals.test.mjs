@@ -136,3 +136,19 @@ test('가격 0원, 품절, 잘못된 링크와 중복을 제외하고 실제 특
  assert.equal(cards[0].href,promo.links.snack);
  assert.equal(cards[0].regularPrice,null);
 });
+
+test('맛집과 관광지의 첫 화면은 간식과 음료를 섞고 원래 링크와 제목 일치를 유지한다',()=>{
+ const items=['삼겹살','커피','생수','과자세트'].map((name,i)=>({...deal,id:i+1,name,topic:'snack',links:{home:catalog[i].href,snack:catalog[i].href}}));
+ for(const page of ['/food/spot/123','/places/spot/120']){
+  const where={...outing,page,meals:page.startsWith('/food')};
+  const cards=selectFoodCards(items,[],bundled,where);
+  assert.deepEqual(cards.slice(0,2).map(c=>c.name),['과자세트','커피']);
+  assert.equal(cards[0].href,items[3].links.snack);
+  assert.equal(selectFoodCards(items,[],bundled,{...where,title:'삼겹살 정식'})[0].name,'삼겹살');
+  const regular=selectFoodCards([],catalog,bundled,where);
+  assert.equal(regular.length,10);
+  assert.ok(regular.slice(0,2).every(c=>topDealGroup(c)==='snack'));
+  assert.equal(new Set(regular.map(p=>p.id)).size,10);
+ }
+ assert.equal(selectFoodCards(items,[],bundled,{...outing,page:'/camping/12',meals:true})[0].name,'삼겹살');
+});

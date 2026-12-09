@@ -35,3 +35,9 @@
 .card a:hover .cta[data-deal=false]{background:#0a304e}
 .card .end time{white-space:nowrap}
 @container(max-width:380px){.card .cta{gap:3px;padding-inline:4px}.card .cta>span{display:none}}
+.wrap[data-visit-deals]{margin-top:20px}
+.wrap[data-visit-deals] .heading h2{font-size:19px}
+.wrap[data-visit-deals] .filters{margin:8px 0 0;gap:6px}
+.wrap[data-visit-deals] .filters button{min-height:40px;padding:0 12px}
+.wrap[data-visit-deals] .card img{aspect-ratio:5/3;max-height:136px}
+@container(max-width:420px){.wrap[data-visit-deals] .filters button{padding:0 9px;font-size:12px}.wrap[data-visit-deals] .card h3{margin:7px 0 4px}}
