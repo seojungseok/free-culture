@@ -5,7 +5,7 @@ import catalogue from '@/data/seasonal-shopping.json';
 import {selectSeasonalProducts} from '@/lib/seasonal-shopping.mjs';
 import {usePathname} from 'next/navigation';
 import {affiliateTrack} from '@/lib/affiliate-track';
-import {homeProductAds,selectHomeProductAds,unitPriceFor} from '@/lib/home-product-ads.mjs';
+import {selectWinterOffers} from '@/lib/winter-market.mjs';
 import {freshnessMs} from '@/lib/sharelink-policy.mjs';
 import {useTossFeed} from './TossFeedProvider';
 import styles from './TossWinterHero.module.css';
@@ -18,26 +18,24 @@ function useHomeAdSelection(collections:SeasonalHeroData['collections']){
  const {feed,now}=useTossFeed();
  const [expiry,setExpiry]=useState(0);
  const time=Math.max(now,expiry);
- const products=selectHomeProductAds(feed,time);
+ const products=selectWinterOffers(feed,time);
  const themes=collections.flatMap(({slug,title})=>{
   const collection=catalogue.collections.find(c=>c.slug===slug);
-  const art=collection&&catalogue.campaigns.find(c=>c.key===collection.banner);
-  if(!collection||!art||!themeIds[slug]||!time)return [];
+  if(!collection||!themeIds[slug]||!time)return [];
   const items=selectSeasonalProducts(feed,collection,catalogue.reviewedProducts,time);
   if(!items.length)return [];
-  return [{id:themeIds[slug],slug,title,collection,art,items}];
+  return [{id:themeIds[slug],slug,title,collection,items}];
  });
- const deadline=Math.min(...products.map(p=>Math.min(Date.parse(feed.checkedAt)+freshnessMs,p.endAt?Date.parse(p.endAt):Infinity)),
+ const deadline=Math.min(...products.filter(p=>p.price!==null).map(p=>Math.min(Date.parse(feed.checkedAt)+freshnessMs,p.endAt?Date.parse(p.endAt):Infinity)),
   ...themes.flatMap(t=>t.items.map(p=>p.expiresAt)));
  useEffect(()=>{
   if(!Number.isFinite(deadline))return;
   const timer=setTimeout(()=>setExpiry(Date.now()),Math.max(0,deadline-Date.now()+1));return()=>clearTimeout(timer);
  },[deadline]);
- const reviewed=homeProductAds.map(ad=>({...ad,href:ad.reviewedHref,price:null}));
  function isCurrent(id:number,priced:boolean){
   if(!priced)return true;
   const checked=Date.now();
-  if(selectHomeProductAds(feed,checked).some(product=>product.id===id))return true;
+  if(selectWinterOffers(feed,checked).some(product=>product.id===id&&product.price!==null))return true;
   setExpiry(checked);
   return false;
  }
@@ -48,28 +46,29 @@ function useHomeAdSelection(collections:SeasonalHeroData['collections']){
   setExpiry(checked);
   return false;
  }
- return {products:products.length?products:reviewed,themes,isCurrent,isThemeCurrent};
+ return {products,themes,isCurrent,isThemeCurrent};
 }
 export default function TossWinterHero({collections}:SeasonalHeroData){
  const selection=useHomeAdSelection(collections);
- const campaigns=selection.themes.filter(t=>t.slug!=='kimjang').sort((a,b)=>a.id-b.id);
- const slides:({product:typeof selection.products[number];theme?:never}|{theme:typeof campaigns[number];product?:never})[]=[];
- for(let i=0;i<Math.max(selection.products.length,campaigns.length);i++){
-  if(selection.products[i])slides.push({product:selection.products[i]});
-  if(campaigns[i])slides.push({theme:campaigns[i]});
- }
+ const slides=selection.products;
  const page=usePathname()||'/';
  const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[hover,setHover]=useState(false);
  const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(true),[foreground,setForeground]=useState(true);
  const node=useRef<HTMLElement>(null),nav=useRef<HTMLElement>(null),seen=useRef(new Set<string>());
  const drag=useRef<{id:number;x:number;y:number}|null>(null),moved=useRef(false);
  const count=slides.length,position=count?index%count:0;
- const {product:active,theme}=slides[position];
- const currentId=active?.id??theme?.id;
- const heroPlacement=theme?'home_theme_hero':'home_product_hero';
+ const active=slides[position],currentId=active?.id;
  const navKey=selection.themes.map(t=>t.id).join(',');
- const cheapest=selection.products.length>1&&active?.price!=null&&active.price===selection.products[0]?.price;
- const action=cheapest?'추천 중 최저가 확인하기':'토스 가격 확인하기';
+ const action='토스에서 보기';
+ const nextArt=count>1?slides[(position+1)%count].art:null;
+ // Warm just the next local image, without requesting a merchant page or logging a view.
+ useEffect(()=>{
+  if(!nextArt||!visible||!foreground||reduced||paused)return;
+  const preview=new Image();
+  preview.fetchPriority='low';
+  preview.sizes='(max-width:799px) 47vw, 27vw';
+  preview.srcset='/ads/winter-market/'+nextArt+'-480.webp 480w, /ads/winter-market/'+nextArt+'-960.webp 960w';
+ },[nextArt,visible,foreground,reduced,paused]);
  useEffect(()=>{
   const m=matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(m.matches),visibility=()=>setForeground(!document.hidden);
   change();visibility();m.addEventListener('change',change);document.addEventListener('visibilitychange',visibility);
@@ -89,8 +88,8 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
   const key=page+'|hero|'+currentId;
   if(seen.current.has(key))return;
   seen.current.add(key);
-  affiliateTrack(heroPlacement==='home_theme_hero'?'collection_impression':'affiliate_impression','toss',heroPlacement,page,currentId);
- },[currentId,heroPlacement,visible,foreground,page]);
+  affiliateTrack('affiliate_impression','toss','home_product_hero',page,currentId);
+ },[currentId,visible,foreground,page]);
  useEffect(()=>{
   if(!nav.current||!navKey||!foreground)return;
   const observer=new IntersectionObserver(entries=>{
@@ -107,7 +106,7 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
  },[navKey,foreground,page]);
  function choose(next:number){setPaused(true);setIndex((next+count)%count);}
  return <div className={styles.wrap} data-seasonal-hero>
-  {(active||theme)&&<section ref={node} className={styles.hero} data-tone={active?.tone??theme?.slug} role="region" aria-roledescription="캐러셀" aria-label="토스쇼핑 상품과 겨울 테마"
+  {active&&<section ref={node} className={styles.hero} data-tone={active.art} data-scene={active.servingScene?'serving':'original'} role="region" aria-roledescription="캐러셀" aria-label="토스쇼핑 겨울 추천 상품"
    onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true);}} onPointerLeave={()=>setHover(false)}
    onFocusCapture={()=>setPaused(true)}
    onKeyDown={e=>{
@@ -115,9 +114,9 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
     e.preventDefault();choose(e.key==='Home'?0:e.key==='End'?count-1:index+(e.key==='ArrowLeft'?-1:1));
    }}>
-   <Link className={styles.bannerLink} href={theme?'/shopping/'+theme.slug+'?src=hero':active.href} prefetch={false}
-    rel={theme?undefined:'sponsored noreferrer'} draggable={false}
-    aria-label={theme?theme.art.title+' · '+theme.title+' 상품 '+theme.items.length+'개 모아보기':active.name+(active.price!==null?' · '+won.format(active.price)+'원':'')+' · '+action}
+   <Link className={styles.bannerLink} href={active.href} prefetch={false}
+    rel="sponsored noreferrer" draggable={false}
+    aria-label={active.name+(active.price!==null?' · '+won.format(active.price)+'원':'')+' · '+action}
     onPointerDown={e=>{
      if(!e.isPrimary||e.button!==0)return;
      moved.current=false;drag.current={id:e.pointerId,x:e.clientX,y:e.clientY};
@@ -138,25 +137,25 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
     }}
     onClick={e=>{
      if(moved.current&&e.detail!==0){moved.current=false;e.preventDefault();return;}
-     if(theme){
-      if(!selection.isThemeCurrent(theme)){e.preventDefault();return;}
-      affiliateTrack('collection_click','toss','home_theme_hero',page,theme.id);
-     }else{
-      if(!selection.isCurrent(active.id,active.price!==null)){e.preventDefault();return;}
-      affiliateTrack('affiliate_click','toss','home_product_hero',page,active.id);
-     }
+     if(!selection.isCurrent(active.id,active.price!==null)){e.preventDefault();return;}
+     affiliateTrack('affiliate_click','toss','home_product_hero',page,active.id);
     }}>
-    {theme?<div className={styles.themeMedia}>
-     <picture><source media="(max-width:799px)" srcSet={theme.art.artMobile}/>
-      <img className={styles.themeImage} src={theme.art.art} alt={theme.art.title} width={1760} height={320} decoding="async" draggable={false}/>
-     </picture>
-     <span className={styles.themeCta}>{theme.items.length}개 모아보기 →</span>
-    </div>:<>
-    <div className={styles.copy}><h2>{active.imageCopy}</h2><p className={styles.product}>{active.option}</p>
-     <div className={styles.offer}>{active.price!==null&&<div className={styles.priceBlock}><strong>{won.format(active.price)}원</strong><small>{unitPriceFor(active)}</small></div>}<span className={styles.cta}>{action} →</span></div></div>
-    <div className={styles.visual}><picture><source media="(max-width:599px)" srcSet={'/ads/home-products/'+active.id+'-plate-sm.webp'}/><img className={styles.scene} draggable={false} src={'/ads/home-products/'+active.id+'-plate.webp'} width={1200} height={480} alt={active.scene} loading="eager" fetchPriority="high" decoding="async"/></picture>
+    <div className={styles.copy}>
+     <p className={styles.lead}>{active.lead}</p>
+     <h2>{active.headline}</h2>
+     <p className={styles.option}>{active.option}</p>
+     <div className={styles.offer}>
+      {active.price!==null&&<strong className={styles.priceBlock}>{won.format(active.price)}<small>원</small></strong>}
+      <span className={styles.cta}>{action}<span aria-hidden="true">›</span></span>
      </div>
-    </>}
+    </div>
+    <div className={styles.visual}>
+     <img key={active.id} className={styles.scene} draggable={false}
+      src={'/ads/winter-market/'+active.art+'-480.webp'}
+      srcSet={'/ads/winter-market/'+active.art+'-480.webp 480w, /ads/winter-market/'+active.art+'-960.webp 960w'}
+      sizes="(max-width:799px) 47vw, 27vw" width={960} height={active.servingScene?640:960}
+      alt={active.scene} loading="eager" fetchPriority="high" decoding="async"/>
+    </div>
    </Link>
   </section>}
   <div className={styles.footer}>
@@ -171,6 +170,6 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
     {!reduced&&<button type="button" data-playback-control aria-label={paused?'자동 재생 시작':'자동 재생 일시정지'} aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}
    </div>}
   </div>
-  {(active||theme)&&<p className={styles.disclosure}>[광고] AI 연출 이미지 · 제휴 링크로 구매하면 수수료를 지급받습니다.</p>}
+  {active&&<p className={styles.disclosure}>[광고] 토스쇼핑에서 구매 시 수수료를 받습니다.{active.servingScene&&' · AI 연출'}</p>}
  </div>;
 }

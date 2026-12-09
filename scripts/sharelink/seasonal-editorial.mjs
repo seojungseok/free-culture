@@ -1,6 +1,12 @@
 // Verified through the configured Toss API. Original affiliate URLs are preserved.
-export const seasonalCampaignVersion=3;
+import {winterOffers} from './winter-market-catalog.mjs';
+export const seasonalCampaignVersion=4;
 export const seasonalSelections=[
+  ...winterOffers.filter(item=>item.kind==='device').map(item=>({
+    id:item.id,expectedName:item.name,imageUrl:item.image,reviewedHomeLink:item.reviewedHref,
+    option:item.option,headline:item.headline,topic:'winter-home',homeFeature:false,
+    reason:item.lead,caution:'구매 전 모델명과 색상을 확인하세요.',imageNote:'판매처 제공 상품 사진'
+  })),
   {
     "id": 429518365,
     "expectedName": "쟈니베어 군인핫팩 특대형, 180g, 30개입, 1개",
