@@ -11,7 +11,6 @@ import {useTossFeed} from './TossFeedProvider';
 import styles from './TossWinterHero.module.css';
 
 export type SeasonalHeroData={collections:{slug:string;title:string}[]};
-const won=new Intl.NumberFormat('ko-KR');
 // These IDs represent internal collections only, never provider product IDs.
 const themeIds:Record<string,number>={'winter-warmers':900001,'winter-snacks':900002,'winter-drinks':900003,kimjang:900004};
 function useHomeAdSelection(collections:SeasonalHeroData['collections']){
@@ -59,15 +58,15 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
  const count=slides.length,position=count?index%count:0;
  const active=slides[position],currentId=active?.id;
  const navKey=selection.themes.map(t=>t.id).join(',');
- const action='토스에서 보기';
+ const action='가격·혜택 알아보기';
  const nextArt=count>1?slides[(position+1)%count].art:null;
  // Warm just the next local image, without requesting a merchant page or logging a view.
  useEffect(()=>{
   if(!nextArt||!visible||!foreground||reduced||paused)return;
   const preview=new Image();
   preview.fetchPriority='low';
-  preview.sizes='(max-width:799px) 47vw, 27vw';
-  preview.srcset='/ads/winter-market/'+nextArt+'-480.webp 480w, /ads/winter-market/'+nextArt+'-960.webp 960w';
+  preview.sizes='(max-width:599px) 95vw, (max-width:799px) 84vw, 46vw';
+  preview.srcset='/ads/winter-editorial/'+nextArt+'-480.webp 480w, /ads/winter-editorial/'+nextArt+'-960.webp 960w';
  },[nextArt,visible,foreground,reduced,paused]);
  useEffect(()=>{
   const m=matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(m.matches),visibility=()=>setForeground(!document.hidden);
@@ -106,7 +105,7 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
  },[navKey,foreground,page]);
  function choose(next:number){setPaused(true);setIndex((next+count)%count);}
  return <div className={styles.wrap} data-seasonal-hero>
-  {active&&<section ref={node} className={styles.hero} data-tone={active.art} data-scene={active.servingScene?'serving':'original'} role="region" aria-roledescription="캐러셀" aria-label="토스쇼핑 겨울 추천 상품"
+  {active&&<section ref={node} className={styles.hero} data-tone={active.art} role="region" aria-roledescription="캐러셀" aria-label="토스쇼핑 겨울 추천 상품"
    onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true);}} onPointerLeave={()=>setHover(false)}
    onFocusCapture={()=>setPaused(true)}
    onKeyDown={e=>{
@@ -116,7 +115,7 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
    }}>
    <Link className={styles.bannerLink} href={active.href} prefetch={false}
     rel="sponsored noreferrer" draggable={false}
-    aria-label={active.name+(active.price!==null?' · '+won.format(active.price)+'원':'')+' · '+action}
+    aria-label={active.headline+' · '+active.punchline+' · '+action}
     onPointerDown={e=>{
      if(!e.isPrimary||e.button!==0)return;
      moved.current=false;drag.current={id:e.pointerId,x:e.clientX,y:e.clientY};
@@ -141,19 +140,15 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
      affiliateTrack('affiliate_click','toss','home_product_hero',page,active.id);
     }}>
     <div className={styles.copy}>
-     <p className={styles.lead}>{active.lead}</p>
-     <h2>{active.headline}</h2>
-     <p className={styles.option}>{active.option}</p>
-     <div className={styles.offer}>
-      {active.price!==null&&<strong className={styles.priceBlock}>{won.format(active.price)}<small>원</small></strong>}
-      <span className={styles.cta}>{action}<span aria-hidden="true">›</span></span>
-     </div>
+     <p className={styles.lead}>{active.headline}</p>
+     <h2>{active.punchline}</h2>
+     <span className={styles.cta}>{action}<span aria-hidden="true">›</span></span>
     </div>
     <div className={styles.visual}>
      <img key={active.id} className={styles.scene} draggable={false}
-      src={'/ads/winter-market/'+active.art+'-480.webp'}
-      srcSet={'/ads/winter-market/'+active.art+'-480.webp 480w, /ads/winter-market/'+active.art+'-960.webp 960w'}
-      sizes="(max-width:799px) 47vw, 27vw" width={960} height={active.servingScene?640:960}
+      src={'/ads/winter-editorial/'+active.art+'-480.webp'}
+      srcSet={'/ads/winter-editorial/'+active.art+'-480.webp 480w, /ads/winter-editorial/'+active.art+'-960.webp 960w'}
+      sizes="(max-width:599px) 95vw, (max-width:799px) 84vw, 46vw" width={960} height={384}
       alt={active.scene} loading="eager" fetchPriority="high" decoding="async"/>
     </div>
    </Link>
@@ -170,6 +165,6 @@ export default function TossWinterHero({collections}:SeasonalHeroData){
     {!reduced&&<button type="button" data-playback-control aria-label={paused?'자동 재생 시작':'자동 재생 일시정지'} aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}
    </div>}
   </div>
-  {active&&<p className={styles.disclosure}>[광고] 토스쇼핑에서 구매 시 수수료를 받습니다.{active.servingScene&&' · AI 연출'}</p>}
+  {active&&<p className={styles.disclosure}>[광고] 제휴 링크로 구매 시 수수료를 받습니다. · AI 연출</p>}
  </div>;
 }

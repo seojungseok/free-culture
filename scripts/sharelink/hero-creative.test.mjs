@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import sharp from 'sharp';
 import {createRequire} from 'node:module';
 import {winterOffers,selectWinterOffers} from '../../lib/winter-market.mjs';
 import {normalizeAffiliateEvent} from '../../lib/affiliate-events.mjs';
@@ -41,10 +42,29 @@ function render(index=0,clock=now,provided=feed){
  return load(renderToStaticMarkup(React.createElement(getHero(index,clock,provided),{collections:catalogue.collections})));
 }
 const themes=[['winter-warmers',900001],['winter-snacks',900002],['winter-drinks',900003],['kimjang',900004]];
+function assertEditorialCopy($,ad){
+ const hero=$('[data-seasonal-hero]'),link=hero.find('a.bannerLink'),cta=link.find('.cta').clone();
+ assert.equal(typeof ad.punchline,'string');
+ assert.ok(ad.punchline.trim());
+ assert.equal(link.find('h2').text().trim(),ad.punchline);
+ const separate=link.clone();
+ separate.find('h2').remove();
+ assert.ok(separate.text().includes(ad.headline),'product name should appear outside the punchline');
+ cta.find('[aria-hidden="true"]').remove();
+ assert.equal(cta.text().trim(),'가격·혜택 알아보기');
+ const copy=[hero.text(),...hero.find('[aria-label],[alt],[title]').addBack().toArray().flatMap(el=>
+  ['aria-label','alt','title'].map(attr=>$(el).attr(attr)||''))].join('\n');
+ assert.equal(hero.find('.priceBlock').length,0);
+ assert.doesNotMatch(copy,/토스에서\s*보기|\d[\d,]*\s*원|₩\s*\d|100g당|1봉당|최저가/);
+ for(const price of prices)assert.ok(!copy.replaceAll(',','').includes(String(price)),'the amount is hidden even without a currency sign');
+ if(ad.option)assert.ok(!copy.includes(ad.option),'pack options must stay out of the banner');
+ assert.match(hero.find('.disclosure').text(),/AI\s*연출/);
+ assert.match(hero.find('.disclosure').text(),/수수료/);
+}
 test('all seven winter offers stay in editorial order and retain their exact sponsored destinations',()=>{
  assert.equal(winterOffers.length,7);
  assert.equal(new Set(winterOffers.map(ad=>ad.id)).size,7);
- assert.deepEqual(winterOffers.map(ad=>ad.art),['fishcake','yuja','bungeo','coffee','humidifier','hotteok','heater']);
+ assert.deepEqual(winterOffers.map(ad=>ad.art),['bungeo','yuja','fishcake','coffee','humidifier','hotteok','heater']);
  const selected=selectWinterOffers(feed,now);
  assert.deepEqual(selected.map(ad=>ad.id),winterOffers.map(ad=>ad.id));
  assert.deepEqual(selected.map(ad=>ad.price),prices);
@@ -56,33 +76,33 @@ test('all seven winter offers stay in editorial order and retain their exact spo
   assert.equal(link.attr('href'),ad.reviewedHref);
   assert.match(link.attr('rel'),/\bsponsored\b/);
   assert.equal(link.attr('target'),undefined);
-  assert.equal(link.find('h2').text().trim(),ad.headline);
-  assert.ok(link.text().includes(ad.option));
-  assert.match(link.find('.cta').text(),/토스에서 보기/);
-  assert.ok(link.find('.priceBlock').text().includes(prices[i].toLocaleString('ko-KR')+'원'));
-  assert.doesNotMatch(link.text(),/100g당|1봉당|최저가/);
+  assertEditorialCopy($,ad);
   assert.equal($('.controls span').first().text().replace(/\s/g,''),(i+1)+'/7');
   assert.equal($('button[aria-label="다음 상품"]').length,1);
-  assert.match($('.disclosure').text(),/수수료/);
   assert.equal($('a[href*="src=hero"]').length,0);
  }
 });
-test('each slide uses both local image sizes for the matching winter scene',()=>{
+test('both WebP sizes preserve each winter editorial photo’s proportions in the banner',async()=>{
+ assert.doesNotMatch(source,/\/ads\/winter-(?:market|comedy)\//,'do not preload retired creatives');
  for(const [i,ad] of winterOffers.entries()){
   const $=render(i),image=$('.bannerLink img.scene');
   assert.equal(image.length,1);
-  const serving=['fishcake','bungeo','hotteok'].includes(ad.art);
-  assert.equal(Boolean(ad.servingScene),serving);
-  assert.equal(image.attr('width'),'960');
-  assert.equal(image.attr('height'),serving?'640':'960');
-  assert.equal($('.disclosure').text().includes('AI 연출'),serving);
+  const displayWidth=Number(image.attr('width')),displayHeight=Number(image.attr('height'));
+  assert.ok(Number.isSafeInteger(displayWidth)&&displayWidth>0&&Number.isSafeInteger(displayHeight)&&displayHeight>0,ad.art);
+  const displayRatio=displayWidth/displayHeight,ratios=[];
   const candidates=[image.attr('src'),image.attr('srcset'),...$('.bannerLink source').map((_,s)=>$(s).attr('srcset')).get()]
    .filter(Boolean).flatMap(value=>value.split(',').map(part=>part.trim().split(/\s+/)[0]));
   for(const size of [480,960]){
-   const path='/ads/winter-market/'+ad.art+'-'+size+'.webp';
+   const path='/ads/winter-editorial/'+ad.art+'-'+size+'.webp';
    assert.ok(candidates.includes(path),'missing responsive source '+path);
-   assert.ok(fs.statSync(new URL('../../public'+path,import.meta.url)).size>0);
+   const {width,height,format}=await sharp(fs.readFileSync(new URL('../../public'+path,import.meta.url))).metadata();
+   assert.deepEqual([width,format],[size,'webp'],path);
+   const ratio=width/height;
+   assert.ok(ratio>=1.45&&ratio<=3.1,'unexpected landscape ratio for '+path);
+   assert.ok(Math.abs(displayRatio/ratio-1)<=.01,'HTML proportions diverge from '+path);
+   ratios.push(ratio);
   }
+  assert.ok(Math.abs(ratios[0]/ratios[1]-1)<=.01,'responsive images have different proportions for '+ad.art);
  }
 });
 test('SSR, stale and empty feeds keep all seven reviewed links without displaying prices',()=>{
@@ -90,9 +110,7 @@ test('SSR, stale and empty feeds keep all seven reviewed links without displayin
   for(const [i,ad] of winterOffers.entries()){
    const $=render(i,clock,list);
    assert.equal($('.bannerLink').attr('href'),ad.reviewedHref);
-   assert.doesNotMatch($('.bannerLink').text(),/[\d,]+원/);
-   assert.doesNotMatch($('.bannerLink').attr('aria-label')||'',/[\d,]+원/);
-   assert.match($('.bannerLink .cta').text(),/토스에서 보기/);
+   assertEditorialCopy($,ad);
    assert.equal($('nav a').length,0);
   }
  }

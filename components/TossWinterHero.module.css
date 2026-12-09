@@ -1,38 +1,28 @@
 .wrap { width:100%; margin:6px 0 10px; color:#102344; container-type:inline-size; }
-.hero { --sky:#ffead1; --edge:#ffcf9c; --accent:#99411a; }
-.hero[data-tone=yuja] { --sky:#fff5c8; --edge:#ffdf78; --accent:#805211; }
-.hero[data-tone=bungeo] { --sky:#ffeadf; --edge:#ffbea7; --accent:#a03722; }
-.hero[data-tone=coffee] { --sky:#f4e7dd; --edge:#dfc0a4; --accent:#803715; }
-.hero[data-tone=humidifier] { --sky:#e2f2ff; --edge:#afcfef; --accent:#145493; }
-.hero[data-tone=hotteok] { --sky:#fff0cf; --edge:#ffcd86; --accent:#91430b; }
-.hero[data-tone=heater] { --sky:#ffeac5; --edge:#ffc463; --accent:#963d12; }
+.hero { --dark:#302019; --soft:#594032; --accent:#ffe1a6; }
+.hero[data-tone=bungeo] { --dark:#172f36; --soft:#415158; --accent:#ffdc9a; }
+.hero[data-tone=yuja] { --dark:#38281e; --soft:#77553b; --accent:#ffe3a0; }
+.hero[data-tone=coffee] { --dark:#202432; --soft:#393c48; --accent:#ffcead; }
+.hero[data-tone=humidifier] { --dark:#1a263d; --soft:#37455c; --accent:#c7e9ff; }
+.hero[data-tone=heater] { --dark:#1f3034; --soft:#435153; --accent:#ffdf9a; }
 .bannerLink {
- position:relative; display:flex; align-items:center; width:100%; aspect-ratio:5.5/1; min-height:145px;
- color:#102344; background:linear-gradient(108deg,var(--sky) 41%,var(--edge));
- text-decoration:none; touch-action:pan-y pinch-zoom; user-select:none; isolation:isolate;
+ position:relative; isolation:isolate; display:flex; align-items:center; width:100%; aspect-ratio:5.5/1;
+ color:white; background:linear-gradient(105deg,var(--dark) 2%,var(--soft) 65%);
+ text-decoration:none; touch-action:pan-y pinch-zoom; user-select:none;
 }
-.bannerLink::before {
- content:""; position:absolute; inset:0; z-index:-1;
- background:url('/ads/winter-market/hills.svg') center bottom / 100% 100% no-repeat;
-}
-.copy { margin-left:16%; width:38%; letter-spacing:-.025em; line-height:1.2; word-break:keep-all; }
-.copy p,.copy h2 { margin:0; }
-.copy .lead { color:var(--accent); font-size:clamp(14px,1.45cqw,26px); font-weight:750; }
-.copy h2 { margin:.1em 0 .13em; color:inherit; font-size:clamp(25px,3.2cqw,64px); font-weight:850; line-height:1.15; letter-spacing:-.055em; }
-.copy .option { font-size:clamp(13px,1.3cqw,23px); font-weight:500; color:#3c4757; }
-.offer,.cta { display:flex; align-items:center; }
-.offer { margin-top:1cqw; gap:1.45cqw; flex-wrap:wrap; }
-.priceBlock { font-size:clamp(23px,2.6cqw,46px); line-height:1.1; font-weight:850; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
-.priceBlock small { font-size:.68em; margin-left:.07em; }
-.cta { gap:.58em; font-weight:700; font-size:clamp(13px,1.12cqw,21px); color:white; background:#102344; border-radius:2em; padding:.56em 1.03em; }
-.cta span { font:500 1.4em/.8 system-ui; transform:translateY(-.05em); }
-.bannerLink:hover .cta { background:#184c93; }
-.visual { position:absolute; inset:5% 15% 5% 51%; display:flex; align-items:center; justify-content:center; }
+/* Each 5:2 photo has clear space on its left. Blend that space into the copy panel
+   without enlarging or trimming the scene, even at the tablet breakpoint. */
+.visual { position:absolute; inset:0 0 0 auto; height:100%; aspect-ratio:5/2; z-index:-1; }
 .scene {
- display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain;
- aspect-ratio:1; border-radius:1.15cqw; box-shadow:0 .42cqw 1.45cqw #50331320;
+ display:block; width:100%; height:100%; object-fit:contain;
+ mask-image:linear-gradient(to right,transparent,#000 38%);
 }
-.hero[data-scene=serving] .scene { aspect-ratio:3/2; }
+.copy { margin-left:14%; width:52%; padding-block:1cqw; line-height:1.2; word-break:keep-all; }
+.copy .lead { margin:0; letter-spacing:-.025em; color:var(--accent); font-size:clamp(14px,1.52cqw,30px); font-weight:650; }
+.copy h2 { margin:.17em 0 .46em; color:white; font-size:3.48cqw; font-weight:800; line-height:1.14; letter-spacing:-.052em; text-wrap:balance; }
+.cta { display:inline-flex; align-items:center; gap:.75em; font-weight:700; font-size:clamp(13px,1.21cqw,24px); color:#16253a; background:#fff; border-radius:2em; padding:.63em 1.13em; letter-spacing:-.025em; }
+.cta span { font:500 1.45em/.75 system-ui; transform:translateY(-.045em); }
+.bannerLink:hover .cta { background:var(--accent); }
 .collectionLinks a:focus-visible { outline:2px solid #165bac; outline-offset:1px; }
 .footer,.disclosure { width:min(100% - 28px,1088px); margin-inline:auto; }
 .footer { display:flex; align-items:center; justify-content:space-between; gap:4px 10px; }
@@ -47,30 +37,24 @@
 .bannerLink:focus-visible,.controls button:focus-visible { outline:3px solid #348cff; outline-offset:-3px; }
 .disclosure { margin-block:1px 0; color:#58616a; font-size:11px; line-height:1.4; }
 @container (max-width:799px) {
- .bannerLink { aspect-ratio:3/1; background:linear-gradient(112deg,var(--edge),var(--sky) 62%); }
- .visual { inset:6% 52% 6% 3%; }
- .scene { border-radius:2.3cqw; }
- .copy { margin-left:51%; width:48%; }
- .copy .lead { font-size:clamp(11px,2.87cqw,18px); }
- .copy h2 { font-size:clamp(15px,4.65cqw,31px); margin:.16em 0; }
- .copy .option { font-size:clamp(11px,2.93cqw,17px); }
- .offer { margin-top:1.7cqw; gap:2.2cqw; }
- .priceBlock { font-size:clamp(17px,5.25cqw,32px); }
- .cta { gap:.28em; font-size:clamp(11px,2.72cqw,16px); padding:.52em .72em; }
+ .bannerLink { aspect-ratio:3/1; }
+ .bannerLink::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,var(--dark),transparent 61%); }
+ .copy { margin-left:6%; width:46%; }
+ .copy .lead { font-size:clamp(11px,3cqw,19px); }
+ .copy h2 { margin:.22em 0 .52em; font-size:4.6cqw; line-height:1.16; }
+ .cta { font-size:clamp(11px,2.88cqw,17px); padding:.54em .94em; gap:.6em; }
 }
 @container (max-width:599px) {
- .bannerLink { aspect-ratio:2.65/1; min-height:128px; }
- .collectionLinks { gap:0 8px; text-wrap:balance; }
+ .bannerLink { aspect-ratio:2.65/1; }
+ .bannerLink::after { background:linear-gradient(90deg,var(--dark),color-mix(in srgb,var(--dark) 73%,transparent) 30%,transparent 54%); }
+ .copy { margin-left:4.8%; width:44%; }
+ .copy h2 { font-size:4.63cqw; min-height:2.32em; display:flex; align-items:center; }
+ .collectionLinks { gap:0 8px; }
  .collectionLinks a { padding-block:3px; }
  .controls button { width:28px; }
  .disclosure { letter-spacing:-.025em; text-wrap:balance; }
- .offer { gap:1.45cqw; }
- .cta { padding:.5em .62em; }
 }
 @container (max-width:370px) {
  .collectionLinks { display:grid; grid-template-columns:auto auto; }
- .copy { margin-left:49%; width:50%; }
- .visual { inset-inline:2% 53%; }
- .priceBlock { font-size:5.1cqw; }
- .cta { padding:.48em .55em; font-size:10.5px; }
+ .cta { font-size:10.8px; }
 }
