@@ -45,3 +45,4 @@
 
 @media(max-width:740px){.hero{background-image:linear-gradient(to bottom,#143657 0%,#143657 47%,#143657bb 62%,transparent 82%),url('/ski-ridge.svg');background-size:100% 100%,auto 56%;padding-bottom:112px}.hero p{max-width:255px}.hero h1{font-size:clamp(26px,8vw,32px)}}
 @media(min-width:741px) and (max-width:950px){.hero{background-size:auto 80%}.hero p{max-width:300px}}
+.guide>nav+.notice{font-weight:700;font-size:14px;color:#2a455f;border-left:3px solid #4a8caa;padding-left:10px}
