@@ -141,9 +141,22 @@ test('only available collections appear below the seven direct slides with navig
  const noKimjang={...mixedFeed,products:mixedFeed.products.map(p=>p.id===166148191?{...p,isSoldOut:true}:p)};
  assert.equal(render(0,now,noKimjang)('nav a[data-theme-id="900004"]').length,0);
 });
+test('the carousel wraps both ways, keeps one sponsored link and needs no controls for a single offer',()=>{
+ for(const index of [-1,0,6,7,8]){
+  const $=render(index),active=(index+7)%7;
+  assert.equal($('section a').length,1);
+  assert.equal($('section a').attr('href'),winterOffers[active].reviewedHref);
+  for(const offset of [-1,0,1])assert.equal($(`[data-offset="${offset}"]`).attr('data-tone'),winterOffers[(active+offset+7)%7].art);
+  assert.equal($('section button[aria-label="이전 상품"], section button[aria-label="다음 상품"]').length,2);
+  assert.equal($('section a button').length,0);
+ }
+ const single=render(0,now,{...feed,products:[products[0]]});
+ assert.equal(single('section a').length,1);
+ assert.equal(single('section button').length,0);
+});
 test('exposure, gestures, keyboard, expiry and clicks keep the hero and navigation distinct',()=>{
  let clock=now,hook=0,index=1,prevented=0;
- const logged=[],effects=[],observers=[],targets=themes.map(([,id])=>({dataset:{themeId:String(id)}}));
+ const logged=[],effects=[],observers=[],timers=[],targets=themes.map(([,id])=>({dataset:{themeId:String(id)}}));
  class Observer {
   constructor(fn){this.fn=fn;observers.push(this);}
   observe(){} disconnect(){}
@@ -152,15 +165,23 @@ test('exposure, gestures, keyboard, expiry and clicks keep the hero and navigati
  const document={hidden:false,addEventListener(){},removeEventListener(){}};
  const Hero=getHero(index,now,mixedFeed,{
   react:{...React,useMemo:fn=>fn(),useRef:initial=>({current:initial}),useEffect:fn=>effects.push(fn),
-   useState:initial=>{const slot=hook++;return [slot===1?index:slot===4?true:initial,value=>{if(slot===1)index=value;}];}},
+   useState:initial=>{const slot=hook++;return [slot===1?index:slot===4?true:slot===5?false:initial,value=>{if(slot===1)index=typeof value==='function'?value(index):value;}];}},
   'next/link':{__esModule:true,default:'a'},
   '@/lib/affiliate-track':{affiliateTrack:(...args)=>logged.push(args)},
  },{Date:class extends Date{static now(){return clock;}},IntersectionObserver:Observer,document,
-  matchMedia:()=>({matches:true,addEventListener(){},removeEventListener(){}}),setTimeout(){},clearTimeout(){}});
+  matchMedia:()=>({matches:false,addEventListener(){},removeEventListener(){}}),setTimeout(fn,ms){timers.push({fn,ms});},clearTimeout(){}});
  const tree=Hero({collections:catalogue.collections}),[section,footer]=tree.props.children;
- const link=section.props.children.props,nav=footer.props.children[0],kimjang=nav.props.children.find(el=>el.props['data-theme-id']===900004);
+ const [panels,controls]=section.props.children.props.children;
+ const link=panels.find(el=>el.props['data-offset']===0).props.children.props;
+ const nav=footer.props.children,kimjang=nav.props.children.find(el=>el.props['data-theme-id']===900004);
  section.props.ref.current={};nav.props.ref.current={querySelectorAll:()=>targets};
  const cleanups=effects.map(fn=>fn());
+ const rotation=timers.filter(t=>t.ms===4000);
+ assert.equal(rotation.length,1);
+ rotation[0].fn();assert.equal(index,2);
+ const [previous,next]=controls.props.children;
+ previous.props.onClick();assert.equal(index,0);
+ next.props.onClick();assert.equal(index,2);
  const observer=observers.at(-1);
  observer.send(targets[3],.49);document.hidden=true;observer.send(targets[3],1);document.hidden=false;
  assert.equal(logged.length,1);observer.send(targets[3],.5);observer.send(targets[3],1);
