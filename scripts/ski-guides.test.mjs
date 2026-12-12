@@ -57,3 +57,10 @@ test('thunder takes precedence over snow and rain in the weather summary',()=>{
   assert.equal(compactForecast(data,now).rows[0].sky,'번개');
  }
 });
+
+test('current KST hour is selectable between old three-hour slots, including midnight',()=>{
+ const t=Date.parse('2026-12-12T23:47:00+09:00');
+ const timeseries=[-2,0,1,2].map(offset=>({...sample.timeseries[0],time:new Date(Math.floor(t/hour)*hour+offset*hour).toISOString()}));
+ const rows=compactForecast({meta:{updated_at:new Date(t).toISOString()},timeseries},t).rows;
+ assert.deepEqual(rows.map(r=>[r.day,r.h]),[['2026-12-12',23],['2026-12-13',0],['2026-12-13',1]]);
+});

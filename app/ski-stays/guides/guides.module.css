@@ -41,3 +41,40 @@
 .panel .outlook p+p{margin-top:8px}
 .panel table small{font-size:.78rem;white-space:nowrap}
 @media(max-width:420px){.panel table small{display:block;font-size:.73rem}}
+
+.resorts,.clock{display:grid;gap:8px;align-items:end}
+.resorts{grid-template-columns:repeat(auto-fit,minmax(min(100%,242px),1fr))}
+.resorts label{min-width:0;color:#24476a;font-size:.9rem;font-weight:700}
+.resorts select,.clock select,.clock button{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #aac2d5;border-radius:10px;background:white;color:#124671;font-size:16px;padding:6px}
+.resorts select{margin-top:4px}
+.clock{grid-template-columns:46px 1fr 46px 62px;margin:10px 0 12px}
+.clock select{text-align:center;font-weight:700}
+.clock button{font-size:24px;line-height:1;font-weight:bold}
+.clock button:disabled{opacity:.45}
+.clock button:last-child{font-size:15px;color:#fff;background:#12695f;border-color:#12695f}
+.weather caption{text-align:left;padding:4px 0 10px;font-weight:700;color:#174970}
+.panel .now{table-layout:fixed;font-size:1rem}
+.now th:first-child{width:22%;font-size:.85rem}
+.now thead th{font-size:.9rem;line-height:1.45;padding:8px 3px;background:#eef5fc}
+.now strong{font-size:1.15rem}
+.now td,.now th{padding:6px 1px}
+.panel .local{font-size:.78rem;line-height:1.5;margin:7px 0 0;color:#47627a}
+.all summary{cursor:pointer;color:#115484;font-weight:700;font-size:.94rem;padding:13px 0;min-height:48px}
+.panel tr[aria-current=time]{background:#ddf4ed}
+@media(max-width:580px){
+ .weather{padding:12px}
+ .weather h2{margin-bottom:10px}
+ .resorts{gap:6px}
+ .resorts label{display:grid;align-items:center;grid-template-columns:72px 1fr;gap:5px;font-size:.82rem}
+ .resorts select{margin:0;padding:3px}
+ .clock{gap:4px;grid-template-columns:44px 1fr 44px 52px}
+ .clock select{padding:1px}
+ .dates button{font-size:.85rem}
+ .panel .now{font-size:.92rem}
+ .now thead th{font-size:.84rem}
+}
+
+.weather .credit{font-size:.78rem;margin:6px 0}
+.weather .external{margin:8px 0 0}
+.weather .external a{flex:1;font-size:.82rem;padding:5px 3px;text-align:center}
+@media(max-width:360px){.weather .external a{font-size:.76rem}}

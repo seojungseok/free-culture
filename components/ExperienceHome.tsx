@@ -11,7 +11,7 @@ export default function ExperienceHome() {
       <Link href="/experiences" aria-label="지역별 체험·교육 더보기">더보기 <span aria-hidden="true">›</span></Link>
     </div>
     {items.length > 0 ? <div className={[styles.grid, styles.homeGrid].join(' ')} data-home-experience-cards>
-      {items.map(item => <ExperienceCard key={item.kind + item.id} item={item} heading="h3"/>)}
+      {items.map(item => <ExperienceCard home key={item.kind + item.id} item={item} heading="h3"/>)}
     </div> : <p>현재 접수를 확인한 체험이 없습니다. <Link href="/weekend">이번 주말 행사 보기 →</Link></p>}
   </section>;
 }
