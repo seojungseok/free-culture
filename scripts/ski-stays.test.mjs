@@ -49,7 +49,7 @@ test('ski guide has distinct sourced lodging for all four regions and no fabrica
  for(const file of ['app/sitemap.ts','app/search/SearchResults.tsx','components/HomeExplorer.tsx','app/winter-travel/page.tsx'])assert.ok(read(file).includes('/ski-stays'));
 });
 test('lodging and seasonal supplies use accepted placement names for impressions and clicks',()=>{
- for(const [provider,placement] of [['stay','ski_booking'],['toss','ski_gear'],['coupang','rail']])for(const event of ['affiliate_impression','affiliate_click']){
+ for(const [provider,placement] of [['stay','ski_booking'],['stay','ski_property'],['toss','ski_gear'],['coupang','rail']])for(const event of ['affiliate_impression','affiliate_click']){
   for(const page of ['/ski-stays',...stays.map(s=>'/ski-stays/'+s.id)]){
    const payload={event,placement,provider,page};
    assert.deepEqual(normalizeAffiliateEvent(payload),payload);

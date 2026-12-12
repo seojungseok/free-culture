@@ -38,3 +38,22 @@ test('concurrent clients share cache, temporary upstream errors cannot revive ex
  assert(one&&one===two);await get(p);assert.equal(calls,1);
  time+=13*hour;assert.equal(await get(p),null);assert.equal(await get(p),null);assert.equal(calls,2);
 });
+
+test('ski safety, snow conditions and lodging choices match the guide topics',()=>{
+ const guides=read('ski-guides'),stories=Object.values(read('ski-stories'));
+ for(const texts of [guides.map(a=>a.bookingTitle),guides.map(a=>a.note),stories.map(a=>a.decision)]){
+  assert.ok(texts.every(t=>t?.trim()));
+  assert.equal(new Set(texts).size,texts.length);
+ }
+ const guide=slug=>JSON.stringify(guides.find(a=>a.slug===slug));
+ for(const word of ['빙판','정설','파우더','강수량'])assert.ok(guide('ski-snow-wind').includes(word));
+ for(const word of ['합류','둔덕','안전요원'])assert.ok(guide('first-lesson').includes(word));
+ assert.doesNotMatch(JSON.stringify([...guides,...stories]),/도시 이름을 한 단계|실질 순위|강습 접수|휘센|와이낫/);
+});
+test('thunder takes precedence over snow and rain in the weather summary',()=>{
+ for(const code of ['snowshowersandthunder_day','rainandthunder']){
+  const data=structuredClone(sample);
+  data.timeseries[0].data.next_6_hours.summary.symbol_code=code;
+  assert.equal(compactForecast(data,now).rows[0].sky,'번개');
+ }
+});

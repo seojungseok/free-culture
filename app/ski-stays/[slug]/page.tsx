@@ -43,7 +43,7 @@ export default async function SkiStory({params}:Props){
   const crumbs=[['홈',''],['스키장 숙소','/ski-stays'],[s.resort,'/ski-stays/'+s.id]];
   const schema=[
     {'@context':'https://schema.org','@type':'Article',headline:story.title,description:story.intro,
-      mainEntityOfPage:url,image:[SITE.url+cover],datePublished:'2026-12-09',citation:[s.source,...('extra' in story?[story.extra]:[])],
+      mainEntityOfPage:url,image:[SITE.url+cover],datePublished:'2026-12-09',dateModified:'2026-12-12',citation:[s.source,...('extra' in story?[story.extra]:[])],
       author:{'@type':'Organization',name:SITE.name,url:SITE.url}},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,path],i)=>({
       '@type':'ListItem',position:i+1,name,item:SITE.url+path,
@@ -65,7 +65,7 @@ export default async function SkiStory({params}:Props){
       <img width="1200" height="800" fetchPriority="high" src={cover} srcSet={cover.replace('.webp','-w640.webp')+' 640w, '+cover+' 1200w'} sizes="(max-width:640px) 95vw, 802px" alt="스키 여행의 겨울 풍경을 담은 AI 연출 이미지"/>
       <figcaption>AI 연출 이미지 · 실제 시설과 풍경은 다를 수 있습니다.</figcaption>
     </figure>
-    <div className={styles.quick}>{guides.filter(g=>g.ids[0]===s.id&&g.category==='스키장별 안내').map(g=><Link key={g.slug} href={'/ski-stays/guides/'+g.slug}>{g.short} · 예보</Link>)}<a href="#stay">숙소 고르기 ↓</a><a href="#nearby">주변 명소 ↓</a><a href="#cost">경비 계산 ↓</a></div>
+    <div className={styles.quick}>{guides.filter(g=>g.ids[0]===s.id&&g.category==='스키장별 안내').map(g=><Link key={g.slug} href={'/ski-stays/guides/'+g.slug}>{g.short} · 예보</Link>)}<a href="#stay">객실 정보 ↓</a><a href="#booking">숙박비 비교 ↓</a><a href="#nearby">주변 명소 ↓</a><a href="#cost">경비 계산 ↓</a></div>
     <section className={styles.prose}>
       <h2>{story.whyTitle}</h2>
       <p>{story.why}</p>
@@ -79,9 +79,10 @@ export default async function SkiStory({params}:Props){
         {'extra' in story&&<a href={story.extra} target="_blank" rel="noopener noreferrer">{story.extraName} ↗</a>}
       </div>
     </section>
-    <Booking city={s.region+' '+s.city} stay={s.stay}/>
+
+    <a className={styles.back} href="#booking">{s.city} 숙소와 요금 비교하기 ↓</a>
     <section className={styles.prose}>
-      <h2>첫날과 이튿날, 이렇게 움직여 보세요</h2>
+      <h2>{s.resort} 1박 2일 일정</h2>
       <h3>첫날</h3><p>{story.first}</p>
       <figure className={styles.middle}>
         <img loading="lazy" width="1200" height="800" src={photo(story.photo)} srcSet={photo(story.photo).replace('.webp','-w640.webp')+' 640w, '+photo(story.photo)+' 1200w'} sizes="(max-width:640px) 95vw, 802px" alt={scenes[story.photo]+' · AI 연출'}/>
@@ -102,14 +103,19 @@ export default async function SkiStory({params}:Props){
       <small>명소 사진과 장소 정보 제공 · 한국관광공사 TourAPI</small>
     </section>
     {localTrips.length>0&&<section className={styles.prose}>
-      <h2>하루 더 머문다면, {s.city}에서 보내는 하루</h2>
-      <p>스키를 쉬는 날에는 두 곳만 묶어 다녀오세요. 각 코스에서 지도와 들르는 순서를 확인할 수 있어요.</p>
+      <h2>하루 더 머문다면 가볼 만한 {s.city} 여행지</h2>
+      <p>지도에서 숙소와 가까운 곳을 찾고 이동 순서를 살펴보세요.</p>
       {localTrips.map(trip=><div key={trip.slug}><Link className={styles.back} href={'/winter-travel/'+trip.slug} prefetch={false}>{trip.title} →</Link></div>)}
     </section>}
     <Cost/>
     <Gear/>
     {['konjiam','vivaldi','phoenix','yongpyong','muju'].includes(s.id)&&<WinterFoodCoupang slot="rail"/>}
     <section className={styles.prose}>
+      <div id="booking" style={{scrollMarginTop:110}}>
+       <h2>{s.city} 숙소를 예약하기 전에</h2>
+       <p>{story.decision}</p>
+       <Booking city={s.region+' '+s.city} ids={[s.id]}/>
+      </div>
       <h2>다른 스키장과 비교하고 싶다면</h2>
       <div className={styles.related}>{related.slice(0,2).map(item=><Link key={item.id} href={'/ski-stays/'+item.id} prefetch={false}>
         <img loading="lazy" width="144" height="96" src={photo(stays.indexOf(item)+1).replace('.webp','-w640.webp')} alt=""/>

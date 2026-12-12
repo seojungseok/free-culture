@@ -100,3 +100,10 @@
 .copyStay button{min-height:44px;padding:8px 13px;border:1px solid #86b7ad;border-radius:10px;background:#fff;color:#105752;font-size:14px;font-weight:700}
 .copyStay span{color:#24544e;font-size:13px}
 .copyStay .copyText{user-select:all;width:100%;font-size:16px}
+
+.booking{margin:18px 0;flex-wrap:wrap;line-height:1.6;overflow-wrap:anywhere}
+.booking>div{flex:1 1 330px;min-width:0}
+.booking .offer{justify-content:center;min-height:48px;max-width:100%;flex-shrink:1;text-align:center}
+.copyStay select{color:#104842;border:1px solid #86b7ad;background:white;min-height:44px;border-radius:10px;padding:8px;max-width:100%;font:inherit;font-size:15px}
+.copyStay .copyText{width:auto;font-weight:700}
+@media(max-width:740px){.booking>div{flex:auto}.copyStay select{width:100%}.booking .offer{font-size:14px;padding:12px}}

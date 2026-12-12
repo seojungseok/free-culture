@@ -28,8 +28,9 @@ export async function generateMetadata(props:Props){
 export default async function Guide(props:Props){
  const {a,url,images}=await article(props);
  const resorts=a.ids.flatMap(id=>stays.filter(s=>s.id===id));
- const first=resorts[0],sled=a.category==='눈썰매장',early=a.category==='날씨와 비교';
+ const first=resorts[0],sled=a.category==='눈썰매장',early=['gangwon-weather','ski-snow-wind'].includes(a.slug);
  const refs=[...a.sources,...(sled?[]:resorts.flatMap(r=>points.find(p=>p.id===r.id)!.links.map(([name,link])=>[r.resort+' '+name,link])))];
+ if(!sled)refs.push(['국제스키연맹 스키·보드 안전수칙(영문)','https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf']);
  const crumbs=[['홈','/'],['스키 여행',base],[a.short,base+'/'+a.slug]];
  const schema=[
  {'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.intro,mainEntityOfPage:url,image:images,datePublished:'2026-12-12',citation:refs.map(t=>t[1]),author:{'@type':'Organization',name:SITE.name,url:SITE.url}},
@@ -45,20 +46,24 @@ export default async function Guide(props:Props){
  <article>
  <h1>{a.title}</h1><p className={css.lead}>{a.intro}</p>
  <small>2026. 12. 12. 작성 · 숙소 제휴 링크로 예약하면 수수료를 받을 수 있습니다.</small>
- <nav className={css.jump}>{first&&<a href="#weather">시간별 날씨</a>}<a href="#official">공식 안내</a>{a.slug==='ski-budget'&&<a href="#cost">경비 계산</a>}<a href="#booking">숙소 비교</a></nav>
- {early&&forecast}
- <Scene n={a.image} lead/>
+ <nav className={css.jump}>{first&&<a href="#weather">시간별 날씨</a>}<a href="#official">공식 안내</a>{a.slug==='ski-budget'&&<a href="#cost">경비 계산</a>}<a href="#booking">{a.city|| (resorts.length===1?first.city:"")} 숙소 요금 비교 ↓</a></nav>
  <dl className={css.facts}>{a.facts.map(([label,v])=><div key={label}><dt>{label}</dt><dd>{v}</dd></div>)}</dl>
+ {early&&forecast}
+ {early&&<nav className={css.jump}><a href="#booking">{a.bookingTitle} ↓</a><Link href={base+(a.slug==="gangwon-weather"?"/ski-snow-wind":"/gangwon-weather")}>{a.slug==="gangwon-weather"?"보드 타기 좋은 눈은?":"스키 타기 좋은 날씨는?"}</Link></nav>}
+ <Scene n={a.image} lead/>
  {a.sections.map(({heading,ps},i)=><section key={heading}><h2>{heading}</h2>{ps.map(t=><p key={t}>{t}</p>)}
  {i<2&&<Scene n={a.photos[i+1]}/>}</section>)}
- {a.slug==='ski-budget'&&<Cost/>}
- <section id="official"><h2>방문 전 공식 안내</h2><p>시설별 개장일과 이용 조건은 달라질 수 있어요. 해당 시즌의 날짜와 당일 운영 공지를 확인하세요.</p>
- <div className={css.external}>{refs.map(([label,href])=><a key={label} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}{!first&&<a href="https://www.weather.go.kr/w/index.do">{a.city} 기상청에서 검색 ↗</a>}</div></section>
+ {a.slug==='ski-budget'&&<Cost initialSkiers={2}/>}
+ {!early&&<nav className={css.jump}><a href="#booking">{a.bookingTitle} ↓</a></nav>}
+ <section id="official"><h2>운영 공지와 참고 자료</h2><p>지난겨울 공지도 함께 보일 수 있어요. 방문할 날짜에 적용되는 안내를 확인하세요.</p>
+ <div className={css.external}>{refs.map(([label,href])=><a key={label} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}{!first&&<a href="https://www.weather.go.kr/w/index.do">기상청에서 {a.city} 날씨 찾기 ↗</a>}</div></section>
  {!early&&forecast}
- <section id="booking"><h2>하루 더 머문다면</h2><p>{a.note}</p>
- <Booking city={a.city||(resorts.length===1?first.region+' '+first.city:undefined)} stay={resorts.length===1?first.stay:undefined} guide/>
- <div className={css.external}>{resorts.map(r=><Link href={'/ski-stays/'+r.id} key={r.id}>{r.resort} 숙소와 주변 여행지 →</Link>)}</div></section>
+ <section id="booking"><h2>{a.bookingTitle}</h2><p>{a.note}</p>
+ <Booking city={a.city||(resorts.length===1?first.region+' '+first.city:undefined)} ids={a.ids}/>
+ </section>
  </article>
- <section><h2>이어서 읽기</h2><Cards items={related}/><nav className={css.jump}><Link href={base}>스키 여행 20편</Link><Link href={base+'#sled'}>눈썰매장 10편</Link><Link href="/ski-stays">숙소 12곳 비교</Link></nav></section>
+ {resorts.length>0&&<section><h2>스키장별 객실과 주변 여행지</h2>
+ <div className={css.external}>{resorts.map(r=><Link href={'/ski-stays/'+r.id} key={r.id}>{r.stay} →</Link>)}</div></section>}
+ <section><h2>이어서 읽기</h2><Cards items={related}/><nav className={css.jump}><Link href={base}>스키·눈썰매 글 30편</Link><Link href={base+'#sled'}>눈썰매장 10편</Link><Link href="/ski-stays">숙소 12곳 비교</Link></nav></section>
  </div>
 }

@@ -19,11 +19,11 @@ export default function HomeWinterCourses() {
   return <>
   <section className={styles.skiFeature} aria-labelledby="home-ski-title">
     <div className={styles.sectionHeading}>
-      <h2 id="home-ski-title">스키와 눈썰매장</h2>
+      <h2 id="home-ski-title">스키·보드와 눈썰매장</h2>
       <Link href="/ski-stays/guides" className={styles.moreLink}>30편 보기 ›</Link>
     </div>
     <div className={styles.skiGrid}>
-      {['gangwon-weather','pyeongchang-three','gangwon-sled-comparison'].map(slug=>{
+      {['gangwon-weather','ski-snow-wind','gangwon-sled-comparison'].map(slug=>{
         const item=guides.find(g=>g.slug===slug)!;
         return <Link className={styles.snowCard} key={slug} href={'/ski-stays/guides/'+slug} prefetch={false}>
           <img src={'/ski-photos/'+item.image+'-w640.webp'} width={640} height={427} loading="lazy" decoding="async" alt=""/>
