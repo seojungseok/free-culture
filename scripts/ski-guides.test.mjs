@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {createReader,compactForecast} from '../lib/ski-forecast.mjs';
+
+const read=k=>JSON.parse(readFileSync('data/'+k+'.json','utf8'));
+test('all 30 guides have distinct images, valid sources and destinations',()=>{
+ const guides=read('ski-guides'),points=read('ski-points');
+ assert.equal(guides.length,30);
+ assert.equal(guides.filter(g=>g.category==='눈썰매장').length,10);
+ assert.deepEqual(points.map(p=>p.id).sort(),read('ski-stays').map(p=>p.id).sort());
+ for(const k of ['slug','title','intro','image'])assert.equal(new Set(guides.map(a=>a[k])).size,30,k);
+ for(const a of guides){
+  assert.equal(a.sections.length,3);
+  assert.equal(a.facts.length,3);
+  assert.equal(new Set(a.photos).size,3);
+  assert.equal(a.photos[0],a.image);
+  for(const n of a.photos)for(const suffix of ['', '-w640'])assert(existsSync('public/ski-photos/'+String(n).padStart(2,'0')+suffix+'.webp'));
+  const pt=a.ids.flatMap(id=>points.filter(p=>p.id===id));
+  assert(a.city||pt.length===a.ids.length);
+  const links=a.category==='눈썰매장'?a.sources:pt.flatMap(p=>p.links);
+  assert(links.length>0&&links.every(l=>new URL(l[1]).protocol==='https:'));
+ }
+});
+const hour=3600000,now=Date.parse('2026-12-12T23:00:00Z');
+const sample={meta:{updated_at:new Date(now).toISOString()},timeseries:[{time:new Date(now+hour).toISOString(),data:{instant:{details:{air_temperature:-7,wind_speed:4}},next_6_hours:{summary:{symbol_code:'snowshowers_day'},details:{precipitation_amount:0.5}}}}]};
+test('KST rollover, precipitation period, missing data and expiry',()=>{
+ const row=compactForecast(sample,now).rows[0];
+ assert.deepEqual([row.day,row.h,row.sky,row.temp,row.mm,row.period],['2026-12-13',9,'눈',-7,0.5,6]);
+ assert.throws(()=>compactForecast({},now));
+ assert.throws(()=>compactForecast({...sample,meta:{updated_at:new Date(now-12*hour).toISOString()}},now));
+});
+test('concurrent clients share cache, temporary upstream errors cannot revive expired forecasts',async()=>{
+ let calls=0,time=now;
+ const get=createReader(async()=>++calls===1?Response.json({properties:sample}):new Response(null,{status:429}),()=>time);
+ const p={id:'test',lat:37,lon:128};
+ const [one,two]=await Promise.all([get(p),get(p)]);
+ assert(one&&one===two);await get(p);assert.equal(calls,1);
+ time+=13*hour;assert.equal(await get(p),null);assert.equal(await get(p),null);assert.equal(calls,2);
+});

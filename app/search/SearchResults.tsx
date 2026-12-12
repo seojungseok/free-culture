@@ -1,3 +1,4 @@
+import snowGuides from '@/data/ski-guides.json';
 import skiStays from '@/data/ski-stays.json';
 import skiStories from '@/data/ski-stories.json';
 import {getPublicWinterCourses} from '@/lib/winterCourses';
@@ -23,7 +24,7 @@ function winterMatches(query:string) {
   const normalize=(s:string)=>s.toLowerCase().replace(/강원(?:특별자치)?도/g,'강원').replace(/경기도/g,'경기').replace(/전북특별자치도/g,'전북').replace(/\s+/g,'').replace(/지산포레스트리조트/g,'지산리조트');
   const tokens=query.split(/\s+/).map(normalize).filter(Boolean);
   const matches=(terms:string[])=>tokens.every(t=>normalize(terms.join(' ')).includes(t));
-  if(!tokens.length)return {ski:[],trips:[]};
+  if(!tokens.length)return {ski:[],trips:[],snow:[]};
   const ski=skiStays.flatMap(stay=>{
     const story=skiStories[stay.id as keyof typeof skiStories];
     const fields=[stay.region,stay.city,stay.resort,stay.stay,story.title,'스키장숙소 스키여행 스노보드 보드장 1박2일'];
@@ -31,12 +32,16 @@ function winterMatches(query:string) {
   });
   const trips=getPublicWinterCourses().filter(c=>matches([c.area,c.city||'',c.title,'겨울여행',c.duration==='당일'?'당일치기':'1박2일',...c.stops.map(s=>s.name)]))
     .map(c=>({title:c.title,href:'/winter-travel/'+c.slug,gangwon:c.id.startsWith('gangwon-')}));
-  return {ski,trips};
+  const snow=snowGuides.filter(a=>matches([a.category,a.title,a.short,a.city,
+    a.slug==='gangwon-weather'?'강원날씨 강원스키장날씨 예상날씨 평창날씨 홍천날씨 정선날씨 주말날씨':'',
+    ...skiStays.filter(s=>a.ids.includes(s.id)).map(s=>s.region+s.city+s.resort)
+  ])).map(a=>({title:a.title,href:'/ski-stays/guides/'+a.slug}));
+  return {ski,trips,snow};
 }
 
 export default function SearchResults({q=""}:{q?:string}) {
   const query = q.trim();
-  const {ski,trips}=winterMatches(query);
+  const {ski,trips,snow}=winterMatches(query);
   const guides = query ? findCookingGuides(getPrepArticles(), query) : [];
   const res = query ? search(query) : null;
 
@@ -48,6 +53,7 @@ export default function SearchResults({q=""}:{q?:string}) {
           <SearchBox size="lg" defaultValue={query} placeholder="지역·유형으로 검색 (예: 인천 무료 공연)" />
         </div>
         {[
+          {name:'스키장 날씨와 눈썰매장',items:snow,href:'/ski-stays/guides',all:'스키와 눈썰매장 가이드 전체 보기'},
           {name:'스키장 숙소와 주변 여행지',items:ski,href:'/ski-stays',all:'전국 12곳 비교와 경비 계산'},
           {name:'겨울여행 코스',items:trips,href:trips.length&&trips.every(t=>t.gangwon)?'/winter-travel?area=강원&duration=daytrip&collection=gangwon-20':'/winter-travel',all:'겨울여행 코스 더보기'}
         ].map(group=>group.items.length>0&&<section key={group.href} aria-label={group.name} className="mt-7">

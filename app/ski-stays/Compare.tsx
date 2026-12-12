@@ -51,7 +51,7 @@ export function Cost(){
   <small>입력한 금액만 더합니다. 인원 추가비와 침구 비용은 총 숙박비에 포함해 주세요.</small>
  </section>;
 }
-export function Booking({city,stay}:{city?:string;stay?:string}){
+export function Booking({city,stay,guide}:{city?:string;stay?:string;guide?:boolean}){
  const [feedback,setFeedback]=useState('');
  const copyName=async()=>{
    if(!stay)return;
@@ -60,7 +60,7 @@ export function Booking({city,stay}:{city?:string;stay?:string}){
  };
  return <aside className={styles.booking}>
   <div><strong>{city?city+' 숙박비 비교하기':'날짜가 정해졌다면'}</strong>
-   <p>{stay?'세시간전 국내 숙소 기획전에서 지역과 날짜를 고른 뒤 ‘'+stay+'’의 판매 여부와 주변 숙소 요금을 비교하세요.':'세시간전 국내 숙소 기획전에서 지역과 인원을 선택하세요. 각 숙소의 객실 조건은 아래 공식 안내에서 확인할 수 있어요.'}</p>
+   <p>{stay?'세시간전 국내 숙소 기획전에서 지역과 날짜를 고른 뒤 ‘'+stay+'’의 판매 여부와 주변 숙소 요금을 비교하세요.':guide?'세시간전 국내 숙소 기획전에서 지역과 날짜, 인원을 고르고 판매 여부와 최종 요금을 확인하세요.':'세시간전 국내 숙소 기획전에서 지역과 인원을 선택하세요. 각 숙소의 객실 조건은 아래 공식 안내에서 확인할 수 있어요.'}</p>
    {stay&&<div className={styles.copyStay}>
     <button type="button" onClick={copyName}>숙소 이름 복사</button>
     <span role="status">{feedback}</span>

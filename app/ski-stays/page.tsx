@@ -32,7 +32,7 @@ export default function SkiStays(){
     </div>
     <small>AI 연출</small>
   </header>
-  <div className={styles.quick}><a href="#resorts">지역별 여행 글 12편 ↓</a><a href="#cost">1인당 경비 계산하기 ↓</a></div>
+  <div className={styles.quick}><Link href="/ski-stays/guides">스키 가이드 20편</Link><Link href="/ski-stays/guides/gangwon-weather">지역별 날씨</Link><Link href="/ski-stays/guides#sled">눈썰매장 10편</Link><a href="#resorts">지역별 여행 글 12편 ↓</a><a href="#cost">1인당 경비 계산하기 ↓</a></div>
   <Compare titles={titles}/>
   <section className={styles.lead}>
    <h2>네 식구가 잘 방, ‘스탠다드’면 충분할까요?</h2>

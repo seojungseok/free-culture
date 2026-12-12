@@ -6,6 +6,7 @@ import { SITE } from '@/lib/site';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import { getPublicWinterCourses } from '@/lib/winterCourses';
 import { getTourById } from '@/lib/tour';
+import guides from '@/data/ski-guides.json';
 import stays from '@/data/ski-stays.json';
 import stories from '@/data/ski-stories.json';
 import WinterFoodCoupang from '@/components/WinterFoodCoupang';
@@ -64,7 +65,7 @@ export default async function SkiStory({params}:Props){
       <img width="1200" height="800" fetchPriority="high" src={cover} srcSet={cover.replace('.webp','-w640.webp')+' 640w, '+cover+' 1200w'} sizes="(max-width:640px) 95vw, 802px" alt="스키 여행의 겨울 풍경을 담은 AI 연출 이미지"/>
       <figcaption>AI 연출 이미지 · 실제 시설과 풍경은 다를 수 있습니다.</figcaption>
     </figure>
-    <div className={styles.quick}><a href="#stay">숙소 고르기 ↓</a><a href="#nearby">주변 명소 ↓</a><a href="#cost">경비 계산 ↓</a></div>
+    <div className={styles.quick}>{guides.filter(g=>g.ids[0]===s.id&&g.category==='스키장별 안내').map(g=><Link key={g.slug} href={'/ski-stays/guides/'+g.slug}>{g.short} · 예보</Link>)}<a href="#stay">숙소 고르기 ↓</a><a href="#nearby">주변 명소 ↓</a><a href="#cost">경비 계산 ↓</a></div>
     <section className={styles.prose}>
       <h2>{story.whyTitle}</h2>
       <p>{story.why}</p>

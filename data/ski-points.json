@@ -1,0 +1,174 @@
+[
+  {
+    "id": "konjiam",
+    "area": "경기 광주 도척면",
+    "lat": 37.3366,
+    "lon": 127.3031,
+    "links": [
+      [
+        "슬로프와 새 명칭",
+        "https://m.konjiamresort.co.kr/ski/skiLift.dev"
+      ],
+      [
+        "리프트 안내",
+        "https://m.konjiamresort.co.kr/ski/skiLift2.dev"
+      ]
+    ]
+  },
+  {
+    "id": "jisan",
+    "area": "이천 마장면",
+    "lat": 37.2167,
+    "lon": 127.3472,
+    "links": [
+      [
+        "코스 번호와 난이도",
+        "https://jisanresort.co.kr/w/ski/slopes/info.asp"
+      ]
+    ]
+  },
+  {
+    "id": "elysian",
+    "area": "춘천 남산면",
+    "lat": 37.8283,
+    "lon": 127.5872,
+    "links": [
+      [
+        "백양리역과 스키장 안내",
+        "https://elysian.co.kr/about-gangchon/ski"
+      ]
+    ]
+  },
+  {
+    "id": "vivaldi",
+    "area": "홍천 서면",
+    "lat": 37.6523,
+    "lon": 127.6873,
+    "links": [
+      [
+        "스키와 보드 안내",
+        "https://www.sonohotelsresorts.com/skiboard/info"
+      ],
+      [
+        "스노위랜드 이용 안내",
+        "https://www.sonohotelsresorts.com/snowyland/info"
+      ]
+    ]
+  },
+  {
+    "id": "oakvalley",
+    "area": "원주 지정면",
+    "lat": 37.4057,
+    "lon": 127.8158,
+    "links": [
+      [
+        "코스 구성",
+        "https://oakvalley.co.kr/ski/introduction/slope"
+      ],
+      [
+        "슬로프와 리프트 현황",
+        "https://oakvalley.co.kr/ski/introduction/realtime"
+      ]
+    ]
+  },
+  {
+    "id": "wellihilli",
+    "area": "횡성 둔내면",
+    "lat": 37.4872,
+    "lon": 128.2492,
+    "links": [
+      [
+        "슬로프별 난이도",
+        "https://mapi.wellihillipark.com/webpage/ski/ski02.asp"
+      ],
+      [
+        "리프트별 연결 코스",
+        "https://mapi.wellihillipark.com/webpage/ski/ski03.asp"
+      ]
+    ]
+  },
+  {
+    "id": "phoenix",
+    "area": "평창 봉평면",
+    "lat": 37.5801,
+    "lon": 128.3196,
+    "links": [
+      [
+        "스노우파크 슬로프와 리프트",
+        "https://www.phoenixhnr.co.kr/static/pyeongchang/snowpark/slope-lift"
+      ],
+      [
+        "휘닉스 단지 안내",
+        "https://www.phoenixhnr.co.kr/static/pyeongchang/guide/operation/map"
+      ]
+    ]
+  },
+  {
+    "id": "yongpyong",
+    "area": "평창 대관령면",
+    "lat": 37.6427,
+    "lon": 128.6764,
+    "links": [
+      [
+        "슬로프와 리프트 현황",
+        "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do"
+      ],
+      [
+        "코스별 제원",
+        "https://yongpyong.co.kr/kor/skiNboard/introduce.do"
+      ]
+    ]
+  },
+  {
+    "id": "alpensia",
+    "area": "평창 대관령면",
+    "lat": 37.6575,
+    "lon": 128.6743,
+    "links": [
+      [
+        "스키700 주간·야간 현황",
+        "https://m.alpensia.com/ski/slope-now.do?lang=ko"
+      ]
+    ]
+  },
+  {
+    "id": "high1",
+    "area": "정선 고한읍",
+    "lat": 37.2039,
+    "lon": 128.8394,
+    "links": [
+      [
+        "마운틴과 밸리 단지 지도",
+        "https://high1.com/common/fullmap.html"
+      ]
+    ]
+  },
+  {
+    "id": "muju",
+    "area": "무주 설천면",
+    "lat": 35.894,
+    "lon": 127.7345,
+    "links": [
+      [
+        "만선·설천 슬로프 안내",
+        "https://www.mdysresort.com/ski/slope_lift.asp"
+      ],
+      [
+        "덕유산 관광곤도라",
+        "https://www.mdysresort.com/gondora/intro_gon.asp"
+      ]
+    ]
+  },
+  {
+    "id": "edenvalley",
+    "area": "양산 어곡동",
+    "lat": 35.4298,
+    "lon": 128.9842,
+    "links": [
+      [
+        "동계 운영 변경 공지",
+        "https://golf.edenvalley.co.kr/Inc_board/inc_list.asp?bod_name=gongji&gotopage=1"
+      ]
+    ]
+  }
+]

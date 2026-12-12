@@ -146,3 +146,11 @@
 .cardImage:has(img[hidden]){background:linear-gradient(145deg,#edf4f5,#d2e5df)}
 .cardImage img[hidden]{display:none}
 .cardImage:has(:global(.camp-dish-label))+.cardBody h3{word-break:keep-all;text-wrap:balance}
+
+.snowCard{display:block;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.snowCard img{border-radius:16px;aspect-ratio:3/2;object-fit:cover;width:100%;height:auto}
+.snowCard h3{font-size:clamp(16px,1.5vw,20px);line-height:1.48;margin-top:12px;font-weight:800;color:#142f49}
+.snowCard:hover h3{text-decoration:underline}
+.snowNav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.snowNav a{display:flex;align-items:center;min-height:44px;background:#eaf3fc;color:#124f80;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:750}
+@media(max-width:680px){.skiFeature .skiGrid{display:grid;grid-template-columns:1fr;gap:14px}.snowCard{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:12px}.snowCard img{aspect-ratio:1.18}.snowCard h3{font-size:15px;margin:0}.snowNav a{font-size:13px;padding:8px 10px}}

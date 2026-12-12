@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import skiStays from '@/data/ski-stays.json';
-import stories from '@/data/ski-stories.json';
+import guides from '@/data/ski-guides.json';
 import {getPublicWinterCourses} from '@/lib/winterCourses';
 import {winterCourseImage} from '@/lib/winterCourseImage.mjs';
 import styles from './HomeExplorer.module.css';
@@ -20,19 +19,19 @@ export default function HomeWinterCourses() {
   return <>
   <section className={styles.skiFeature} aria-labelledby="home-ski-title">
     <div className={styles.sectionHeading}>
-      <h2 id="home-ski-title">스키장 <span className={styles.courseCount}>숙소와 주변 여행지</span></h2>
-      <Link href="/ski-stays" prefetch={false} className={styles.moreLink}>12곳 모두 보기 <span aria-hidden="true">›</span></Link>
+      <h2 id="home-ski-title">스키와 눈썰매장</h2>
+      <Link href="/ski-stays/guides" className={styles.moreLink}>30편 보기 ›</Link>
     </div>
     <div className={styles.skiGrid}>
-      {[0,7,9].map(index=>{
-        const item=skiStays[index], story=stories[item.id as keyof typeof stories];
-        const picture='/ski-photos/'+String(index+1).padStart(2,'0');
-        return <Link className={styles.skiStory} key={item.id} href={'/ski-stays/'+item.id} prefetch={false}>
-          <img src={picture+'-w640.webp'} width={640} height={427} loading="lazy" decoding="async" alt=""/>
-          <div><span>{item.region} {item.city}</span><h3>{story.title}</h3></div>
+      {['gangwon-weather','pyeongchang-three','gangwon-sled-comparison'].map(slug=>{
+        const item=guides.find(g=>g.slug===slug)!;
+        return <Link className={styles.snowCard} key={slug} href={'/ski-stays/guides/'+slug} prefetch={false}>
+          <img src={'/ski-photos/'+item.image+'-w640.webp'} width={640} height={427} loading="lazy" decoding="async" alt=""/>
+          <h3>{item.title}</h3>
         </Link>;
       })}
     </div>
+    <div className={styles.snowNav}><Link href="/ski-stays">스키장 숙소 12곳 비교</Link><Link href="/ski-stays/guides#sled">눈썰매장 10편</Link><Link href="/ski-stays/guides#start">첫 스키 준비</Link></div>
     <small className={styles.skiCaption}>스키 사진은 여행 분위기를 담은 AI 연출 이미지입니다.</small>
   </section>
   <section className={styles.winterSection} aria-labelledby="home-winter-title">

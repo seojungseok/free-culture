@@ -24,7 +24,7 @@ export default function WinterTravelPage(){
    <nav aria-label="현재 위치" className="mb-5 text-xs text-ink-soft"><Link href="/" className="inline-flex min-h-11 items-center hover:underline">홈</Link> <span aria-hidden="true">/</span> <span aria-current="page">겨울 여행</span></nav>
    <h1 className="break-keep text-3xl font-black leading-tight tracking-tight text-ink sm:text-4xl">전국 겨울여행 <span className="text-brandblue">{courses.length}코스</span></h1>
    <p className="mt-3 text-sm leading-7 text-ink-soft sm:text-base">당일치기 {courses.filter(c=>c.duration==='당일').length}개 · 1박 2일 {courses.filter(c=>c.duration==='1박2일').length}개. 겨울 바다부터 실내 전시까지, 지역과 일정으로 골라보세요.</p>
-   <Link href="/ski-stays" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-900 px-4 py-3 text-sm font-bold text-white">스키장 숙소 12곳 비교 · 1인당 경비 계산 →</Link>
+   <Link href="/ski-stays/guides" className="mr-2 mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-100 px-4 py-3 text-sm font-bold text-sky-900">스키장 날씨와 눈썰매장 30편 →</Link><Link href="/ski-stays" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-900 px-4 py-3 text-sm font-bold text-white">스키장 숙소 12곳 비교 · 1인당 경비 계산 →</Link>
   </header>
   <WinterCourseBrowser courses={cards}/>
   <TossTopDeals/>

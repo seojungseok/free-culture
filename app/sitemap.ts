@@ -1,3 +1,4 @@
+import snowGuides from '@/data/ski-guides.json';
 import skiStays from '@/data/ski-stays.json';
 import type { MetadataRoute } from "next";
 import {getPlaygroundGuides,getGuideState,guideModifiedAt} from '@/lib/playgroundData';
@@ -221,6 +222,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articleSpotRoutes,
     ...getPlaygroundGuides().filter(getGuideState).map(g=>({url:`${base}/playgrounds/${g.slug}`,lastModified:new Date(guideModifiedAt(g)),changeFrequency:'monthly' as const,priority:0.6})),
     ...courseDetailRoutes,
+    ...['',...snowGuides.map(a=>'/'+a.slug)].map(path=>({url:base+'/ski-stays/guides'+path,lastModified:new Date('2026-12-12T12:00:00+09:00'),changeFrequency:'weekly' as const,priority:0.75})),
     ...skiStays.map(stay => ({ url: base + '/ski-stays/' + stay.id, lastModified: new Date('2026-12-09T20:30:00+09:00'), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...getPublicWinterCourses().map(course => ({ url: `${base}/winter-travel/${course.slug}`, lastModified: new Date(course.updatedAt && Number.isFinite(Date.parse(course.updatedAt)) ? course.updatedAt : course.publishedAt), changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...kidDetailRoutes,
