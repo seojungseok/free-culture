@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T10:33:15.393Z",
+  "checkedAt": "2026-12-12T04:04:20.034Z",
   "reviews": {
     "daejeon-wood-indoor-playground": {
       "status": "verified",
@@ -19,17 +19,17 @@
           "url": "https://www.daejeon.go.kr/wood/contentView.do?menuSeq=7306",
           "mode": "page",
           "reviewedHash": "c528fc24c5953cfe03f33ab8b347c159108638dd4059f4d6c8dc65121b51689a",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         },
         {
           "url": "https://www.daejeon.go.kr/wood/board/normalBoardList.do?boardId=wood_0009&menuSeq=7313",
           "mode": "daejeon-notices",
           "reviewedHash": "4f6c09c0afa9db09cf7502f60c2812b1a833ed66e628575a3566942cbcac74b2",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         }
       ],
       "reviewedAt": "2026-12-09T10:03:38.956Z",
-      "checkedAt": "2026-12-11T10:33:15.393Z"
+      "checkedAt": "2026-12-12T04:04:20.034Z"
     },
     "jeonbuk-childrens-indoor-experience": {
       "status": "verified",
@@ -42,20 +42,20 @@
           "url": "https://www.jbchild.kr/index.9is?contentUid=4b75a91e6d1f0cbc016d4705dd6809b0",
           "mode": "page",
           "reviewedHash": "db554dc0e4a95afa27f2260a82b6a1eecfd9afba5b5605e1682f9906c16e64e5",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         },
         {
           "url": "https://www.jbchild.kr/index.9is?contentUid=ff80808169dbbbcd0169dc94767e007b",
           "mode": "jeonbuk-notices",
           "reviewedHash": "480cefc9040db012319516bb30c94b4e184fdb9e5241117e78928165a308a2a4",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         }
       ],
       "reviewedAt": "2026-12-09T10:03:38.956Z",
-      "checkedAt": "2026-12-11T10:33:15.393Z"
+      "checkedAt": "2026-12-12T04:04:20.034Z"
     },
     "gimhae-wood-indoor-playground": {
-      "status": "review-required",
+      "status": "verified",
       "closedWeekdays": [
         1
       ],
@@ -65,17 +65,17 @@
           "url": "https://www.gimhae.go.kr/06415/06416.web",
           "mode": "page",
           "reviewedHash": "b7d2d3bea5f352d78537933c227fb4b8f0c153054657093019a0251fc65a70c3",
-          "lastCheckedAt": "2026-12-09T10:03:38.956Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         },
         {
           "url": "https://www.gimhae.go.kr/06443/06444.web",
           "mode": "kimhae-notices",
           "reviewedHash": "cc1870f1fbe1fa91cc8399ae597badfcaefbbd1a793af54e7d3ce25d76f86f41",
-          "lastCheckedAt": "2026-12-09T10:03:38.956Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         }
       ],
       "reviewedAt": "2026-12-09T10:03:38.956Z",
-      "checkedAt": "2026-12-09T10:03:38.956Z"
+      "checkedAt": "2026-12-12T04:04:20.034Z"
     },
     "chuncheon-ggumjaram-indoor-playground": {
       "status": "verified",
@@ -95,17 +95,17 @@
           "url": "https://www.cuc.or.kr/ggumjaramPark2.do",
           "mode": "chuncheon-facility",
           "reviewedHash": "80c237f357bae3b46e2b0ac401da0e558231141877c4c7333bd3facebf8d832f",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         },
         {
           "url": "https://www.cuc.or.kr/listBoard.do?divId=110",
           "mode": "chuncheon-park-notices",
           "reviewedHash": "0eacb6dc2297ec3f7c5626c646f104f3d1ddab06b388ecb32ffae4575d5c364d",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         }
       ],
       "reviewedAt": "2026-12-09T10:03:38.956Z",
-      "checkedAt": "2026-12-11T10:33:15.393Z"
+      "checkedAt": "2026-12-12T04:04:20.034Z"
     },
     "gumi-saemaul-free-indoor-playground": {
       "status": "verified",
@@ -118,20 +118,20 @@
           "url": "https://www.gb.go.kr/Main/saemaul/page.do?LARGE_CODE=830&MEDIUM_CODE=20&SMALL_CODE=10&SMALL_CODE2=10&mnu_order=2&mnu_uid=7969",
           "mode": "page",
           "reviewedHash": "47d4752cc08bb9fda7ee41961253f562cb22c2091f3067e7bae5bbd889d11241",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         },
         {
           "url": "https://www.gb.go.kr/Main/saemaul/page.do?mnu_uid=7955&BD_CODE=saemaeul_notice_new&cmd=1",
           "mode": "gumi-notices",
           "reviewedHash": "d9934b1207426579e0a1747885d325abb7007a4eb7a50d198a928825d01c8794",
-          "lastCheckedAt": "2026-12-11T10:33:15.393Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         }
       ],
       "reviewedAt": "2026-12-09T10:03:38.956Z",
-      "checkedAt": "2026-12-11T10:33:15.393Z"
+      "checkedAt": "2026-12-12T04:04:20.034Z"
     },
     "gimhae-hwapo-wetland-science": {
-      "status": "review-required",
+      "status": "verified",
       "closedWeekdays": [
         1
       ],
@@ -141,21 +141,21 @@
           "url": "https://www.gimhae.go.kr/06222.web?amode=view&idx=2596653&gcode=1366",
           "mode": "hwapo-program",
           "reviewedHash": "e207e3b0a5c97dafa8e5d37274afca9f42a8fb2ac0c43f3f6f0a977cd9c409f7",
-          "lastCheckedAt": "2026-12-09T10:03:38.956Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         },
         {
           "url": "https://www.gimhae.go.kr/hwapo.web",
           "mode": "hwapo-notices",
           "reviewedHash": "c8046a51eb70c2a32c7dda2c3cf11960dd4b86a55350ffc7e0a48a4eeb34fc0c",
-          "lastCheckedAt": "2026-12-09T10:03:38.956Z"
+          "lastCheckedAt": "2026-12-12T04:04:20.034Z"
         }
       ],
       "reviewedAt": "2026-12-09T10:03:38.956Z",
-      "checkedAt": "2026-12-09T10:03:38.956Z"
+      "checkedAt": "2026-12-12T04:04:20.034Z"
     }
   },
   "refresh": {
-    "checkedAt": "2026-12-09T10:03:38.956Z",
-    "complete": false
+    "checkedAt": "2026-12-12T04:04:20.034Z",
+    "complete": true
   }
 }

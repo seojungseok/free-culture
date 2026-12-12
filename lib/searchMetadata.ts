@@ -15,10 +15,20 @@ export function withSearchMetadata(metadata: Metadata): Metadata {
   const images = openGraph.images && (!Array.isArray(openGraph.images) || openGraph.images.length)
     ? openGraph.images
     : [{ url: new URL('/opengraph-image', SITE.url).href, width: 1200, height: 630, alt: SITE.name }];
-  const title = typeof metadata.title === 'string' ? { title: metadata.title } : {};
-  const description = metadata.description ? { description: metadata.description } : {};
+  const title = typeof metadata.title === 'string' ? { title: metadata.title }
+    : metadata.title && 'absolute' in metadata.title && metadata.title.absolute ? {title:metadata.title.absolute} : {};
+  const raw = metadata.description?.replace(/\s+/g,' ').trim();
+  // Keep a complete sentence when possible. Do not leave a partial number or word in a snippet.
+  let snippet = raw;
+  if (raw && raw.length > 80 && /^\/(city-tour|places\/spot)\//.test(new URL(url).pathname)) {
+    const first = raw.slice(0,79);
+    const stop = first.lastIndexOf('. ');
+    const boundary = first.lastIndexOf(' ');
+    snippet = stop >= 35 ? first.slice(0,stop+1) : first.slice(0,boundary>=35 ? boundary : 79).trimEnd()+'…';
+  }
+  const description = snippet ? { description: snippet } : {};
   return {
-    ...metadata,
+    ...metadata, ...description,
     alternates: {
       ...metadata.alternates,
       types: { ...metadata.alternates?.types, 'application/rss+xml': experienceFeedUrl },

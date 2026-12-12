@@ -71,6 +71,10 @@ test('공식 운영·공지 본문 변경이나 확인 실패 시 추천에서 �
  const unchanged=await checkPlaygroundOperations(input,{now:new Date(at),fetchImpl:async()=>({ok:true,text:async()=>html})});assert.equal(unchanged.reviews.guide.status,'verified');
  const changed=await checkPlaygroundOperations(input,{now:new Date(at),fetchImpl:async()=>({ok:true,text:async()=>html.replace('10시','11시')})});assert.equal(changed.reviews.guide.status,'review-required');assert.equal(input.reviews.guide.status,'verified');
  const failed=await checkPlaygroundOperations(input,{now:new Date('2026-11-17T00:00:00Z'),fetchImpl:async()=>{throw Error('offline');}});assert.equal(failed.reviews.guide.status,'review-required');assert.equal(failed.reviews.guide.checkedAt,at);
+ failed.reviews.guide.reviewedAt=at;
+ const recovered=await checkPlaygroundOperations(failed,{fetchImpl:async()=>({ok:true,text:async()=>html})});
+ assert.equal(recovered.reviews.guide.status,'verified');
+ assert.equal(recovered.reviews.guide.reviewedAt,at);
 });
 test('관광 API 변경을 감지하되 편집 글·사진·원본 입력을 덮어쓰지 않음',async()=>{
  const input={places:{'123':{checkedAt:at,intro:{contentid:'123',usetime:'상시 개방',parking:'가능'},photos:[{src:'reviewed.webp'}]}}};

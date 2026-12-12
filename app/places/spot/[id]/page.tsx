@@ -58,7 +58,8 @@ export async function generateMetadata({
   const spot = resolvePlace(id);
   const type = tourTypeLabel(spot.type);
   // 발행글 있으면 그 도입부, 없으면 TourAPI 소개글, 그것도 없으면 롱테일 템플릿
-  const article = getArticle(id);
+  const candidate = getArticle(id);
+  const article = candidate?.qualityAudit?.priority === 'high' ? undefined : candidate;
   // 소제목(##)·목록(-) 줄은 빼고 리드+문단만 → 자연스러운 description
   const articlePlain = article
     ? article.content
@@ -118,7 +119,8 @@ export default async function SpotDetailPage({
   const { id } = await params;
   const spot = resolvePlace(id);
 
-  const article = getArticle(id); // 발행된 자체 소개글(있으면 본문으로)
+  const candidate = getArticle(id);
+  const article = candidate?.qualityAudit?.priority === 'high' ? undefined : candidate; // 발행된 자체 소개글(있으면 본문으로)
   // 방문 팁·볼거리: 미리 수집한 캐시로만 서빙(런타임 API 호출 없음)
   const tipRows = introRows(id);
   const facilities = getInfo(id).filter((item) => isUsefulVisitText(item.text));

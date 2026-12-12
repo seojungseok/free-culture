@@ -1,5 +1,5 @@
 // 데이터 수집 스크립트
-// - 공공데이터포털(한국문화정보원) period2 로 목록 페이징 → 신규 항목만 detail2 상세조회
+// - 한국문화정보원 period2 목록 → 신규·변경 및 순환 detail2 상세조회
 // - 무료/유료 분류, 큰행사(featured) 판별, 종료된 행사 제거
 // - data/events.json 생성
 //
@@ -24,6 +24,7 @@ import {
   SIDO_LIST,
 } from "../lib/classify.js";
 import { mergeEventArchive } from './eventArchive.mjs';
+import {detailQueue, sameListing} from './lib/cultureRefresh.mjs';
 import {loadSourceEnv} from './lib/sourceEnv.mjs';
 import {eventVenueUrl} from './lib/cultureSource.mjs';
 import {QuotaError,safeApiError} from './lib/tourClient.mjs';
@@ -187,27 +188,36 @@ async function main() {
   // 1) 목록
   const listMap = await collectList();
 
-  // 2) 상세조회 대상 = 신규 + 기존 unknown(요금이 나중에 채워질 수 있으므로 매번 재확인)
+  if (!listMap.size || (!ONLY_SIDO && listMap.size < prevEvents.filter(e=>e.endDate>=TODAY).length * 0.6))
+    throw new Error('API 응답 형식 오류');
+  // Long-running exhibitions can fall outside period2. Only carry records whose
+  // detail still confirms the exact event and dates, within the existing budget.
+  const missing = ONLY_SIDO ? [] : prevEvents.filter(e=>!listMap.has(e.id) && e.endDate>=TODAY);
+  const recovered = new Map();
+  for (const old of missing.slice(0,MAX_DETAIL)) {
+    try {
+      const detail = await fetchDetail(old.id);
+      if (!detail?.title || !detail.startDate || !detail.endDate || !sameListing(detail,old,decodeEntities)) continue;
+      listMap.set(old.id,detail);
+      recovered.set(old.id,detail);
+    } catch (e) { if (e instanceof QuotaError) break; detailFailures++; }
+  }
+  if (missing.length && (providerQuota || detailFailures || missing.length>MAX_DETAIL))
+    throw providerQuota || new Error('API 응답 형식 오류');
+  // 2) 신규·변경 우선, 잔여 예산으로 요금 미확인 및 오래된 상세를 순환 확인
   const allSeqs = [...listMap.keys()];
-  const newSeqs = allSeqs.filter((s) => !prevById.has(s));
-  // 요금이 비어있던 항목은 나중에 원본이 채워질 수 있어 재확인한다.
-  const recheckSeqs = allSeqs.filter(
-    (s) =>
-      prevById.has(s) &&
-      prevById.get(s).priceType === "unknown"
-  );
-  const targetSeqs = [...new Set([...newSeqs, ...recheckSeqs])];
-  const toFetch = targetSeqs.slice(0, MAX_DETAIL);
+  const targetSeqs = detailQueue(listMap,prevById,decodeEntities).filter(id=>!recovered.has(id));
+  const toFetch = targetSeqs.slice(0, MAX_DETAIL-calls.detail2);
   if (targetSeqs.length > MAX_DETAIL) {
     console.log(
       `⚠️  조회대상 ${targetSeqs.length}건 중 상한 ${MAX_DETAIL}건만 이번에 조회합니다. (다음 실행 때 이어서)`
     );
   }
   console.log(
-    `🔎 상세조회: 신규 ${newSeqs.length} + unknown재확인 ${recheckSeqs.length} = ${toFetch.length}건 (기존 재사용 ${allSeqs.length - toFetch.length}건)`
+    `🔎 상세조회: ${toFetch.length}건 (전체 목록 ${allSeqs.length}건)`
   );
 
-  const detailMap = new Map();
+  const detailMap = new Map(recovered);
   await mapLimit(
     toFetch,
     CONCURRENCY,
@@ -215,6 +225,7 @@ async function main() {
       try {
         const d = await fetchDetail(seq);
         if (d) detailMap.set(seq, d);
+        else detailFailures++;
       } catch (e) {
         if(!(e instanceof QuotaError)){detailFailures++;console.error(`문화행사 ${seq}: ${safeApiError(e)}`);}
       }
@@ -228,11 +239,12 @@ async function main() {
   let dropExpired = 0;
   for (const seq of allSeqs) {
     const li = listMap.get(seq) || {};
-    const prev = prevById.get(seq);
+    const old = prevById.get(seq);
+    const prev = sameListing(li,old,decodeEntities) ? old : undefined;
     const de = detailMap.get(seq);
 
     // 상세 소스: 이번에 받은 detail > 기존 저장분 > 목록만
-    const priceRaw = de ? decodeEntities(de.price) : prev ? prev.priceRaw : "";
+    const priceRaw = decodeEntities(de?.price) || prev?.priceRaw || "";
     const startDate = String(li.startDate ?? de?.startDate ?? prev?.startDate ?? "");
     const endDate = String(li.endDate ?? de?.endDate ?? prev?.endDate ?? "");
 
@@ -278,6 +290,7 @@ async function main() {
 
     events.push({
       id: seq,
+      detailCheckedAt: de ? new Date().toISOString() : prev?.detailCheckedAt,
       title,
       priceRaw,
       priceType: analyzed.type,

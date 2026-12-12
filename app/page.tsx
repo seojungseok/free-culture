@@ -22,7 +22,7 @@ import seasonalCatalogue from '@/data/seasonal-shopping.json';
 export const revalidate = 60;
 export const metadata: Metadata = withSearchMetadata({
   title: { absolute: "이번 주말 어디 가지? 전국 가볼만한 곳·축제·여행코스 추천 · 주말에 뭐하지?" },
-  description: "이번 주말 갈 만한 무료 공연과 축제, 어린이 놀이터, 접수 중인 체험·교육을 지역별로 찾아보세요. 여행코스부터 캠핑요리의 재료와 레시피까지 함께 확인할 수 있습니다.",
+  description: "이번 주말 무료 공연과 전시, 지역 축제의 일정과 관람료를 확인하세요. 아이와 갈 놀이터와 체험, 근처 맛집과 여행코스도 찾아보세요.",
   alternates: { canonical: "/" },
 });
 

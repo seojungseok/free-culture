@@ -21,6 +21,10 @@ export async function checkPlaygroundOperations(input,{fetchImpl=fetch,now=new D
   for(const source of review.sources){try{const response=await fetchImpl(source.url,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('공식 안내 HTTP 오류');const hash=operationFingerprint(await response.text(),source.mode);if(initialize){source.reviewedHash=hash;}else if(hash!==source.reviewedHash)matched=false;source.lastCheckedAt=at;}catch{matched=false;}}
   if(initialize&&matched){review.status='verified';review.reviewedAt=at;review.checkedAt=at;}
   else if(matched&&review.status==='verified'){review.checkedAt=at;}
+  else if(matched && review.status==='review-required' && review.reviewedAt && review.sources.length>0 && review.sources.every(s=>s.reviewedHash)){
+   // Restore only an exact match across ALL previously reviewed sources after a transient failure.
+   review.status='verified';review.checkedAt=at;
+  }
   else{review.status='review-required';}
  }
  result.checkedAt=at;const complete=Object.values(result.reviews).every(r=>r.status==='verified');result.refresh={checkedAt:complete?at:input.refresh?.checkedAt||input.checkedAt,complete};return result;

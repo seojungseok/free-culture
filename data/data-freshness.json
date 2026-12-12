@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T10:34:07.415Z",
+  "checkedAt": "2026-12-12T04:07:12.464Z",
   "healthy": false,
   "sources": [
     {
@@ -7,8 +7,8 @@
       "label": "문화행사",
       "provider": "한국문화정보원",
       "interval": "매일",
-      "count": 994,
-      "checkedAt": "2026-12-11T10:17:28.559Z",
+      "count": 948,
+      "checkedAt": "2026-12-12T04:00:50.330Z",
       "status": "fresh"
     },
     {
@@ -16,8 +16,8 @@
       "label": "축제",
       "provider": "한국관광공사·지역 관광기관",
       "interval": "매일",
-      "count": 469,
-      "checkedAt": "2026-12-11T10:14:14.886Z",
+      "count": 470,
+      "checkedAt": "2026-12-12T03:56:21.572Z",
       "status": "fresh"
     },
     {
@@ -26,7 +26,7 @@
       "provider": "한국관광공사",
       "interval": "매일",
       "count": 535,
-      "checkedAt": "2026-12-11T10:24:00.770Z",
+      "checkedAt": "2026-12-12T04:02:59.265Z",
       "status": "fresh"
     },
     {
@@ -106,8 +106,8 @@
       "label": "문화·취미 강좌",
       "provider": "지방자치단체·교육청",
       "interval": "매일",
-      "count": 2232,
-      "checkedAt": "2026-12-11T10:30:38.711Z",
+      "count": 2131,
+      "checkedAt": "2026-12-12T04:01:26.577Z",
       "status": "fresh"
     },
     {
@@ -125,7 +125,7 @@
       "provider": "한국농어촌공사·한국어촌어항공단",
       "interval": "매일 원자료 확인 · 원문 반기 갱신",
       "count": 1261,
-      "checkedAt": "2026-12-11T10:24:23.201Z",
+      "checkedAt": "2026-12-12T04:00:55.940Z",
       "status": "fresh"
     },
     {
@@ -133,8 +133,8 @@
       "label": "어린이·청소년 체험",
       "provider": "성평등가족부",
       "interval": "매일",
-      "count": 97,
-      "checkedAt": "2026-12-10T09:00:28.484Z",
+      "count": 100,
+      "checkedAt": "2026-12-12T03:56:54.752Z",
       "status": "fresh"
     },
     {
@@ -143,7 +143,7 @@
       "provider": "국립중앙과학관·인천학생과학관",
       "interval": "매일 공식 교육 일정 확인",
       "count": 2,
-      "checkedAt": "2026-12-11T10:24:33.893Z",
+      "checkedAt": "2026-12-12T04:00:57.257Z",
       "status": "fresh"
     },
     {
@@ -152,7 +152,7 @@
       "provider": "행정안전부",
       "interval": "매일",
       "count": 12570,
-      "checkedAt": "2026-12-11T10:32:16.692Z",
+      "checkedAt": "2026-12-12T04:00:58.278Z",
       "status": "fresh"
     },
     {
@@ -161,8 +161,8 @@
       "provider": "시설 운영기관",
       "interval": "매일 공식 운영·공지 대조",
       "count": 6,
-      "checkedAt": "2026-12-09T10:03:38.956Z",
-      "status": "partial"
+      "checkedAt": "2026-12-12T04:04:20.034Z",
+      "status": "fresh"
     }
   ]
 }

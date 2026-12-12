@@ -47,6 +47,7 @@ export default function HomeExplorer({ experienceContent, regional, eventItems, 
     <TossWinterHero {...seasonalHero}/>
     <nav className={styles.categories} aria-label="여행 카테고리"><div className={styles.categoryGrid}>{categories.filter(item=>item[2]!=='/pet-travel').map(([icon,label,href],index)=><Link key={label} href={href} prefetch={index<5?undefined:false} className={styles.category+(['/winter-travel','/ski-stays'].includes(href)?' '+styles.seasonCategory:'')}><span className={styles.categoryIcon} aria-hidden="true">{icon}</span><span>{label}</span></Link>)}</div></nav>
     <nav className={styles.quickNav} aria-label="빠른 나들이 찾기"><HomeNearbyButton/><Link href="/weekend">이번 주말</Link><Link href="/plan">맞춤 추천</Link><Link href="/saved">♡ 보관함</Link></nav>
+    {currentFreeItems.length>0&&<Section title="무료 공연·전시와 체험" href="/free" description="일부 무료 행사는 대상과 신청 조건을 확인하세요."><Rail items={currentFreeItems} saved={saved} toggleSave={toggleSave}/></Section>}
     {experienceContent}
     <Section title="지역별 나들이" href="/places">
       <div className={styles.filterRow} role="group" aria-label="나들이 지역">{Object.keys(regional).map(name=><button type="button" key={name} onClick={()=>chooseRegion(name)} aria-pressed={region===name} className={styles.regionChip}>{name}</button>)}</div>
@@ -66,7 +67,6 @@ export default function HomeExplorer({ experienceContent, regional, eventItems, 
     {prepItems.length>0&&<Section title="캠핑요리" href="/weekend-prep"><Rail items={prepItems} saved={saved} toggleSave={toggleSave}/></Section>}
     {placeItems.length>0&&<Section title="대표 장소" href="/places"><Rail items={placeItems} saved={saved} toggleSave={toggleSave}/></Section>}
     {newItems.length>0&&<Section title="새로 둘러볼 콘텐츠" href="/places"><Rail items={newItems} saved={saved} toggleSave={toggleSave}/></Section>}
-    {currentFreeItems.length>0&&<Section title="가볼 만한 무료행사" href="/free" description="무료와 일부 조건에서 무료인 문화행사를 구분해 보여드려요."><Rail items={currentFreeItems} saved={saved} toggleSave={toggleSave}/></Section>}
     <HomeRegionPicker regions={regions}/>
     <GamePromoBanner/>
   </div>;

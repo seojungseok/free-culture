@@ -36,7 +36,7 @@ const eventForDetail = (id: string) => {
   return event && isEventPublished(event) ? event : undefined;
 };
 
-export const revalidate = 10800;
+export const revalidate = 900;
 export function generateStaticParams() {
   return getAllEvents().filter(event => event.featured).slice(0, 60).map(event => ({ id: event.id }));
 }
@@ -113,8 +113,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         {ev.imgUrl && <figcaption>주최 측 안내 포스터 · 이미지를 누르면 크게 볼 수 있습니다.</figcaption>}
       </figure>
 
-      {/* Mobile reading order: poster, advertisement, then event information. */}
-      <div className={styles.advertisement} data-nosnippet=""><TossTopDeals contained compact /></div>
+
 
       <header className={styles.summary} id="event-essential-info">
         <div className={styles.badges}>
@@ -143,6 +142,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         </div>
         {!ended && <p className={styles.bookingNote}>신청 가능 여부·잔여 좌석·초대권 수령 방법은 공식 안내에서 확인해 주세요.</p>}
       </header>
+      <div className={styles.advertisement} data-nosnippet=""><TossTopDeals contained compact /></div>
 
     </div>
 

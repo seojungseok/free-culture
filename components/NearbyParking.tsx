@@ -14,11 +14,12 @@ export default function NearbyParking({
 }) {
   const lots = parkingFor({ lon, lat, area, address });
   if (!lots.length) return null;
+  const fresh = Date.now()-Date.parse(parkingSnapshot.collectedAt) <= 216*3600000;
 
   return (
     <section className="my-7 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5" aria-label={title}>
       <h2 className="text-lg font-extrabold text-ink">{title}</h2>
-      <p className="mt-1 text-xs leading-5 text-ink-soft">직선거리 700m 이내의 주차장 정보입니다.</p>
+      <p className="mt-1 text-xs leading-5 text-ink-soft">직선거리 700m 이내의 주차장 정보입니다.{!fresh && ' 운영 정보를 다시 확인 중입니다. 요금과 이용 시간은 방문 전 주차장에 확인해 주세요.'}</p>
       <div className="mt-3 space-y-3">
         {lots.map((lot) => {
           const facts = [
@@ -36,8 +37,8 @@ export default function NearbyParking({
                 <span className="shrink-0 text-xs text-ink-soft">직선 약 {Math.max(1, Math.round(lot.distanceKm * 100)) * 10}m</span>
               </div>
               <p className="mt-1 break-words text-xs leading-5 text-ink-soft">{lot.address}</p>
-              {facts.length > 0 && <p className="mt-2 text-xs leading-5 text-ink-soft">{facts.join(" · ")}</p>}
-              {hours.length > 0 && (
+              {fresh && facts.length > 0 && <p className="mt-2 text-xs leading-5 text-ink-soft">{facts.join(" · ")}</p>}
+              {fresh && hours.length > 0 && (
                 <details className="mt-1">
                   <summary className="min-h-11 cursor-pointer py-3 text-xs font-semibold text-ink-soft">운영시간</summary>
                   <ul className="space-y-1 text-xs leading-5 text-ink-soft">
@@ -46,7 +47,7 @@ export default function NearbyParking({
                 </details>
               )}
               <a href={`https://map.naver.com/p/search/${encodeURIComponent(lot.address + " " + lot.name)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs font-bold text-brandblue">지도에서 위치 보기 ↗</a>
-              {lot.realtimePage && <ParkingAvailability id={lot.id} />}
+              {fresh && lot.realtimePage && <ParkingAvailability id={lot.id} />}
             </article>
           );
         })}

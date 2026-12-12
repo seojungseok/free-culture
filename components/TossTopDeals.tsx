@@ -14,7 +14,7 @@ import {isShoppingArticle} from '@/lib/article-products.mjs';
 const priceFormat=new Intl.NumberFormat('ko-KR');
 const deadlineFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 
-export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}) {
+export default function TossTopDeals(props:{menu?:string;contained?:boolean;compact?:boolean}) {
  const page=usePathname()||'/';
  const article=isShoppingArticle(page);
  const {contained=false,compact=false}=props;
@@ -38,9 +38,10 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  const stockAge=effectiveNow-Date.parse(stock.checkedAt);
  const priceCurrent=stockAge>=0&&stockAge<freshnessMs;
  const campMenu=/^\/camping(?:$|\/)/.test(page);
- const relevant=useMemo(()=>selectFoodCards(eligible,homeFoodLinks,stock,{page,article,title,meals,products:feed.products}),
-  [eligible,article,meals,title,page,stock,feed.products]);
- const regularHeading=visit?'나들이에 챙길 먹거리':campMenu?'캠핑 식사 준비':article&&/숙소|숙박|리조트|호텔|펜션|1박|스키장|콘도/.test(title)?'숙소에서 먹기 좋은 간식과 아침거리':meals?'주말 식사 준비':'주말 나들이 먹거리';
+ const context=[props.menu,title].filter(Boolean).join(" ");
+ const relevant=useMemo(()=>selectFoodCards(eligible,homeFoodLinks,stock,{page,article,title:context,meals,products:feed.products}),
+  [eligible,article,meals,context,page,stock,feed.products]);
+ const regularHeading=props.menu?'집에서 즐길 먹거리':visit?'나들이에 챙길 먹거리':campMenu?'캠핑 식사 준비':article&&/숙소|숙박|리조트|호텔|펜션|1박|스키장|콘도/.test(title)?'숙소에서 먹기 좋은 간식과 아침거리':meals?'주말 식사 준비':'주말 나들이 먹거리';
  const heading=relevant.some(p=>!p.deal)?regularHeading:dealHeading;
  const groups=topDealGroups.filter(g=>g.id==='all'||relevant.some(p=>topDealGroup(p)===g.id));
  const activeGroup=(!article||visit)&&groups.some(g=>g.id===group)?group:'all';
@@ -95,7 +96,7 @@ export default function TossTopDeals(props:{contained?:boolean;compact?:boolean}
  return <section className={`${styles.wrap} ${contained?styles.contained:''} ${compact?styles.compact:''} ${page.startsWith('/game')?styles.game:''}`} data-nosnippet="" data-visit-deals={visit?"":undefined} data-article-products={article?"":undefined} aria-label={heading}>
    <div className={styles.heading}><h2>{heading}</h2><span className={styles.count} role="status" aria-live="polite">{article?'토스쇼핑':groups.find(g=>g.id===activeGroup)?.label} · {shown.length}개</span></div>
    {(!article||visit)&&!compact&&groups.length>2&&<div className={styles.filters} role="group" aria-label="먹거리 종류">{groups.map(g=><button type="button" key={g.id} aria-pressed={activeGroup===g.id} aria-controls={railId} onClick={()=>setGroup(g.id)}>{g.label}</button>)}</div>}
-   <p className={styles.disclosure}>[광고] 토스쇼핑 쉐어링크 활동으로, 링크 구매 시 수수료를 지급받습니다.</p>
+   <p className={styles.disclosure}>[광고] 토스쇼핑 쉐어링크 활동으로, 링크 구매 시 수수료를 지급받습니다.{props.menu&&' 음식점 메뉴와 별개로 판매되는 상품입니다.'}</p>
    <div id={railId} ref={strip} className={styles.rail} role="region" aria-label={`${groups.find(g=>g.id===activeGroup)?.label} 상품 ${shown.length}개`} aria-describedby={railId+'-hint'} tabIndex={0} data-overflow={overflow} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={finishDrag} onDragStart={event=>event.preventDefault()} onKeyDown={moveWithKeyboard} onClickCapture={event=>{if(suppressClick.current){suppressClick.current=false;if(event.detail>0){event.preventDefault();event.stopPropagation();}}}}>
     {shown.map(p=><article className={styles.card} data-product={p.id} key={p.id}>
      <a href={p.href} target="_blank" rel="sponsored noopener noreferrer" draggable={false} onClick={event=>{

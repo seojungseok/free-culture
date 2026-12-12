@@ -152,3 +152,14 @@ test('맛집과 관광지의 첫 화면은 간식과 음료를 섞고 원래 링
  }
  assert.equal(selectFoodCards(items,[],bundled,{...outing,page:'/camping/12',meals:true})[0].name,'삼겹살');
 });
+
+test('restaurant menu match uses its issued URL and cannot replace it with a sold out item',()=>{
+ const pork=catalog.find(p=>p.name.includes('목살'));
+ const where={...outing,page:'/food/spot/2644315',title:'제주 목살 구이',meals:true};
+ const unrelated=Array.from({length:10},(_,i)=>({...deal,id:100+i,name:'간식'+i}));
+ const cards=selectFoodCards(unrelated,catalog,bundled,where);
+ assert.equal(cards[0].href,pork.href);
+ assert.equal(cards.length,10);
+ const sold=selectFoodCards(unrelated,catalog,bundled,{...where,products:[{...pork,isSoldOut:true}]});
+ assert.ok(!sold.some(p=>p.id===pork.id));
+});

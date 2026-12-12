@@ -15,6 +15,7 @@ export interface PlaceArticle {
   sources?: string[];
   model?: string;
   length?: number;
+  qualityAudit?: {priority?:string};
 }
 
 const data = articlesData as unknown as {

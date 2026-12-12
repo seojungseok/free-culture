@@ -46,13 +46,14 @@ export async function generateMetadata({
   const food = foodTypeLabel(r);
   const gu = r.addr.split(/\s+/).slice(1, 3).filter(part => /^[가-힣]+(?:시|군|구)$/.test(part)).join(" ");
   const locality = restaurantTitleCounts.get(restaurantTitleKey(r))! > 1
-    ? ` ${r.addr.split(/\s+/).slice(1, 3).join(" ")}` : "";
+    ? ` ${r.addr.split(/\s+/).slice(1, 3).join(" ")}` : gu ? ` ${gu}` : "";
   const title = `${r.title} — ${r.area}${locality} ${food} 맛집`;
   // 수집된 영업정보(영업시간·메뉴 등)가 있으면 메타 설명에 그대로 반영 → 롱테일 키워드·정보성 강화
-  const summary = restaurantSummary(id);
-  const description = summary
-    ? `${gu ? `${r.area} ${gu}` : r.area} ${food} ${r.title}. ${summary}.`
-    : `${r.title} · ${food}. ${r.addr || r.area}`;
+  const menu = restaurantIntroRows(id).find(row=>row.label==='대표메뉴')?.value;
+  const facts = restaurantSummary(id).split(' · ').filter(part=>part && !part.includes('…'));
+  if (menu) facts.sort((a,b)=>Number(b.startsWith('대표메뉴'))-Number(a.startsWith('대표메뉴')));
+  const lead = [r.title, r.area+locality, food].filter(Boolean).join(' · ');
+  const description = facts.reduce((copy,fact)=>copy.length+fact.length+3<=80 ? copy+' · '+fact : copy,lead.slice(0,80));
   return withSearchMetadata({
     title,
     description,
@@ -162,6 +163,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         <span className="text-[12.5px] text-ink-faint">{r.area}</span>
       </div>
       <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">{r.title}</h1>
+      {bizRows.some(row=>row.label==='대표메뉴') && <p className="mt-2 mb-3 break-words text-sm leading-6 text-ink-soft">대표 메뉴 · {bizRows.find(row=>row.label==='대표메뉴')?.value}</p>}
       <TripSave trip={{id:"food:"+r.id,title:r.title,stops:[{id:"food:"+r.id,title:r.title,href:"/food/spot/"+r.id,area:r.area,kind:"food",address:r.addr}]}}/>
 
       {gallery.length > 0 && (
@@ -170,7 +172,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         </div>
       )}
 
-      <VisitChecklist pageId={`food:${r.id}`} items={plan} />
+      <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
 
       {overview && (
         <p className="mt-5 whitespace-pre-line text-[15px] leading-[1.8] text-ink-soft">{overview}</p>
