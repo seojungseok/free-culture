@@ -142,3 +142,6 @@
  .stayCopy p{font-size:11px;margin:6px 0 10px}.stayCopy>span{font-size:11px;padding:9px 10px;gap:10px}
  .stayPhoto{max-height:200px}.compact .stayDisclosure{font-size:10px;line-height:1.6}
 }
+
+.wrap .hero .copy .cta{background:var(--shop-action);color:white;border:1px solid #ffffff8c;border-radius:10px}
+.wrap .hero .copy .cta:hover{background:var(--shop-hover)}

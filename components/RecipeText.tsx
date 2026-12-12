@@ -18,7 +18,7 @@ export default function RecipeText({text, items, slug}: {text: string; items: Pr
     if (!match) break;
     parts.push(text.slice(cursor, match.at));
     parts.push(<PrepAffiliateLink key={match.at} slug={slug} href={match.href} placement="prep_checklist"
-      className="prep-ingredient-link" label={match.name + ' 구매하러가기 (새 창)'}>{match.name}</PrepAffiliateLink>);
+      className="prep-ingredient-link" label={match.name + ' 가격 보기 (새 창)'}>{match.name}</PrepAffiliateLink>);
     cursor = match.at + match.name.length;
     links.splice(links.findIndex(link => link.name === match.name), 1);
   }

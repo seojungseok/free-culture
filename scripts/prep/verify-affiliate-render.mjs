@@ -12,6 +12,7 @@ const {prepGuideItems, reviewedPrepAffiliate, prepPackLabel} = await import('dat
 const base = new URL(process.argv[2] || 'http://localhost:3186');
 assert(['localhost', '127.0.0.1', 'mwohaji.kr', 'www.mwohaji.kr'].includes(base.hostname));
 const store = JSON.parse(fs.readFileSync('data/weekend-prep.json', 'utf8'));
+const notes=JSON.parse(fs.readFileSync('data/camping-kitchen-notes.json','utf8'));
 let pages = 0, destinations = 0, imageChecks = 0;
 for (const article of store.articles.filter(a => a.status === 'published')) {
   const route = '/weekend-prep/' + article.slug;
@@ -43,6 +44,7 @@ for (const article of store.articles.filter(a => a.status === 'published')) {
   assert.equal(breadcrumb.itemListElement.at(-1).name, article.title);
   assert.equal($('meta[name="google-adsense-account"],script[src*="adsbygoogle"]').length, 0);
   const links = $('a[data-affiliate-provider=coupang]').toArray();
+  assert.equal($('.prep-article a[data-affiliate-provider=coupang]').toArray().filter(n=>/쿠팡/.test($(n).text()+' '+($(n).attr('aria-label')||''))).length,0,'Keep brand in disclosure outside the action');
   const items=prepGuideItems(article,store.articles);
   assert(items.length > 0,'Every published guide must expose its actual materials or products');
   assert(!$('.prep-link-pending').length,'No visible preparation item may remain unlinked');
@@ -55,12 +57,26 @@ for (const article of store.articles.filter(a => a.status === 'published')) {
     assert(matching.every(node => /sponsored/.test($(node).attr('rel')) && $(node).attr('target') === '_blank'));
     destinations++;
   }
+  if (notes[article.slug]) {
+    const note=notes[article.slug], featured=items.find(item=>item.label===note.ingredient);
+    assert.equal($('.prep-cover-caption').length,0);
+    assert.equal($('.prep-cover>img').length,1);
+    assert.equal($('.cook-start').length,1);
+    assert.match($('.cook-price').text(),/가격·옵션 확인하기/);
+    assert.match($('.prep-affiliate-disclosure').text(),/쿠팡 파트너스/);
+    assert.equal($('.cook-pick').attr('href'),reviewedPrepAffiliate(featured).url);
+    assert.equal($('.cook-pick img').attr('src'),featured.affiliate.image);
+    assert(fs.existsSync('public'+featured.affiliate.image));
+    assert.equal($('.cook-amount').text(),note.amount);
+    assert($('.cook-brief').text().includes(note.tip));
+    imageChecks++;
+  }
   if (items.length) {
     const rows=$('.prep-simple-items>li').toArray();
     assert.equal(rows.length,items.length,'Every ingredient has one compact purchase row');
     assert.equal($('.prep-photo-tags,.prep-product-pop,.prep-affiliate-product,#prep-checklist img,#prep-checklist small').length,0,'Keep compact ingredient rows without product images or options');
     assert.equal($('#prep-checklist input[type=checkbox]').length,items.length,'Every ingredient can be marked as already at home');
-    rows.forEach((row,index)=>{assert.equal($(row).find('.prep-have strong').text(),items[index].label);const product=reviewedPrepAffiliate(items[index]);const link=$(row).find('a.prep-order');const nameLink=$(row).find('.prep-ingredient-link');assert.equal(nameLink.attr('href'),product?.url);assert.equal(link.length,Number(Boolean(product)));if(product){assert(link.attr('href') === product.url, 'Original reviewed URL is preserved');assert.match(link.text(),/구매하러가기/);const pack=prepPackLabel(product.productName);assert.equal($(row).find('.prep-buy-option>span').text(),pack?'판매 포장 · '+pack:'');}});
+    rows.forEach((row,index)=>{assert.equal($(row).find('.prep-have strong').text(),items[index].label);const product=reviewedPrepAffiliate(items[index]);const link=$(row).find('a.prep-order');const nameLink=$(row).find('.prep-ingredient-link');assert.equal(nameLink.attr('href'),product?.url);assert.equal(link.length,Number(Boolean(product)));if(product){assert(link.attr('href') === product.url, 'Original reviewed URL is preserved');assert.match(link.text(),/가격 보기/);const pack=prepPackLabel(product.productName);assert.equal($(row).find('.prep-buy-option>span').text(),pack?'판매 포장 · '+pack:'');}});
     assert($('a[href="#prep-checklist"]').length > 0, 'Ingredient shortcut must exist');
     assert(html.indexOf('id="prep-checklist"') < html.indexOf('id="prep-cooking"'), 'Ingredients precede cooking');
   }

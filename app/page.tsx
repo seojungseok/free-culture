@@ -84,7 +84,7 @@ export default function HomePage() {
   }));
   const freeItems = getFree(true).filter((item) => item.imgUrl && item.endDate >= today).sort(eventPriority).slice(0, 8).map((item) => ({ ...eventItem(item), badge: item.priceLabel || "무료 여부 확인" }));
   const kidItems = placeItems.filter((_, index) => places[index]?.isKid).slice(0, 6);
-  const prepItems: HomeItem[] = getPrepArticles().filter(isCookingPrepArticle).slice(0, 4).map((item) => ({ id: `prep-${item.slug}`, href: `/weekend-prep/${item.slug}`, title: item.title, meta: [cookingCategory(item), item.recipe?.servings].filter(Boolean).join(" · "), image: item.cover.url, imageAlt: item.cover.alt, badge: "캠핑요리" }));
+  const prepItems: HomeItem[] = getPrepArticles().filter(isCookingPrepArticle).slice(0, 4).map((item) => ({ id: `prep-${item.slug}`, href: `/weekend-prep/${item.slug}`, title: item.title, meta: [cookingCategory(item), item.recipe?.servings].filter(Boolean).join(" · "), image: item.cover.url, imageAlt: item.cover.alt, badge: item.dishName || item.coverLabel || "캠핑요리" }));
   const publishedPlaces = getAllArticles().filter((article) => article.status === "published" && article.publishedAt && article.content.length >= 300).sort((a, b) => Date.parse(b.publishedAt || "") - Date.parse(a.publishedAt || ""));
   const byPlaceId = new Map(placeItems.map((item) => [item.id.slice(6), item]));
   const editorialPlaces = publishedPlaces.map((article) => byPlaceId.get(article.id)).filter((item): item is HomeItem => Boolean(item));

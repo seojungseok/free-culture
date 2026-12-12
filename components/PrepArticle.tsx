@@ -1,3 +1,6 @@
+import notes from '@/data/camping-kitchen-notes.json';
+import cooking from '@/data/prep-cooking-guides.json';
+import CookAlong, {type KitchenStep} from './CookAlong';
 import RecipeText from './RecipeText';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -56,15 +59,15 @@ const cookingGuides:Record<string,CookingGuideData>={
  'autumn-camping-mackerel-potato-braise-ingredient-checklist':{title:'간단한 고등어감자조림 만드는 방법',steps:["고등어는 포장 안내에 따라 냉장 해동하고 감자·양파·대파를 썹니다. 생선과 채소의 도마와 집게는 구분합니다.","냄비에 감자와 양파를 깔고 물을 자작하게 붓습니다. 간장·고추장·다진마늘은 조금씩 풀어 끓입니다.","감자가 익어 가면 고등어를 올리고 국물을 끼얹어 가며 끓입니다. 식품용 온도계로 생선의 가장 두꺼운 부분 중심온도가 85℃ 이상에서 1분 이상 유지되는지 확인합니다.","감자가 부드럽게 익고 생선이 충분히 익으면 대파를 넣습니다. 국물이 너무 졸면 물을 조금 보충하세요."]},
  'autumn-camping-chicken-potato-stew-ingredient-checklist':{title:'간단한 닭볶음탕 끓이는 방법',steps:["생닭은 씻지 말고 포장 상태로 차갑게 보관합니다. 감자·양파·대파를 생닭과 분리해 썰고 닭을 만진 손과 도구는 씻습니다.","냄비에 닭과 물을 넣고 고추장·간장·다진마늘을 조금씩 풀어 끓입니다. 감자와 양파를 더합니다.","바닥이 눋지 않게 가끔 저으며 끓입니다. 식품용 온도계로 뼈를 피한 가장 두꺼운 닭고기 중심이 식품안전나라의 권고에 따라 75℃에 도달한 뒤 1분 이상 유지되는지 확인합니다.","감자까지 부드럽게 익으면 대파를 넣고, 간이 부족할 때만 양념을 조금 보충합니다."]},
  'autumn-camping-tteokbokki-ingredient-checklist':{title:'간단한 떡볶이 만드는 방법',steps:["떡과 어묵은 포장 안내에 맞게 준비하고 양파와 대파를 썹니다. 떡이 서로 붙어 있으면 하나씩 떼어 둡니다.","물과 다시팩으로 육수를 내어 다시팩을 건진 뒤 고추장과 간장을 조금씩 풀어 끓입니다.","떡과 양파를 넣고 바닥에 달라붙지 않게 저어 가며 끓입니다.","떡이 익어 가면 어묵을 넣고 제품 안내에 따라 충분히 데웁니다. 대파를 더하고 국물 농도를 확인합니다."]},
- 'autumn-camping-zucchini-pancake-ingredient-checklist':{title:'간단한 애호박전 만드는 방법',steps:["애호박을 비슷한 두께로 썰고 달걀을 그릇에 풀어 둡니다. 양파와 선택한 파프리카는 따로 손질합니다.","애호박에 부침가루를 얇게 묻힌 뒤 달걀물을 입힙니다.","달걀물에 담그기 전 애호박을 가볍게 털어 여분의 가루를 떼세요. 두꺼운 가루층은 뒤집을 때 옷째로 떨어지기 쉽습니다.","팬에 기름을 조금 두르고 중불에서 애호박을 앞뒤로 익힙니다. 달걀물이 남지 않게 충분히 가열하세요.","양파와 파프리카도 취향에 맞게 익혀 곁들이고 간장은 따로 조금 덜어 냅니다."]},
+ 'autumn-camping-zucchini-pancake-ingredient-checklist':{title:'간단한 애호박전 만드는 방법',steps:["애호박을 비슷한 두께로 썰고 달걀을 그릇에 풀어 둡니다. 양파와 선택한 파프리카는 따로 손질합니다.","두께를 약 5mm로 맞춘 애호박의 물기를 닦고, 접시에 펼친 부침가루에 양면을 눌러 묻힙니다.","여분의 가루를 살짝 털고 달걀물에 담가 양쪽에 얇게 입히세요. 들어 올렸을 때 길게 늘어지는 달걀물은 그릇 위에서 잠깐 빼 줍니다.","팬에 기름을 조금 두르고 중불에서 애호박을 앞뒤로 익힙니다. 달걀물이 남지 않게 충분히 가열하세요.","양파와 파프리카도 취향에 맞게 익혀 곁들이고 간장은 따로 조금 덜어 냅니다."]},
  'autumn-camping-corn-cheese-ingredient-checklist':{title:'간단한 버터콘치즈 만드는 방법',steps:["옥수수 통조림은 물기를 빼고 양파를 잘게 썹니다. 선택한 파프리카와 햄은 포장 상태를 확인해 작게 자릅니다.","옥수수는 체에 밭쳐 흔들어 물기를 빼세요. 양파는 옥수수 알갱이 정도로 잘게 썰어 먼저 볶으면 치즈 아래에 물이 덜 고입니다.","팬에 버터를 조금 녹여 양파와 선택한 채소를 볶고 옥수수를 넣습니다. 햄을 넣는다면 제품 가열 안내대로 충분히 익힙니다.","불을 낮추고 체다치즈를 나누어 올린 뒤 바닥이 타지 않게 살피며 녹입니다.","치즈가 녹으면 불을 끄고 덜어 냅니다. 남은 개봉 재료는 제품 보관 안내에 맞게 냉장합니다."]},
  'autumn-20260920-soy-butter-potato-grill':{title:'간단한 간장버터감자구이 만드는 방법',steps:["감자를 깨끗이 씻어 비슷한 크기로 작게 썰고 양파와 대파도 손질합니다.","팬에 기름과 감자를 넣고 중약불에서 뒤집어 가며 익힙니다. 바닥이 탈 것 같으면 불을 낮추고 뚜껑을 덮어 속까지 익힙니다.","감자의 두꺼운 조각 하나를 골라 가운데를 찔러 보세요. 젓가락이 뻑뻑하면 간장을 넣기 전에 물을 조금 보태 덮어 익힙니다.","젓가락이 감자 중심까지 부드럽게 들어가면 양파를 넣어 익힙니다.","불을 줄여 버터와 간장을 조금씩 넣고 고루 섞은 뒤 대파를 더합니다."]},
- 'autumn-20260920-shrimp-jeon':{title:'간단한 새우전 만드는 방법',steps:["칵테일새우는 포장 안내에 맞게 냉장 해동하고 물기를 닦습니다. 달걀을 풀고 대파와 양파는 따로 잘게 썹니다.","새우에 부침가루를 얇게 묻히고 달걀물을 입힙니다. 채소를 더할 경우 달걀물에 섞습니다.","새우마다 붙은 부침가루를 가볍게 털고 달걀물을 얇게 입히세요. 팬에는 서로 닿지 않게 놓아 한 개씩 뒤집을 자리를 남깁니다.","팬에 기름을 조금 두르고 중불에서 앞뒤를 익힙니다. 식품용 온도계를 두꺼운 새우살의 옆면으로 넣어 중심온도가 85℃ 이상에서 1분 이상 유지되는지 확인하고 달걀물도 남지 않게 익힙니다.","익힌 전은 깨끗한 집게로 덜고 생새우를 다룬 도구를 씻습니다."]},
+ 'autumn-20260920-shrimp-jeon':{title:'간단한 새우전 만드는 방법',steps:["칵테일새우는 포장 안내에 맞게 냉장 해동하고 물기를 닦습니다. 달걀을 풀고 대파와 양파는 따로 잘게 썹니다.","새우에 부침가루를 얇게 묻힙니다. 잘게 다진 채소를 넣고 싶다면 달걀물에 섞어 두세요.","새우마다 붙은 부침가루를 가볍게 털고 달걀물을 얇게 입히세요. 기름을 얇게 두른 팬을 중불로 데운 뒤 새우가 서로 닿지 않게 놓으세요.","밑면이 잡히면 뒤집어 반대쪽도 익힙니다. 식품용 온도계를 두꺼운 새우살의 옆면으로 넣어 중심온도가 85℃ 이상에서 1분 이상 유지되는지 확인하고 달걀물도 남지 않게 익힙니다.","익힌 전은 깨끗한 집게로 덜고 생새우를 다룬 도구를 씻습니다."]},
  'autumn-20260920-mushroom-cheese-grill':{title:'간단한 버섯치즈구이 만드는 방법',steps:["새송이버섯을 비슷한 두께로 썰고 양파와 파프리카도 먹기 좋게 자릅니다. 치즈는 조리 직전까지 차갑게 보관합니다.","팬을 중불로 데워 버터를 조금 녹이고 버섯의 양면을 굽습니다.","버섯 아랫면을 살짝 들어 노릇해졌는지 보세요. 팬에 물이 남았다면 먼저 날리고 치즈를 올려야 버섯 위에서 고르게 녹습니다.","양파와 파프리카를 넣어 익힌 뒤 불을 낮추고 치즈를 나누어 올립니다.","바닥이 타지 않게 살피며 치즈가 녹으면 불을 끄고 덜어 냅니다."]},
  'autumn-20260920-tofu-soy-grill':{title:'간단한 두부간장구이 만드는 방법',steps:["두부의 물기를 닦고 도톰하게 썹니다. 대파와 양파를 잘게 썰고 간장과 다진마늘을 준비합니다.","팬에 기름을 조금 두르고 중불에서 두부를 올려 바닥이 단단해질 때까지 굽습니다.","두부를 올린 직후에는 움직이지 마세요. 모서리를 뒤집개로 살짝 밀어 바닥에서 쉽게 떨어지는 조각부터 뒤집습니다.","두부를 뒤집어 다른 면도 익히고 양파를 함께 볶습니다.","불을 낮춰 간장과 다진마늘을 조금씩 더하고 대파를 올려 마무리합니다."]},
- 'autumn-20260920-kimchi-fishcake-stirfry':{title:'간단한 김치어묵볶음 만드는 방법',steps:["김치와 어묵을 먹기 좋게 자르고 양파와 대파를 썹니다. 어묵의 보관·가열 표시를 확인합니다.","팬에 기름을 조금 두르고 김치와 양파를 넣어 중불에서 볶습니다.","어묵이 뻣뻣하면 팬 가장자리에 물을 한 숟갈 넣고 김치와 섞으세요. 어묵이 부드러워진 뒤 맛을 보고 간장을 더합니다.","어묵을 넣어 제품 안내에 따라 충분히 데우며 섞습니다.","맛을 보고 필요할 때만 간장을 조금 더하고 대파를 넣어 마무리합니다."]},
+ 'autumn-20260920-kimchi-fishcake-stirfry':{title:'간단한 김치어묵볶음 만드는 방법',steps:["김치와 어묵을 먹기 좋게 자르고 양파와 대파를 썹니다. 어묵의 보관·가열 표시를 확인합니다.","팬에 기름을 조금 두르고 김치와 양파를 넣어 중불에서 볶습니다.","김치 국물이 거의 졸면 어묵을 넣고 고루 펼치세요. 어묵이 뻣뻣하면 팬 가장자리에 물을 한 숟갈만 둘러 주세요.","불을 중약불로 낮추고 바닥부터 어묵과 김치를 섞습니다. 어묵은 제품 안내에 따라 속까지 충분히 가열하세요.","맛을 보고 필요할 때만 간장을 조금 더하고 대파를 넣어 마무리합니다."]},
  'autumn-20260920-jeyuk-bokkeum-ingredient-checklist':{title:'간단한 제육볶음 만드는 방법',steps:["양념된 제육볶음과 생돼지고기 중 사용할 제품을 고르고 포장 안내를 확인합니다. 추가 생고기를 쓴다면 소스 양과 충분한 가열 시간을 따로 확보합니다.","생고기와 소스를 골랐다면 고기를 한 장씩 먼저 펴세요. 양념 제육을 골랐다면 포장에 든 양념으로 시작하고 별도 소스는 남겨 둡니다.","양파와 대파는 생고기와 분리해 썰고, 팬에 기름을 조금 두르고 양파를 볶습니다.","고기를 펼쳐 넣어 볶고 식품용 온도계로 중심이 식품안전나라의 권고에 따라 75℃에 도달한 뒤 1분 이상 유지되도록 가열합니다.","볶음소스는 제품에 이미 든 양념을 확인한 뒤 필요할 때만 더하고 대파를 넣습니다. 생고기용 집게는 씻어 정리합니다."]},
- 'autumn-20260920-sundae-bokkeum-ingredient-checklist':{title:'간단한 순대볶음 만드는 방법',steps:["순대와 순대볶음 구성의 포장을 확인해 중복 재료와 가열 방법을 살핍니다. 양파와 대파는 먹기 좋게 썹니다.","팬에 기름을 조금 두르고 양파를 볶은 뒤 양념장을 일부부터 넣습니다.","순대의 넓은 단면을 바닥에 대고 한 층으로 놓으세요. 뒤집개를 밑으로 넣어 양파와 함께 들어 올리면 껍질이 덜 터집니다.","순대를 넣고 포장 안내에 맞게 속까지 충분히 데우며 부서지지 않게 가볍게 섞습니다.","대파를 넣고 간을 확인한 뒤 불을 끄고 덜어 냅니다."]},
+ 'autumn-20260920-sundae-bokkeum-ingredient-checklist':{title:'간단한 순대볶음 만드는 방법',steps:["순대와 순대볶음 구성의 포장을 확인해 중복 재료와 가열 방법을 살핍니다. 양파와 대파는 먹기 좋게 썹니다.","팬에 기름을 조금 두르고 양파를 볶은 뒤 양념장을 일부부터 넣습니다.","순대의 넓은 단면을 바닥에 대고 한 층으로 놓으세요. 뒤집개를 밑으로 넣어 양파와 함께 들어 올리면 껍질이 덜 터집니다.","불을 낮추고 순대가 부서지지 않게 가볍게 섞어 가며 포장 안내에 따라 중심까지 충분히 데우세요.","대파를 넣고 간을 확인한 뒤 불을 끄고 덜어 냅니다."]},
  'autumn-20260920-dakgalbi-ingredient-checklist':{title:'간단한 춘천 닭갈비 만드는 방법',steps:["양념 닭갈비는 조리 직전까지 차갑게 두고 버섯·양파·파프리카·대파는 닭과 분리해 썹니다.","그리들에 닭갈비를 펼쳐 놓고 뒤집어 가며 익힙니다. 생닭을 만진 집게와 익힌 음식용 집게를 구분합니다.","닭 조각이 겹친 곳은 집게로 벌리세요. 겉 양념이 먼저 타면 불을 낮추고 물을 한 숟갈 더해 바닥의 양념을 풀어 줍니다.","식품용 온도계로 가장 두꺼운 닭고기 중심이 식품안전나라의 권고에 따라 75℃에 도달한 뒤 1분 이상 유지되는지 확인합니다.","버섯과 양파를 익히고 파프리카·대파를 더해 볶은 뒤 깨끗한 집게로 덜어 냅니다."]},
  'autumn-20260920-chicken-kimchi-fried-rice-ingredient-checklist':{title:'간단한 닭가슴살 김치볶음밥 만드는 방법',steps:["닭가슴살 김치볶음밥의 구성과 가열 방법을 확인하고 필요할 때만 즉석밥을 추가합니다. 김치와 대파를 작게 썹니다.","팬에 기름을 조금 두르고 김치와 대파를 볶습니다.","김치를 한쪽으로 밀어 팬 바닥을 확인하세요. 물이 고여 있으면 잠깐 더 볶고, 물기가 줄면 볶음밥을 펼쳐 덩어리를 풉니다.","볶음밥을 넣고 포장에 적힌 방법에 따라 속까지 충분히 가열합니다. 즉석밥을 추가하면 고루 풀어 함께 데웁니다.","달걀을 따로 익혀 곁들이며 흰자와 노른자가 단단해질 때까지 가열합니다."]},
  'autumn-20260920-mussel-seaweed-soup-ingredient-checklist':{title:'간단한 홍합미역국 끓이는 방법',steps:["마른 미역을 물에 불려 헹구고 먹기 좋게 자릅니다. 손질 홍합살은 포장 안내에 맞게 냉장 해동하고 양파와 대파는 따로 썹니다.","물과 다시팩으로 육수를 낸 뒤 다시팩을 건집니다. 불린 미역과 양파를 넣어 끓입니다.","홍합살을 넣고 제품 안내에 따라 끓입니다. 식품용 온도계로 가장 두꺼운 홍합살의 중심온도가 85℃ 이상에서 1분 이상 유지되는지 확인합니다.","대파를 넣어 한소끔 끓인 뒤 그릇에 나눕니다."]},
@@ -86,6 +89,12 @@ export default function PrepArticle({article:a,preview=false,relatedArticles=[],
  const firstRecipeStep=a.recipe?.steps[0]?.title;
  const cookingStart=firstRecipeStep ? a.sections.findIndex(section=>section.heading.includes(firstRecipeStep)) : -1;
  const hasAffiliate=shoppingItems.some(reviewedPrepAffiliate);
+ const note=notes[a.slug as keyof typeof notes];
+ const guide=cooking.guides[a.slug as keyof typeof cooking.guides];
+ const stepGuide=cookingGuides[a.slug];
+ const directions:KitchenStep[]=a.recipe?.steps??guide?.steps??stepGuide?.steps.map((text,index)=>({title:dishName(a)+' '+(index+1)+'단계',text}))??a.sections.map(s=>({title:s.heading,text:bodyText(s.text)}));
+ const ingredients=a.recipe?.ingredients||guide?.ingredients;
+ const steps=note?[{title:'불을 켜기 전에',text:(ingredients?.join('\n')||note.amount)+'\n\n'+note.tip+'\n\n1큰술은 15mL, 1작은술은 5mL예요. 취사가 허용된 야외에서 조리하고 포장에 표시된 가열 방법을 먼저 확인하세요.'},...directions]:[];
  const usedPhotos=new Set([a.cover.url]);
  const neutralPhotos=a.sections.flatMap(section=>section.image?[section.image]:[]).filter(photo=>!photo.url.includes('-support.webp')).filter(photo=>{if(usedPhotos.has(photo.url))return false;usedPhotos.add(photo.url);return !photo.cookingStep;});
  const completedUrl=completedFoodPhotos[a.slug]?'/prep-images/'+completedFoodPhotos[a.slug]+'.webp':'';
@@ -97,11 +106,16 @@ export default function PrepArticle({article:a,preview=false,relatedArticles=[],
   {hasAffiliate&&<p className="prep-affiliate-disclosure">이 글에는 쿠팡 제휴 링크가 포함되어 있습니다. 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>}
   {!!shoppingItems.length&&<nav className="prep-guide-actions" aria-label="캠핑요리 바로가기"><a href="#prep-checklist">{imageKind==='cooking'?(hasAffiliate?'재료·가격 보기 ↓':'재료 목록 보기 ↓'):'상품 목록 보기 ↓'}</a><a href="#prep-cooking">{imageKind==='cooking'?'조리 순서 보기 ↓':'선택 요령 보기 ↓'}</a></nav>}
   <PrepImage photo={a.cover} priority headline={a.coverLabel||a.title}/>
-  {!!shoppingItems.length&&<PrepChecklist kind={imageKind} slug={a.slug} items={shoppingItems} dishName={dishName(a)}/>}
+  {note&&<div className="cook-brief">
+    <div className="cook-brief-top"><strong>{note.serves}</strong><CookAlong key={a.slug} slug={a.slug} name={dishName(a)} serves={note.serves} steps={steps}/></div>
+    <p className="cook-amount">{note.amount}</p>
+    <p>{note.tip}</p>
+  </div>}
+  {!!shoppingItems.length&&<PrepChecklist note={note} kind={imageKind} slug={a.slug} items={shoppingItems} dishName={dishName(a)}/>}
   {checklist&&<CookingGuide article={a} items={shoppingItems}/>}
-  {!preview&&<TossTopDeals contained />}
   {checklist&&<FoodChecklistDetails slug={a.slug} articles={relatedArticles} preparationImage={neutralPhotos[0]?<PrepImage photo={neutralPhotos[0]}/>:null} tipImage={neutralPhotos[1]?<PrepImage photo={neutralPhotos[1]}/>:null} images={<div className="prep-food-images">{neutralPhotos.slice(2).map(photo=><PrepImage key={photo.url} photo={photo}/>)}{completedPhoto&&<PrepImage photo={completedPhoto}/>}</div>}/>}
   {!checklist&&a.sections.map((section,index)=><section key={index} id={index===Math.max(0,cookingStart)&&shoppingItems.length?'prep-cooking':undefined}><h2>{section.heading}</h2>{bodyText(section.text).split('\n').filter(Boolean).map((raw,j)=>{const point=raw.startsWith('• ');return <p className={point?'prep-point':undefined} key={j}>{imageKind==='cooking'?<RecipeText text={point?raw.slice(2):raw} items={shoppingItems} slug={a.slug}/>:point?raw.slice(2):raw}</p>;})}{section.image&&<PrepImage photo={section.image}/>}</section>)}
+  {!preview&&<TossTopDeals contained />}
   {!!a.sources?.length&&<details className="prep-recipe-sources"><summary>참고한 조리법과 식품안전 자료</summary><p>재료와 조리 방식은 아래 자료를 참고해 캠핑 환경에 맞게 정리했습니다.</p><ul>{a.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ul></details>}
   {!checklist&&!!a.internalLinks.length&&<nav aria-label="함께 읽기"><h2>함께 보면 좋은 곳</h2>{a.internalLinks.map(link=><p key={link.href}><Link href={link.href}>{link.label} →</Link></p>)}</nav>}
  </article>;

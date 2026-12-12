@@ -24,11 +24,11 @@ export default function HeaderNav({ seasonLabel }: { seasonLabel: string }) {
               key={t.href}
               href={t.href}
               aria-current={active ? (pathname === t.href ? "page" : "location") : undefined}
-              className={`relative flex min-h-11 items-center justify-center rounded-lg px-2 py-3 lg:px-3 ${active ? 'bg-blue-50' : 'hover:bg-slate-50'}`}
+              className={`relative flex min-h-11 items-center justify-center rounded-lg px-[7px] py-3 ${active ? 'bg-blue-50' : 'hover:bg-slate-50'}`}
             >
               <span
                 className={[
-                  "relative whitespace-nowrap text-[14px] font-bold transition lg:text-[15px]",
+                  "relative whitespace-nowrap text-[14px] font-bold transition",
                   active ? "text-brandblue" : "text-ink-soft hover:text-ink",
                 ].join(" ")}
               >

@@ -125,3 +125,24 @@
 @media(max-width:840px){.skiGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skiStory:first-child{grid-column:1/-1;aspect-ratio:auto;min-height:clamp(178px,44vw,310px)}.skiStory:not(:first-child){aspect-ratio:auto;min-height:202px}.skiStory>div{padding:13px}.skiStory:not(:first-child) h3{font-size:15px}.skiStory:before{background:linear-gradient(0deg,rgba(3,19,38,.97),rgba(3,19,38,.67) 48%,transparent 87%)}}
 @media(max-width:470px){.skiFeature .sectionHeading h2 span{display:none}.skiStory:not(:first-child)>div{padding:10px}.skiStory:not(:first-child) h3{font-size:14px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.skiStory img{transition:transform .35s ease}.skiStory:hover img{transform:scale(1.045)}}
+
+/* Keep dish labels clear of the save control on cover screens. */
+.cardImage :global(.camp-dish-label){max-width:calc(100% - 62px)}
+@media(max-width:430px){
+ .cardImage :global(.camp-dish-label){top:7px;left:6px;max-width:calc(100% - 59px);padding:3px 4px;font-size:11.5px;letter-spacing:-.04em;text-wrap:balance;line-height:1.45}
+}
+@media(min-width:360px) and (max-width:389px){
+ .cardImage :global(.camp-dish-label){font-size:11px;padding-inline:3px}
+}
+@media(max-width:359px){
+ .cardGrid:has(:global(.camp-dish-label)){grid-template-columns:1fr}
+ .cardImage:has(:global(.camp-dish-label)){aspect-ratio:2/1}
+ .cardImage :global(.camp-dish-label){font-size:13px;padding:4px 8px}
+}
+@media(min-width:640px) and (max-width:899px){
+ .cardGrid:has(:global(.camp-dish-label)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cardGrid:has(:global(.camp-dish-label))>:nth-child(4){display:block}
+}
+.cardImage:has(img[hidden]){background:linear-gradient(145deg,#edf4f5,#d2e5df)}
+.cardImage img[hidden]{display:none}
+.cardImage:has(:global(.camp-dish-label))+.cardBody h3{word-break:keep-all;text-wrap:balance}

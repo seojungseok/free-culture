@@ -31,7 +31,7 @@ export default function PrepListing({params:p={},directory}:{params?:PrepListPar
       {COOKING_CATEGORIES.filter(c=>cookingMenus.some(a=>cookingCategory(a)===c)).map(c=><Link key={c} href={href(category,1,c)} aria-current={cooking===c?'page':undefined}>{c}</Link>)}
     </nav>}
     {!list.length?<div className="prep-empty">{all.length?'검색 결과가 없어요. 다른 단어로 찾아보세요.':'알찬 주말 준비 이야기를 준비하고 있어요.'}<p><Link href="/camping">캠핑 장소 둘러보기 →</Link></p></div>:<div className="prep-grid">{list.slice((page-1)*9,page*9).map(a=><Link className="prep-card" href={`/weekend-prep/${a.slug}`} key={a.slug}>
-      <div className="prep-card-media"><PrepCover photo={a.cover} label={a.coverLabel||a.title} sizes="(max-width:480px) 100vw,(max-width:760px) 50vw,360px"/></div>
+      <div className="prep-card-media"><PrepCover photo={a.cover} label={a.dishName||a.coverLabel||a.title} sizes="(max-width:539px) 100vw,(max-width:899px) 50vw,360px"/></div>
       <div className="prep-card-copy"><span className="prep-eyebrow">{prepCategoryLabel(a.category,a)}{isCookingPrepArticle(a)&&<small> · {cookingCategory(a)}</small>}</span><h2>{a.title}</h2><p>{a.description}</p></div>
     </Link>)}</div>}
     {pages>1&&<nav aria-label="페이지" className="prep-pages">{Array.from({length:pages},(_,i)=><Link key={i} aria-current={page===i+1?'page':undefined} href={href(category,i+1,cooking)}>{i+1}</Link>)}</nav>}

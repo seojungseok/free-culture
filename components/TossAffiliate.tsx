@@ -41,7 +41,7 @@ export default function TossAffiliate({position,compact=false,initialIndex=0,col
     <p className="mt-1 text-xs leading-5 text-slate-700">{p.option}</p>
     {p.endAt&&<p className="mt-1 text-sm font-bold text-rose-700">{new Date(p.endAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})} 종료 예정</p>}
     <details className="mt-2 text-xs leading-5 text-slate-600"><summary className="cursor-pointer py-1 font-bold">선택 기준·옵션 확인</summary><p>{p.reason}</p><p>{p.caution}</p></details>
-    <div className="mt-3 flex flex-wrap gap-2"><a href={p.links[channel!]} rel="sponsored noopener noreferrer" target="_blank" onClick={()=>track('affiliate_click',p,position,page)} className="inline-flex min-h-11 items-center rounded-xl bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800">지금 구매하기 ↗</a><button type="button" aria-pressed={saved.includes(p.id)} onClick={()=>toggle(p)} className="min-h-11 rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm font-bold text-blue-800">{saved.includes(p.id)?'저장됨 · 해제':'다음 나들이 전에 다시 보기'}</button></div>
+    <div className="mt-3 flex flex-wrap gap-2"><a href={p.links[channel!]} rel="sponsored noopener noreferrer" target="_blank" onClick={()=>track('affiliate_click',p,position,page)} className="inline-flex min-h-11 items-center rounded-xl bg-[var(--shop-action)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--shop-hover)]">지금 구매하기 ↗</a><button type="button" aria-pressed={saved.includes(p.id)} onClick={()=>toggle(p)} className="min-h-11 rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm font-bold text-blue-800">{saved.includes(p.id)?'저장됨 · 해제':'다음 나들이 전에 다시 보기'}</button></div>
     </div>
    </div>
   </article>)}</div>

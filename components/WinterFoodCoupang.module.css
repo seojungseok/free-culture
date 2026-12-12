@@ -30,3 +30,8 @@
 @media(prefers-reduced-motion:reduce){.motion{animation:none;will-change:auto}}
 
 .shopping .disclosure{font-size:12px;line-height:1.6}.shopping .card>span{font-size:12px}.shopping .card h3{font-size:13px}.shopping{max-width:1120px}.railHeading button{min-height:40px;min-width:40px}
+
+.shopping .card>span{display:flex;justify-content:center;align-items:center;min-height:44px;background:var(--shop-soft);color:#184832;border:1px solid #b5d3c1;border-radius:9px;padding:6px;text-align:center;line-height:1.45;word-break:keep-all}
+.shopping .card:hover>span{background:var(--shop-hover);color:#fff}
+.hero .copy .cta{background:var(--shop-action);color:#fff;border:1px solid #ffffff8c;min-height:44px}
+.bannerLink:hover .copy .cta{background:var(--shop-hover)}

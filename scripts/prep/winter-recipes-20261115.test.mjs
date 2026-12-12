@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const editorialHashes=JSON.parse(fs.readFileSync('data/prep-cooking-revision-20261202.json','utf8'));
+const editorialHashes={...JSON.parse(fs.readFileSync('data/prep-cooking-revision-20261202.json','utf8')),...JSON.parse(fs.readFileSync('data/prep-cooking-revision-20261212.json','utf8'))};
 import {publicationErrors,validateShape} from './content.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const store=read('data/weekend-prep.json');
