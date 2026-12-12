@@ -1,0 +1,44 @@
+name: 공공자료 누락 복구 및 나스 반영 대조
+on:
+  schedule:
+    - cron: '41 4 * * *' # KST 13:41, 실제 실행은 지연될 수 있음
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-content-publication
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --ignore-scripts
+      - run: node --test scripts/public-recovery.test.mjs scripts/data-freshness.test.mjs
+      - name: 누락된 자료만 복구하고 기존 배포 대조
+        id: recovery
+        continue-on-error: true
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          PET_TOUR_API_KEY: ${{ secrets.PET_TOUR_API_KEY }}
+        run: node scripts/public-recovery.mjs
+      - name: 성공한 자료만 저장
+        run: |
+          git add data/events.json data/events-archive.json data/festivals.json data/chuseok.json data/pet-travel.json data/places.json data/restaurants.json data/camping.json data/photo-gallery.json data/restaurant-intro.json data/place-intro.json data/place-info.json data/learning-classes.json data/accessible-travel.json data/rural-experiences.json data/youth-experiences.json data/science-experiences.json data/playgrounds.json data/playground-operations.json
+          if git diff --staged --quiet; then exit 0; fi
+          node scripts/report-data-freshness.mjs
+          git add data/data-freshness.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 지연된 공공자료 자동 복구"
+          git push origin HEAD:main
+      - if: steps.recovery.outcome == 'failure'
+        run: exit 1

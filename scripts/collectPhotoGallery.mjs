@@ -45,6 +45,7 @@ let total = 0;
 let pageNo = 1;
 do {
   const result = await page(pageNo);
+  if(!Number.isSafeInteger(result.total)||result.total<1||(pageNo>1&&result.total!==total)||!result.items.length)throw Error('관광사진 목록 불완전 — 기존 자료 유지');
   total = result.total;
   for (const item of result.items) {
     const image = https(item.galWebImageUrl);
@@ -64,5 +65,8 @@ do {
   if (photos.length < total) await sleep(220);
 } while (photos.length < total && pageNo <= 20);
 
-fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), count: photos.length, photos }));
+const priorCount=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')).photos.length:0;
+if(!photos.length||photos.length<priorCount*0.8||photos.length!==total||new Set(photos.map(p=>p.id)).size!==photos.length)throw Error('관광사진 누락 또는 중복 — 이전 목록 보존');
+fs.writeFileSync(OUT+'.tmp', JSON.stringify({ generatedAt: new Date().toISOString(), count: photos.length, photos }));
+fs.renameSync(OUT+'.tmp',OUT);
 console.log(`저장 완료: data/photo-gallery.json (${photos.length}장, ${pageNo - 1}콜)`);

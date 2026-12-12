@@ -79,6 +79,8 @@ async function main() {
   if (batch.length && !retrieved) { console.error("방문정보 조회 실패 — 기존 자료 유지"); process.exitCode = 1; return; }
   if (!batch.length) return;
   store.generatedAt = new Date().toISOString();
+  store.incompleteRefresh = fail>0 || retrieved<batch.length;
+  store.refresh = {checkedAt:store.generatedAt,complete:!store.incompleteRefresh,calls:budget.used,failures:fail,checkedRecords:retrieved};
   const mb = writeCache(OUT, store);
   const total = Object.keys(store.intro).length;
   const withData = Object.values(store.intro).filter(

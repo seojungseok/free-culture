@@ -1,3 +1,4 @@
+import {publicRead} from './lib/publicRead.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -10,7 +11,7 @@ export async function collectLearning({key,fetchImpl=fetch,pause=ms=>new Promise
  const rows=1000;let total=0,received=0,calls=0;
  for(let page=1;page<=maxPages;page++){
   const url=new URL(endpoint);url.search=new URLSearchParams({serviceKey:decodeURIComponent(key),type:'json',pageNo:String(page),numOfRows:String(rows)}).toString();
-  let response;try{calls++;response=await fetchImpl(url,{signal:AbortSignal.timeout(30000)});}catch{throw new Error('평생학습 API 연결 실패');}
+  let response;try{response=await publicRead(url,{fetchImpl,pause,charge(){if(calls>=maxPages)throw Error("수집 예산 초과");calls++;}});}catch{throw new Error('평생학습 API 연결 실패');}
   if(!response.ok)throw new Error('평생학습 API HTTP '+response.status);
   let json;try{json=await response.json();}catch{throw new Error('평생학습 API 응답 형식 오류');}
   const data=json.response||json;

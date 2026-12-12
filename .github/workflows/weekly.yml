@@ -179,6 +179,9 @@ jobs:
           REGIONAL_STATUS: ${{ steps.regional.outputs.collector_status }}
         run: |
           failed=0
+          if [ "$PARKING" = "failure" ]; then
+            echo '::error::주차장 갱신 실패. 401·403이면 한국교통안전공단 주차정보 활용승인 및 PARKING_API_KEY 확인 https://www.data.go.kr/data/15099883/openapi.do'
+          fi
           if [ "$REGIONAL_STATUS" = "degraded" ]; then
             echo '::warning::지역 축제 제공기관 부분 장애. 실패 지역의 최신성은 미확인이며 지역 축제 갱신 요약을 확인하세요.'
             echo '- 지역 축제: 부분 장애 · 기존 자료와 마지막 확인시각 유지' >> "$GITHUB_STEP_SUMMARY"

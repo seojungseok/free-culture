@@ -273,7 +273,7 @@ jobs:
       - name: 공공자료 최신성 확인 (외부 API 추가 호출 없음)
         id: freshness
         continue-on-error: true
-        run: node scripts/report-data-freshness.mjs --check
+        run: node scripts/report-data-freshness.mjs --check --daily
 
       - name: 변경분 커밋 (통합, 1회)
         id: commit

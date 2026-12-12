@@ -22,7 +22,7 @@ test('full pagination finishes before a new learning snapshot can replace the ol
  assert.equal(attempts,2);assert.equal(result.courses.length,2);assert.equal(result.refresh.complete,true);
  attempts=0;
  await assert.rejects(collectLearning({key:'synthetic',now,pause:async()=>{},fetchImpl:async()=>{attempts++;return attempts===1?makeBody([row]):new Response('',{status:503});}}),/HTTP 503/);
- assert.equal(attempts,2);
+ assert.equal(attempts,4); // First page plus three attempts on the failed page.
 });
 test('provider and network failures never expose keys or request URLs',async()=>{
  await assert.rejects(collectLearning({key:'synthetic',now,fetchImpl:async()=>{throw new Error('https://private.invalid/?serviceKey=synthetic');}}),error=>!error.message.includes('synthetic')&&!error.message.includes('https://'));

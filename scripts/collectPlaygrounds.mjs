@@ -1,3 +1,4 @@
+import {publicRead} from './lib/publicRead.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,7 +14,7 @@ export async function collectPlaygrounds({key,fetchImpl=fetch,pause=ms=>new Prom
   for(let page=1;;page++){
    if(calls>=maxCalls)throw Error('놀이터 API 수집 예산 초과');
    const url=new URL('https://apis.data.go.kr/1741000/pfc3/getPfctInfo3');url.search=new URLSearchParams({serviceKey:decoded,pageIndex:String(page),recordCountPerPage:String(pageSize),instlPlaceCd:placeCode}).toString();
-   let response;try{calls++;response=await fetchImpl(url,{signal:AbortSignal.timeout(30000)});}catch{throw Error('놀이터 API 연결 실패');}
+   let response;try{response=await publicRead(url,{fetchImpl,pause,charge(){if(calls>=maxCalls)throw Error("수집 예산 초과");calls++;}});}catch{throw Error('놀이터 API 연결 실패');}
    if(!response.ok)throw Error('놀이터 API HTTP '+response.status);
    let json;try{json=await response.json();}catch{throw Error('놀이터 API 응답 형식 오류');}
    const data=json.response||json,body=data.body;

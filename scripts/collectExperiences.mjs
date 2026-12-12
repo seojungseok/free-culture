@@ -1,3 +1,4 @@
+import {publicRead} from './lib/publicRead.mjs';
 import fs from 'node:fs';
 import {XMLParser} from 'fast-xml-parser';
 import {loadSourceEnv} from './lib/sourceEnv.mjs';
@@ -16,7 +17,7 @@ for(const [name,service]of Object.entries(config)){
   const records=new Map();let total=0,received=0,calls=0;
   for(let page=1;page<=30;page++){
    const url=new URL(service.endpoint);url.search=new URLSearchParams({serviceKey:decodeURIComponent(key),pageNo:String(page),numOfRows:'1000',...(name==='rural'?{type:'json'}:{})}).toString();
-   calls++;let response;try{response=await fetch(url,{signal:AbortSignal.timeout(30000)});}catch{throw new Error('연결 실패');}
+   let response;try{response=await publicRead(url,{charge(){if(calls>=30)throw Error("수집 예산 초과");calls++;}});}catch{throw new Error('연결 실패');}
    if(!response.ok)throw new Error('HTTP '+response.status);
    const body=await response.text();let data;try{data=body.trimStart().startsWith('<')?parser.parse(body):JSON.parse(body);}catch{throw new Error('응답 형식 오류');}
    const result=data.response||data;

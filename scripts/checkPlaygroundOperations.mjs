@@ -1,3 +1,4 @@
+import {publicRead} from './lib/publicRead.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import {load} from 'cheerio';
 export function operationFingerprint(html,mode='page'){
  const $=load(html);
@@ -17,8 +18,8 @@ export function operationFingerprint(html,mode='page'){
 export async function checkPlaygroundOperations(input,{fetchImpl=fetch,now=new Date(),initialize=false}={}){
  const result=structuredClone(input),at=now.toISOString();
  for(const review of Object.values(result.reviews)){
-  let matched=true;
-  for(const source of review.sources){try{const response=await fetchImpl(source.url,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('공식 안내 HTTP 오류');const hash=operationFingerprint(await response.text(),source.mode);if(initialize){source.reviewedHash=hash;}else if(hash!==source.reviewedHash)matched=false;source.lastCheckedAt=at;}catch{matched=false;}}
+  let matched=review.sources.length>0;
+  for(const source of review.sources){try{const response=await publicRead(source.url,{fetchImpl,attempts:2,timeout:12000});if(!response.ok)throw Error('공식 안내 HTTP 오류');const hash=operationFingerprint(await response.text(),source.mode);if(initialize){source.reviewedHash=hash;}else if(hash!==source.reviewedHash)matched=false;source.lastCheckedAt=at;}catch{matched=false;}}
   if(initialize&&matched){review.status='verified';review.reviewedAt=at;review.checkedAt=at;}
   else if(matched&&review.status==='verified'){review.checkedAt=at;}
   else if(matched && review.status==='review-required' && review.reviewedAt && review.sources.length>0 && review.sources.every(s=>s.reviewedHash)){
