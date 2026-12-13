@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T04:07:12.464Z",
+  "checkedAt": "2026-12-13T19:34:10.745Z",
   "healthy": false,
   "sources": [
     {
@@ -7,8 +7,8 @@
       "label": "문화행사",
       "provider": "한국문화정보원",
       "interval": "매일",
-      "count": 948,
-      "checkedAt": "2026-12-12T04:00:50.330Z",
+      "count": 734,
+      "checkedAt": "2026-12-13T19:31:23.487Z",
       "status": "fresh"
     },
     {
@@ -18,7 +18,7 @@
       "interval": "매일",
       "count": 470,
       "checkedAt": "2026-12-12T03:56:21.572Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "pet-travel",
@@ -26,7 +26,7 @@
       "provider": "한국관광공사",
       "interval": "매일",
       "count": 535,
-      "checkedAt": "2026-12-12T04:02:59.265Z",
+      "checkedAt": "2026-12-13T19:31:32.835Z",
       "status": "fresh"
     },
     {
@@ -106,8 +106,8 @@
       "label": "문화·취미 강좌",
       "provider": "지방자치단체·교육청",
       "interval": "매일",
-      "count": 2131,
-      "checkedAt": "2026-12-12T04:01:26.577Z",
+      "count": 2099,
+      "checkedAt": "2026-12-13T19:31:33.147Z",
       "status": "fresh"
     },
     {
@@ -125,7 +125,7 @@
       "provider": "한국농어촌공사·한국어촌어항공단",
       "interval": "매일 원자료 확인 · 원문 반기 갱신",
       "count": 1261,
-      "checkedAt": "2026-12-12T04:00:55.940Z",
+      "checkedAt": "2026-12-13T19:32:47.358Z",
       "status": "fresh"
     },
     {
@@ -133,8 +133,8 @@
       "label": "어린이·청소년 체험",
       "provider": "성평등가족부",
       "interval": "매일",
-      "count": 100,
-      "checkedAt": "2026-12-12T03:56:54.752Z",
+      "count": 95,
+      "checkedAt": "2026-12-13T19:33:04.805Z",
       "status": "fresh"
     },
     {
@@ -143,7 +143,7 @@
       "provider": "국립중앙과학관·인천학생과학관",
       "interval": "매일 공식 교육 일정 확인",
       "count": 2,
-      "checkedAt": "2026-12-12T04:00:57.257Z",
+      "checkedAt": "2026-12-13T19:33:05.230Z",
       "status": "fresh"
     },
     {
@@ -152,7 +152,7 @@
       "provider": "행정안전부",
       "interval": "매일",
       "count": 12570,
-      "checkedAt": "2026-12-12T04:00:58.278Z",
+      "checkedAt": "2026-12-13T19:33:09.167Z",
       "status": "fresh"
     },
     {
