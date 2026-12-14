@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T08:08:32.761Z",
+  "checkedAt": "2026-12-14T21:35:21.928Z",
   "healthy": false,
   "sources": [
     {
@@ -16,9 +16,9 @@
       "label": "축제",
       "provider": "한국관광공사·지역 관광기관",
       "interval": "매일",
-      "count": 471,
-      "checkedAt": "2026-12-12T03:56:21.572Z",
-      "status": "stale"
+      "count": 472,
+      "checkedAt": "2026-12-14T21:34:45.930Z",
+      "status": "fresh"
     },
     {
       "id": "pet-travel",
@@ -115,8 +115,8 @@
       "label": "이동·영유아 편의정보",
       "provider": "한국관광공사",
       "interval": "화~일요일 · 상세 순차 확인",
-      "count": 925,
-      "checkedAt": "2026-12-11T10:31:44.289Z",
+      "count": 973,
+      "checkedAt": "2026-12-14T21:34:48.837Z",
       "status": "fresh"
     },
     {
