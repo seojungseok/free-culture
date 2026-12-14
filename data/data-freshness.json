@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T19:34:10.745Z",
+  "checkedAt": "2026-12-14T08:08:32.761Z",
   "healthy": false,
   "sources": [
     {
@@ -16,7 +16,7 @@
       "label": "축제",
       "provider": "한국관광공사·지역 관광기관",
       "interval": "매일",
-      "count": 470,
+      "count": 471,
       "checkedAt": "2026-12-12T03:56:21.572Z",
       "status": "stale"
     },
@@ -26,7 +26,7 @@
       "provider": "한국관광공사",
       "interval": "매일",
       "count": 535,
-      "checkedAt": "2026-12-13T19:31:32.835Z",
+      "checkedAt": "2026-12-14T08:08:06.559Z",
       "status": "fresh"
     },
     {
@@ -35,7 +35,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 10704,
-      "checkedAt": "2026-12-07T00:23:28.520Z",
+      "checkedAt": "2026-12-14T08:02:23.149Z",
       "status": "fresh"
     },
     {
@@ -44,7 +44,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 8000,
-      "checkedAt": "2026-12-07T00:23:57.699Z",
+      "checkedAt": "2026-12-14T08:02:57.272Z",
       "status": "fresh"
     },
     {
@@ -52,8 +52,8 @@
       "label": "캠핑장",
       "provider": "한국관광공사 고캠핑",
       "interval": "매주 월요일",
-      "count": 3290,
-      "checkedAt": "2026-12-07T00:23:53.061Z",
+      "count": 3296,
+      "checkedAt": "2026-12-14T08:02:47.700Z",
       "status": "fresh"
     },
     {
@@ -71,7 +71,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 6115,
-      "checkedAt": "2026-12-07T00:28:39.466Z",
+      "checkedAt": "2026-12-14T08:07:57.972Z",
       "status": "fresh"
     },
     {
@@ -80,7 +80,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 8000,
-      "checkedAt": "2026-12-07T00:26:36.933Z",
+      "checkedAt": "2026-12-14T08:05:53.465Z",
       "status": "fresh"
     },
     {
@@ -89,7 +89,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 6076,
-      "checkedAt": "2026-12-07T00:27:48.885Z",
+      "checkedAt": "2026-12-14T08:07:06.052Z",
       "status": "fresh"
     },
     {
@@ -98,7 +98,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 3836,
-      "checkedAt": "2026-12-07T00:28:33.095Z",
+      "checkedAt": "2026-12-14T08:07:49.320Z",
       "status": "fresh"
     },
     {
