@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T00:50:40.437Z",
+  "checkedAt": "2026-12-16T15:40:07.919Z",
   "healthy": false,
   "sources": [
     {
@@ -16,8 +16,8 @@
       "label": "축제",
       "provider": "한국관광공사·지역 관광기관",
       "interval": "매일",
-      "count": 472,
-      "checkedAt": "2026-12-14T21:34:45.930Z",
+      "count": 473,
+      "checkedAt": "2026-12-16T15:38:24.196Z",
       "status": "fresh"
     },
     {
