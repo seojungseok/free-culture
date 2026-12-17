@@ -89,7 +89,7 @@ function build(): SearchDoc[] {
   const foods = (restaurantsData as { restaurants?: { id: string; title: string; addr: string; area: string; image?: string; cat3?: string }[] }).restaurants || [];
   for (const raw of foods) {
     const r = correctedRestaurant(raw);
-    const menu = r.id === badaId ? badaIntro.firstmenu + " " + badaIntro.treatmenu + " 정동진 픽업" : "";
+    const menu = r.id === badaId ? badaIntro.firstmenu + " " + badaIntro.treatmenu + " 정동진 전지역 무료픽업 썬크루즈호텔" : "";
     const catHay = FOOD_CAT_HAY[r.cat3 || ""] || "";
     docs.push({
       kind: "food", id: r.id, title: r.title, area: r.area, sub: guOf(r.addr || ""),

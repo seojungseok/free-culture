@@ -2,8 +2,8 @@ import { badaIntro } from "./badamaeul";
 
 export const imageBase = "/food/badamaeul/";
 export const crabPhoto = imageBase + "crab.webp";
-export const badaTitle = "정동진 바다마을횟집 메뉴·가격과 영업시간 | 강릉 대게·회";
-export const badaDescription = "강릉 정동진 바다마을횟집의 대게세트와 대게회세트 가격을 2~6인 기준으로 비교하고, 영업시간과 정동진 무료 픽업 연락처를 확인하세요.";
+export const badaTitle = "정동진 바다마을횟집 메뉴·가격 | 정동진 전지역 무료픽업";
+export const badaDescription = "강릉 정동진 바다마을횟집은 정동진 전지역 무료픽업이 가능합니다. 전화 010-4236-5747 · 대게·회 가격표와 영업시간을 확인하세요.";
 
 // 메뉴판 표기 금액은 인당이 아닌 세트 전체 가격. 비어 있는 조합은 임의 계산하지 않는다.
 export const sets = [

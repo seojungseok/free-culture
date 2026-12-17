@@ -13,7 +13,7 @@ export const badaIntro = {
   infocenter: badaPhone,
   firstmenu: "대게회세트",
   treatmenu: "대게세트, 모둠회, 물회, 회덮밥, 꽃게라면, 전복죽, 우럭매운탕",
-  contentUpdatedAt: "2026-12-17T21:24:00+09:00",
+  contentUpdatedAt: "2026-12-17T21:31:00+09:00",
 };
 
 export function correctedRestaurant<T extends {id: string}>(row: T): T {
