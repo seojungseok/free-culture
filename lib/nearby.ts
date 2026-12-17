@@ -2,6 +2,7 @@
 // 정보 카드형 + 상세페이지 보강용. LLM 없이 사실만.
 import { getAllPlaces, tourTypeLabel, type TourSpot } from "@/lib/tour";
 import restaurantsData from "@/data/restaurants.json";
+import { correctedRestaurant } from "@/lib/badamaeul";
 import articlesData from "@/data/place-articles.json";
 import { displayAddress } from "@/lib/address";
 
@@ -18,6 +19,7 @@ export interface Restaurant {
   type: string; cat1?: string; cat2?: string; cat3?: string;
 }
 const restaurants = ((restaurantsData as unknown as { restaurants: Restaurant[] }).restaurants || [])
+  .map(correctedRestaurant)
   .map((restaurant) => ({ ...restaurant, addr: displayAddress(restaurant.addr, restaurant.area) }));
 
 const rad = (d: number) => (d * Math.PI) / 180;

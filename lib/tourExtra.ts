@@ -1,6 +1,7 @@
 // 캐시된 방문 팁(detailIntro2)·볼거리(detailInfo2) 접근 — 상세 페이지 서빙용.
 // 수집: scripts/collectIntro.mjs → data/place-intro.json / collectInfo.mjs → data/place-info.json
 // 미리 저장 → 서빙(런타임 API 호출 없음, 방문 증가와 무관).
+import { badaHours, badaId, badaIntro } from "@/lib/badamaeul";
 import introData from "@/data/place-intro.json";
 import infoData from "@/data/place-info.json";
 import restaurantIntroData from "@/data/restaurant-intro.json";
@@ -38,7 +39,12 @@ export interface InfoItem { name: string; text: string }
 
 const intro = (introData as unknown as { intro: Record<string, PlaceIntro> }).intro || {};
 const info = (infoData as unknown as { info: Record<string, InfoItem[]> }).info || {};
-const restaurantIntro = (restaurantIntroData as unknown as { intro: Record<string, PlaceIntro> }).intro || {};
+
+const collected = (restaurantIntroData as unknown as { intro: Record<string, PlaceIntro> }).intro || {};
+const restaurantIntro: Record<string, PlaceIntro> = {
+  ...collected,
+  [badaId]: { ...collected[badaId], ...badaIntro },
+};
 
 export function getIntro(id: string): PlaceIntro | undefined {
   const value = intro[id];
@@ -172,6 +178,9 @@ export function restaurantOpeningSpec(id: string):
   | { "@type": "OpeningHoursSpecification"; dayOfWeek: string[]; opens: string; closes: string }[]
   | undefined {
   const it = restaurantIntro[id];
+  if (id === badaId) return badaHours.map(({ days, opens, closes }) => ({
+    "@type": "OpeningHoursSpecification", dayOfWeek: days, opens, closes,
+  }));
   if (!it?.usetime) return undefined;
   const m = it.usetime.trim().match(/^(?:매일\s*)?([01]?\d|2[0-3]):([0-5]\d)\s*[~\-–]\s*([01]?\d|2[0-3]):([0-5]\d)$/);
   if (!m) return undefined;

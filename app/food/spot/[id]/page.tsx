@@ -1,4 +1,7 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
+import BadamaeulDetail from "@/components/BadamaeulDetail";
+import { badaId } from "@/lib/badamaeul";
+import { badaTitle, badaDescription, badaMenu, crabPhoto } from "@/lib/badamaeulMenu";
 import TripSave from "@/components/TripSave";
 import VisitChecklist from "@/components/VisitChecklist";
 import SourceNote from "@/components/SourceNote";
@@ -43,6 +46,12 @@ export async function generateMetadata({
   const { id } = await params;
   const r = getRestaurantById(id);
   if (!r) return { title: "맛집을 찾을 수 없습니다" };
+  if (id === badaId) return withSearchMetadata({
+    title: badaTitle, description: badaDescription,
+    robots: { index: true, follow: true },
+    alternates: { canonical: "/food/spot/" + id },
+    openGraph: { images: [{ url: SITE.url + crabPhoto, width: 993, height: 708, alt: r.title + " 대게" }] },
+  });
   const food = foodTypeLabel(r);
   const gu = r.addr.split(/\s+/).slice(1, 3).filter(part => /^[가-힣]+(?:시|군|구)$/.test(part)).join(" ");
   const locality = restaurantTitleCounts.get(restaurantTitleKey(r))! > 1
@@ -83,10 +92,11 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
     fetchPlaceOverview(r.id),
     fetchPlaceImages(r.id),
   ]);
-  const overview = detail.overview;
+  const isBada = r.id === badaId;
+  const overview = isBada ? badaDescription : detail.overview;
   const homepage = detail.homepage;
   // 전화: detailCommon2 → 목록 tel → detailIntro 문의처(infocenterfood) 순
-  const tel = detail.tel || r.tel || getRestaurantPhone(r.id);
+  const tel = isBada ? r.tel : detail.tel || r.tel || getRestaurantPhone(r.id);
   const telHref = tel ? (tel.match(/[\d+][\d\-]+\d/) || [])[0]?.replace(/-/g, "") : undefined;
   // 영업정보(수집분만) — 영업시간·휴무·주차·대표메뉴. 없으면 표 자체 숨김
   const bizRows = restaurantIntroRows(r.id);
@@ -120,11 +130,12 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
     name: r.title,
     servesCuisine: food,
     description: overview || restaurantSummary(r.id) || `${r.area}에 위치한 ${food} ${r.title}`,
-    image: gallery.slice(0, 6).map((g) => g.full),
+    image: [...(isBada ? [SITE.url + crabPhoto] : []), ...gallery.slice(0, 6).map((g) => g.full)],
     address: {
       "@type": "PostalAddress",
-      addressRegion: r.area,
-      streetAddress: r.addr,
+      addressRegion: isBada ? "강원특별자치도" : r.area,
+      ...(isBada ? { addressLocality: "강릉시" } : {}),
+      streetAddress: isBada ? r.addr.replace(/^강원특별자치도 강릉시 /, "") : r.addr,
       addressCountry: "KR",
     },
     ...(hasMap ? { geo: { "@type": "GeoCoordinates", latitude: r.mapy, longitude: r.mapx } } : {}),
@@ -132,7 +143,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
     ...(homepage ? { sameAs: homepage } : {}),
     ...(tel ? { telephone: tel } : {}),
     ...(openingHoursSpec ? { openingHoursSpecification: openingHoursSpec } : {}),
-    ...(menu ? { hasMenu: { "@type": "Menu", name: `${r.title} 대표메뉴`, description: menu } } : {}),
+    ...(isBada ? { hasMenu: badaMenu(canonical) } : menu ? { hasMenu: { "@type": "Menu", name: `${r.title} 대표메뉴`, description: menu } } : {}),
   };
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -158,6 +169,10 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         )}
       </nav>
 
+      {isBada ? <>
+        <BadamaeulDetail r={r} gallery={gallery} mapUrl={mapUrl} />
+        <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
+      </> : <>
       <div className="mb-2 flex items-center gap-2">
         <span className="rounded-md bg-tint px-2 py-0.5 text-[11px] font-bold text-freedark">🍽️ {food}</span>
         <span className="text-[12.5px] text-ink-faint">{r.area}</span>
@@ -222,6 +237,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         </section>
       )}
 
+      </>}
       {nearPlaces.length > 0 && (
         <section className="mt-6">
           <h2 className="mb-3 text-[16px] font-extrabold text-ink">📍 주변 나들이 장소</h2>
@@ -252,7 +268,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         </Link>
       </div>
 
-      <SourceNote name="한국관광공사 관광정보" href="https://korean.visitkorea.or.kr/" dates={[{ label: "소개정보 수집일", at: detail.overviewCheckedAt }, ...visitInfoDates(r.id, true)]} officialUrl={homepage} />
+      {!isBada && <SourceNote name="한국관광공사 관광정보" href="https://korean.visitkorea.or.kr/" dates={[{ label: "소개정보 수집일", at: detail.overviewCheckedAt }, ...visitInfoDates(r.id, true)]} officialUrl={homepage} />}
     </Container>
   );
 }

@@ -7,6 +7,7 @@
 import { getAllPlaces, getKidTours } from "@/lib/tour";
 import { getByAudience, getEventById, respectEventPublicationDeadline } from "@/lib/data";
 import restaurantsData from "@/data/restaurants.json";
+import { correctedRestaurant } from "@/lib/badamaeul";
 import { displayAddress } from "@/lib/address";
 import { SIDO_SLUG, SIDO_LIST } from "@/lib/classify";
 import { cityOf } from "@/lib/dateCourses";
@@ -93,7 +94,7 @@ export function kmLabel(km: number): string {
 interface Row { id: string; title: string; addr: string; area: string; image?: string; mapx: string; mapy: string; cat3?: string }
 
 function build(): KidCourse[] {
-  const restaurants = (restaurantsData as unknown as { restaurants: Row[] }).restaurants.filter((r) => r.mapx && r.mapy).map((r) => ({ ...r, addr: displayAddress(r.addr, r.area) }));
+  const restaurants = (restaurantsData as unknown as { restaurants: Row[] }).restaurants.map(correctedRestaurant).filter((r) => r.mapx && r.mapy).map((r) => ({ ...r, addr: displayAddress(r.addr, r.area) }));
   const places = getAllPlaces().filter((p) => p.mapx && p.mapy);
 
   const byArea = <T extends Row>(list: T[]) => {

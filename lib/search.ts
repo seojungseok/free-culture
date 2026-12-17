@@ -9,6 +9,7 @@ import { getAllCamps } from "@/lib/camping";
 import { SIDO_LIST } from "@/lib/classify";
 import festivalsData from "@/data/festivals.json";
 import restaurantsData from "@/data/restaurants.json";
+import { correctedRestaurant, badaId, badaIntro } from "@/lib/badamaeul";
 import {todayYmd} from '@/lib/dates';
 import {currentSearchRecord} from '@/lib/content-updates.mjs';
 
@@ -86,12 +87,14 @@ function build(): SearchDoc[] {
 
   // 맛집(restaurants.json) — 수집 전이면 빈 배열
   const foods = (restaurantsData as { restaurants?: { id: string; title: string; addr: string; area: string; image?: string; cat3?: string }[] }).restaurants || [];
-  for (const r of foods) {
+  for (const raw of foods) {
+    const r = correctedRestaurant(raw);
+    const menu = r.id === badaId ? badaIntro.firstmenu + " " + badaIntro.treatmenu + " 정동진 픽업" : "";
     const catHay = FOOD_CAT_HAY[r.cat3 || ""] || "";
     docs.push({
       kind: "food", id: r.id, title: r.title, area: r.area, sub: guOf(r.addr || ""),
       url: `/food/spot/${r.id}`, image: r.image || "", price: "unknown", hasImg: Boolean(r.image),
-      titleN: norm(r.title), hay: norm(`${r.title} ${r.addr} ${r.area} 맛집 음식점 식당 ${catHay}`),
+      titleN: norm(r.title), hay: norm(`${r.title} ${r.addr} ${r.area} 맛집 음식점 식당 ${catHay} ${menu}`),
     });
   }
 

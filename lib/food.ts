@@ -1,5 +1,6 @@
 // 맛집(음식점) 필터 — 지역(시도)·업종(cat3). data/restaurants.json 기반.
 import restaurantsData from "@/data/restaurants.json";
+import { correctedRestaurant, badaId, badaIntro } from "@/lib/badamaeul";
 import restaurantIntroData from "@/data/restaurant-intro.json";
 import { SIDO_LIST } from "@/lib/classify";
 import { displayAddress } from "@/lib/address";
@@ -15,15 +16,16 @@ export interface Restaurant {
 // 수집된 영업정보(restaurant-intro)의 전화(infocenter)를 id→전화 맵으로
 const introMap = (restaurantIntroData as unknown as { intro?: Record<string, { infocenter?: string; firstmenu?: string }> }).intro || {};
 function phoneOf(id: string): string | undefined {
-  const v = introMap[id]?.infocenter;
+  const v = id === badaId ? badaIntro.infocenter : introMap[id]?.infocenter;
   return v && String(v).trim() ? String(v).trim() : undefined;
 }
 
 // 목록의 tel은 전량 빈값 → 수집된 문의처 전화를 phone으로 병합(한 번만)
 const restaurants: Restaurant[] = ((restaurantsData as unknown as { restaurants: Restaurant[] }).restaurants || [])
+  .map(correctedRestaurant)
   .map((r) => {
     const phone = phoneOf(r.id);
-    const menu = introMap[r.id]?.firstmenu?.trim();
+    const menu = r.id === badaId ? badaIntro.firstmenu : introMap[r.id]?.firstmenu?.trim();
     return { ...r, addr: displayAddress(r.addr, r.area), ...(phone ? { phone } : {}), ...(menu && isUsefulDisplayValue(menu) ? { menu } : {}) };
   });
 
