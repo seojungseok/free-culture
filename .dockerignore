@@ -9,3 +9,8 @@ runtime
 *.log
 *.zip
 docs
+
+# DSM merges release files instead of pruning retired assets.
+public/food/badamaeul/hoe.webp
+public/food/badamaeul/mulhoe.webp
+public/food/badamaeul/ramyeon.webp

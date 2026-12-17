@@ -3,7 +3,7 @@ import { badaIntro } from "./badamaeul";
 export const imageBase = "/food/badamaeul/";
 export const crabPhoto = imageBase + "crab.webp";
 export const badaTitle = "정동진 바다마을횟집 메뉴·가격과 영업시간 | 강릉 대게·회";
-export const badaDescription = "강릉 정동진 바다마을횟집의 대게세트와 대게회세트 가격을 2~6인 기준으로 비교하고, 영업시간과 정동진 픽업 연락처를 확인하세요.";
+export const badaDescription = "강릉 정동진 바다마을횟집의 대게세트와 대게회세트 가격을 2~6인 기준으로 비교하고, 영업시간과 정동진 무료 픽업 연락처를 확인하세요.";
 
 // 메뉴판 표기 금액은 인당이 아닌 세트 전체 가격. 비어 있는 조합은 임의 계산하지 않는다.
 export const sets = [
@@ -17,13 +17,21 @@ export const sets = [
   {size: "A", kg: 3, people: 5, crab: 400000, withFish: 450000},
   {size: "A", kg: 3, people: 6, crab: 430000, withFish: 470000},
 ];
-export const meals: [string, number][] = [
-  ["물회 · 광어 또는 전복", 18000], ["물회 · 광어와 전복", 21000],
-  ["회덮밥 · 광어 또는 전복", 17000], ["회덮밥 · 광어와 전복", 20000],
-  ["섭해장국", 13000], ["섭칼국수", 10000], ["장칼국수", 8000],
-  ["꽃게라면", 10000], ["전복죽", 15000], ["공깃밥", 1000],
-  ["우럭매운탕 소", 60000], ["우럭매운탕 중", 80000], ["우럭매운탕 대", 100000],
-  ["식사 상차림 · 2인 이상, 1인당", 20000],
+export const mealGroups: {name: string; note?: string; items: [string, number][]}[] = [
+  {name: "물회", note: "소면과 공깃밥이 포함됩니다.", items: [
+    ["광어 물회", 18000], ["전복 물회", 18000], ["광어 + 전복 물회", 21000],
+  ]},
+  {name: "회덮밥", note: "공깃밥이 포함됩니다.", items: [
+    ["광어 회덮밥", 17000], ["전복 회덮밥", 17000], ["광어 + 전복 회덮밥", 20000],
+  ]},
+  {name: "국물·면·죽", items: [
+    ["섭해장국", 13000], ["섭장칼국수", 10000], ["장칼국수", 8000],
+    ["꽃게라면", 10000], ["전복죽", 15000], ["공깃밥", 1000],
+  ]},
+  {name: "우럭매운탕", items: [
+    ["우럭매운탕 소", 60000], ["우럭매운탕 중", 80000], ["우럭매운탕 대", 100000],
+  ]},
+  {name: "2인 이상 식사", items: [["식사 상차림 · 1인당", 20000]], note: "초밥, 물회, 전복회, 간장게장, 열기, 조개탕, 새우튀김, 야채튀김, 샐러드, 옥수수콘, 미역국과 반찬이 한 세트로 나옵니다. 공깃밥도 포함됩니다."},
 ];
 function item(name: string, price: number) {
   return { "@type": "MenuItem", name, offers: { "@type": "Offer", price, priceCurrency: "KRW" } };
@@ -40,7 +48,7 @@ export function badaMenu(url: string) {
           return price === null ? [] : [item(name + " " + row.size + " " + row.kg + "kg " + row.people + "인", price)];
         }) };
       }),
-      { "@type": "MenuSection", name: "식사와 탕", hasMenuItem: meals.map(([name, price]) => item(name, price)) },
+      ...mealGroups.map(group => ({ "@type": "MenuSection", name: group.name, hasMenuItem: group.items.map(([name, price]) => item(name, price)) })),
     ],
   };
 }

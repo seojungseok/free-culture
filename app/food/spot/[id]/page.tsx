@@ -50,7 +50,7 @@ export async function generateMetadata({
     title: badaTitle, description: badaDescription,
     robots: { index: true, follow: true },
     alternates: { canonical: "/food/spot/" + id },
-    openGraph: { images: [{ url: SITE.url + crabPhoto, width: 993, height: 708, alt: r.title + " 대게" }] },
+    openGraph: { images: [{ url: r.image, alt: r.title + " 매장 외관" }] },
   });
   const food = foodTypeLabel(r);
   const gu = r.addr.split(/\s+/).slice(1, 3).filter(part => /^[가-힣]+(?:시|군|구)$/.test(part)).join(" ");
@@ -130,7 +130,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
     name: r.title,
     servesCuisine: food,
     description: overview || restaurantSummary(r.id) || `${r.area}에 위치한 ${food} ${r.title}`,
-    image: [...(isBada ? [SITE.url + crabPhoto] : []), ...gallery.slice(0, 6).map((g) => g.full)],
+    image: [...gallery.slice(0, 6).map((g) => g.full), ...(isBada ? [SITE.url + crabPhoto] : [])],
     address: {
       "@type": "PostalAddress",
       addressRegion: isBada ? "강원특별자치도" : r.area,
