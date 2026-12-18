@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T11:17:34.529Z",
+  "checkedAt": "2026-12-18T10:55:15.948Z",
   "healthy": false,
   "sources": [
     {
@@ -7,8 +7,8 @@
       "label": "문화행사",
       "provider": "한국문화정보원",
       "interval": "매일",
-      "count": 891,
-      "checkedAt": "2026-12-16T00:45:52.343Z",
+      "count": 969,
+      "checkedAt": "2026-12-18T10:49:36.019Z",
       "status": "fresh"
     },
     {
@@ -16,8 +16,8 @@
       "label": "축제",
       "provider": "한국관광공사·지역 관광기관",
       "interval": "매일",
-      "count": 473,
-      "checkedAt": "2026-12-16T15:38:24.196Z",
+      "count": 474,
+      "checkedAt": "2026-12-18T10:49:36.354Z",
       "status": "fresh"
     },
     {
@@ -26,7 +26,7 @@
       "provider": "한국관광공사",
       "interval": "매일",
       "count": 535,
-      "checkedAt": "2026-12-16T00:46:01.322Z",
+      "checkedAt": "2026-12-18T10:49:48.688Z",
       "status": "fresh"
     },
     {
@@ -106,8 +106,8 @@
       "label": "문화·취미 강좌",
       "provider": "지방자치단체·교육청",
       "interval": "매일",
-      "count": 2036,
-      "checkedAt": "2026-12-16T00:46:01.615Z",
+      "count": 1886,
+      "checkedAt": "2026-12-18T10:49:48.992Z",
       "status": "fresh"
     },
     {
@@ -115,8 +115,8 @@
       "label": "이동·영유아 편의정보",
       "provider": "한국관광공사",
       "interval": "화~일요일 · 상세 순차 확인",
-      "count": 973,
-      "checkedAt": "2026-12-14T21:34:48.837Z",
+      "count": 1008,
+      "checkedAt": "2026-12-18T10:51:05.219Z",
       "status": "fresh"
     },
     {
@@ -125,7 +125,7 @@
       "provider": "한국농어촌공사·한국어촌어항공단",
       "interval": "매일 원자료 확인 · 원문 반기 갱신",
       "count": 1261,
-      "checkedAt": "2026-12-16T00:47:20.726Z",
+      "checkedAt": "2026-12-18T10:51:48.491Z",
       "status": "fresh"
     },
     {
@@ -133,8 +133,8 @@
       "label": "어린이·청소년 체험",
       "provider": "성평등가족부",
       "interval": "매일",
-      "count": 218,
-      "checkedAt": "2026-12-16T00:48:00.121Z",
+      "count": 422,
+      "checkedAt": "2026-12-18T10:52:30.562Z",
       "status": "fresh"
     },
     {
@@ -143,7 +143,7 @@
       "provider": "국립중앙과학관·인천학생과학관",
       "interval": "매일 공식 교육 일정 확인",
       "count": 2,
-      "checkedAt": "2026-12-16T00:48:00.556Z",
+      "checkedAt": "2026-12-18T10:52:31.008Z",
       "status": "fresh"
     },
     {
@@ -151,8 +151,8 @@
       "label": "어린이 놀이시설",
       "provider": "행정안전부",
       "interval": "매일",
-      "count": 12572,
-      "checkedAt": "2026-12-16T00:48:03.816Z",
+      "count": 12570,
+      "checkedAt": "2026-12-18T10:52:35.312Z",
       "status": "fresh"
     },
     {
