@@ -23,7 +23,7 @@ export default function ChromeGate({
   return (
     <>
       {header}
-      <main className="w-full">{children}{p!=='/'&&<TravelAffiliate />}</main>
+      <main className="w-full">{children}{p!=='/'&&p!=='/game'&&<TravelAffiliate />}</main>
       {footer}
     </>
   );

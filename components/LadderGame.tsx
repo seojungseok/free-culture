@@ -1,5 +1,7 @@
 "use client";
 
+import { useGameBreak } from "./GameFoodBreak";
+
 import { useState, useRef, useEffect } from "react";
 import { sfx } from "@/lib/sfx";
 
@@ -26,6 +28,7 @@ const W = 340, H = 380;
 type Pt = [number, number];
 
 export default function LadderGame() {
+  const showFood = useGameBreak();
   const [count, setCount] = useState(4);
   const [names, setNames] = useState<string[]>(["참가자1", "참가자2", "참가자3", "참가자4"]);
   const [ladder, setLadder] = useState<Ladder | null>(null);
@@ -151,8 +154,8 @@ export default function LadderGame() {
         ) : (
           <div className="mt-5 space-y-2">
             <div className="flex gap-2">
-              <button onClick={start} className="flex-1 rounded-2xl bg-cyan-400 py-3 text-[14px] font-black text-black transition hover:brightness-110">새 사다리</button>
-              <button onClick={reset} className="flex-1 rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
+              <button onClick={() => { reset(); showFood(start); }} className="flex-1 rounded-2xl bg-cyan-400 py-3 text-[14px] font-black text-black transition hover:brightness-110">새 사다리</button>
+              <button onClick={() => { reset(); showFood(); }} className="flex-1 rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
             </div>
             {!showAll && animCol === null && (
               <button onClick={() => setShowAll(true)} className="w-full rounded-2xl border border-white/15 bg-white/5 py-2.5 text-[13px] font-bold text-white/70 transition hover:bg-white/10">전체 공개 👀</button>

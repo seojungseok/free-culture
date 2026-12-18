@@ -1,5 +1,7 @@
 "use client";
 
+import { useGameBreak } from "./GameFoodBreak";
+
 import { useState, useRef, useEffect } from "react";
 import { sfx } from "@/lib/sfx";
 
@@ -8,6 +10,7 @@ const COLORS = ["#ff2e88", "#00e5ff", "#a6ff00", "#ffb020", "#b14bff", "#00ff9d"
 const SAFE = ["🍒", "🔔", "⭐", "🍋", "💎", "7️⃣", "🍀", "🍉"];
 
 export default function SlotMachine() {
+  const showFood = useGameBreak();
   const [count, setCount] = useState(4);
   const [names, setNames] = useState<string[]>(["참가자1", "참가자2", "참가자3", "참가자4"]);
   const [started, setStarted] = useState(false);
@@ -96,7 +99,7 @@ export default function SlotMachine() {
         {!started ? (
           <button onClick={start} className="mt-5 w-full rounded-2xl bg-yellow-400 py-3.5 text-[16px] font-black text-black shadow-[0_0_24px_rgba(255,210,63,0.45)] transition hover:brightness-110">슬롯 시작 🎰</button>
         ) : (
-          <button onClick={reset} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
+          <button onClick={() => { reset(); showFood(); }} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
         )}
       </div>
 

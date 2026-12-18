@@ -1,5 +1,7 @@
 "use client";
 
+import { useGameBreak } from "./GameFoodBreak";
+
 import { useRef, useState, useEffect } from "react";
 import { sfx } from "@/lib/sfx";
 
@@ -29,6 +31,7 @@ function vibeNear(h: Pt, fingers: { x: number; y: number }[]) {
 }
 
 export default function FingerRoulette() {
+  const showFood = useGameBreak();
   const [fingers, setFingers] = useState<Record<number, Finger>>({});
   const [phase, setPhase] = useState<"idle" | "counting" | "hunting" | "bitten">("idle");
   const [count, setCount] = useState(3);
@@ -253,7 +256,7 @@ export default function FingerRoulette() {
       </div>
 
       <div className="mt-4 flex items-center justify-center gap-2">
-        <button onClick={reset} className="rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">
+        <button onClick={() => { reset(); if (phase !== "idle") showFood(); }} className="rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">
           {phase === "bitten" ? "다시 하기" : "초기화"}
         </button>
       </div>

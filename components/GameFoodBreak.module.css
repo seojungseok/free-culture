@@ -1,0 +1,61 @@
+.dialog {
+  width: min(380px, calc(100vw - 28px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: #17192d;
+  background: #fff;
+  box-shadow: 0 20px 75px #02021570;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop { background: rgb(5 5 22 / 78%); }
+:global(body):has(.dialog[open]) { overflow: hidden; }
+.panel { display: flex; flex-direction: column; max-height: 92vh; max-height: 92dvh; }
+.header, .photo, .actions { display: flex; align-items: center; justify-content: space-between; }
+.header { padding: 10px 10px 6px 22px; font-size: 21px; letter-spacing: -.04em; font-weight: 900; }
+.dialog button, .actions a {
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  border-radius: 14px;
+  color: inherit;
+  background: #f1f2f7;
+}
+.dialog button:hover, .actions a:hover { filter: brightness(.94); }
+.header button, .photo button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font: 26px/1 Arial, sans-serif;
+  border-radius: 50%;
+}
+.header button { background: white; }
+.body { overflow-y: auto; overscroll-behavior: contain; padding: 0 20px; text-align: center; }
+.photo { justify-content: space-evenly; gap: 6px; }
+.photo img {
+  width: min(60%, 26vh);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 16px;
+  margin: 0 auto;
+}
+.count { display: block; margin: 10px 0 4px; color: #656880; font-size: 13px; font-weight: 700; }
+.name { min-height: 2.8em; text-wrap: balance; margin-top: 6px; font-weight: 800; font-size: 17px; line-height: 1.4; letter-spacing: -.025em; }
+.notice { margin-top: 12px; font-size: 12px; color: #616478; line-height: 1.5; text-wrap: balance; }
+.actions { padding: 16px 16px 18px; gap: 8px; }
+.actions > * { flex: 1; min-height: 48px; padding: 5px; font-size: clamp(13px, 3.8vw, 15px); }
+.actions button { background: #c0f65a; }
+.actions a { background: #242541; color: white; }
+@media (max-height: 520px) {
+  .body { display: grid; grid-template-columns: 45% 1fr; align-items: center; gap: 8px; padding: 0 12px; }
+  .dialog { width: min(560px, calc(100vw - 28px)); }
+  .photo img { width: min(40%, 28vh); }
+  .photo button { width: 36px; height: 36px; }
+  .notice { grid-column: 1 / -1; margin: 0; }
+  .name { font-size: 14px; }
+  .actions { padding-block: 10px; }
+}

@@ -1,4 +1,4 @@
-import TossTopDeals from "@/components/TossTopDeals";
+import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SlotMachine from "@/components/SlotMachine";
@@ -24,7 +24,7 @@ export default function SlotPage() {
     <div className="min-h-screen bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(255,210,63,0.2),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(255,46,136,0.13),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto w-full max-w-[1000px] px-5 py-8 sm:px-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <nav className="flex items-center gap-1 text-[12.5px] text-white/40">
             <Link href="/game" className="hover:text-yellow-300">← 독박게임</Link>
             <span>›</span><span>독박 슬롯머신</span>
@@ -35,10 +35,9 @@ export default function SlotPage() {
           </div>
         </div>
         <h1 className="text-[26px] font-black tracking-tight sm:text-[32px]">🎰 독박 슬롯머신</h1>
-        <TossTopDeals contained />
         <p className="mt-1 text-[14px] text-white/60">한 명씩 레버를 당겨요. <b className="text-white">💀💀💀 해골 잭팟이 뜨는 사람이 독박!</b> 최대 10명.</p>
 
-        <div className="mt-6"><SlotMachine /></div>
+        <div className="mt-6"><GameFoodBreak><SlotMachine /></GameFoodBreak></div>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-[13px] text-white/60">
           <b className="text-white">규칙</b> · 인원·이름 입력 → ‘슬롯 시작’ → 순서대로 레버를 당겨요. 릴 세 개가 모두 💀로 멈추는 사람이 벌칙 독박! 나머지는 무사 통과.

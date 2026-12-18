@@ -1,5 +1,7 @@
 "use client";
 
+import { useGameBreak } from "./GameFoodBreak";
+
 import { useState, useRef, useEffect } from "react";
 import { sfx } from "@/lib/sfx";
 
@@ -10,6 +12,7 @@ type Pt = [number, number];
 const DUR = 5000, SPEED = 3.6, HITR = 40;
 
 export default function SnakeCatchGame() {
+  const showFood = useGameBreak();
   const [count, setCount] = useState(4);
   const [names, setNames] = useState<string[]>(["참가자1", "참가자2", "참가자3", "참가자4"]);
   const [phase, setPhase] = useState<"setup" | "ready" | "playing" | "between" | "done">("setup");
@@ -120,7 +123,7 @@ export default function SnakeCatchGame() {
         {phase === "setup" ? (
           <button onClick={start} className="mt-5 w-full rounded-2xl bg-emerald-400 py-3.5 text-[16px] font-black text-black shadow-[0_0_24px_rgba(0,255,157,0.45)] transition hover:brightness-110">대결 시작 🐍</button>
         ) : (
-          <button onClick={reset} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
+          <button onClick={() => { reset(); showFood(); }} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
         )}
         {catches.some((c) => c !== undefined) && phase !== "done" && (
           <div className="mt-4 space-y-1">

@@ -41,7 +41,8 @@ export default function GameShare({ label, text }: { label: string; text: string
           <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
           <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
         </svg>
-        {label}
+        <span className="hidden sm:inline">{label}</span>
+        <span className="sm:hidden">공유</span>
       </button>
       {toast && (
         <span role="status" className="fixed bottom-6 left-1/2 z-[120] -translate-x-1/2 rounded-full bg-black/90 px-4 py-2 text-sm font-bold text-lime-300 shadow-lg ring-1 ring-lime-300/30">

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useGameBreak } from "./GameFoodBreak";
+
+import { useEffect, useState, useRef } from "react";
 import { sfx } from "@/lib/sfx";
 
 // 독박 룰렛 — 이름 입력 → 돌려서 한 명씩 "세이프"로 빠지고, 최후 1인이 독박(벌칙).
@@ -19,6 +21,7 @@ function slicePath(cx: number, cy: number, r: number, start: number, end: number
 }
 
 export default function RouletteGame() {
+  const showFood = useGameBreak();
   const [count, setCount] = useState(4);
   const [names, setNames] = useState<string[]>(["참가자1", "참가자2", "참가자3", "참가자4"]);
   const [alive, setAlive] = useState<number[] | null>(null); // 적용 후: 살아있는 원본 인덱스
@@ -27,6 +30,8 @@ export default function RouletteGame() {
   const [log, setLog] = useState<string[]>([]);
   const [loser, setLoser] = useState<string | null>(null);
   const rotRef = useRef(0);
+  const spinTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(spinTimer.current), []);
 
   function setCountAndNames(n: number) {
     setCount(n);
@@ -34,6 +39,7 @@ export default function RouletteGame() {
     reset();
   }
   function reset() {
+    window.clearTimeout(spinTimer.current);
     setAlive(null); setLog([]); setLoser(null); setRot(0); rotRef.current = 0; setSpinning(false);
   }
   function apply() {
@@ -54,7 +60,7 @@ export default function RouletteGame() {
     const target = rotRef.current + 360 * (5 + Math.floor(Math.random() * 3)) + ((360 - (center % 360)) - (rotRef.current % 360) + 720) % 360;
     rotRef.current = target;
     setRot(target);
-    window.setTimeout(() => {
+    spinTimer.current = window.setTimeout(() => {
       const safeIdx = alive[winPos];
       const safeName = names[safeIdx];
       const remain = alive.filter((_, i) => i !== winPos);
@@ -110,7 +116,7 @@ export default function RouletteGame() {
             룰렛에 적용하기 →
           </button>
         ) : (
-          <button onClick={reset} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3.5 text-[15px] font-bold text-white/80 transition hover:bg-white/10">
+          <button onClick={() => { reset(); showFood(); }} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3.5 text-[15px] font-bold text-white/80 transition hover:bg-white/10">
             처음부터 다시
           </button>
         )}

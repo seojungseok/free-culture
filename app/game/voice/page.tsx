@@ -1,4 +1,4 @@
-import TossTopDeals from "@/components/TossTopDeals";
+import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
 import VoiceGame from "@/components/VoiceGame";
@@ -24,7 +24,7 @@ export default function VoicePage() {
     <div className="min-h-screen bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(255,82,82,0.2),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(255,176,32,0.14),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto w-full max-w-[1000px] px-5 py-8 sm:px-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <nav className="flex items-center gap-1 text-[12.5px] text-white/40">
             <Link href="/game" className="hover:text-rose-300">← 독박게임</Link>
             <span>›</span><span>데시벨 배틀</span>
@@ -35,10 +35,9 @@ export default function VoicePage() {
           </div>
         </div>
         <h1 className="text-[26px] font-black tracking-tight sm:text-[32px]">🎤 데시벨 배틀</h1>
-        <TossTopDeals contained />
         <p className="mt-1 text-[14px] text-white/60">한 명씩 3초간 소리 질러 <b className="text-white">최고 데시벨(근사치)</b>을 측정! <b className="text-white">가장 작게 지른 사람이 독박.</b> 최대 10명.</p>
 
-        <div className="mt-6"><VoiceGame /></div>
+        <div className="mt-6"><GameFoodBreak><VoiceGame /></GameFoodBreak></div>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-[13px] text-white/60">
           <b className="text-white">규칙</b> · ‘마이크 켜기’로 권한을 허용하고 대결 시작 → 한 명씩 ‘소리 지르기’를 누르고 3초간 크게 질러요. 그 사이 최고 데시벨(근사치)을 재서, <b className="text-white">가장 작게 지른 사람이 벌칙 독박!</b>

@@ -1,4 +1,4 @@
-import TossTopDeals from "@/components/TossTopDeals";
+import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
 import MissionRoulette from "@/components/MissionRoulette";
@@ -24,7 +24,7 @@ export default function MissionPage() {
     <div className="min-h-screen bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(255,176,32,0.2),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(255,46,136,0.14),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto w-full max-w-[1000px] px-5 py-8 sm:px-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <nav className="flex items-center gap-1 text-[12.5px] text-white/40">
             <Link href="/game" className="hover:text-amber-300">← 독박게임</Link>
             <span>›</span><span>벌칙 룰렛</span>
@@ -35,10 +35,9 @@ export default function MissionPage() {
           </div>
         </div>
         <h1 className="text-[26px] font-black tracking-tight sm:text-[32px]">🎡 벌칙 룰렛</h1>
-        <TossTopDeals contained />
         <p className="mt-1 text-[14px] text-white/60">걸린 사람은 정했으니, <b className="text-white">무슨 벌칙일지</b> 돌려서 뽑아요! 순한맛·매운맛 선택.</p>
 
-        <div className="mt-6"><MissionRoulette /></div>
+        <div className="mt-6"><GameFoodBreak><MissionRoulette /></GameFoodBreak></div>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-[13px] text-white/60">
           <b className="text-white">규칙</b> · 순한맛/매운맛을 고르고 ‘벌칙 돌리기’ → 룰렛이 멈춘 칸이 오늘의 벌칙! 룰렛·사다리로 걸린 사람에게 딱.

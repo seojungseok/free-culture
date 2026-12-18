@@ -1,5 +1,7 @@
 "use client";
 
+import { useGameBreak } from "./GameFoodBreak";
+
 import { useState, useRef, useEffect } from "react";
 import { sfx } from "@/lib/sfx";
 
@@ -21,6 +23,7 @@ const ITEM_H = 62;
 const REPEAT = 24;
 
 export default function MissionRoulette() {
+  const showFood = useGameBreak();
   const [spicy, setSpicy] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState<Pen | null>(null);
@@ -104,7 +107,7 @@ export default function MissionRoulette() {
         </div>
       </div>
 
-      <button onClick={spin} disabled={spinning}
+      <button onClick={() => result ? showFood(spin) : spin()} disabled={spinning}
         className="mx-auto mt-5 block w-full rounded-2xl bg-gradient-to-r from-amber-400 to-rose-400 py-4 text-[17px] font-black text-black shadow-[0_0_24px_rgba(255,176,32,0.5)] transition hover:brightness-110 disabled:opacity-60">
         {spinning ? "드르륵… 🎰" : "벌칙 뽑기 🎡"}
       </button>

@@ -1,4 +1,4 @@
-import TossTopDeals from "@/components/TossTopDeals";
+import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
 import TimerStopGame from "@/components/TimerStopGame";
@@ -24,7 +24,7 @@ export default function TimerPage() {
     <div className="min-h-screen bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(0,229,255,0.2),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(166,255,0,0.12),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto w-full max-w-[1000px] px-5 py-8 sm:px-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <nav className="flex items-center gap-1 text-[12.5px] text-white/40">
             <Link href="/game" className="hover:text-cyan-300">← 독박게임</Link>
             <span>›</span><span>근접 타이머</span>
@@ -35,10 +35,9 @@ export default function TimerPage() {
           </div>
         </div>
         <h1 className="text-[26px] font-black tracking-tight sm:text-[32px]">⏱️ 근접 타이머 게임</h1>
-        <TossTopDeals contained />
         <p className="mt-1 text-[14px] text-white/60">목표 시간(예: 5초)에 <b className="text-white">가장 가깝게 멈추기!</b> 가장 멀리 빗나간 사람이 독박. 최대 10명.</p>
 
-        <div className="mt-6"><TimerStopGame /></div>
+        <div className="mt-6"><GameFoodBreak><TimerStopGame /></GameFoodBreak></div>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-[13px] text-white/60">
           <b className="text-white">규칙</b> · 목표 시간(3·5·7·10초)과 이름을 정하고 시작 → 한 명씩 ‘시작’ 후 타이머(숫자 숨김)를 목표에 맞춰 ‘멈춰!’. 목표에서 가장 많이 벗어난 사람이 벌칙 독박!

@@ -1,5 +1,7 @@
 "use client";
 
+import { useGameBreak } from "./GameFoodBreak";
+
 import { useState, useRef, useEffect } from "react";
 import { sfx } from "@/lib/sfx";
 
@@ -22,6 +24,7 @@ function Die({ v, color, big }: { v: number; color: string; big?: boolean }) {
 }
 
 export default function DiceGame() {
+  const showFood = useGameBreak();
   const [count, setCount] = useState(4);
   const [names, setNames] = useState<string[]>(["참가자1", "참가자2", "참가자3", "참가자4"]);
   const [phase, setPhase] = useState<"setup" | "ready" | "rolling" | "done">("setup");
@@ -118,7 +121,7 @@ export default function DiceGame() {
         {phase === "setup" ? (
           <button onClick={start} className="mt-5 w-full rounded-2xl bg-violet-400 py-3.5 text-[16px] font-black text-black shadow-[0_0_24px_rgba(167,139,250,0.45)] transition hover:brightness-110">대결 시작 🎲</button>
         ) : (
-          <button onClick={reset} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
+          <button onClick={() => { reset(); showFood(); }} className="mt-5 w-full rounded-2xl border border-white/15 bg-white/5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10">처음부터</button>
         )}
         {/* 이번 라운드 기록 */}
         {phase !== "setup" && (

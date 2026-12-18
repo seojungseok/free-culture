@@ -3,14 +3,8 @@ import {useEffect,useRef,useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {affiliateTrack} from '@/lib/affiliate-track';
 import styles from './WinterFoodCoupang.module.css';
-export type Food={id:string;name:string;image:string;url:string;checkedAt:string;art:string};
-const disclosure='[광고] 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.';
-export const productImage=(id:string)=>`/api/affiliate/coupang-image/${encodeURIComponent(id)}`;
-export function approved(food:Food,now:number){
- if(!food||typeof food.id!=='string'||typeof food.name!=='string')return false;
- const checked=Date.parse(food.checkedAt);
- try{const link=new URL(food.url);return Number.isFinite(checked)&&checked<=now&&now-checked<7*86400000&&link.protocol==='https:'&&['link.coupang.com','coupa.ng'].includes(link.hostname)&&/^\d{1,20}$/.test(food.id)&&food.image===productImage(food.id)&&!!food.name;}catch{return false;}
-}
+import { approved, disclosure, productImage, type Food } from "@/lib/winter-food";
+export { approved, productImage, type Food } from "@/lib/winter-food";
 function creative(food:Food){
  if(/어묵/.test(food.name))return {label:'어묵전골',title:'찬바람 불면,\n뜨끈한 어묵 한 냄비',image:'/affiliate-images/coupang-winter-fishcake-20261030-v2.webp'};
  if(/부대찌개/.test(food.name))return {label:'부대찌개',title:'쌀쌀한 저녁,\n얼큰한 한 냄비로',image:'/affiliate-images/coupang-winter-budae-20261030-v2.webp'};
