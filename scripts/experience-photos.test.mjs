@@ -34,3 +34,12 @@ test('fresh images survive collection and provider errors but changed programmes
  const fresh={...record,listingCheckedAt:at};let calls=0;
  await enrichExperiencePhotos({records:[fresh]},{max:1,now:()=>new Date(at),fetchPage:async()=>{calls++;}});assert.equal(calls,0);
 });
+
+test('a partial poster checkpoint leaves pending records unchecked and does not claim a completed refresh',async()=>{
+ const store={records:Array.from({length:26},()=>({...record}))};
+ let saved;
+ await enrichExperiencePhotos(store,{now:()=>new Date(at),pause:async()=>{},fetchPage:async()=>new Response(html(),{headers:{'content-type':'text/html'}}),checkpoint:data=>{saved=structuredClone(data);}});
+ assert.equal(saved.records.filter(row=>row.listingCheckedAt).length,25);
+ assert.equal(saved.photoRefresh,undefined);
+ assert.equal(store.photoRefresh.checked,26);
+});

@@ -206,7 +206,7 @@ jobs:
       - name: 청소년 전체 모집 상태·원본 포스터 대조
         id: experience_photos
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 35
         env:
           EXPERIENCE_PHOTO_DAILY: "10000"
         run: node scripts/enrichExperiencePhotos.mjs
