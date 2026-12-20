@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T05:33:27.697Z",
+  "checkedAt": "2026-12-20T21:52:20.008Z",
   "healthy": false,
   "sources": [
     {
@@ -26,7 +26,7 @@
       "provider": "한국관광공사",
       "interval": "매일",
       "count": 535,
-      "checkedAt": "2026-12-20T04:54:06.876Z",
+      "checkedAt": "2026-12-20T21:51:51.508Z",
       "status": "fresh"
     },
     {
@@ -35,7 +35,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 10704,
-      "checkedAt": "2026-12-14T08:02:23.149Z",
+      "checkedAt": "2026-12-20T21:46:01.706Z",
       "status": "fresh"
     },
     {
@@ -44,7 +44,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 8000,
-      "checkedAt": "2026-12-14T08:02:57.272Z",
+      "checkedAt": "2026-12-20T21:46:36.885Z",
       "status": "fresh"
     },
     {
@@ -52,8 +52,8 @@
       "label": "캠핑장",
       "provider": "한국관광공사 고캠핑",
       "interval": "매주 월요일",
-      "count": 3296,
-      "checkedAt": "2026-12-14T08:02:47.700Z",
+      "count": 3298,
+      "checkedAt": "2026-12-20T21:46:25.919Z",
       "status": "fresh"
     },
     {
@@ -71,7 +71,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 6115,
-      "checkedAt": "2026-12-14T08:07:57.972Z",
+      "checkedAt": "2026-12-20T21:51:42.284Z",
       "status": "fresh"
     },
     {
@@ -80,7 +80,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 8000,
-      "checkedAt": "2026-12-14T08:05:53.465Z",
+      "checkedAt": "2026-12-20T21:49:30.725Z",
       "status": "fresh"
     },
     {
@@ -89,7 +89,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 6076,
-      "checkedAt": "2026-12-14T08:07:06.052Z",
+      "checkedAt": "2026-12-20T21:50:46.636Z",
       "status": "fresh"
     },
     {
@@ -98,7 +98,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 3836,
-      "checkedAt": "2026-12-14T08:07:49.320Z",
+      "checkedAt": "2026-12-20T21:51:32.683Z",
       "status": "fresh"
     },
     {
