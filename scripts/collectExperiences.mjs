@@ -28,7 +28,7 @@ for(const [name,service]of Object.entries(config)){
    if(!items.length&&received<total)throw new Error('페이지 누락');
    received+=items.length;
    for(const row of items){const record=service.normalize(row);if(record&&(name!=='youth'||record.end>=today)){
-    const old=previous.get(record.id),same=old?.title===record.title&&old?.start===record.start&&old?.end===record.end&&(!old?.listSummary||old.listSummary===record.summary),enriched=old?.detailCheckedAt&&same?Object.fromEntries(['content','activities','address','phone','detailCheckedAt'].map(key=>[key,old[key]])):{};
+    const old=previous.get(record.id),same=old?.title===record.title&&old?.start===record.start&&old?.end===record.end&&(!old?.listSummary||old.listSummary===record.summary),enriched=(old?.detailCheckedAt||old?.detailIncompleteAt)&&same?Object.fromEntries(['content','activities','address','phone','detailCheckedAt','detailIncompleteAt'].map(key=>[key,old[key]])):{};
     records.set(record.id,{...record,...enriched,...(name==='youth'?preservedYouthPhoto(record,old):{}),listSummary:record.summary||'',active:true});
    }}
    if(received>=total)break;

@@ -16,6 +16,7 @@ export async function enrichYouthDetails(store,{max=10000,force=false,fetchDetai
   await pause(350);
  }
  store.detailRefresh={checkedAt:now().toISOString(),checked,failures,complete:failures===0,pending:Math.max(0,store.records.filter(record=>record.active!==false&&record.end>=today&&!record.detailCheckedAt).length)};
+ if(store.detailRefresh.pending)store.detailRefresh.complete=false;
  return store.detailRefresh;
 }
 async function main(){

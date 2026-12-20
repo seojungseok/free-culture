@@ -40,3 +40,14 @@ test('published detail data is backed by complete API checks and compressed loca
  const data=JSON.parse(fs.readFileSync('data/youth-experiences.json','utf8'));assert(data.detailRefresh);assert(data.records.some(record=>record.detailCheckedAt));assert(data.records.filter(record=>record.detailCheckedAt).every(record=>record.address&&(record.content.length||record.activities.length)));
  const media=JSON.parse(fs.readFileSync('data/experience-media.json','utf8'));for(const item of Object.values(media.images).filter(item=>item.src)){assert(item.width<=900&&item.height<=900);assert(fs.existsSync('public'+item.src));assert(!item.source.includes('serviceKey='));}
 });
+
+test('missing youth address keeps the official text pending until a later successful lookup',async()=>{
+ const store={records:[normalizeYouth(raw)]},record=store.records[0];
+ const check=addr=>enrichYouthDetails(store,{now,pause:async()=>{},fetchDetail:async()=>({...raw,addr,info1:'현장 체험 안내'})});
+ const first=await check('');
+ assert.equal(first.pending,1);assert.equal(first.complete,false);
+ assert.equal(record.detailCheckedAt,undefined);assert(record.detailIncompleteAt);
+ assert.equal(record.content[0],'현장 체험 안내');
+ const next=await check('서울특별시 종로구');
+ assert.equal(next.pending,0);assert(record.detailCheckedAt);assert.equal(record.detailIncompleteAt,undefined);
+});
