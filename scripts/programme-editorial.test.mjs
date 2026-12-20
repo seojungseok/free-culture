@@ -38,7 +38,11 @@ test('winter-break labels need an explicit programme and a current matching peri
  for(const override of [{end:'2026-02-10'},{active:false},{title:'겨울철 자동차 관리',content:[],start:'2026-11-17',end:'2026-11-17'},{title:'여름방학 특강',content:[],start:'2027-07-01',end:'2027-08-10'}])assert(!programmeWinter({...item,...override},today).named);
  const annual={title:'문화강좌',start:'2026-01-01',end:'2026-12-31',audience:'성인',tuition:0};
  assert(!programmeWinter(annual,today).planning);assert(!classEditorial(annual,today).paragraphs.some(line=>line.includes('겨울방학')));
- assert(!experienceDirectoryEditorial({region:'경기',records:experiences.filter(item=>item.area==='경기'),today}).title.includes('겨울방학'));
+ const directory=records=>experienceDirectoryEditorial({region:'경기',records,today}).title;
+ assert(!directory([{...annual,kind:'family'}]).includes('겨울방학'));
+ assert(directory([{...item,area:'경기'}]).includes('겨울방학'));
+ const region=experiences.filter(row=>row.area==='경기');
+ assert.equal(directory(region).includes('겨울방학'),region.some(row=>programmeWinter(row,today).named));
 });
 
 test('one-day wording only describes a matching single-day source schedule',()=>{

@@ -1,9 +1,10 @@
+import {getPublicWinterCourses} from '@/lib/winterCourses';
+import InformationAd from '@/components/InformationAd';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import VisitChecklist from "@/components/VisitChecklist";
-import TossTopDeals from "@/components/TossTopDeals";
 import SourceNote from "@/components/SourceNote";
 import { fmtMd, getAllFestivals, getFestivalById, festivalHref, festivalStatus, festivalDateLabel, festivalVisitChecks, festivalVisitInfo } from "@/lib/festivals";
 import { SITE } from "@/lib/site";
@@ -45,6 +46,11 @@ export default async function FestivalDetailPage({ params }: { params: Promise<{
   const images = [...new Set([festival.image, ...(festival.images || [])].filter(Boolean))].slice(0, 6);
   const related = getAllFestivals().filter((item) => item.id !== festival.id && item.area === festival.area).slice(0, 4);
   const state = festivalStatus(festival);
+  const district=festival.addr?.trim().split(/\s+/).slice(0,2).join(' ');
+  const overnight=state!=='ended' && state!=='unknown' && district && / [가-힣]+[시군구]$/.test(district)
+    ?getPublicWinterCourses().find(c=>c.duration==='1박2일' && c.area===festival.area &&
+       c.stops.some(stop=>stop.addr?.trim().split(/\s+/).slice(0,2).join(' ')===district))
+    :undefined;
   const visit = festivalVisitInfo(festival);
   const introLabels = festival.intro?.sponsor && festival.intro.sponsor === festival.intro.organizer
     ? {...defaultIntroLabels, sponsor:"주최·주관"} : defaultIntroLabels;
@@ -115,11 +121,16 @@ export default async function FestivalDetailPage({ params }: { params: Promise<{
           </div>
         </div>
       </div>
-      {state === "ended" && <TossTopDeals contained />}
       {state !== "ended" && <VisitChecklist pageId={`festival:${festival.id}`} items={festivalVisitChecks(festival)} />}
       {descriptionParts.length > 1 && <section className="mt-10 max-w-3xl border-t border-line pt-7"><h2 className="text-xl font-black text-ink">축제 소개</h2>{descriptionParts.slice(1).map((paragraph, index) => <p key={index} className="mt-4 whitespace-pre-line text-[15px] leading-8 text-ink-soft">{paragraph}</p>)}</section>}
+      {state !== "ended" && state !== "unknown" && description.length >= 350 && <InformationAd key={festival.id}/>}
       {images.length > 1 && <section className="mt-10 border-t border-line pt-7"><h2 className="text-xl font-black text-ink">축제 이미지</h2><div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{images.slice(1).map((image, index) => <div key={image} className="aspect-[4/3] overflow-hidden rounded-xl bg-tint"><img src={image} alt={`${festival.title} 안내 이미지 ${index + 2}`} loading="lazy" className="h-full w-full object-cover" /></div>)}</div></section>}
       {(introEntries.length > 0 || extraInfo.length > 0) && <section className="mt-10 border-t border-line pt-7"><h2 className="text-xl font-black text-ink">{state === "ended" ? "당시 행사 안내" : "프로그램과 주최 안내"}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{introEntries.map(([key, value]) => <div key={key} className="rounded-xl border border-line bg-white p-4"><h3 className="text-sm font-black text-ink">{introLabels[key]}</h3><p className="mt-2 whitespace-pre-line text-sm leading-6 text-ink-soft">{value}</p></div>)}{extraInfo.map((item, index) => <div key={`${item.name}-${index}`} className="rounded-xl border border-line bg-white p-4"><h3 className="text-sm font-black text-ink">{eventContentsText(item.name) || "행사 안내"}</h3><p className="mt-2 whitespace-pre-line text-sm leading-6 text-ink-soft">{eventContentsText(item.text)}</p></div>)}</div></section>}
+      {overnight&&<section className="my-9 border-t border-line pt-6">
+        <h2 className="text-xl font-bold">축제를 보고 하루 더 머문다면</h2>
+        <p className="my-3 text-base leading-7">다음 날 {overnight.stops.find(stop=>stop.day===2)?.name}까지 가고 싶다면 숙소에서 출발할 길을 미리 살펴보세요. 축제장과 숙소 사이의 거리는 따로 확인해 주세요.</p>
+        <Link className="block font-bold leading-7 text-brandblue" href={'/winter-travel/'+overnight.slug}>{overnight.title} · 일정과 숙소 보기 →</Link>
+      </section>}
       <SourceNote name={festival.source || "한국관광공사 관광정보"} href={sourceHref} dates={[{ label: "일정·기본정보 수집일", at: festival.checkedAt || festival.collectedAt }, { label: "관람 안내 수집일", at: festival.introCheckedAt }, { label: "상세정보 수집일", at: festival.enrichedAt }]} officialUrl={festival.homepage} />
     </article>
     {related.length > 0 && <section className="mt-10 border-t border-line pt-7"><div className="flex items-center justify-between gap-3"><h2 className="text-xl font-black text-ink">같은 지역의 축제</h2><Link href={`/festivals?region=${encodeURIComponent(festival.area)}`} className="text-sm font-bold text-free">지역 축제 더보기 →</Link></div><div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">{related.map((item) => <Link key={item.id} href={festivalHref(item)} prefetch={false} className="overflow-hidden rounded-xl border border-line bg-white hover:border-free">{item.image && <img src={item.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />}<div className="p-3"><h3 className="line-clamp-2 text-sm font-black text-ink">{item.title}</h3><p className="mt-2 text-xs text-ink-soft">{fmtMd(item.startDate)} ~ {fmtMd(item.endDate)}</p></div></Link>)}</div></section>}

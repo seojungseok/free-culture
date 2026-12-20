@@ -3,8 +3,7 @@ import {getRecommendedPlaygroundGuides} from '@/lib/playgroundData';
 import PlaygroundCard from './PlaygroundCard';
 import styles from './ExperienceBrowser.module.css';
 
-export default function PlaygroundHome() {
-  const items = getRecommendedPlaygroundGuides().slice(0, 4);
+export default function PlaygroundHome({items}:{items:ReturnType<typeof getRecommendedPlaygroundGuides>}) {
   return <section className={[styles.page, styles.homeSection].join(' ')} aria-labelledby="home-playgrounds">
     <div className={styles.homeHeading}>
       <h2 id="home-playgrounds">지역별 어린이 놀이터</h2>

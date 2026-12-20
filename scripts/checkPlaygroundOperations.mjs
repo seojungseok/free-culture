@@ -11,7 +11,14 @@ export function operationFingerprint(html,mode='page'){
   titles.find('.new').remove();
   return titles.map((_,el)=>$(el).text().trim()).get().join(' ');
  };
- const text=mode==='chuncheon-facility'?$('.sub_container').text():mode==='hwapo-program'?$('.substance').text():mode==='chuncheon-park-notices'?$('a[data-id] .tit').map((_,el)=>$(el).text().trim().replace(/\s+New$/i,'')).get().filter(title=>/꿈자람|전시설|전체시설|전체 휴|전 시설/.test(title)).join(' '):mode==='chuncheon-notices'?$('a[data-id] .tit').text():mode==='kimhae-notices'?museumTitles():mode==='jeonbuk-notices'?$('a[href*=dataUid]').text():mode==='daejeon-notices'?$('tbody a[href*=fn_call]').text():mode==='gumi-notices'?$('tbody a[href*=B_NUM]').text():mode==='hwapo-notices'?$('a').filter((_,el)=>($(el).attr('href')||'').includes('gcode=1366')).text():$('body').text();
+ // A busy citywide board can push the last park notice off the first page.
+ // Check both the park search and citywide closure notices independently.
+ const cityClosures=()=>{
+  const titles=$('a[data-id] .tit').map((_,el)=>$(el).text().trim().replace(/\s+New$/i,'')).get().filter(Boolean);
+  if(titles.length<5)throw Error('춘천도시공사 공지 목록 미확인');
+  return '춘천도시공사 전체 시설 공지 목록 확인 · 꿈자람 개별 검색 병행 '+titles.filter(t=>/꿈자람|전\s*시설|전체\s*시설|전체\s*휴|일괄\s*휴/.test(t)).join(' ');
+ };
+ const text=mode==='chuncheon-city-notices'?cityClosures():mode==='chuncheon-facility'?$('.sub_container').text():mode==='hwapo-program'?$('.substance').text():mode==='chuncheon-park-notices'?$('a[data-id] .tit').map((_,el)=>$(el).text().trim().replace(/\s+New$/i,'')).get().filter(title=>/꿈자람|전시설|전체시설|전체 휴|전 시설/.test(title)).join(' '):mode==='chuncheon-notices'?$('a[data-id] .tit').text():mode==='kimhae-notices'?museumTitles():mode==='jeonbuk-notices'?$('a[href*=dataUid]').text():mode==='daejeon-notices'?$('tbody a[href*=fn_call]').text():mode==='gumi-notices'?$('tbody a[href*=B_NUM]').text():mode==='hwapo-notices'?$('a').filter((_,el)=>($(el).attr('href')||'').includes('gcode=1366')).text():$('body').text();
  const normalized=text.replace(/조회(?:수)?\s*:?\s*[\d,]+/g,'').replace(/\s+/g,' ').trim();if(normalized.length<(mode==='chuncheon-park-notices'?10:30))throw Error('공식 운영안내 본문 미확인');
  return createHash('sha256').update(normalized).digest('hex');
 }

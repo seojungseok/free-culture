@@ -5,8 +5,8 @@ import {notFound} from 'next/navigation';
 import {getPublicWinterCourses,getWinterCourse,type WinterPhoto} from '@/lib/winterCourses';
 import {SITE} from '@/lib/site';
 import {winterCourseImage} from '@/lib/winterCourseImage.mjs';
-import TossTopDeals from '@/components/TossTopDeals';
 import WinterStay from '@/components/WinterStay';
+import stayGuides from '@/data/stay-guides.json';
 import skiStays from '@/data/ski-stays.json';
 
 export const revalidate=3600;
@@ -65,13 +65,14 @@ export default async function WinterCoursePage({params}:{params:Promise<{slug:st
    <h1 className="mt-3 break-keep text-[28px] font-black leading-[1.4] tracking-tight text-ink sm:text-4xl sm:leading-[1.35]">{course.title}</h1>
    <p className="mt-4 text-[15px] leading-8 text-ink-soft sm:text-base">{course.intro}</p>
    <p className="mt-3 text-xs leading-6 text-ink-soft">정보 확인 <time dateTime={checkedAt}>{formatDate(checkedAt)}</time></p>
-   <dl className="mt-5 grid gap-4 rounded-2xl bg-[#f3f6fa] p-5 sm:grid-cols-3">
+   {(course.overnightArea||course.stayArea)&&<p className="text-xs leading-6 text-ink-soft">[광고] 세시간전 제휴 링크로 숙소를 예약하면 수수료를 받을 수 있습니다.</p>}
+      <dl className="mt-5 grid gap-4 rounded-2xl bg-[#f3f6fa] p-5 sm:grid-cols-3">
     {[[course.startPoint,'출발 지점'],[course.transport,'이동 방식'],[course.durationLabel,'현지 일정']].filter(([value])=>value).map(([value,label])=><div key={label} className="min-w-0"><dt className="text-xs text-ink-soft">{label}</dt><dd className="mt-1 break-keep text-sm font-bold leading-6 text-ink">{value}</dd></div>)}
    </dl>
    {course.overnightArea&&<div className="mt-3 rounded-xl border border-slate-200 px-4 py-3 text-sm leading-7 text-ink-soft"><p><strong className="text-ink">숙박 권역</strong> · {course.overnightArea}</p><a href="#winter-stay" className="mt-1 inline-flex min-h-11 items-center font-bold text-brandblue">이 코스에서 숙소 고르기 →</a></div>}
+   {stayGuides.filter(g=>g.course===course.slug).map(g=><Link key={g.slug} className="mt-4 block text-base font-bold leading-7 text-brandblue" href={'/stay-guide/'+g.slug}>{g.title} →</Link>)}
   </header>
   {photo&&<CoursePhoto photo={photo} priority/>}
-  <TossTopDeals contained compact/>
   <nav className="mt-7 rounded-2xl border border-slate-200 p-5" aria-label={overnight?'1박 2일 코스 순서':'하루 코스 순서'}>
    <h2 className="text-lg font-black text-ink">{overnight?'1박 2일 일정':'하루 코스'}</h2>
    {(overnight?[1,2]:[1]).map(day=><div key={day} className="mt-4">{overnight&&<h3 className="border-b border-slate-100 pb-2 text-sm font-extrabold text-ink">{day}일차</h3>}<ol className="mt-2 space-y-1">{course.stops.map((stop,index)=>stop.day===day?<li key={stop.placeId}><a href={'#stop-'+(index+1)} className="flex min-h-11 items-center gap-3 text-sm font-bold text-brandblue"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs">{index+1}</span><span className="min-w-0 break-keep">{stop.name}</span><span className="ml-auto shrink-0 text-xs font-normal text-ink-soft">{stop.timeLabel}</span></a></li>:null)}</ol></div>)}

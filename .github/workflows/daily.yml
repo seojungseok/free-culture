@@ -42,6 +42,7 @@ jobs:
         run: node scripts/daily-api-budget.mjs
 
       - name: 발행 전 공개 글 기록 (API 호출 없음)
+        id: before_publication
         run: node scripts/report-daily-publication.mjs snapshot
 
       # Dates are refreshed daily; existing place facts gain at most 20 detail
@@ -307,7 +308,7 @@ jobs:
       # JSON data is bundled by the new deployment. Invalidating the old live
       # deployment immediately after push cannot publish that new JSON.
       - name: 실제 신규 발행 수 확인
-        if: always()
+        if: always() && steps.before_publication.outcome == 'success'
         run: node scripts/report-daily-publication.mjs
 
       - name: 실제 API 수집 단계 결과 확인

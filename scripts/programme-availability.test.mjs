@@ -49,7 +49,15 @@ test('abbreviated recruitment dates and full-resolution attachments are preserve
  assert.deepEqual(youthRegistrationDates('2026-11-20부터'),{start:'2026-11-20',end:''});
  assert(!youthPosterUrl('/youth/cmm/imgView/imgView.do?atchmnflId=00000000000008210961&thumbTySn=10').includes('thumbTySn'));
  const stored=JSON.parse(fs.readFileSync('data/youth-experiences.json','utf8')).records;
- assert.equal(stored.filter(row=>row.active!==false&&row.end>='2026-11-16').every(row=>row.listingCheckedAt),true);
+ // The recovery job can import new activities before the official listing pass.
+ const unchecked=stored.filter(row=>!row.listingCheckedAt);
+ for(const row of [...unchecked,{...base,publicRegistrationState:'open'}]){
+  const item={...row,kind:'family'};
+  assert(!isAvailableProgramme(item,at));
+  assert(!isAvailableProgramme(item,at,true));
+ }
+ const invalid=stored.filter(row=>['open','dated'].includes(row.publicRegistrationState)&&!Number.isFinite(Date.parse(row.listingCheckedAt)));
+ assert.deepEqual(invalid.map(row=>row.id),[]);
  const closed=stored.find(row=>row.id==='384587');assert.equal(closed.publicRegistrationState,'closed');assert(!isAvailableProgramme({...closed,kind:'family'},at));
 });
 test('all local theme photos have actual source credit and usable image files',()=>{

@@ -54,13 +54,12 @@ export default async function Guide(props:Props){
  {a.sections.map(({heading,ps},i)=><section key={heading}><h2>{heading}</h2>{ps.map(t=><p key={t}>{t}</p>)}
  {i<2&&<Scene n={a.photos[i+1]}/>}</section>)}
  {a.slug==='ski-budget'&&<Cost initialSkiers={2}/>}
- {!early&&<nav className={css.jump}><a href="#booking">{a.bookingTitle} ↓</a></nav>}
- <section id="official"><h2>운영 공지와 참고 자료</h2><p>지난겨울 공지도 함께 보일 수 있어요. 방문할 날짜에 적용되는 안내를 확인하세요.</p>
- <div className={css.external}>{refs.map(([label,href])=><a key={label} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}{!first&&<a href="https://www.weather.go.kr/w/index.do">기상청에서 {a.city} 날씨 찾기 ↗</a>}</div></section>
- {!early&&forecast}
  <section id="booking"><h2>{a.bookingTitle}</h2><p>{a.note}</p>
  <Booking city={a.city||(resorts.length===1?first.region+' '+first.city:undefined)} ids={a.ids}/>
  </section>
+ <section id="official"><h2>운영 공지와 참고 자료</h2><p>지난겨울 공지도 함께 보일 수 있어요. 방문할 날짜에 적용되는 안내를 확인하세요.</p>
+ <div className={css.external}>{refs.map(([label,href])=><a key={label} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}{!first&&<a href="https://www.weather.go.kr/w/index.do">기상청에서 {a.city} 날씨 찾기 ↗</a>}</div></section>
+ {!early&&forecast}
  </article>
  {resorts.length>0&&<section><h2>스키장별 객실과 주변 여행지</h2>
  <div className={css.external}>{resorts.map(r=><Link href={'/ski-stays/'+r.id} key={r.id}>{r.stay} →</Link>)}</div></section>}

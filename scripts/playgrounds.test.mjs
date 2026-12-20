@@ -130,3 +130,12 @@ test('김해목재문화박물관 공지 목록은 폼 안에서 실제 글만 �
  assert.equal(hash(nav+posts),hash(posts.replace('새 글','').replace('조회수 43','조회수 90')));
  assert.notEqual(hash(nav+posts),hash(nav+posts.replace('정기소독','임시휴관')));
 });
+
+test('춘천 전체 게시판과 꿈자람 검색은 다른 시설의 소식과 전체 휴장을 구별한다',()=>{
+ const list=Array.from({length:8},(_,i)=>`<a data-id="${i}"><span class="tit">빙상장 강습 안내 ${i}</span></a>`).join('');
+ const city=html=>operationFingerprint(html,'chuncheon-city-notices');
+ assert.throws(()=>city('<p>홈페이지 점검중</p>'));
+ assert.equal(city(list),city(list.replace('빙상장','수영장')));
+ assert.notEqual(city(list),city(list.replace('빙상장','전체 시설 임시 휴장')));
+ assert.throws(()=>operationFingerprint(list,'chuncheon-park-notices'));
+});

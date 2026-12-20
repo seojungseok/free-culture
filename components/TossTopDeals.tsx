@@ -11,10 +11,16 @@ import styles from './TossTopDeals.module.css';
 import initialFoodStock from '@/data/home-food-stock.json';
 import homeFoodLinks from '@/data/home-food-links.json';
 import {isShoppingArticle} from '@/lib/article-products.mjs';
+// Only use approved catalogue items. For example, 생수제비 must never match 생수.
+const recipeProducts=[
+ ['즉석밥',135279271,'햇반 윤기가득 쌀밥'],['식빵',1923969451,'통밀식빵'],
+ ['식빵',2650820761,'통밀식빵'],['고구마',2181746213,'꿀밤고구마'],
+ ['생수',187425049,'동원샘물 생수'],['조리용 생수',187425049,'동원샘물 생수']
+] as const;
 const priceFormat=new Intl.NumberFormat('ko-KR');
 const deadlineFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 
-export default function TossTopDeals(props:{menu?:string;contained?:boolean;compact?:boolean}) {
+export default function TossTopDeals(props:{ingredients?:string[];menu?:string;contained?:boolean;compact?:boolean}) {
  const page=usePathname()||'/';
  const article=isShoppingArticle(page);
  const {contained=false,compact=false}=props;
@@ -39,10 +45,15 @@ export default function TossTopDeals(props:{menu?:string;contained?:boolean;comp
  const priceCurrent=stockAge>=0&&stockAge<freshnessMs;
  const campMenu=/^\/camping(?:$|\/)/.test(page);
  const context=[props.menu,title].filter(Boolean).join(" ");
- const relevant=useMemo(()=>selectFoodCards(eligible,homeFoodLinks,stock,{page,article,title:context,meals,products:feed.products}),
-  [eligible,article,meals,context,page,stock,feed.products]);
+ const relevant=useMemo(()=>{
+  const names=props.ingredients;
+  const matches=(p:{id:number;name:string})=>!names||recipeProducts.some(([label,id,word])=>
+    names.includes(label)&&p.id===id&&p.name.includes(word));
+  const cards=selectFoodCards(eligible.filter(matches),homeFoodLinks.filter(matches),stock,{page,article,title:context,meals,products:feed.products});
+  return names?cards.slice(0,3):cards;
+ },[eligible,article,meals,context,page,stock,feed.products,props.ingredients]);
  const regularHeading=props.menu?'집에서 즐길 먹거리':visit?'나들이에 챙길 먹거리':campMenu?'캠핑 식사 준비':article&&/숙소|숙박|리조트|호텔|펜션|1박|스키장|콘도/.test(title)?'숙소에서 먹기 좋은 간식과 아침거리':meals?'주말 식사 준비':'주말 나들이 먹거리';
- const heading=relevant.some(p=>!p.deal)?regularHeading:dealHeading;
+ const heading=props.ingredients?'여러 끼 준비할 때 비교할 묶음 상품':relevant.some(p=>!p.deal)?regularHeading:dealHeading;
  const groups=topDealGroups.filter(g=>g.id==='all'||relevant.some(p=>topDealGroup(p)===g.id));
  const activeGroup=(!article||visit)&&groups.some(g=>g.id===group)?group:'all';
  const matching=useMemo(()=>activeGroup==='all'?relevant:relevant.filter(p=>topDealGroup(p)===activeGroup),[relevant,activeGroup]);

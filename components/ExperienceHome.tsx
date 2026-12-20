@@ -3,8 +3,7 @@ import {filterExperiences} from '@/lib/experienceData';
 import ExperienceCard from './ExperienceCard';
 import styles from './ExperienceBrowser.module.css';
 
-export default function ExperienceHome() {
-  const items = filterExperiences(undefined).slice(0, 4);
+export default function ExperienceHome({items}:{items:ReturnType<typeof filterExperiences>}) {
   return <section className={[styles.page, styles.homeSection].join(' ')} aria-labelledby="home-public-discovery">
     <div className={styles.homeHeading}>
       <h2 id="home-public-discovery">지역별 체험·교육</h2>

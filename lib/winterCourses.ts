@@ -26,7 +26,7 @@ export function getPublicWinterCourses(): WinterCourse[] {
       const original = course as WinterCourse;
       const reviewed = (reviewedPhotos as Record<string, WinterCourse['image']>)[original.slug];
       const additions=practicalWinterSections(original);
-      const item = { ...original, sections:[...original.sections,...additions], ...(additions.length?{updatedAt:'2026-11-12T00:00:00+09:00'}:{}), image: original.image || (reviewed && original.stops.some((stop) => stop.image === reviewed.src) ? reviewed : undefined) };
+      const item = { ...original, sections:[...original.sections,...additions], ...(original.duration==='1박2일'?{updatedAt:'2026-12-20T12:00:00+09:00'}:additions.length?{updatedAt:'2026-11-12T00:00:00+09:00'}:{}), image: original.image || (reviewed && original.stops.some((stop) => stop.image === reviewed.src) ? reviewed : undefined) };
       if (!unique.has(item.slug)) unique.set(item.slug, item);
     }
   }

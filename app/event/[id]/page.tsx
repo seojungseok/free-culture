@@ -1,3 +1,4 @@
+import InformationAd from '@/components/InformationAd';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
@@ -17,7 +18,6 @@ import { isEventPublished } from '@/lib/event-publication.mjs';
 import { displayAddress, displayRegionTitle } from '@/lib/address';
 import { SIDO_SLUG } from '@/lib/classify';
 import { SITE } from '@/lib/site';
-import TossTopDeals from '@/components/TossTopDeals';
 import PriceBadge from '@/components/PriceBadge';
 import PosterCard from '@/components/PosterCard';
 import ShareButtons from '@/components/ShareButtons';
@@ -142,7 +142,6 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         </div>
         {!ended && <p className={styles.bookingNote}>신청 가능 여부·잔여 좌석·초대권 수령 방법은 공식 안내에서 확인해 주세요.</p>}
       </header>
-      <div className={styles.advertisement} data-nosnippet=""><TossTopDeals contained compact /></div>
 
     </div>
 
@@ -174,6 +173,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         {!!guide.detail?.programme?.length && <section className={styles.section} aria-labelledby="event-official-programme-title"><h2 id="event-official-programme-title">공식 안내에 실린 프로그램</h2><ul className={styles.programme}>{guide.detail.programme.map(item=><li key={item}>{item}</li>)}</ul><p className={styles.small}>프로그램은 주최 측 사정에 따라 변경될 수 있습니다. 전체 곡목·출연 정보는 공식 안내를 확인하세요.</p></section>}
       </div> : null}
 
+      {!ended && (ev.sections?.map(s=>s.body).join('').length || contents.join('').length) >= 350 && <InformationAd key={ev.id}/>}
       {!!ev.gallery?.length && <section className={styles.section} aria-labelledby="event-gallery-title"><h2 id="event-gallery-title">공식 안내 이미지</h2><div className={styles.gallery}>{ev.gallery.map(photo=><figure key={photo.src}>
         <img src={photo.src} alt={photo.alt} width={600} height={600} loading="lazy" decoding="async"/>
         <figcaption>{photo.caption} <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">공식 출처 ↗</a></figcaption>

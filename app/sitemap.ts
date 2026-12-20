@@ -1,3 +1,4 @@
+import stayGuides from '@/data/stay-guides.json';
 import snowGuides from '@/data/ski-guides.json';
 import skiStays from '@/data/ski-stays.json';
 import type { MetadataRoute } from "next";
@@ -37,12 +38,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 주요 목록/홈은 높은 우선순위·잦은 갱신. 정보성 정적 페이지는 낮게.
   const MAJOR = new Set(["/events", "/festivals", "/places", "/course", "/camping", "/food"]);
   const LOW = new Set(["/about", "/privacy", "/terms", "/contact"]);
+  const winterCourses=getPublicWinterCourses();
   const staticRoutes = [
     '/ski-stays', '/playgrounds',
     '/experiences', '/experiences/family', '/experiences/science', '/experiences/rural',
     '/classes', '/classes/free', '/classes/weekend', '/classes/family', '/accessible-travel',
     '/shopping/winter-warmers', '/shopping/kimjang', '/shopping/winter-snacks', '/shopping/winter-drinks',
-    ...(getPublicWinterCourses().length ? ['/winter-travel'] : []),
+    ...(winterCourses.length ? ['/winter-travel'] : []),
     ...(getPrepArticles().length ? ['/weekend-prep'] : []),
     ...(getPrepArticles().some(isCookingPrepArticle) ? ['/camping/cooking'] : []),
     "",
@@ -224,7 +226,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...courseDetailRoutes,
     ...['',...snowGuides.map(a=>'/'+a.slug)].map(path=>({url:base+'/ski-stays/guides'+path,lastModified:new Date('2026-12-12T12:00:00+09:00'),changeFrequency:'weekly' as const,priority:0.75})),
     ...skiStays.map(stay => ({ url: base + '/ski-stays/' + stay.id, lastModified: new Date('2026-12-09T20:30:00+09:00'), changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...getPublicWinterCourses().map(course => ({ url: `${base}/winter-travel/${course.slug}`, lastModified: new Date(course.updatedAt && Number.isFinite(Date.parse(course.updatedAt)) ? course.updatedAt : course.publishedAt), changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...stayGuides.filter(g=>winterCourses.some(c=>c.slug===g.course)).map(g=>({url:base+'/stay-guide/'+g.slug,changeFrequency:'monthly' as const,priority:0.65})),
+    ...winterCourses.map(course => ({ url: `${base}/winter-travel/${course.slug}`, lastModified: new Date(course.updatedAt && Number.isFinite(Date.parse(course.updatedAt)) ? course.updatedAt : course.publishedAt), changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...kidDetailRoutes,
     ...getCityTours().filter(isIndexableCityTour).map(t => ({url: `${base}/city-tour/${t.id}`, lastModified: new Date(t.publishedAt), changeFrequency: "monthly" as const, priority: 0.7})),
     // 3) 대량 롱테일 상세 (낮은 우선순위·가끔)

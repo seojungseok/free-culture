@@ -2,7 +2,7 @@
 // Never prints response bodies, environment values, or request headers.
 const base = new URL(process.env.NAS_SMOKE_BASE || "http://127.0.0.1:3000");
 const adsOnly=process.argv.includes('--ads-only');
-const paths = adsOnly?['/', '/event/383591','/api/affiliate/toss']:[
+const paths = adsOnly?['/', '/places/spot/130344','/api/affiliate/toss']:[
   "/",
   "/events",
   "/places",
@@ -50,8 +50,9 @@ for (const path of paths) {
       ? (()=>{try{const result=JSON.parse(body);return result.ready===true&&(!process.env.EXPECTED_COMMIT||result.commit===process.env.EXPECTED_COMMIT);}catch{return false;}})()
       : path === '/places/spot/130344'
       ? body?.includes('https://sokchocul.or.kr/')&&!body?.includes('sokcho-culture.com')
+        &&/<section\b[^>]*\bdata-article-products\b[^>]*>(?:(?!<\/section>)[\s\S])*?<article\b[^>]*\bdata-product="\d+"[^>]*>\s*<a\b(?=[^>]*\bhref="https:\/\/toss\.shopping\/_m\/[\w-]+")(?=[^>]*\brel="[^"]*\bsponsored\b)[^>]*>/.test(body)
       : path === "/event/383591"
-      ? body?.includes('https://mwohaji.kr/event/383591')&&/<section\b[^>]*\bdata-article-products\b[^>]*>(?:(?!<\/section>)[\s\S])*?<article\b[^>]*\bdata-product="\d+"[^>]*>\s*<a\b(?=[^>]*\bhref="https:\/\/toss\.shopping\/_m\/[\w-]+")(?=[^>]*\brel="[^"]*\bsponsored\b)[^>]*>/.test(body)
+      ? body?.includes('https://mwohaji.kr/event/383591')&&body.includes('id="event-guide"')&&!body.includes('data-article-products')
       : path === "/sitemap.xml"
         ? body?.includes("https://mwohaji.kr/") && body?.includes("/event/")
         : true;
