@@ -1,3 +1,7 @@
+import { getIntro, isUsefulVisitText } from "@/lib/tourExtra";
+import { getAllRestaurants } from "@/lib/food";
+import { getPetTravelPlaces } from "@/lib/petTravel";
+import { getCityTours } from "@/lib/cityTours";
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import {filterExperiences} from '@/lib/experienceData';
 import {getRecommendedPlaygroundGuides} from '@/lib/playgroundData';
@@ -56,7 +60,7 @@ function mixForRegion(groups: HomeItem[][], limit = 8): HomeItem[] {
   return Array.from(new Map(mixed.map((item) => [item.id, item])).values()).slice(0, limit);
 }
 
-function rotateItems(items: HomeItem[], key: string): HomeItem[] {
+function rotateItems<T>(items: T[], key: string): T[] {
   if (items.length < 2) return items;
   const offset = Array.from(key).reduce((sum, char) => sum + char.charCodeAt(0), 0) % items.length;
   return [...items.slice(offset), ...items.slice(0, offset)];
@@ -85,13 +89,17 @@ export default function HomePage() {
   }));
   const freeItems = getFree(true).filter((item) => item.imgUrl && item.endDate >= today).sort(eventPriority).slice(0, 8).map((item) => ({ ...eventItem(item), badge: item.priceLabel || "무료 여부 확인" }));
   const kidItems = placeItems.filter((_, index) => places[index]?.isKid).slice(0, 6);
-  const prepItems: HomeItem[] = getPrepArticles().filter(isCookingPrepArticle).slice(0, 4).map((item) => ({ id: `prep-${item.slug}`, href: `/weekend-prep/${item.slug}`, title: item.title, meta: [cookingCategory(item), item.recipe?.servings].filter(Boolean).join(" · "), image: item.cover.url, imageAlt: item.cover.alt, badge: item.dishName || item.coverLabel || "캠핑요리" }));
+  const prepItems: HomeItem[] = getPrepArticles().filter(isCookingPrepArticle).slice(0, 8).map((item) => ({ id: `prep-${item.slug}`, href: `/weekend-prep/${item.slug}`, title: item.title, meta: [cookingCategory(item), item.recipe?.servings].filter(Boolean).join(" · "), image: item.cover.url, imageAlt: item.cover.alt, badge: item.dishName || item.coverLabel || "캠핑요리" }));
   const publishedPlaces = getAllArticles().filter((article) => article.status === "published" && article.publishedAt && article.content.length >= 300).sort((a, b) => Date.parse(b.publishedAt || "") - Date.parse(a.publishedAt || ""));
   const byPlaceId = new Map(placeItems.map((item) => [item.id.slice(6), item]));
   const editorialPlaces = publishedPlaces.map((article) => byPlaceId.get(article.id)).filter((item): item is HomeItem => Boolean(item));
   const representativeItems = editorialPlaces.slice(-6).reverse();
   const newItems = editorialPlaces.filter((item) => !representativeItems.some((representative) => representative.id === item.id)).slice(0, 6);
   const activities=filterExperiences(undefined).slice(0,4);
+  const experiencePlaces = activities.length < 4 ? rotateItems(placeItems.filter(item => {
+    const text=getIntro(item.id.slice(6))?.expguide;
+    return isUsefulVisitText(text) && !/체험\s*(없음|불가)|운영\s*종료|중단/.test(text || "");
+  }),today).slice(0,4-activities.length) : [];
   const playgrounds=getRecommendedPlaygroundGuides().slice(0,4);
   const { end: sunday } = weekRangeYmd(today);
   const performances = getAllEvents()
@@ -100,6 +108,17 @@ export default function HomePage() {
     .sort((a,b) => Number(a.startDate < today) - Number(b.startDate < today) || a.startDate.localeCompare(b.startDate))
     .slice(0, 12).map(eventItem);
   const upcoming = getUpcoming(45).filter(item => item.imgUrl && item.endDate >= item.startDate).slice(0, 8).map(eventItem);
-  return <HomeExplorer performances={performances} upcoming={upcoming}
-    experienceContent={<><ExperienceHome items={activities}/><PlaygroundHome items={playgrounds}/></>} regional={regional} eventItems={weekendItems.slice(0, 8)} kidItems={kidItems} dateItems={dateItems.slice(0, 6)} campItems={campItems.slice(0, 6)} courseItems={courseItems.filter((_, index) => courses[index].duration === "당일").slice(0, 6)} winterContent={<HomeWinterCourses/>} prepItems={prepItems} placeItems={representativeItems} newItems={newItems} freeItems={freeItems} regions={SIDO_LIST.map((name) => ({ name, href: `/region/${(SIDO_SLUG as Record<string, string>)[name]}` }))} siteName={SITE.name} />;
+  const extraGroups = [
+    {title:"맛집탐방",href:"/food",items:rotateItems(getAllRestaurants().filter(x=>x.image && x.menu),today).slice(0,8).map(x=>({
+      id:"food-"+x.id,href:"/food/spot/"+x.id,title:x.title,area:x.area,meta:[x.area,x.menu].filter(Boolean).join(" · "),image:x.image,badge:"맛집"
+    }))},
+    {title:"시티투어",href:"/city-tour",items:rotateItems(getCityTours().filter(x=>x.image),today).slice(0,8).map(x=>({
+      id:"bus-"+x.id,href:"/city-tour/"+x.id,title:x.title,area:x.area,meta:x.area || "",image:x.image || "",badge:"시티투어"
+    }))},
+    {title:"반려동물과 함께",href:"/pet-travel",items:rotateItems(getPetTravelPlaces().filter(x=>x.image),today).slice(0,8).map(x=>({
+      id:"pet-"+x.id,href:"/pet-travel/"+x.id,title:x.title,area:x.area,meta:x.area || "",image:x.image || "",badge:"반려동물 여행"
+    }))},
+  ];
+  return <HomeExplorer extraGroups={extraGroups} performances={performances} upcoming={upcoming}
+    experienceContent={<><ExperienceHome items={activities} places={experiencePlaces}/><PlaygroundHome items={playgrounds}/></>} regional={regional} eventItems={weekendItems.slice(0, 8)} kidItems={kidItems} dateItems={dateItems.slice(0, 6)} campItems={campItems.slice(0, 6)} courseItems={courseItems.filter((_, index) => courses[index].duration === "당일").slice(0, 6)} winterContent={<HomeWinterCourses/>} prepItems={prepItems} placeItems={representativeItems} newItems={newItems} freeItems={freeItems} regions={SIDO_LIST.map((name) => ({ name, href: `/region/${(SIDO_SLUG as Record<string, string>)[name]}` }))} siteName={SITE.name} />;
 }

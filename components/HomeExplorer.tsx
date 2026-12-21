@@ -12,12 +12,17 @@ import {homeFilters,homeCandidates} from "@/lib/home-discovery.mjs";
 import styles from './HomeExplorer.module.css';
 
 export type HomeItem = { id: string; href: string; title: string; meta: string; image: string; imageAlt?:string; badge: string; area?: string; start?: string; end?: string; kids?:boolean;free?:boolean; description?:string; route?:string[]; duration?:string; tripDuration?:'당일'|'1박2일' };
-type Props = { performances:HomeItem[]; upcoming:HomeItem[]; experienceContent:ReactNode; regional: Record<string, HomeItem[]>; eventItems: HomeItem[]; freeItems: HomeItem[]; kidItems: HomeItem[]; dateItems: HomeItem[]; campItems: HomeItem[]; courseItems: HomeItem[]; winterContent: ReactNode; prepItems: HomeItem[]; placeItems: HomeItem[]; newItems: HomeItem[]; regions: { name: string; href: string }[]; siteName: string };
+type Props = { extraGroups: {title:string;href:string;items:HomeItem[]}[]; performances:HomeItem[]; upcoming:HomeItem[]; experienceContent:ReactNode; regional: Record<string, HomeItem[]>; eventItems: HomeItem[]; freeItems: HomeItem[]; kidItems: HomeItem[]; dateItems: HomeItem[]; campItems: HomeItem[]; courseItems: HomeItem[]; winterContent: ReactNode; prepItems: HomeItem[]; placeItems: HomeItem[]; newItems: HomeItem[]; regions: { name: string; href: string }[]; siteName: string };
 const savedKey = SAVED_KEY;
 const regionalAreas: Record<string, string[]> = { 충청: ["충북", "충남", "대전", "세종"], 경상: ["경북", "경남", "부산", "대구", "울산"], 전라: ["전북", "전남", "광주"], 전국: [] };
-const categories = [["🔬", "체험·교육", "/experiences"], ["🎭", "문화행사", "/events"], ["🌿", "나들이", "/places"], ["🗺️", "여행코스", "/course"], ["❄️", "겨울여행", "/winter-travel"], ["🎿", "스키장", "/ski-stays"], ["🚌", "시티투어", "/city-tour"], ["⛺", "캠핑", "/camping"], ["🍽️", "맛집탐방", "/food"], ["🐾", "반려동물 여행", "/pet-travel"], ["👨‍👩‍👧", "아이와 함께", "/kids"], ["💛", "데이트", "/date"], ["🧺", "캠핑요리", "/weekend-prep"]];
+const categories = [
+  ["🎭","문화행사","/events"],["❄️","겨울여행","/winter-travel"],["🔬","체험·교육","/experiences"],["🎟️","무료행사","/free"],
+  ["🌿","나들이","/places"],["🗺️","여행코스","/course"],["🚌","시티투어","/city-tour"],["🎿","스키장","/ski-stays"],
+  ["🛝","놀이터","/playgrounds"],["👨‍👩‍👧","아이와 함께","/kids"],["🐾","반려동물 여행","/pet-travel"],["💛","데이트","/date"],
+  ["⛺","캠핑","/camping"],["🧺","캠핑요리","/weekend-prep"],["🍽️","맛집탐방","/food"],["🎮","미니게임","/game"],
+];
 
-export default function HomeExplorer({ performances, upcoming, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
+export default function HomeExplorer({ extraGroups, performances, upcoming, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
   const routes = [
     ['서울', '덕수궁에서 정동길까지', 'seoul-jeongdong-winter-daytrip', '126509-20261106.webp', '눈 덮인 덕수궁'],
     ['속초', '외옹치에서 속초해변까지', 'gangwon-sokcho-oeongchi-winter','gw-1932003-9463a4b85b.jpg','외옹치에서 바라본 속초 해안선'],
@@ -37,7 +42,7 @@ export default function HomeExplorer({ performances, upcoming, experienceContent
   const regionLinks = regions.filter((item) => (regionalAreas[region] || [region]).includes(item.name));
   useEffect(() => { const sync = () => { try { setSaved(parseSaved(localStorage.getItem(savedKey)).filter(t => t.stops.length === 1).map(t => t.stops[0].href)); } catch {} }; sync(); window.addEventListener("trip-saved", sync); window.addEventListener("storage", sync); return () => { window.removeEventListener("trip-saved", sync); window.removeEventListener("storage", sync); }; }, []);
   const submit = (event: FormEvent) => { event.preventDefault(); if (query.trim()) router.push(`/search?q=${encodeURIComponent(query.trim())}`); };
-  const toggleSave = (item: HomeItem) => { try { const old = parseSaved(localStorage.getItem(savedKey)); const exists = old.some(t => t.stops.length === 1 && t.stops[0].href === item.href); if (!exists && old.length >= 100) { alert("보관함은 최대 100개까지 저장할 수 있어요."); return; } const kind: TripStop["kind"] = item.id.startsWith("event-") ? "event" : item.id.startsWith("camp-") ? "camp" : item.id.startsWith("course-") || item.id.startsWith("date-") ? "course" : "place"; const next = exists ? old.filter(t => !(t.stops.length === 1 && t.stops[0].href === item.href)) : [{ id: item.id, title: item.title, stops: [{ id: item.id, title: item.title, href: item.href, area: item.area || "", image: item.image, start: item.start, end: item.end, kind }] }, ...old]; localStorage.setItem(savedKey, JSON.stringify(next)); window.dispatchEvent(new Event("trip-saved")); } catch { alert("브라우저에서 저장을 허용한 뒤 다시 시도해 주세요."); } };
+  const toggleSave = (item: HomeItem) => { try { const old = parseSaved(localStorage.getItem(savedKey)); const exists = old.some(t => t.stops.length === 1 && t.stops[0].href === item.href); if (!exists && old.length >= 100) { alert("보관함은 최대 100개까지 저장할 수 있어요."); return; } const kind: TripStop["kind"] = item.id.startsWith("food-") ? "food" : item.id.startsWith("pet-") ? "pet" : item.id.startsWith("bus-") ? "course" : item.id.startsWith("event-") ? "event" : item.id.startsWith("camp-") ? "camp" : item.id.startsWith("course-") || item.id.startsWith("date-") ? "course" : "place"; const next = exists ? old.filter(t => !(t.stops.length === 1 && t.stops[0].href === item.href)) : [{ id: item.id, title: item.title, stops: [{ id: item.id, title: item.title, href: item.href, area: item.area || "", image: item.image, start: item.start, end: item.end, kind }] }, ...old]; localStorage.setItem(savedKey, JSON.stringify(next)); window.dispatchEvent(new Event("trip-saved")); } catch { alert("브라우저에서 저장을 허용한 뒤 다시 시도해 주세요."); } };
   return <div className={'home-explorer '+styles.home}>
     <h1 className="sr-only">주말에 뭐하지?</h1>
     <WeekendBanners hasShows={shows.length > 0}/>
@@ -53,6 +58,8 @@ export default function HomeExplorer({ performances, upcoming, experienceContent
         <Link href="#home-public-discovery">체험·교육</Link>
       </nav>
     </div>
+    <nav className={styles.categories} aria-label="여행 카테고리"><div className={styles.categoryGrid}>{categories.map(([icon,label,href],index)=><Link key={label} href={href} prefetch={index<5?undefined:false} className={styles.category}><span className={styles.categoryIcon} aria-hidden="true">{icon}</span><span>{label}</span></Link>)}</div></nav>
+    <nav className={styles.quickNav} aria-label="빠른 나들이 찾기"><HomeNearbyButton/><Link href="/weekend" aria-label={weekendLabel+" 일정 보기"}>이번 주말</Link><Link href="/plan">맞춤 추천</Link><Link href="/saved">♡ 보관함</Link></nav>
     <div id="home-events">
       <Section title={shows.length ? "이번 주 문화공연" : soon.length ? "다가오는 문화행사" : "이번 주말 문화행사"} href="/events">
         <Rail items={shows.length ? shows : soon.length ? soon : currentEventItems} saved={saved} toggleSave={toggleSave} emptyMessage="새 일정은 문화행사 목록에서 확인하세요."/>
@@ -74,8 +81,6 @@ export default function HomeExplorer({ performances, upcoming, experienceContent
       </Section>
     </div>
     {experienceContent}
-    <nav className={styles.categories} aria-label="여행 카테고리"><div className={styles.categoryGrid}>{categories.filter(item=>item[2]!=='/pet-travel').map(([icon,label,href],index)=><Link key={label} href={href} prefetch={index<5?undefined:false} className={styles.category+(['/winter-travel','/ski-stays'].includes(href)?' '+styles.seasonCategory:'')}><span className={styles.categoryIcon} aria-hidden="true">{icon}</span><span>{label}</span></Link>)}</div></nav>
-    <nav className={styles.quickNav} aria-label="빠른 나들이 찾기"><HomeNearbyButton/><Link href="/weekend" aria-label={weekendLabel+" 일정 보기"}>이번 주말</Link><Link href="/plan">맞춤 추천</Link><Link href="/saved">♡ 보관함</Link></nav>
     {currentFreeItems.length>0&&<Section title="무료 공연·전시와 체험" href="/free" description="일부 무료 행사는 대상과 신청 조건을 확인하세요."><Rail items={currentFreeItems} saved={saved} toggleSave={toggleSave}/></Section>}
     {winterContent}
     <Section title="지역별 나들이" href="/places">
@@ -95,6 +100,9 @@ export default function HomeExplorer({ performances, upcoming, experienceContent
     {prepItems.length>0&&<Section title="캠핑요리" href="/weekend-prep"><Rail items={prepItems} saved={saved} toggleSave={toggleSave}/></Section>}
     {placeItems.length>0&&<Section title="대표 장소" href="/places"><Rail items={placeItems} saved={saved} toggleSave={toggleSave}/></Section>}
     {newItems.length>0&&<Section title="새로 둘러볼 콘텐츠" href="/places"><Rail items={newItems} saved={saved} toggleSave={toggleSave}/></Section>}
+    {extraGroups.map(group => group.items.length ? <Section key={group.href} title={group.title} href={group.href}>
+      <Rail items={group.items} saved={saved} toggleSave={toggleSave}/>
+    </Section> : null)}
     <HomeRegionPicker regions={regions}/>
     <GamePromoBanner/>
   </div>;
@@ -103,15 +111,17 @@ function Section({title,href,description,children}:{title:string;href:string;des
  return <section className={styles.section}><div className={styles.sectionHeading}><div><h2>{title}</h2>{description&&<p>{description}</p>}</div><Link href={href} className={styles.moreLink}>더보기 <span aria-hidden="true">›</span></Link></div>{children}</section>;
 }
 function Rail({items,saved,toggleSave,limit=4,emptyMessage="추천할 콘텐츠를 준비하고 있어요."}:{items:HomeItem[];saved:string[];toggleSave:(item:HomeItem)=>void;limit?:number;emptyMessage?:string}){
+ const [expanded,setExpanded]=useState(false);
  if(!items.length)return <p className={styles.empty}>{emptyMessage}</p>;
- return <div className={styles.cardGrid}>{items.slice(0,limit).map((item,index)=><article key={item.id} className={styles.card}><Link href={item.href} prefetch={index===0?undefined:false} className={styles.cardLink}><div className={styles.cardImage}>{item.image?.trim()&&<img src={item.image} alt={item.imageAlt||item.title} onError={event=>{event.currentTarget.hidden=true;}} loading="lazy" decoding="async" width={360} height={225}/>}<span className={item.id.startsWith("prep-")?"camp-dish-label":styles.cardBadge}>{item.badge}</span></div><div className={styles.cardBody}><h3>{item.id.startsWith("prep-")?item.title.split(" | ")[0]:item.title}</h3><p className={styles.cardMeta}>{item.meta}</p></div></Link><button type="button" onClick={()=>toggleSave(item)} aria-label={item.title+' '+(saved.includes(item.href)?'보관 취소':'보관')} aria-pressed={saved.includes(item.href)} className={styles.saveButton}>{saved.includes(item.href)?'♥':'♡'}</button></article>)}</div>;
+ return <><div className={styles.cardGrid}>{items.slice(0,expanded ? 8 : limit).map((item,index)=><article key={item.id} className={styles.card}><Link href={item.href} prefetch={index===0?undefined:false} className={styles.cardLink}><div className={styles.cardImage}>{item.image?.trim()&&<img src={item.image} alt={item.imageAlt||item.title} onError={event=>{event.currentTarget.hidden=true;}} loading="lazy" decoding="async" width={360} height={225}/>}<span className={item.id.startsWith("prep-")?"camp-dish-label":styles.cardBadge}>{item.badge}</span></div><div className={styles.cardBody}><h3>{item.id.startsWith("prep-")?item.title.split(" | ")[0]:item.title}</h3><p className={styles.cardMeta}>{item.meta}</p></div></Link><button type="button" onClick={()=>toggleSave(item)} aria-label={item.title+' '+(saved.includes(item.href)?'보관 취소':'보관')} aria-pressed={saved.includes(item.href)} className={styles.saveButton}>{saved.includes(item.href)?'♥':'♡'}</button></article>)}</div>
+ {items.length>limit && <button type="button" aria-expanded={expanded} className={styles.reveal} onClick={()=>setExpanded(!expanded)}>{expanded ? "접기 ↑" : "추천 "+(Math.min(items.length,8)-limit)+"개 더 보기 ↓"}</button>}</>;
 }
 
 function WeekendBanners({hasShows}:{hasShows:boolean}) {
   const slides = [
-    {image:"concert", title:hasShows ? "이번 주 문화공연" : "문화행사", target:"#home-events"},
-    {image:"snow", title:"겨울 여행지", target:"#home-winter"},
-    {image:"learn", title:"체험·교육", target:"#home-public-discovery"},
+    {image:"concert", line:hasShows ? "공연 보러 갈까?" : "어디로 가볼까?", title:hasShows ? "이번 주 문화공연" : "문화행사", target:"#home-events"},
+    {image:"snow", line:"눈길 따라 사뿐사뿐", title:"겨울 여행지", target:"#home-winter"},
+    {image:"learn", line:"두 손으로 조물조물", title:"체험·교육", target:"#home-public-discovery"},
   ];
   const [active,setActive] = useState(0);
   const track = useRef<HTMLDivElement>(null);
@@ -120,13 +130,13 @@ function WeekendBanners({hasShows}:{hasShows:boolean}) {
       const el=event.currentTarget;
       setActive(Math.max(0,Math.min(slides.length-1,Math.round(el.scrollLeft/el.clientWidth))));
     }}>
-      {slides.map(({image,title,target},index)=>
+      {slides.map(({image,title,line,target},index)=>
         <a key={image} href={target} className={styles.slide} data-light={image==="snow"} tabIndex={active===index?0:-1}>
           <img className={styles.scenery} src={"/weekend-"+image+"-1600.webp"}
             srcSet={"/weekend-"+image+"-800.webp 800w, /weekend-"+image+"-1600.webp 1600w"}
             sizes="(max-width:799px) 100vw, (max-width:1240px) 760px, 1088px"
             alt="" fetchPriority={index===0?"high":"low"} width="1600" height="640"/>
-          <strong>{title} <span aria-hidden="true">›</span></strong>
+          <strong><em>{title}</em>{line} <span aria-hidden="true">›</span></strong>
         </a>)}
     </div>
     <div className={styles.pager} data-light={active===1}>
