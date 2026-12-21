@@ -52,11 +52,6 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
         <input name="q" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="지역·공연·체험 검색" aria-label="지역·축제·여행지·캠핑요리 검색"/>
         <button type="submit">검색</button>
       </form>
-      <nav className={styles.topicLinks} aria-label="이번 주 추천 주제">
-        <Link href="#home-events">{shows.length ? "문화공연" : "문화행사"}</Link>
-        <Link href="#home-winter">겨울 여행지</Link>
-        <Link href="#home-public-discovery">체험·교육</Link>
-      </nav>
     </div>
     <nav className={styles.categories} aria-label="여행 카테고리"><div className={styles.categoryGrid}>{categories.map(([icon,label,href],index)=><Link key={label} href={href} prefetch={index<5?undefined:false} className={styles.category}><span className={styles.categoryIcon} aria-hidden="true">{icon}</span><span>{label}</span></Link>)}</div></nav>
     <nav className={styles.quickNav} aria-label="빠른 나들이 찾기"><HomeNearbyButton/><Link href="/weekend" aria-label={weekendLabel+" 일정 보기"}>이번 주말</Link><Link href="/plan">맞춤 추천</Link><Link href="/saved">♡ 보관함</Link></nav>

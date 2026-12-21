@@ -176,10 +176,7 @@
 .discovery{display:flex;align-items:center;gap:20px;width:calc(100% - 36px);max-width:920px;margin:16px auto 0}
 .discovery .searchForm{margin:0;flex:1;min-width:0;max-width:none;border-color:#1d4670;border-radius:16px}
 .discovery .searchForm button{background:#123d6d;min-height:44px}
-.topicLinks{display:flex;gap:8px;justify-content:space-between}
-.topicLinks a,.citySearch{min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#164576;font-size:14px}
-.topicLinks a{border-radius:14px;background:#eef5fe;padding:0 16px}
-.topicLinks a:hover{background:#dceaff}
+.citySearch{min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#164576;font-size:14px}
 .winterPicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .winterPicks article{display:grid;grid-template-columns:1fr auto;align-items:center}
 .winterPhoto{grid-column:1/-1;display:flex;flex-direction:column;justify-content:flex-end;position:relative;isolation:isolate;padding:16px;aspect-ratio:1.5;color:white;overflow:hidden;border-radius:16px;background:#25445e}
@@ -192,8 +189,6 @@
 @media(max-width:799px){
  .cover{width:calc(100% - 56px)}
  .discovery{display:block;margin-top:12px;max-width:690px}
- .topicLinks{margin-top:10px}
- .topicLinks a{padding:0 4px;flex:1;font-size:clamp(13px,3.6vw,15px)}
  .filterRow button,.intentRow button,.searchForm input{min-height:44px}
  .winterPicks{grid-template-columns:1fr;gap:8px}
  .winterPhoto{aspect-ratio:2.65}
