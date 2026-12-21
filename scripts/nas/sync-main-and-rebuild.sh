@@ -79,7 +79,7 @@ refresh_and_check() {
   fi
   # A previous release may still be installed when GitHub is unavailable.
   # Only pass known, non-sensitive status lines to DSM and the persistent log.
-  safe_report="$(printf '%s\n' "$refresh_report" | awk '/^SHARELINK_SYNC_(OK|PARTIAL) products=[0-9]+ verifiedTimedDeals=[0-9]+$/ || /^SHARELINK_SYNC_CACHED products=[0-9]+$/ || /^SHARELINK_SYNC_FAILED reason=[a-z_]+ exit=[0-9]+$/ || /^SHARELINK_SYNC_SKIPPED scheduled maintenance$/')"
+  safe_report="$(printf '%s\n' "$refresh_report" | awk '/^SHARELINK_SYNC_DISABLED$/ || /^SHARELINK_SYNC_(OK|PARTIAL) products=[0-9]+ verifiedTimedDeals=[0-9]+$/ || /^SHARELINK_SYNC_CACHED products=[0-9]+$/ || /^SHARELINK_SYNC_FAILED reason=[a-z_]+ exit=[0-9]+$/ || /^SHARELINK_SYNC_SKIPPED scheduled maintenance$/')"
   printf '%s\n' "$safe_report" >> "$LOG"
   printf '%s\n' "$safe_report"
   if [ "$refresh_status" -eq 0 ] && [ "$safe_report" = "SHARELINK_SYNC_SKIPPED scheduled maintenance" ]; then

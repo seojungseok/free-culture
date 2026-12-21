@@ -1,5 +1,11 @@
 #!/bin/sh
 set -eu
+# Public shopping feeds are retired. Do not start a vendor session or read
+# credentials during normal deploys. The runner still verifies the public site.
+if [ "${MWOHAJI_REFRESH_TOSS:-0}" != "1" ]; then
+  printf '%s\n' 'SHARELINK_SYNC_DISABLED'
+  exit 0
+fi
 APP="/volume1/projects/free-culture/app"
 ENV_FILE="$APP/runtime/sharelink.env"
 # Never source the env file, or print the Docker/Node error text: either may

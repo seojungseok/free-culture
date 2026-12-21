@@ -59,7 +59,7 @@ function run(t,mode){
   write('app/runtime/sharelink/public/editorial.json','{"products":[{}]}');
   if(mode!=='missing')write('app/runtime/sharelink.env',mode==='incomplete'?'TOSS_SHARELINK_ACCESS_KEY=dummy\n':
     'TOSS_SHARELINK_ACCESS_KEY=dummy\nTOSS_SHARELINK_SECRET_KEY=sensitive-untrusted-text\nTOSS_SHARELINK_PUBLISHER_ID=fixture\n');
-  write('app/data/site-release.json',JSON.stringify({commit:mode==='deployed'||mode==='downloadFail'||mode==='releaseFail'?'0'.repeat(40):sha}));
+  write('app/data/site-release.json',JSON.stringify({commit:mode==='disabled'||mode==='deployed'||mode==='downloadFail'||mode==='releaseFail'?'0'.repeat(40):sha}));
   write('.deploy/main.commit',mode==='sameArchive'?'old':sha);
   if(mode==='locked')write('.deploy/update.lock/running');
   if(mode==='sameArchive')write('.deploy/main.tar.gz.sha256','e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
@@ -83,7 +83,7 @@ mkdir -p "$base/scripts/nas"
 for file in package.json Dockerfile.nas compose.nas.yml scripts/nas/smoke.mjs; do echo stub > "$base/$file"; done
 `);
   const result=spawnSync(shell,['-c','export FIXTURE="$PWD"; exec /bin/sh ./run.sh'],{
-    cwd:dir,env:{...process.env,MODE:mode==='releaseFail'?'error':mode,NAS_SYNC_RUNNER:'0'},timeout:20000,encoding:'utf8'
+    cwd:dir,env:{...process.env,MWOHAJI_REFRESH_TOSS:mode==='disabled'?'':'1',MODE:mode==='releaseFail'?'error':mode,NAS_SYNC_RUNNER:'0'},timeout:20000,encoding:'utf8'
   });
   assert.ifError(result.error);
   const output=result.stdout+result.stderr;
@@ -130,4 +130,11 @@ test('scheduled maintenance respects the collector skip and does not demand a li
   assert.equal(r.status,0,r.output+r.log);
   assert.deepEqual(r.steps,['collector']);
   assert.match(r.log,/scheduled maintenance/);
+});
+
+test('disabled shopping skips the collector but still checks for public advertising',t=>{
+  const r=run(t,'disabled');
+  assert.equal(r.status,0,r.output+r.log);
+  assert.deepEqual(r.steps,['build','smoke','stored','ads']);
+  assert.match(r.log,/SHARELINK_SYNC_DISABLED/);
 });
