@@ -14,3 +14,5 @@ docs
 public/food/badamaeul/hoe.webp
 public/food/badamaeul/mulhoe.webp
 public/food/badamaeul/ramyeon.webp
+# Keep the legacy static placeholder from shadowing app/ads.txt/route.ts on NAS.
+public/ads.txt
