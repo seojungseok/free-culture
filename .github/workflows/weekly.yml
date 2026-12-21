@@ -149,7 +149,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/data-freshness.json data/places.json data/camping.json data/place-details.json data/place-overviews.json \
+          git add data/data-freshness.json data/places.json data/camping.json data/camping-visits.json data/place-details.json data/place-overviews.json \
                   data/restaurants.json data/restaurant-intro.json data/place-intro.json \
                   data/place-info.json data/camping-images.json data/photo-gallery.json data/festivals.json data/pet-travel.json data/parking.json
           if git diff --staged --quiet; then

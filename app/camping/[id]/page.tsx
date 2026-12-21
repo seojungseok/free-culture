@@ -1,9 +1,11 @@
+import VisitShortcuts from "@/components/VisitShortcuts";
 import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import NextStop from "@/components/NextStop";
 import VisitChecklist from "@/components/VisitChecklist";
 import SourceNote from "@/components/SourceNote";
 import { visitChecks } from "@/lib/visitPlanning";
+import visitData from "@/data/camping-visits.json";
 import campingData from "@/data/camping.json";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -63,7 +65,9 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
   const spotLike = { id: c.id, area: c.area, mapx: c.mapx, mapy: c.mapy } as unknown as Parameters<typeof nearbyPlaces>[0];
   const nearPlaces = nearbyPlaces(spotLike, 6);
   const nearFood = nearbyRestaurants({ area: c.area, mapx: c.mapx, mapy: c.mapy }, 3);
-  const story = c.intro.trim();
+  const visits = visitData as Record<string, { name: string; story: string; rows: string[][]; checkedAt: string }>;
+  const visit = visits[c.id]?.name === c.name && c.listed !== false ? visits[c.id] : undefined;
+  const story = visit?.story || c.intro.trim();
   const plan = visitChecks({ kind: "camp", season: c.operPd, reservation: c.resve, facilities: facs, pet: c.petRaw });
 
   const jsonLd = {
@@ -89,7 +93,7 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
   };
 
   return (
-    <Container className="max-w-[820px] pb-16 pt-5">
+    <Container className="visit-detail max-w-[820px] pb-16 pt-5">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <nav className="mb-3 flex flex-wrap items-center gap-1 text-[12.5px] text-ink-faint">
@@ -107,6 +111,12 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
       <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">{c.name}</h1>
       <p className="mt-1 text-[13px] text-ink-faint">{region}</p>
 
+      {(c.listed === false || c.operationStatus === "휴장") && (
+        <p className="mt-3 rounded-xl bg-amber-50 p-3 text-[15px] font-medium leading-6 text-amber-950">
+          {c.listed === false ? "최근 고캠핑 목록에서 확인되지 않은 곳입니다." : "고캠핑에 휴장으로 등록되어 있습니다."} 방문 전 운영 여부를 확인하세요.
+        </p>
+      )}
+      <VisitShortcuts mapUrl={mapUrl} address={c.addr} tel={c.tel} info hours={c.operationStatus === "휴장" ? undefined : visit?.rows.find(([key]) => key === "운영 요일")?.[1]} />
       {c.image && (
         <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-black/[0.04]">
           <Image src={c.image} alt={c.name} fill sizes="820px" className="object-cover" unoptimized priority />
@@ -121,21 +131,27 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      <LocalChoices origin={c} exclude={"camp:"+c.id}/>
-      <VisitChecklist pageId={`camp:${id}`} items={plan} />
-
       {/* 소개글 — 원출처에서 받은 실제 안내 */}
       {story && <section className="mt-6">
         <h2 className="mb-3 flex items-center gap-1.5 text-[17px] font-extrabold text-ink">
           <span>📖</span> 이런 곳이에요
         </h2>
-        <p className="text-[15px] leading-[1.85] text-ink-soft">{story}</p>
+        {story.length > 360 ? <details className="group">
+          <summary className="cursor-pointer list-none text-base leading-7">
+            <span className="line-clamp-3 group-open:hidden">{story.slice(0, 170)}…</span>
+            <span className="inline-flex min-h-11 items-center font-bold text-freedark group-open:hidden">소개 전체 보기 ↓</span>
+            <span className="hidden min-h-11 items-center font-bold text-freedark group-open:inline-flex">소개 접기 ↑</span>
+          </summary>
+          <p className="text-base leading-7">{story}</p>
+        </details> : <p className="text-base leading-7">{story}</p>}
+        {visit?.story && <p className="mt-2 text-xs text-ink-faint">소개 자료 제공 · 한국관광공사 고캠핑</p>}
       </section>}
 
-      <dl className="mt-7 divide-y divide-line rounded-2xl border border-line bg-white">
+      <dl id="visit-info" className="mt-7 divide-y divide-line rounded-2xl border border-line bg-white">
         {c.addr && <Row label="주소" value={c.addr} />}
         {c.tel && <Row label="전화" value={c.tel} />}
         {c.operPd && <Row label="운영기간" value={c.operPd} />}
+        {visit?.rows.map(([label, value]) => <Row key={label} label={label} value={value} />)}
         {c.resve && <Row label="예약" value={c.resve} />}
         {(isUsefulVisitText(c.petRaw) || c.pet) && <Row label="반려동물" value={isUsefulVisitText(c.petRaw) ? c.petRaw : "가능"} />}
         {c.homepage && (
@@ -152,6 +168,8 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
         <Link href={`/camping?area=${encodeURIComponent(c.area)}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-ink-soft transition hover:border-free/40 hover:text-free">{c.area} 다른 캠핑장 →</Link>
       </div>
 
+      <LocalChoices origin={c} exclude={"camp:"+c.id}/>
+      <VisitChecklist pageId={`camp:${id}`} items={plan} />
       <NextStop camping anchor={{id:"camp:"+c.id,title:c.name,href:"/camping/"+c.id,area:c.area,kind:"camp",image:c.image,address:c.addr,x:Number(c.mapx),y:Number(c.mapy)}}/>
       {nearFood.length > 0 && (
         <section className="mt-8">
@@ -179,7 +197,7 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
       <CampingCookingGuide compact />
 
 
-      <SourceNote name="한국관광공사 고캠핑" href="https://www.gocamping.or.kr/" dates={[{ label: "기본정보 수집일", at: (c as typeof c & { checkedAt?: string }).checkedAt }, { label: "기본 목록 갱신일", at: campingData.generatedAt }]} officialUrl={c.homepage} />
+      <SourceNote name="한국관광공사 고캠핑" href="https://www.gocamping.or.kr/" dates={[{ label: "캠핑장 상세정보 수집일", at: visit?.checkedAt }, { label: "기본정보 수집일", at: (c as typeof c & { checkedAt?: string }).checkedAt }, { label: "기본 목록 갱신일", at: campingData.generatedAt }]} officialUrl={c.homepage} />
     </Container>
   );
 }

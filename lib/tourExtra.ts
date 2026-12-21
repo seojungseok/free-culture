@@ -84,6 +84,8 @@ export const INTRO_FIELDS: { key: keyof PlaceIntro; label: string }[] = [
   { key: "packing", label: "포장" },
   { key: "kidsfacility", label: "어린이 시설" },
   { key: "reservation", label: "예약" },
+  { key: "expguide", label: "체험 안내" },
+  { key: "scale", label: "시설 규모" },
   { key: "openperiod", label: "운영기간" },
   { key: "babycarriage", label: "유모차 대여" },
   { key: "pet", label: "반려동물" },
@@ -113,7 +115,7 @@ function rowsFrom(it: PlaceIntro | undefined, fields: typeof INTRO_FIELDS): { la
   if (!it) return [];
   const rows: { label: string; value: string }[] = [];
   for (const f of fields) {
-    const v = it[f.key];
+    const v = f.key === "kidsfacility" && it.kidsfacility === "1" ? "있음" : it[f.key];
     if (v && isUsefulVisitText(String(v))) rows.push({ label: f.label, value: displayAddress(String(v)) });
   }
   return rows;

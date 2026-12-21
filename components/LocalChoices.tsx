@@ -41,8 +41,8 @@ export default function LocalChoices({origin,exclude}:{origin:{mapx?:string;mapy
   <h2 className="mb-2 text-base font-bold text-teal-950">반경 3km 안에서 함께 갈 곳</h2>
   {[...groups].map(([group,items])=>{
    const first=[...items.values()].reduce((a,b)=>a.km<=b.km?a:b);
-   return <p key={group} className="my-2 flex flex-wrap gap-x-3 leading-6"><b>{group} {items.size}{group==='행사'?'건':'곳'}</b>
-    <span>{first.href?<Link prefetch={false} href={first.href} className="underline underline-offset-4">{first.name}</Link>:first.name} · {first.km<.05?'50m 이내':distanceLabel(first.km)}</span></p>;
+   return <p key={group} className="flex min-h-11 flex-wrap items-center gap-x-3 leading-6"><b>{group} {items.size}{group==='행사'?'건':'곳'}</b>
+    <span>{first.href?<Link prefetch={false} href={first.href} className="inline-block py-2.5 underline underline-offset-4">{first.name}</Link>:first.name} · {first.km<.05?'50m 이내':distanceLabel(first.km)}</span></p>;
   })}
   <p className="mt-3 text-xs leading-5 text-slate-600">좌표가 있는 등록 자료 중 가장 가까운 곳을 직선거리로 표시합니다. {groups.has('행사')&&('행사는 '+day.slice(0,4)+'.'+day.slice(4,6)+'.'+day.slice(6)+'이 행사 기간에 포함된 일정입니다.')}</p>
  </aside>;

@@ -46,7 +46,7 @@ export default function HomeExplorer({ winterFirst, experienceContent, regional,
       <h1 className={styles.homeTitle}>이번 주말, 어디 갈까요?</h1>
       <form action="/search" method="get" onSubmit={submit} className={styles.searchForm} role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input name="q" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="지역, 축제, 캠핑요리 검색" aria-label="지역·축제·여행지·캠핑요리 검색"/>
+        <input name="q" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="지역·축제·캠핑요리" aria-label="지역·축제·여행지·캠핑요리 검색"/>
         <button type="submit">검색</button>
       </form>
       <nav className={styles.shortcuts} aria-label="지역과 주제 바로 찾기">

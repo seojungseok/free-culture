@@ -193,3 +193,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:110p
 
 :root{--shop-action:#20543d;--shop-hover:#143d2d;--shop-soft:#edf5f0}
 .camp-dish-label{position:absolute;width:max-content;top:9px;left:9px;max-width:calc(100% - 58px);background:rgba(15,45,35,.84);color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:4px 9px;font-size:clamp(12px,1.2vw,15px);font-weight:750;line-height:1.4;letter-spacing:-.025em;word-break:keep-all;pointer-events:none}
+
+.visit-detail { overflow-wrap:anywhere }
+.visit-detail h1 { word-break:keep-all; text-wrap:balance }
+.visit-detail #visit-info { scroll-margin-top:2.5rem }
+.visit-detail dl > div > dt { width:5rem; color:#475569; line-height:1.6 }
+.visit-detail dl > div > dd { font-size:15px; line-height:1.7 }
+@media(max-width:374px){
+  .visit-detail dl > div:has(> dt) { flex-direction:column; gap:.25rem; padding:.75rem }
+  .visit-detail dl > div > dt { width:auto }
+}

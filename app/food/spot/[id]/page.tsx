@@ -1,3 +1,4 @@
+import VisitShortcuts from "@/components/VisitShortcuts";
 import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import BadamaeulDetail from "@/components/BadamaeulDetail";
@@ -157,7 +158,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
   };
 
   return (
-    <Container className="max-w-[820px] pb-16 pt-5">
+    <Container className="visit-detail max-w-[820px] pb-16 pt-5">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }} />
       <nav className="mb-3 flex flex-wrap items-center gap-1 text-[12.5px] text-ink-faint">
@@ -172,14 +173,13 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
 
       {isBada ? <>
         <BadamaeulDetail r={r} gallery={gallery} mapUrl={mapUrl} />
-        <LocalChoices origin={r} exclude={"food:"+r.id}/>
-      <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
-      </> : <>
+        </> : <>
       <div className="mb-2 flex items-center gap-2">
         <span className="rounded-md bg-tint px-2 py-0.5 text-[11px] font-bold text-freedark">🍽️ {food}</span>
         <span className="text-[12.5px] text-ink-faint">{r.area}</span>
       </div>
       <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">{r.title}</h1>
+      <VisitShortcuts mapUrl={mapUrl} address={r.addr} tel={tel} info={bizRows.length > 0} hours={visit?.usetime} closed={visit?.restdate} />
       {bizRows.some(row=>row.label==='대표메뉴') && <p className="mt-2 mb-3 break-words text-sm leading-6 text-ink-soft">대표 메뉴 · {bizRows.find(row=>row.label==='대표메뉴')?.value}</p>}
       <TripSave trip={{id:"food:"+r.id,title:r.title,stops:[{id:"food:"+r.id,title:r.title,href:"/food/spot/"+r.id,area:r.area,kind:"food",address:r.addr}]}}/>
 
@@ -189,8 +189,6 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         </div>
       )}
 
-      <LocalChoices origin={r} exclude={"food:"+r.id}/>
-      <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
 
       {overview && (
         <p className="mt-5 whitespace-pre-line text-[15px] leading-[1.8] text-ink-soft">{overview}</p>
@@ -229,7 +227,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
       {bizRows.length > 0 && (
         <section className="mt-6">
           <h2 className="mb-2 text-[16px] font-extrabold text-ink">🕒 영업 정보</h2>
-          <dl className="divide-y divide-line rounded-2xl border border-line bg-white">
+          <dl id="visit-info" className="divide-y divide-line rounded-2xl border border-line bg-white">
             {bizRows.map((row) => (
               <div key={row.label} className="flex gap-3 px-4 py-3">
                 <dt className="w-16 shrink-0 text-[13px] font-bold text-ink-faint">{row.label}</dt>
@@ -240,6 +238,8 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         </section>
       )}
 
+      <LocalChoices origin={r} exclude={"food:"+r.id}/>
+      <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
       </>}
       {nearPlaces.length > 0 && (
         <section className="mt-6">

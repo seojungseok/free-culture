@@ -23,7 +23,7 @@ export default function VisitChecklist({ pageId, items }: { pageId: string; menu
   }
   if (!items.length) return null;
   return <details className="mt-6 rounded-2xl border border-free/20 bg-tint/40 p-4 sm:p-5" aria-label="방문 전 체크리스트">
-    <summary className="cursor-pointer font-bold">
+    <summary className="min-h-11 cursor-pointer py-2 font-bold">
       방문 준비 목록 ·
       <span className="text-[12px] font-semibold text-ink-faint" aria-live="polite">{checked.length}/{items.length} 확인</span>
     </summary>

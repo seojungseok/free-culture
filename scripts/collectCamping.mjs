@@ -2,6 +2,7 @@
 //  전국 ≈ 3,065곳. numOfRows=1000 → 3~4콜. DATA_GO_KR_KEY 공용(별도 서비스라 KorService2와 한도 분리).
 // 실행: node scripts/collectCamping.mjs
 
+import { campVisit } from "./lib/campVisit.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -92,6 +93,7 @@ async function main() {
   }
 
   const byId = new Map((previous.camps || []).map((camp) => [camp.id, camp]));
+  const visits = readCache("camping-visits.json", {});
   const checkedIds = new Set();
   for (const it of items) {
     const id = String(it.contentId || "");
@@ -117,6 +119,7 @@ async function main() {
       intro: String(it.lineIntro || "").replace(/\s+/g, " ").trim(),
       sourceModifiedAt: String(it.modifiedtime || ""),
     }, checkedAt));
+    visits[id] = campVisit(it, checkedAt);
     checkedIds.add(id);
   }
 
@@ -128,6 +131,7 @@ async function main() {
   for (const c of camps) { for (const t of c.types) byType[t] = (byType[t] || 0) + 1; byArea[c.area] = (byArea[c.area] || 0) + 1; if (c.image) withImg++; if (c.pet) pet++; }
 
   writeCache("camping.json", checkedSnapshot(previous, camps, "camps", { checkedAt, calls: budget.used, failures, complete }));
+  writeCache("camping-visits.json", visits);
   const mb = (fs.statSync(OUT).size / 1048576).toFixed(2);
   console.log(`\n💾 저장: data/camping.json (${camps.length}곳, ${mb}MB)`);
   console.log(`   유형: ${Object.entries(byType).map(([k, v]) => `${k} ${v}`).join(" · ")}`);

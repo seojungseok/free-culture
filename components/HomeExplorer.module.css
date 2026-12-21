@@ -187,3 +187,10 @@
  .story>a{font-size:18px}
  .when{font-size:12px}
 }
+
+@media(max-width:767px){
+  .cities button,.filterRow button,.intentRow button,.searchForm button,.searchForm input {min-height:44px}
+  .cities button {padding-inline:10px}
+  .shortcuts {margin-top:0;justify-content:space-between;gap:0 5px;font-size:clamp(12px,3.3vw,14px)}
+  .shortcuts a {display:inline-flex;align-items:center;min-height:44px}
+}

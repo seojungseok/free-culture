@@ -25,6 +25,7 @@ for(const s of read('places').spots){
   add('/places/spot/'+s.id,'place');
 }
 for(const c of read('camping').camps){
+ if(c.listed===false||c.operationStatus==='휴장')continue;
  if(usable(c.addr)&&usable(c.image)&&usable(c.operPd)&&c.types.length&&Object.values(c.facilities).filter(Boolean).length>=3&&[c.resve,c.homepage,c.petRaw].filter(usable).length>=2)
   add('/camping/'+c.id,'camp');
 }

@@ -1,3 +1,4 @@
+import VisitShortcuts from "@/components/VisitShortcuts";
 import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import NextStop from "@/components/NextStop";
@@ -220,7 +221,7 @@ export default async function SpotDetailPage({
   };
 
   return (
-    <Container className="max-w-[820px] pb-16 pt-5">
+    <Container className="visit-detail max-w-[820px] pb-16 pt-5">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <nav className="mb-3 flex flex-wrap items-center gap-1 text-[12.5px] text-ink-faint">
@@ -242,6 +243,7 @@ export default async function SpotDetailPage({
       <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
         {spot.title}
       </h1>
+      <VisitShortcuts mapUrl={mapUrl} address={spot.addr} tel={tel} info={tipRows.length > 0} hours={cachedIntro?.usetime} closed={cachedIntro?.restdate} />
       {hasSubstantivePlaceInfo(id) && <AdSlot label="본문 상단 광고" />}
 
       {gallery.length > 0 && (
@@ -250,8 +252,6 @@ export default async function SpotDetailPage({
         </div>
       )}
 
-      <LocalChoices origin={spot} exclude={"place:"+spot.id}/>
-      <VisitChecklist pageId={`place:${id}`} items={plan} />
 
       {article ? (
         <>
@@ -306,7 +306,7 @@ export default async function SpotDetailPage({
       {tipRows.length > 0 && (
         <section className="mt-6">
           <h2 className="mb-2 text-[16px] font-extrabold text-ink">🧭 방문 정보</h2>
-          <dl className="divide-y divide-line rounded-2xl border border-line bg-white">
+          <dl id="visit-info" className="divide-y divide-line rounded-2xl border border-line bg-white">
             {tipRows.map((r) => (
               <div key={r.label} className="flex gap-3 px-4 py-3">
                 <dt className="w-16 shrink-0 text-[13px] font-bold text-ink-faint">{r.label}</dt>
@@ -351,6 +351,8 @@ export default async function SpotDetailPage({
         </section>
       )}
 
+      <LocalChoices origin={spot} exclude={"place:"+spot.id}/>
+      <VisitChecklist pageId={`place:${id}`} items={plan} />
       <NextStop anchor={{id:"place:"+spot.id,title:spot.title,href:"/places/spot/"+spot.id,area:spot.area,kind:"place",image:spot.image,address:spot.addr,x:Number(spot.mapx),y:Number(spot.mapy),free:admission==="free",kids:!!spot.isKid}}/>
       {/* 이 장소가 포함된 여행코스 — 하루 동선을 통째로 제안해 다음 페이지로 이어준다 */}
       {placeCourses.length > 0 && (
