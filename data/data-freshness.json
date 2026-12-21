@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T21:52:20.008Z",
+  "checkedAt": "2026-12-21T00:18:29.382Z",
   "healthy": false,
   "sources": [
     {
@@ -18,7 +18,7 @@
       "interval": "매일",
       "count": 476,
       "checkedAt": "2026-12-20T04:43:10.944Z",
-      "status": "fresh"
+      "status": "partial"
     },
     {
       "id": "pet-travel",
@@ -142,9 +142,9 @@
       "label": "과학관 교육·체험",
       "provider": "국립중앙과학관·인천학생과학관",
       "interval": "매일 공식 교육 일정 확인",
-      "count": 2,
-      "checkedAt": "2026-12-20T04:55:14.592Z",
-      "status": "fresh"
+      "count": 0,
+      "checkedAt": "2026-12-21T00:13:00.457Z",
+      "status": "missing"
     },
     {
       "id": "playgrounds",
@@ -162,7 +162,7 @@
       "interval": "매일 공식 운영·공지 대조",
       "count": 6,
       "checkedAt": "2026-12-20T05:33:24.070Z",
-      "status": "fresh"
+      "status": "partial"
     }
   ]
 }
