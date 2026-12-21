@@ -5,18 +5,18 @@ import { useGameBreak } from "./GameFoodBreak";
 import { useState, useRef, useEffect } from "react";
 import { sfx } from "@/lib/sfx";
 
-// 벌칙 뽑기 — 세로 슬롯 릴이 드르륵 내려오다 가운데 칸에 '딱' 멈춰요. 멈춘 칸 = 오늘의 벌칙(무조건 일치).
+// 미션 뽑기 — 세로 슬롯 릴이 드르륵 내려오다 가운데 칸에 '딱' 멈춰요. 멈춘 칸 = 오늘의 미션(무조건 일치).
 // 원형 룰렛은 각도마다 글씨가 뒤집혀 읽기 어려워서, 글자가 항상 가로로 반듯한 릴 방식으로 설계.
 type Pen = { e: string; t: string };
 const MILD: Pen[] = [
-  { e: "🍺", t: "원샷!" }, { e: "😙", t: "애교 3초" }, { e: "🎤", t: "노래 한 소절" }, { e: "🤝", t: "러브샷" },
+  { e: "🌿", t: "웃긴 표정 짓기" }, { e: "😙", t: "애교 3초" }, { e: "🎤", t: "노래 한 소절" }, { e: "🤝", t: "옆 사람 칭찬" },
   { e: "😂", t: "3초 웃기기" }, { e: "🙅", t: "이번엔 통과!" }, { e: "🗣️", t: "성대모사" }, { e: "👉", t: "옆사람 지목" },
   { e: "🧊", t: "얼음 (1턴 정지)" }, { e: "💃", t: "개인기 하나" },
 ];
 const SPICY: Pen[] = [
-  { e: "🍺", t: "두 잔 원샷" }, { e: "💋", t: "러브샷 필수" }, { e: "🎤", t: "노래 완창" }, { e: "😳", t: "흑역사 고백" },
-  { e: "🕺", t: "막춤 10초" }, { e: "😘", t: "옆사람 애교" }, { e: "🫣", t: "비밀 하나 공개" }, { e: "🍺", t: "원샷 + 지목" },
-  { e: "📸", t: "셀카 벌칙샷" }, { e: "💌", t: "첫사랑 이야기" },
+  { e: "🌿", t: "동물 흉내 두 번" }, { e: "💋", t: "몸으로 여행지 설명" }, { e: "🎤", t: "노래 완창" }, { e: "😳", t: "여행지 끝말잇기" },
+  { e: "🕺", t: "막춤 10초" }, { e: "😘", t: "옆사람 애교" }, { e: "🫣", t: "여행 가방에 넣을 것 5개 말하기" }, { e: "🌿", t: "노래로 다음 사람 지목" },
+  { e: "📸", t: "셀카 미션샷" }, { e: "💌", t: "가장 기억에 남는 여행" },
 ];
 
 const ITEM_H = 62;
@@ -64,7 +64,7 @@ export default function MissionRoulette() {
       setResult(list[i]);
       setSpinning(false);
       sfx.win();
-      // 무한 릴 유지: 중앙 등가 위치로 무전환 리셋(같은 벌칙이라 화면은 그대로)
+      // 무한 릴 유지: 중앙 등가 위치로 무전환 리셋(같은 미션이라 화면은 그대로)
       setTrans(false);
       setPos(center + i);
       requestAnimationFrame(() => requestAnimationFrame(() => setTrans(true)));
@@ -109,18 +109,18 @@ export default function MissionRoulette() {
 
       <button onClick={() => result ? showFood(spin) : spin()} disabled={spinning}
         className="mx-auto mt-5 block w-full rounded-2xl bg-gradient-to-r from-amber-400 to-rose-400 py-4 text-[17px] font-black text-black shadow-[0_0_24px_rgba(255,176,32,0.5)] transition hover:brightness-110 disabled:opacity-60">
-        {spinning ? "드르륵… 🎰" : "벌칙 뽑기 🎡"}
+        {spinning ? "드르륵… 🎡" : "미션 뽑기 🎡"}
       </button>
 
       <div className="mt-4">
         {result ? (
           <div className="rounded-2xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 p-4 text-center ring-1 ring-amber-400/40">
-            <p className="text-[13px] font-bold text-white/70">오늘의 벌칙은…</p>
+            <p className="text-[13px] font-bold text-white/70">오늘의 미션은…</p>
             <p className="mt-1 text-[26px] font-black text-white drop-shadow-[0_0_12px_rgba(255,176,32,0.6)]">{result.e} {result.t}</p>
           </div>
         ) : (
           <p className="rounded-2xl bg-black/30 p-3 text-center text-[13px] text-white/60 ring-1 ring-white/10">
-            룰렛·사다리로 걸린 사람이 정해졌다면, 무슨 벌칙일지 뽑아보세요! 가운데 칸에 멈춘 게 벌칙이에요.
+            룰렛·사다리로 걸린 사람이 정해졌다면, 무슨 미션일지 뽑아보세요! 가운데 칸에 멈춘 게 미션이에요.
           </p>
         )}
       </div>

@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,7 +52,7 @@ export default async function CampingRegionPage({ params }: { params: Promise<{ 
         </nav>
         <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]"><span className="text-free">{sido}</span> 캠핑장</h1>
         <p className="mt-1 text-[14px] text-ink-soft">{sido} 캠핑장 {list.length.toLocaleString()}곳 · 출처: 한국관광공사 고캠핑</p>
-      <TossTopDeals contained />
+
       </Band>
 
       <div className="bg-panel">
@@ -83,7 +82,8 @@ export default async function CampingRegionPage({ params }: { params: Promise<{ 
           <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {shown.map((c) => <CampCard key={c.id} camp={c} />)}
           </div>
-          {list.length > CAP && <p className="mt-8 text-center text-[13px] text-ink-faint">{sido} 캠핑장 {list.length.toLocaleString()}곳 중 {CAP}곳 표시</p>}          {otherAreas.length > 0 && (
+          {list.length > CAP && <p className="mt-8 text-center text-[13px] text-ink-faint">{sido} 캠핑장 {list.length.toLocaleString()}곳 중 {CAP}곳 표시</p>}
+          {otherAreas.length > 0 && (
             <section className="mt-12 border-t border-line pt-6">
               <h2 className="mb-3 text-[15px] font-extrabold text-ink">다른 지역 캠핑장</h2>
               <div className="flex flex-wrap gap-2">

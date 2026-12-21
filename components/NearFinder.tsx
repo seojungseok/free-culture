@@ -5,7 +5,6 @@ import {SIDO_LIST} from '@/lib/classify';
 import {NEAR_KINDS,NEAR_RADII,NEAR_PAGE_SIZE,validPoint,nearDistanceLabel,type NearKind,type NearOrder,type NearPoint,type NearItem} from '@/lib/nearSearch';
 import {NEAR_SESSION,requestNearLocation,takeHomeLocation} from '@/lib/nearClient';
 import DiscoveryCard,{discoveryGrid} from './DiscoveryCard';
-import TossTopDeals from './TossTopDeals';
 import useListReturn from './useListReturn';
 
 type Query={point:NearPoint|null;area:string;radius:number;kind:NearKind;order:NearOrder;page:number};
@@ -94,7 +93,7 @@ export default function NearFinder(){
      {items.length>0?<>
        {grid(items.slice(0,NEAR_PAGE_SIZE))}
        {query.kind==='camp'&&<Link href="/camping/cooking" className="my-4 inline-flex min-h-11 items-center font-bold text-free underline">캠핑 요리와 필요한 재료 보기 →</Link>}
-       <TossTopDeals contained compact/>
+
        {items.length>NEAR_PAGE_SIZE&&grid(items.slice(NEAR_PAGE_SIZE))}
        {items.length<total&&<button disabled={status==='loading'} onClick={()=>change({page:query.page+1})} className={button+' mx-auto mt-6 block'}>더보기 ({items.length}/{total})</button>}
      </>:<div className="rounded-xl bg-panel px-4 py-8 text-center"><h2 className="font-bold">조건에 맞는 결과가 없어요</h2><p className="mt-2 text-sm">{query.point?'좌표가 확인된 장소만 거리 검색에 표시해요. 반경을 넓히거나 지역을 직접 선택해 보세요.':'다른 지역이나 종류를 골라보세요.'}</p>{query.point&&nextRadius&&<button onClick={()=>change({radius:nextRadius})} className={button+' mt-4'}>{nextRadius}km로 넓혀보기</button>}</div>}

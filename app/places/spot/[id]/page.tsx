@@ -1,3 +1,4 @@
+import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import NextStop from "@/components/NextStop";
 import VisitChecklist from "@/components/VisitChecklist";
@@ -249,6 +250,7 @@ export default async function SpotDetailPage({
         </div>
       )}
 
+      <LocalChoices origin={spot} exclude={"place:"+spot.id}/>
       <VisitChecklist pageId={`place:${id}`} items={plan} />
 
       {article ? (

@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,7 +51,7 @@ export default async function CampingTypePage({ params }: { params: Promise<{ ty
         </nav>
         <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">전국 <span className="text-free">{t.label}</span></h1>
         <p className="mt-1 text-[14px] text-ink-soft">전국 {t.label} {list.length.toLocaleString()}곳 · 출처: 한국관광공사 고캠핑</p>
-      <TossTopDeals contained />
+
       </Band>
 
       <div className="bg-panel">
@@ -72,7 +71,8 @@ export default async function CampingTypePage({ params }: { params: Promise<{ ty
           <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {shown.map((c) => <CampCard key={c.id} camp={c} />)}
           </div>
-          <p className="mt-8 text-center text-[13px] text-ink-faint">지역을 선택하면 더 많은 {t.label}을 볼 수 있어요</p>          {/* 지역별 {유형} — 지역 캠핑장 라우트로 내부링크 */}
+          <p className="mt-8 text-center text-[13px] text-ink-faint">지역을 선택하면 더 많은 {t.label}을 볼 수 있어요</p>
+          {/* 지역별 {유형} — 지역 캠핑장 라우트로 내부링크 */}
           <section className="mt-12 border-t border-line pt-6">
             <h2 className="mb-3 text-[15px] font-extrabold text-ink">지역별 {t.label}</h2>
             <div className="flex flex-wrap gap-2">

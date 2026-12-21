@@ -6,7 +6,7 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "사다리타기 — 이름 넣고 벌칙 뽑기 (무료, 최대 10명)",
+  title: "사다리타기 — 이름 넣고 벌칙 뽑기 (무료)",
   description:
     "이름만 입력하면 사다리 완성! 쭉 내려와 벌칙 칸에 도착한 한 명이 독박. 회식·모임·내기 정할 때 딱 좋은 무료 사다리게임. 설치·회원가입 없이 바로.",
   keywords: ["사다리타기", "사다리게임", "벌칙 사다리", "제비뽑기", "랜덤 뽑기", "내기 정하기", "복불복"],

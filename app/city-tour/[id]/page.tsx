@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
@@ -29,7 +28,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){const
  {a.operatorGuide&&<p className="mb-5 text-sm leading-6">{a.city==='양산시'?'이미 종료된 일정입니다. ':''}<a className="font-bold text-brandblue underline" href={a.operatorGuide} target="_blank" rel="noopener noreferrer">운영기관에서 이번 운행 일정 확인하기 ↗</a></p>}
  {hero&&<figure className="mb-7"><div className="relative aspect-[16/9] overflow-hidden rounded-2xl"><Image src={hero.image} alt={hero.title} fill sizes="(max-width:768px) 100vw, 768px" priority unoptimized className="object-cover"/></div><figcaption className="mt-2 text-xs text-ink-faint">경유지 {hero.title} · {a.heroPhoto?.credit||'한국관광공사 제공 사진'} (실제 투어 차량 사진이 아닙니다)</figcaption></figure>}
  <p className="mb-8 text-base leading-8">{a.intro}</p>
- <TossTopDeals contained />
+
  <section className="mb-8 rounded-xl bg-slate-50 p-5" aria-label="탑승 전 핵심 확인">
  <h2 className="text-lg font-bold">탑승 전 핵심 확인</h2><dl className="mt-3 space-y-3 text-sm leading-7">
  {a.raw['시티투어탑승장소명']&&<div><dt className="font-bold">어디에서 타나요?</dt><dd>{a.raw['시티투어탑승장소명']}</dd></div>}

@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "기억력 순서 — 색 순서 기억 벌칙 게임 (무료, 최대 10명)",
+  title: "기억력 순서 — 색 순서 기억 벌칙 게임 (무료)",
   description:
     "점점 길어지는 색 순서를 기억해 그대로 따라치는 기억력 대결! 한 명씩 도전해 성공한 최고 단계로 순위를 매기고, 가장 짧게 기억한 사람이 독박. 순수 실력의 무료 참여형 벌칙 게임, 최대 10명.",
-  keywords: ["기억력 게임", "순서 기억 게임", "사이먼 게임", "집중력 게임", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙"],
+  keywords: ["기억력 게임", "순서 기억 게임", "사이먼 게임", "집중력 게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙"],
   alternates: { canonical: "/game/memory" },
 };
 

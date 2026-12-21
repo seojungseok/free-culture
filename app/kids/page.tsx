@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from "@/components/TossTopDeals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Band, Container } from "@/components/Band";
@@ -68,7 +67,7 @@ export default function KidsPage() {
           이동거리와 운영 조건은 각 장소 상세에서 확인하세요.
         </p>
       </Band>
-      <TossTopDeals />
+
       <Container className="py-5"><Link href="/playgrounds" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-5 py-3 text-sm font-bold text-free">어린이 놀이터·물놀이터 찾기 →</Link></Container>
 
       <div className="bg-panel">

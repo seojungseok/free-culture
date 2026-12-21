@@ -1,4 +1,3 @@
-import TossTopDeals from '@/components/TossTopDeals';
 import Link from 'next/link';
 import Image from 'next/image';
 import {SITE} from '@/lib/site';
@@ -21,7 +20,7 @@ export default function PublicProgramDetail(p:Props){
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
   <nav className={styles.breadcrumb} aria-label="현재 위치"><Link href="/">홈</Link><span>/</span><Link href={p.categoryHref}>{p.category}</Link><span>/</span><span>{p.title}</span></nav>
   <header className={styles.detailHeader}><p>{p.area} · {p.category}</p><h1>{p.title}</h1><p className={styles.summary}>{experienceIntro([p.description])}</p><nav className={styles.detailJump} aria-label="상세 내용 바로가기">{p.sections.map((section,index)=><a href={'#programme-section-'+index} key={section.title}>{section.title}</a>)}<a href="#programme-apply">신청·이용 안내</a></nav></header>
-  <TossTopDeals contained compact/>
+
   {p.notice&&<div className={styles.availabilityNotice} role="status"><strong>{p.status}</strong><p>{p.notice}</p><Link href={p.categoryHref}>현재 접수 중인 강좌 보기</Link></div>}
   <div className={`${styles.detailGrid} ${!p.image&&!p.cover?styles.noPhoto:''}`}>
    {p.cover&&<figure className={styles.detailPhoto}><ProgrammeCover cover={p.cover} detail priority/></figure>}

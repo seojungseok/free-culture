@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "연타 대결 — 5초 광클 벌칙 게임 (무료, 최대 10명)",
+  title: "연타 대결 — 5초 광클 벌칙 게임 (무료)",
   description:
-    "모두 같은 5초 동안 버튼을 최대한 빨리 연타! 가장 적게 누른 사람이 독박. 순서 운 없이 노력한 만큼 정직하게 순위가 갈리는 무료 광클(연타) 대결. 회식·술자리 벌칙에 딱, 최대 10명.",
-  keywords: ["연타 게임", "광클 대결", "버튼 빨리 누르기", "클릭 게임", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙"],
+    "모두 같은 5초 동안 버튼을 최대한 빨리 연타! 가장 적게 누른 사람이 독박. 순서 운 없이 노력한 만큼 정직하게 순위가 갈리는 무료 광클(연타) 대결. 회식·모임 벌칙에 딱, 최대 10명.",
+  keywords: ["연타 게임", "광클 대결", "버튼 빨리 누르기", "클릭 게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙"],
   alternates: { canonical: "/game/tap" },
 };
 

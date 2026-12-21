@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "뱀 잡기 — 도망치는 뱀 잡기 벌칙 게임 (무료, 최대 10명)",
+  title: "뱀 잡기 — 도망치는 뱀 잡기 벌칙 게임 (무료)",
   description:
     "구불구불 도망치는 뱀을 5초 안에 최대한 많이 탭해서 잡는 순발력 게임! 잡을 때마다 뱀이 홱 도망가요. 모두 같은 조건, 가장 적게 잡은 사람이 독박. 순수 반응·조준 실력의 무료 참여형 벌칙 게임.",
-  keywords: ["뱀 잡기", "순발력 게임", "반응 게임", "조준 게임", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙"],
+  keywords: ["뱀 잡기", "순발력 게임", "반응 게임", "조준 게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙"],
   alternates: { canonical: "/game/catch" },
 };
 

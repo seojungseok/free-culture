@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "제비뽑기 폭탄게임 — 카드 뒤집어 벌칙 뽑기 (무료, 최대 10명)",
+  title: "제비뽑기 폭탄게임 — 카드 뒤집어 벌칙 뽑기 (무료)",
   description:
-    "순서대로 카드를 뒤집다가 💣 폭탄을 뽑은 사람이 독박! 회식·술자리 벌칙 정할 때 딱 좋은 무료 제비뽑기 게임. 설치·회원가입 없이 바로, 최대 10명.",
-  keywords: ["제비뽑기", "폭탄게임", "뽑기게임", "벌칙 뽑기", "복불복", "술자리 게임", "회식 벌칙", "랜덤 뽑기"],
+    "순서대로 카드를 뒤집다가 💣 폭탄을 뽑은 사람이 독박! 회식·모임 벌칙 정할 때 딱 좋은 무료 제비뽑기 게임. 설치·회원가입 없이 바로, 최대 10명.",
+  keywords: ["제비뽑기", "폭탄게임", "뽑기게임", "벌칙 뽑기", "복불복", "모임 게임", "회식 벌칙", "랜덤 뽑기"],
   alternates: { canonical: "/game/pick" },
 };
 

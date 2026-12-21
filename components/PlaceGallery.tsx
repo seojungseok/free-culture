@@ -102,7 +102,7 @@ export default function PlaceGallery({
                   src={img.thumb}
                   alt={`${title} 사진 ${i + 2}`}
                   className="h-full w-full object-cover"
-                  loading="lazy"
+                  loading={i<2?"eager":"lazy"}
                 />
                 {isLast && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-[15px] font-bold text-white">

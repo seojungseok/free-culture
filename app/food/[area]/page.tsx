@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -55,7 +54,7 @@ export default async function FoodAreaPage({ params }: { params: Promise<{ area:
           <span className="text-free">{sido}</span> 맛집
         </h1>
         <p className="mt-1 text-[14px] text-ink-soft">{sido} 음식점 {list.length.toLocaleString()}곳 — 업종별로 골라보세요 · 출처: 한국관광공사</p>
-      <TossTopDeals contained />
+
       </Band>
 
       <div className="bg-panel">
@@ -76,7 +75,8 @@ export default async function FoodAreaPage({ params }: { params: Promise<{ area:
           <p className="mt-6 text-center text-[13px] text-ink-faint">
             <Link prefetch={false} className="font-bold text-free" href={{pathname:"/food",query:{area:sido,page:3}}}>{sido} 맛집 더 보기 →</Link>
           </p>
-        )}        {/* 다른 지역 맛집 — 내부링크(크롤 유도) */}
+        )}
+        {/* 다른 지역 맛집 — 내부링크(크롤 유도) */}
         {otherAreas.length > 0 && (
           <section className="mt-10 border-t border-line pt-6">
             <h2 className="mb-3 text-[15px] font-extrabold text-ink">다른 지역 맛집</h2>

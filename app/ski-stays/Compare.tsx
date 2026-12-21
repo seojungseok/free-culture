@@ -5,8 +5,7 @@ import {usePathname} from 'next/navigation';
 import lodging from '@/data/winter-stay-affiliates.json';
 import stays from '@/data/ski-stays.json';
 import {affiliateTrack} from '@/lib/affiliate-track';
-import {useTossFeed} from '@/components/TossFeedProvider';
-import {currentProducts} from '@/lib/sharelink-policy.mjs';
+
 import styles from './ski.module.css';
 
 const won=(n:number)=>n.toLocaleString('ko-KR')+'원';
@@ -27,16 +26,6 @@ function Offer({href,id,property,children}:{href:string;property?:boolean;id?:nu
   return ()=>observer.disconnect();
  },[provider,placement,id,page]);
  return <a ref={ref} href={href} className={styles.offer} target="_blank" rel="sponsored noopener noreferrer" data-affiliate-provider={provider} data-affiliate-placement={placement} onClick={()=>affiliateTrack('affiliate_click',provider,placement,page,id)}>{children}<span aria-hidden="true">↗</span></a>;
-}
-export function Gear(){
- const {feed,now}=useTossFeed();
- const items=now?currentProducts(feed,now).filter(p=>[429518365,2664937033].includes(p.id)&&p.links?.home?.startsWith('https://toss.shopping/_m/')&&p.price>0):[];
- return <section className={styles.gear}>
-  <h2>스키장에 가져갈 방한용품</h2>
-  <p>장갑과 넥워머를 빌릴 수 있는지 대여점에 물어보세요. 집에 있는 제품을 쓴다면 헬멧을 착용했을 때 턱끈에 걸리지 않는지 미리 살펴보세요.</p>
-  {items.length>0?<><small>[광고] 토스쇼핑 쉐어링크 활동으로, 링크 구매 시 수수료를 지급받습니다.</small>
-  <div>{items.map(p=><Offer key={p.id} id={p.id} href={p.links.home}><img width="70" height="70" loading="lazy" src={p.image} alt=""/><span>{p.name}<b>{won(p.price)} · 최대할인가 확인</b></span></Offer>)}</div></>:<Link href="/shopping/winter-warmers">겨울 방한용품 선택 기준 보기 →</Link>}
- </section>;
 }
 export function Cost({initialSkiers}:{initialSkiers?:number}={}){
  const [people,setPeople]=useState(4),[riders,setRiders]=useState<number|null>(initialSkiers??null);
@@ -128,6 +117,6 @@ export default function Compare({titles}:{titles:Record<string,string>}){
    </details>
    {index===1&&<a className={styles.jump} href="#cost">경비 계산 ↓</a>}
   </div>)}</div>
-  <Cost/><Gear/>
+  <Cost/>
  </>;
 }

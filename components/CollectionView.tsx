@@ -3,7 +3,6 @@ import type { CultureEvent } from "@/lib/types";
 import FilterableGrid from "./FilterableGrid";
 import { Band, Container } from "./Band";
 import ShareLinkButton from "./ShareLinkButton";
-import TossTopDeals from "./TossTopDeals";
 import InitialIndexPreview from './InitialIndexPreview';
 import {slimForClient} from '@/lib/data';
 import {fmtRange} from '@/lib/format';
@@ -40,7 +39,7 @@ export default function CollectionView({
         <Container className="pb-10 pt-6">
           {children}
           <Suspense fallback={<InitialIndexPreview title="현재 등록된 문화행사" items={preview}/> }>
-            <FilterableGrid events={slimForClient(events)} showControls hidePriceFilter={hidePriceFilter} advertisement={<TossTopDeals contained compact />} />
+            <FilterableGrid events={slimForClient(events)} showControls hidePriceFilter={hidePriceFilter} />
           </Suspense>
         </Container>
       </div>

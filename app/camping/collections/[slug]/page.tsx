@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,7 +55,7 @@ export default async function BundlePage({ params }: { params: Promise<{ slug: s
       <p className="mt-1.5 text-[14px] leading-[1.7] text-ink-soft">
         {b.area}의 {b.label} {b.count}곳을 데이터로 추렸어요. 아래 목록에서 유형·편의시설·반려동물 동반 여부를 확인하고, 각 캠핑장 페이지에서 요금·예약·지도를 볼 수 있어요.
       </p>
-      <TossTopDeals contained />
+
 
       {/* 데이터 기반 목록(사실만) */}
       <ol className="mt-5 space-y-2.5">
@@ -81,7 +80,8 @@ export default async function BundlePage({ params }: { params: Promise<{ slug: s
       <h2 className="mb-3 mt-10 text-[16px] font-extrabold text-ink">사진으로 보기</h2>
       <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
         {camps.filter((c) => c.image).slice(0, 12).map((c) => <CampCard key={c.id} camp={c} />)}
-      </div>      <div className="mt-8">
+      </div>
+      <div className="mt-8">
         <Link href={`/camping/region/${(SIDO_SLUG as Record<string, string>)[b.area]}`} className="inline-flex rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-ink-soft transition hover:border-free/40 hover:text-free">{b.area} 캠핑장 전체 보기 →</Link>
       </div>
       <p className="mt-6 text-[12px] text-ink-faint">캠핑정보 제공: 한국관광공사 고캠핑 · 목록은 데이터 기준으로 자동 정리되며 주관적 평가를 담지 않습니다.</p>

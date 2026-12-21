@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,7 +64,7 @@ export default async function FoodAreaCatPage({ params }: { params: Promise<{ ar
           <span className="text-free">{sido} {c.label}</span> 맛집
         </h1>
         <p className="mt-1 text-[14px] text-ink-soft">{sido}의 {c.label} 음식점 {list.length.toLocaleString()}곳 · 출처: 한국관광공사</p>
-      <TossTopDeals contained />
+
       </Band>
 
       <div className="bg-panel">
@@ -87,7 +86,8 @@ export default async function FoodAreaCatPage({ params }: { params: Promise<{ ar
           <p className="mt-6 text-center text-[13px] text-ink-faint">
             <Link prefetch={false} className="font-bold text-free" href={{pathname:"/food",query:{area:sido,cat:c.code,page:3}}}>{sido} {c.label} 맛집 더 보기 →</Link>
           </p>
-        )}      </Container>
+        )}
+      </Container>
     </>
   );
 }

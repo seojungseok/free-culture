@@ -19,7 +19,6 @@ import HomeWinterCourses from '@/components/HomeWinterCourses';
 import { getPrepArticles, isCookingPrepArticle, cookingCategory } from "@/lib/weekend-prep/data";
 import { getAllArticles } from "@/lib/articles";
 import { hasSubstantivePlaceInfo, hasSubstantiveCampInfo } from "@/lib/placeQuality";
-import seasonalCatalogue from '@/data/seasonal-shopping.json';
 
 export const revalidate = 60;
 export const metadata: Metadata = withSearchMetadata({
@@ -95,5 +94,5 @@ export default function HomePage() {
   const activities=filterExperiences(undefined).slice(0,4);
   const playgrounds=getRecommendedPlaygroundGuides().slice(0,4);
   return <HomeExplorer winterFirst={!activities.length&&!playgrounds.length}
-    experienceContent={<><ExperienceHome items={activities}/><PlaygroundHome items={playgrounds}/></>} seasonalHero={{collections:seasonalCatalogue.collections.map(({slug,title})=>({slug,title}))}} regional={regional} eventItems={weekendItems.slice(0, 8)} kidItems={kidItems} dateItems={dateItems.slice(0, 6)} campItems={campItems.slice(0, 6)} courseItems={courseItems.filter((_, index) => courses[index].duration === "당일").slice(0, 6)} winterContent={<HomeWinterCourses/>} prepItems={prepItems} placeItems={representativeItems} newItems={newItems} freeItems={freeItems} regions={SIDO_LIST.map((name) => ({ name, href: `/region/${(SIDO_SLUG as Record<string, string>)[name]}` }))} siteName={SITE.name} />;
+    experienceContent={<><ExperienceHome items={activities}/><PlaygroundHome items={playgrounds}/></>} regional={regional} eventItems={weekendItems.slice(0, 8)} kidItems={kidItems} dateItems={dateItems.slice(0, 6)} campItems={campItems.slice(0, 6)} courseItems={courseItems.filter((_, index) => courses[index].duration === "당일").slice(0, 6)} winterContent={<HomeWinterCourses/>} prepItems={prepItems} placeItems={representativeItems} newItems={newItems} freeItems={freeItems} regions={SIDO_LIST.map((name) => ({ name, href: `/region/${(SIDO_SLUG as Record<string, string>)[name]}` }))} siteName={SITE.name} />;
 }

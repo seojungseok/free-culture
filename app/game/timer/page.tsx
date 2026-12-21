@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "근접 타이머 게임 — 5초·10초 맞추기 벌칙 (무료, 최대 10명)",
+  title: "근접 타이머 게임 — 5초·10초 맞추기 벌칙 (무료)",
   description:
     "목표 시간을 정하고 시작! 숨겨진 타이머를 5초·10초에 가장 가깝게 멈춰요. 목표에서 가장 멀리 빗나간 사람이 독박. 감으로 승부하는 무료 타이머 벌칙 게임, 최대 10명.",
-  keywords: ["타이머 게임", "5초 게임", "10초 게임", "시간 맞추기", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙"],
+  keywords: ["타이머 게임", "5초 게임", "10초 게임", "시간 맞추기", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙"],
   alternates: { canonical: "/game/timer" },
 };
 

@@ -1,4 +1,3 @@
-import TossTopDeals from '@/components/TossTopDeals';
 import Link from 'next/link';
 import {experienceTopics,experienceRegionHref,experienceStatus,relatedExperiences,type Experience} from '@/lib/experienceData';
 import {experienceStructuredData} from '@/lib/experienceSeo';
@@ -19,7 +18,7 @@ export default function ExperienceDetail({item}:{item:Experience}){
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(experienceStructuredData(item)).replace(/</g,'\\u003c')}}/>
   <nav className={styles.breadcrumb} aria-label="현재 위치"><Link href="/">홈</Link><span>/</span><Link href="/experiences">체험·교육</Link><span>/</span><Link href={'/experiences/'+item.kind}>{experienceTopics[item.kind].short}</Link><span>/</span><span>{editorial.title}</span></nav>
   <header className={styles.detailHeader}><p>{item.area} {item.city} · {experienceTopics[item.kind].short}</p><h1>{editorial.title}</h1><p className={styles.summary}>{editorial.lead}</p><nav className={styles.detailJump} aria-label="체험 상세 바로가기"><a href="#experience-programs">체험 내용</a><a href="#experience-location">위치·문의</a><a href="#experience-apply">신청·예약 안내</a></nav></header>
-  <TossTopDeals contained compact/>
+
   {!canApply&&<div className={styles.availabilityNotice} role="status"><strong>{status}</strong><p>{state==='upcoming'?'아직 접수 시작 전입니다. 아래의 모집기간을 확인해 주세요.':'현재 신청 가능한 모집 안내가 아닙니다. 지난 모집은 현재 목록과 추천에 노출하지 않습니다.'}</p><Link href="/experiences">현재 모집 중인 체험 보기</Link></div>}
   <div className={styles.detailGrid}>
    <figure className={styles.detailPhoto}><ProgrammeCover cover={cover} detail priority/></figure>

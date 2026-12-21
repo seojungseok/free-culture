@@ -2,7 +2,6 @@ import Link from 'next/link';
 import PrepCover from '@/components/PrepCover';
 import {COOKING_CATEGORIES,cookingCategory,getPrepArticles,isCookingPrepArticle,isPrepReview,prepCategoryLabel} from '@/lib/weekend-prep/data';
 import {PREP_CATEGORIES} from '@/lib/weekend-prep/types';
-import TossTopDeals from '@/components/TossTopDeals';
 import {prepCollectionTitle,prepCollectionDescription} from '@/lib/weekend-prep/search';
 
 export type PrepListParams={q?:string;category?:string;cooking?:string;page?:string};
@@ -19,7 +18,7 @@ export default function PrepListing({params:p={},directory}:{params?:PrepListPar
   const cookingMenus=all.filter(a=>isCookingPrepArticle(a)&&(!category||prepCategoryLabel(a.category,a)===category));
   const href=(nextCategory:string,n=1,nextCooking='')=>{const s=new URLSearchParams();if(q)s.set('q',q);if(nextCategory)s.set('category',nextCategory);if(nextCooking)s.set('cooking',nextCooking);if(n>1)s.set('page',String(n));return '/weekend-prep'+(s.size?'?'+s:'');};
 
-  return <main className="prep">
+  return <div className="prep">
     {isPrepReview&&<p className="prep-notice">로컬 검토 화면 · 비공개 초안이 포함되어 있습니다.</p>}
     <p className="prep-eyebrow">CAMP COOKING</p>
     <h1>{prepCollectionTitle}</h1>
@@ -30,12 +29,12 @@ export default function PrepListing({params:p={},directory}:{params?:PrepListPar
       {cooking&&<Link href={href(category)}>메뉴 필터 해제</Link>}
       {COOKING_CATEGORIES.filter(c=>cookingMenus.some(a=>cookingCategory(a)===c)).map(c=><Link key={c} href={href(category,1,c)} aria-current={cooking===c?'page':undefined}>{c}</Link>)}
     </nav>}
-    {!list.length?<div className="prep-empty">{all.length?'검색 결과가 없어요. 다른 단어로 찾아보세요.':'알찬 주말 준비 이야기를 준비하고 있어요.'}<p><Link href="/camping">캠핑 장소 둘러보기 →</Link></p></div>:<div className="prep-grid">{list.slice((page-1)*9,page*9).map(a=><Link className="prep-card" href={`/weekend-prep/${a.slug}`} key={a.slug}>
-      <div className="prep-card-media"><PrepCover photo={a.cover} label={a.dishName||a.coverLabel||a.title} sizes="(max-width:539px) 100vw,(max-width:899px) 50vw,360px"/></div>
+    {!list.length?<div className="prep-empty">{all.length?'검색 결과가 없어요. 다른 단어로 찾아보세요.':'알찬 주말 준비 이야기를 준비하고 있어요.'}<p><Link href="/camping">캠핑 장소 둘러보기 →</Link></p></div>:<div className="prep-grid">{list.slice((page-1)*9,page*9).map((a,i)=><Link className="prep-card" href={`/weekend-prep/${a.slug}`} key={a.slug}>
+      <div className="prep-card-media"><PrepCover eager={i<2} photo={a.cover} label={a.dishName||a.coverLabel||a.title} sizes="(max-width:539px) 100vw,(max-width:899px) 50vw,360px"/></div>
       <div className="prep-card-copy"><span className="prep-eyebrow">{prepCategoryLabel(a.category,a)}{isCookingPrepArticle(a)&&<small> · {cookingCategory(a)}</small>}</span><h2>{a.title}</h2><p>{a.description}</p></div>
     </Link>)}</div>}
     {pages>1&&<nav aria-label="페이지" className="prep-pages">{Array.from({length:pages},(_,i)=><Link key={i} aria-current={page===i+1?'page':undefined} href={href(category,i+1,cooking)}>{i+1}</Link>)}</nav>}
-    {!isPrepReview&&<TossTopDeals contained />}
+
     {directory}
-  </main>;
+  </div>;
 }

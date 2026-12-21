@@ -4,7 +4,6 @@ import {SITE} from '@/lib/site';
 import {withSearchMetadata} from '@/lib/searchMetadata';
 import stays from '@/data/ski-stays.json';
 import stories from '@/data/ski-stories.json';
-import WinterFoodCoupang from '@/components/WinterFoodCoupang';
 import Compare from './Compare';
 import styles from './ski.module.css';
 
@@ -22,7 +21,7 @@ export default function SkiStays(){
  return <article className={styles.guide}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
   <nav aria-label="현재 위치"><Link href="/">홈</Link> / <Link href="/winter-travel">겨울여행</Link> / 스키장 숙소</nav>
-  <p className={styles.notice}>[광고] 세시간전 제휴 링크를 통한 예약과 토스쇼핑 쉐어링크를 통한 구매 시 수수료를 지급받습니다.</p>
+  <p className={styles.notice}>[광고] 세시간전 제휴 링크를 통한 예약 시 수수료를 지급받습니다.</p>
   <header className={styles.album}>
     <img src="/ski-photos/14.webp" srcSet="/ski-photos/14-w640.webp 640w, /ski-photos/14.webp 1200w" sizes="(max-width:640px) 95vw, 992px" width="1200" height="800" fetchPriority="high" alt="아침 스키 강습을 담은 AI 연출 이미지"/>
     <div>
@@ -39,7 +38,6 @@ export default function SkiStays(){
    <p><Link href="/ski-stays/yongpyong">용평 타워콘도</Link>는 같은 스탠다드라도 온돌은 4명, 트윈은 3명까지예요. 평창에서 아이를 먼저 재우고 거실을 쓰고 싶다면 방이 따로 있는 <Link href="/ski-stays/phoenix">휘닉스 그린동</Link>도 비교해 보세요.</p>
    <p>아침 일찍 스키를 탈 계획이라면 장비 대여점의 위치도 살펴보세요. 하이원처럼 스키하우스가 두 곳인 단지에서는 어느 건물에 묵느냐에 따라 장비를 들고 걷는 길이 달라집니다.</p>
   </section>
-  <WinterFoodCoupang slot="rail"/>
   <section className={styles.lead}>
    <h2>첫날 오후부터 다음 날 아침까지</h2>
    <p><strong>도착 전</strong>　슬로프 개방 여부와 장비 대여 마감 시각을 먼저 보세요. 객실에 들어가기 전부터 스키를 탈 계획이면 짐 보관소와 탈의실 위치도 표시해 두세요.</p>

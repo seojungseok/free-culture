@@ -154,3 +154,36 @@
 .snowNav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
 .snowNav a{display:flex;align-items:center;min-height:44px;background:#eaf3fc;color:#124f80;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:750}
 @media(max-width:680px){.skiFeature .skiGrid{display:grid;grid-template-columns:1fr;gap:14px}.snowCard{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:12px}.snowCard img{aspect-ratio:1.18}.snowCard h3{font-size:15px;margin:0}.snowNav a{font-size:13px;padding:8px 10px}}
+
+.cover{width:calc(100% - 32px);max-width:1088px;margin:20px auto 22px;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;display:flex;align-items:center;justify-content:space-between;background:#083d40;color:#fff;min-height:320px;padding:36px 4%;gap:24px}
+.scenery,.cover::after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.cover .scenery{width:67%;left:auto;object-position:50% 42%}
+.cover::after{content:"";z-index:-1;background:linear-gradient(90deg,#073b3d 33%,rgba(7,59,61,.85) 43%,transparent 74%),linear-gradient(0deg,#061f29e6,transparent 60%)}
+.find{width:min(46%,448px)}
+.when{font-size:14px;font-weight:700;color:#b4f4d8}
+.cover .homeTitle{color:white;text-align:left;font-size:clamp(30px,3.55vw,44px);letter-spacing:-.055em;line-height:1.3;margin:10px 0 21px}
+.cover .searchForm{margin:0;border:0;padding:6px;max-width:none}
+.cover .searchForm button{background:#096354}
+.shortcuts,.cities{display:flex;gap:16px;align-items:center}
+.shortcuts{flex-wrap:wrap;margin-top:16px;font-size:14px;font-weight:600;color:#eefefa}
+.shortcuts a:hover,.story a:hover{text-decoration:underline}
+.story{align-self:flex-end;text-align:right;display:grid;gap:7px;justify-items:end;text-shadow:0 1px 6px #001c23}
+.story>a{font-weight:800;font-size:22px;letter-spacing:-.035em}
+.story small{font-size:11px;color:#effafa}
+.cities{gap:6px}
+.cities button{border-radius:22px;background:#082431b8;color:white;font-size:13px;font-weight:700;min-height:36px;padding:6px 14px;border:1px solid #ffffff75}
+.cities button[aria-pressed=true]{background:white;color:#083d40}
+@media(max-width:760px){
+ .cover{margin:10px auto 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:68px;padding:22px 18px 16px;border-radius:18px}
+ .cover .scenery{width:100%;height:72%;top:auto}
+ .cover::after{background:linear-gradient(#073b3d 27%,#073b3dee 48%,transparent 65%,#031b25ef)}
+ .find{width:100%;min-width:0}
+ .cover .homeTitle{font-size:clamp(24px,7.4vw,32px);margin:6px 0 13px}
+ .cover .searchForm input{height:40px}
+ .cover .searchForm input::placeholder{font-size:12px}
+ .cover .searchForm button{min-width:49px;padding:6px}
+ .shortcuts{gap:5px 10px;font-size:clamp(11px,3.1vw,13px);margin-top:10px}
+ .story{justify-items:start;text-align:left;gap:4px}
+ .story>a{font-size:18px}
+ .when{font-size:12px}
+}

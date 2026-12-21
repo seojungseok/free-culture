@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "데시벨 배틀 — 목소리 크기 대결 벌칙 (무료, 최대 10명)",
+  title: "데시벨 배틀 — 목소리 크기 대결 벌칙 (무료)",
   description:
-    "마이크로 목소리 크기를 재는 데시벨(근사치) 측정 게임! 한 명씩 3초간 소리 지르고, 가장 작게 지른 사람이 독박. 회식·술자리 벌칙, 소리 지르기 대결에 딱. 설치·회원가입 없이 무료.",
-  keywords: ["데시벨 게임", "목소리 크기 게임", "소리 지르기 게임", "데시벨 측정", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙"],
+    "마이크로 목소리 크기를 재는 데시벨(근사치) 측정 게임! 한 명씩 3초간 소리 지르고, 가장 작게 지른 사람이 독박. 회식·모임 벌칙, 소리 지르기 대결에 딱. 설치·회원가입 없이 무료.",
+  keywords: ["데시벨 게임", "목소리 크기 게임", "소리 지르기 게임", "데시벨 측정", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙"],
   alternates: { canonical: "/game/voice" },
 };
 

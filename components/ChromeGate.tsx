@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import TravelAffiliate from './TravelAffiliate';
 
 // 게임 상세(/game/xxx)에서는 사이트 헤더·푸터를 숨겨 '게임 집중(포커스) 화면'으로 전환.
 // 허브(/game)는 사이트 내비를 유지.
@@ -23,7 +22,7 @@ export default function ChromeGate({
   return (
     <>
       {header}
-      <main className="w-full">{children}{p!=='/'&&p!=='/game'&&<TravelAffiliate />}</main>
+      <main className="w-full">{children}</main>
       {footer}
     </>
   );

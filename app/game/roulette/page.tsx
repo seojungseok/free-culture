@@ -6,7 +6,7 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "독박 룰렛 돌리기 — 벌칙 정하기 (무료, 최대 10명)",
+  title: "독박 룰렛 돌리기 — 벌칙 정하기 (무료)",
   description:
     "이름만 입력하면 바로! 룰렛을 돌려 한 명씩 세이프로 빼고 최후 1인이 독박(벌칙). 회식·모임·친구끼리 복불복 벌칙 정할 때 딱. 설치·회원가입 없이 무료.",
   keywords: ["룰렛 돌리기", "독박 룰렛", "벌칙 룰렛", "랜덤 뽑기", "복불복", "돌림판", "회식 벌칙 게임"],

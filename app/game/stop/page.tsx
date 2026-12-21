@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "멈춰! 바 스톱 — 타이밍 정확도 벌칙 게임 (무료, 최대 10명)",
+  title: "멈춰! 바 스톱 — 타이밍 정확도 벌칙 게임 (무료)",
   description:
     "좌우로 빠르게 움직이는 바늘을 한가운데 과녁에 정확히 멈추는 타이밍 게임! 모두 같은 조건으로 도전해 가장 부정확한 사람이 독박. 순수 실력 승부의 무료 참여형 벌칙 게임, 최대 10명.",
-  keywords: ["타이밍 게임", "멈추기 게임", "정확도 게임", "바 스톱", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙"],
+  keywords: ["타이밍 게임", "멈추기 게임", "정확도 게임", "바 스톱", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙"],
   alternates: { canonical: "/game/stop" },
 };
 

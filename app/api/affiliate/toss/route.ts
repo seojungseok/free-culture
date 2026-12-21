@@ -1,3 +1,7 @@
-import {readTossFeed} from '@/lib/sharelink';
-export const dynamic='force-dynamic';
-export function GET(){return Response.json(readTossFeed(),{headers:{'Cache-Control':'no-store'}});}
+// Preserve old clients' response shape without publishing any commercial destinations.
+export const dynamic = 'force-dynamic';
+export function GET() {
+  return Response.json({ products: [] }, { headers: {
+    'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'
+  } });
+}

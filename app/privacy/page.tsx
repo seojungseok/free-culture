@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
@@ -15,7 +14,7 @@ export default function PrivacyPage() {
     <div className="prose-page">
       <h1>개인정보처리방침</h1>
       <p>이 방침은 {SITE.name}(이하 &ldquo;서비스&rdquo;)의 문의, 위치 기반 기능, 브라우저 저장과 방문 분석에서 어떤 정보가 사용되는지 설명합니다.</p>
-      <TossTopDeals contained />
+
 
       <h2>1. 회원가입과 이메일 문의</h2>
       <p>서비스는 회원가입 없이 이용할 수 있으며 이름·전화번호 등을 입력하는 회원가입 양식은 운영하지 않습니다. 이메일로 문의하는 경우에는 발신자 이메일 주소, 문의 내용과 이용자가 첨부한 자료를 전달받습니다. 이 정보는 문의 응대와 사실 확인에 사용합니다. 문의에 필요하지 않은 민감한 정보는 보내지 마세요.</p>
@@ -34,16 +33,19 @@ export default function PrivacyPage() {
       <p>보관함에서 항목을 삭제하거나 방문 전 체크리스트의 &ldquo;체크 초기화&rdquo;를 사용해 선택을 지울 수 있습니다. 브라우저의 사이트 데이터를 지우면 저장 내용 전체가 제거됩니다. 공용 기기에서는 이용 후 저장한 항목과 사이트 데이터를 삭제해 주세요.</p>
 
       <h2>5. 제휴 광고와 외부 판매처의 쿠키</h2>
-      <p>서비스에는 쿠팡 파트너스와 토스 쇼핑 등 제휴 상품 링크가 포함됩니다. 제휴 링크를 통해 구매하면 서비스가 수수료를 받을 수 있으며, 해당 영역에 제휴 관계를 안내합니다. 상품의 규격·옵션·가격·배송·반품 조건은 이동한 판매처에서 확인해 주세요.</p>
+      <p>서비스에는 숙소 예약 등 제휴 링크가 포함됩니다. 제휴 링크를 통해 구매하면 서비스가 수수료를 받을 수 있으며, 해당 영역에 제휴 관계를 안내합니다. 상품의 규격·옵션·가격·배송·반품 조건은 이동한 판매처에서 확인해 주세요.</p>
       <p>외부 판매처에서는 제휴 유입과 구매를 확인하기 위해 쿠키 등을 사용할 수 있습니다. 그 사용과 관리에는 각 판매처의 개인정보처리방침과 브라우저 설정이 적용됩니다. 서비스의 제휴 클릭 기록은 구매 완료나 확정 수수료를 뜻하지 않습니다.</p>
       <p>브라우저 설정을 통해 쿠키 저장을 거부하거나 삭제할 수 있습니다. 위치 권한과 localStorage·sessionStorage는 쿠키 설정과 별도로 관리될 수 있으므로 브라우저의 권한 및 사이트 데이터 설정도 함께 확인해 주세요.</p>
 
+      <h3>Google AdSense와 맞춤형 광고</h3>
+      <p>Google 광고가 게재되는 경우 Google 등 제3자 광고 공급업체는 쿠키를 사용해 이용자가 이 사이트와 다른 웹사이트를 방문한 기록을 바탕으로 광고를 제공할 수 있습니다. Google과 파트너는 Google 광고 쿠키를 통해 이용자의 관심사에 맞는 광고를 표시할 수 있습니다.</p>
+      <p><a href="https://adssettings.google.com/">Google 광고 설정</a>에서 맞춤형 광고를 끄거나 <a href="https://www.aboutads.info/">AboutAds</a>에서 참여 업체의 맞춤형 광고를 거부할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 파트너 사이트 데이터 사용 안내</a>에서 자세한 내용을 확인할 수 있습니다.</p>
       <h2>6. 외부 사이트</h2>
       <p>공식 홈페이지, 지도, 예약 안내와 같은 외부 링크를 열면 해당 사이트의 개인정보처리방침이 적용됩니다. 외부 사이트에 정보를 입력하기 전에 해당 서비스의 안내를 확인해 주세요.</p>
 
       <h2>7. 개인정보 관련 문의</h2>
       <p>개인정보와 이메일 문의 내용에 관한 요청은 <Link href="/contact">문의 페이지</Link> 또는 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>로 접수할 수 있습니다.</p>
-      <p className="text-sm text-ink-faint">시행일: 2026년 7월 25일 · 최종 수정: 2026년 11월 15일</p>
+      <p className="text-sm text-ink-faint">시행일: 2026년 7월 25일 · 최종 수정: 2026년 12월 21일</p>
     </div>
   );
 }

@@ -10,7 +10,6 @@ import SearchCard from "@/components/SearchCard";
 import { Container } from "@/components/Band";
 import {getPrepArticles} from '@/lib/weekend-prep/data';
 import {findCookingGuides} from '@/lib/weekend-prep/search';
-import TossTopDeals from "@/components/TossTopDeals";
 
 export const metadata: Metadata = {
   title: "통합 검색 — 나들이·문화행사·축제·맛집",
@@ -63,7 +62,7 @@ export default function SearchResults({q=""}:{q?:string}) {
           <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">{group.items.slice(0,6).map(hit=><li key={hit.href}><Link prefetch={false} className="block break-keep border-b border-slate-100 py-3 text-sm leading-6 text-blue-800 hover:underline" href={hit.href}>{hit.title}</Link></li>)}</ul>
           <Link className="inline-block py-3 text-sm font-bold" href={group.href}>{group.all} →</Link>
         </section>)}
-        <TossTopDeals contained />
+
         <nav aria-label="새 콘텐츠에서 찾기" className="mt-5 flex flex-wrap justify-center gap-3 text-sm font-bold text-blue-700"><Link href={'/classes'+(query?'?q='+encodeURIComponent(query):'')} className="inline-flex min-h-11 items-center rounded-lg border border-blue-200 px-4">문화·취미 강좌 찾기</Link><Link href={'/accessible-travel'+(query?'?q='+encodeURIComponent(query):'')} className="inline-flex min-h-11 items-center rounded-lg border border-blue-200 px-4">이동·영유아 편의정보 찾기</Link></nav>
 
         {query && /가을|단풍|억새/.test(query) && <aside className="mx-auto mt-6 max-w-xl rounded-2xl border border-amber-200 bg-amber-50 p-4"><Link href="/season" className="font-bold text-ink hover:underline">🍂 가을나들이 모아보기 →</Link><p className="mt-1 text-sm text-ink-soft">가을 나들이 장소와 여행코스를 지역별로 찾아보세요.</p></aside>}
@@ -126,6 +125,11 @@ export default function SearchResults({q=""}:{q?:string}) {
               <div className="text-4xl">🔍</div>
               <p className="mt-3 font-semibold text-ink-soft">{/가을|단풍|억새/.test(query) ? "위의 가을나들이 모음을 확인해 보세요" : <>&ldquo;{query}&rdquo; 결과가 없어요</>}</p>
               <p className="mt-1 text-sm text-ink-faint">조건을 바꿔보세요. 지역·가격을 빼거나 다른 유형으로 검색해보세요.</p>
+              <nav className="mt-5 flex flex-wrap justify-center gap-3 px-4 text-sm font-bold text-teal-800" aria-label="검색 대신 둘러볼 가이드">
+                <Link href="/weekend">이번 주말 행사 →</Link>
+                <Link href="/winter-travel">겨울 여행 코스 →</Link>
+                <Link href="/playgrounds">지역별 놀이터 →</Link>
+              </nav>
             </div>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {SUGGESTIONS.map((s) => (

@@ -3,10 +3,10 @@ import Link from "next/link";
 import GameShare from "@/components/GameShare";
 
 export const metadata: Metadata = {
-  title: "독박게임 — 룰렛·사다리·러시안룰렛·데시벨·기억력 등 18종 (무료, 최대 10명)",
+  title: "독박게임 — 룰렛·사다리·배낭 기억하기·데시벨·기억력 등 18종 (무료)",
   description:
-    "친구·회식·술자리에서 벌칙 정할 때! 이름만 입력하면 끝나는 무료 독박게임 18종 — 룰렛·사다리·주사위·폭탄·벌칙룰렛·손가락·반응속도·슬롯·풍선·타이머·바스톱·러시안룰렛·연타·데시벨·숫자폭탄·기억력순서·뱀잡기. 설치 없이 바로.",
-  keywords: ["독박게임", "벌칙게임", "룰렛 돌리기", "사다리타기", "러시안룰렛", "연타 게임", "데시벨 게임", "목소리 크기 게임", "주사위 게임", "폭탄 돌리기", "슬롯머신 게임", "타이밍 게임", "타이머 게임", "멈추기 게임", "술자리 게임", "회식 벌칙"],
+    "친구·회식·모임에서 벌칙 정할 때! 이름만 입력하면 끝나는 무료 독박게임 18종 — 룰렛·사다리·주사위·폭탄·미션룰렛·손가락·반응속도·짝 맞추기·풍선·타이머·바스톱·배낭 기억하기·연타·데시벨·숫자폭탄·기억력순서·뱀잡기. 설치 없이 바로.",
+  keywords: ["독박게임", "벌칙게임", "룰렛 돌리기", "사다리타기", "배낭 기억하기", "연타 게임", "데시벨 게임", "목소리 크기 게임", "주사위 게임", "폭탄 돌리기", "사진 짝 맞추기", "타이밍 게임", "타이머 게임", "멈추기 게임", "모임 게임", "회식 벌칙"],
   alternates: { canonical: "/game" },
   openGraph: { title: "독박게임 — 룰렛·사다리로 벌칙 정하기", description: "이름만 입력하면 끝! 무료 벌칙 뽑기 게임", type: "website" },
 };
@@ -27,14 +27,14 @@ const GAMES = [
   { href: "/game/pick", emoji: "🃏", name: "제비뽑기", desc: "카드 뒤집다 💣 폭탄 뽑으면 독박", accent: "from-amber-400 to-orange-500", ready: true },
   { href: "/game/dice", emoji: "🎲", name: "주사위 대결", desc: "다 같이 굴려 최저 눈이 독박", accent: "from-violet-500 to-purple-600", ready: true },
   { href: "/game/bomb", emoji: "💣", name: "폭탄 돌리기", desc: "넘기다 터지는 순간 든 사람 독박", accent: "from-rose-500 to-orange-500", ready: true },
-  { href: "/game/mission", emoji: "🎡", name: "벌칙 룰렛", desc: "무슨 벌칙일지 랜덤으로 뽑기", accent: "from-amber-400 to-rose-500", ready: true },
+  { href: "/game/mission", emoji: "🎡", name: "미션 룰렛", desc: "무슨 벌칙일지 랜덤으로 뽑기", accent: "from-amber-400 to-rose-500", ready: true },
   { href: "/game/finger", emoji: "🐍", name: "손가락 뱀 룰렛", desc: "뱀이 돌아다니다 문 사람이 독박", accent: "from-emerald-500 to-green-600", ready: true },
   { href: "/game/reaction", emoji: "⚡", name: "반응속도 대결", desc: "가장 느린 사람이 독박", accent: "from-lime-400 to-emerald-500", ready: true },
-  { href: "/game/slot", emoji: "🎰", name: "독박 슬롯머신", desc: "💀 해골 잭팟 뜨면 독박", accent: "from-yellow-400 to-amber-500", ready: true },
+  { href: "/game/slot", emoji: "🖼️", name: "여행 짝 맞추기", desc: "여행 사진 두 장씩 짝 맞추기", accent: "from-yellow-400 to-amber-500", ready: true },
   { href: "/game/balloon", emoji: "🎈", name: "풍선 터뜨리기", desc: "펌프하다 터뜨리면 독박", accent: "from-pink-400 to-rose-500", ready: true },
   { href: "/game/timer", emoji: "⏱️", name: "근접 타이머", desc: "5초·10초에 가깝게 멈추기", accent: "from-cyan-400 to-sky-500", ready: true },
   { href: "/game/stop", emoji: "🎯", name: "멈춰! 바 스톱", desc: "과녁에 정확히 멈추기, 제일 부정확하면 독박", accent: "from-emerald-400 to-teal-500", ready: true },
-  { href: "/game/russian", emoji: "🔫", name: "러시안룰렛", desc: "불발되는 사람이 독박 (스릴)", accent: "from-rose-500 to-red-700", ready: true },
+  { href: "/game/russian", emoji: "🎒", name: "배낭 기억하기", desc: "준비물이 담긴 순서 기억하기", accent: "from-rose-500 to-red-700", ready: true },
   { href: "/game/tap", emoji: "🔥", name: "연타 대결", desc: "5초 광클, 제일 적으면 독박", accent: "from-orange-400 to-red-500", ready: true },
   { href: "/game/voice", emoji: "🎤", name: "데시벨 배틀", desc: "제일 작게 지르면 독박 (마이크)", accent: "from-rose-400 to-orange-500", ready: true },
   { href: "/game/catch", emoji: "🐍", name: "뱀 잡기", desc: "도망치는 뱀 잡기, 제일 적으면 독박", accent: "from-emerald-500 to-green-600", ready: true },
@@ -52,10 +52,10 @@ export default function GameHub() {
           오늘의 <span className="bg-gradient-to-r from-fuchsia-400 to-lime-300 bg-clip-text text-transparent">독박</span>은 누구?
         </h1>
         <p className="mt-2 max-w-[560px] text-[15px] text-white/70">
-          친구·회식·모임에서 벌칙 정할 때. <b className="text-white">이름만 입력하면 끝.</b> 설치도 회원가입도 없이 바로, 최대 10명.
+          혼자서는 사진 짝 맞추기로 기록에 도전하고, 여럿이 모였다면 사다리로 여행지나 간식 순서를 정해 보세요.
         </p>
         <div className="mt-4">
-          <GameShare label="🔗 독박게임 공유하기" text="🎯🪜🎲💣🎡👆⚡🎰🎈⏱️🔫🔥🎤🔢🧠 룰렛·사다리·러시안룰렛·데시벨·숫자폭탄·기억력 등! 무료 독박게임 18종" />
+          <GameShare label="🔗 독박게임 공유하기" text="🎯🪜🎲💣🎡👆⚡🖼️🎈⏱️🎒🔥🎤🔢🧠 룰렛·사다리·배낭 기억하기·데시벨·숫자폭탄·기억력 등! 무료 독박게임 18종" />
         </div>
 
         {/* 게임 카드 */}

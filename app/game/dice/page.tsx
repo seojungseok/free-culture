@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "주사위 대결 — 최저 눈이 벌칙 (무료, 최대 10명)",
+  title: "주사위 대결 — 최저 눈이 벌칙 (무료)",
   description:
-    "다 함께 주사위를 굴려 가장 낮은 눈이 나온 사람이 독박! 동점이면 자동 재대결. 회식·술자리 벌칙 정할 때 딱 좋은 무료 주사위 게임. 설치·회원가입 없이 바로.",
-  keywords: ["주사위 게임", "주사위 대결", "온라인 주사위", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙", "랜덤 뽑기"],
+    "다 함께 주사위를 굴려 가장 낮은 눈이 나온 사람이 독박! 동점이면 자동 재대결. 회식·모임 벌칙 정할 때 딱 좋은 무료 주사위 게임. 설치·회원가입 없이 바로.",
+  keywords: ["주사위 게임", "주사위 대결", "온라인 주사위", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙", "랜덤 뽑기"],
   alternates: { canonical: "/game/dice" },
 };
 

@@ -2,7 +2,6 @@ import { withSearchMetadata } from '@/lib/searchMetadata';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import WinterCourseBrowser from '@/components/WinterCourseBrowser';
-import TossTopDeals from '@/components/TossTopDeals';
 import {getPublicWinterCourses} from '@/lib/winterCourses';
 import {SITE} from '@/lib/site';
 
@@ -27,6 +26,6 @@ export default function WinterTravelPage(){
    <Link href="/ski-stays/guides" className="mr-2 mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-100 px-4 py-3 text-sm font-bold text-sky-900">스키장 날씨와 눈썰매장 30편 →</Link><Link href="/ski-stays" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-900 px-4 py-3 text-sm font-bold text-white">스키장 숙소 12곳 비교 · 1인당 경비 계산 →</Link>
   </header>
   <WinterCourseBrowser courses={cards}/>
-  <TossTopDeals/>
+
  </>;
 }

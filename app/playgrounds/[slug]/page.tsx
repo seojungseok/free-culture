@@ -1,4 +1,3 @@
-import TossTopDeals from '@/components/TossTopDeals';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -35,7 +34,7 @@ export default async function PlaygroundDetail({params}:{params:Promise<{slug:st
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld).replace(/</g,'\\u003c')}}/>
   <nav className={browse.breadcrumb} aria-label="현재 위치"><Link href="/">홈</Link><span>›</span><Link href="/playgrounds">어린이 놀이터</Link><span>›</span><span aria-current="page">{guide.name}</span></nav>
   <header className={styles.detailHeader}><p className={styles.eyebrow}>{guide.area} {guide.district} · {guide.indoor?'실내 놀이터':'공원·야외 놀이터'}</p><h1>{guide.title}</h1><p>{guide.intro}</p></header>
-  <TossTopDeals contained compact/>
+
   <p className={styles.stamp}>{SITE.name} 편집 · <time dateTime={modifiedAt}>최근 수정 {new Date(modifiedAt).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})}</time></p>
   {!current&&<aside className={styles.notice}><strong>현재 운영시설 목록에서 확인되지 않습니다.</strong><p>아래 글은 보관된 안내입니다. 현재 이용 가능 여부는 운영기관 확인이 필요합니다.</p></aside>}
   {review?.exceptions.filter(e=>e.end>=today).map(e=><aside className={styles.notice} key={e.start}><strong>날짜별 운영 알림</strong><p>{e.label}</p><a href={e.source} target="_blank" rel="noopener noreferrer">운영기관 공지 보기 ↗</a></aside>)}

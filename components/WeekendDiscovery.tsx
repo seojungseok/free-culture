@@ -7,7 +7,7 @@ import {formatKoreanDate,ymdToDash} from '@/lib/dates';
 import {SIDO_SLUG} from '@/lib/classify';
 export default function WeekendDiscovery({items,start,end,seasonLabel}:{items:WeekendCandidate[];start:string;end:string;seasonLabel:string}){
  const [area,setArea]=useState(''),[date,setDate]=useState(start),[purpose,setPurpose]=useState('all'),[free,setFree]=useState(false),[kids,setKids]=useState(false),[query,setQuery]=useState(''),[limit,setLimit]=useState(6);
- const areas=[...new Set(items.map(s=>s.area))].sort(),results=weekendCandidates(items,{area,date,purpose,free,kids,query});
+ const areas=[...new Set(items.map(s=>s.area).filter(a=>a?.trim()))].sort(),results=weekendCandidates(items,{area,date,purpose,free,kids,query});
  const reset=()=>setLimit(6),field='mt-2 block min-h-11 w-full min-w-0 rounded-xl border bg-white px-3 text-sm';
  return <><section aria-label="주말 나들이 필터" className="rounded-2xl border bg-slate-50 p-4 sm:p-6">
  <h2 className="text-lg font-bold">어느 지역으로 가세요?</h2><p className="mt-2 text-sm leading-6 text-ink-soft">지역부터 선택하면 행사와 나들이 장소를 함께 비교할 수 있어요.</p>

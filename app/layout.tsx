@@ -1,3 +1,4 @@
+import { publisher } from '@/lib/publisher';
 import type { Metadata } from "next";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -9,13 +10,12 @@ import DeferredFonts from "@/components/DeferredFonts";
 import ChromeGate from "@/components/ChromeGate";
 import { RenderDateProvider } from "@/components/RenderDate";
 import { todayYmd } from "@/lib/dates";
-import {readTossFeed} from '@/lib/sharelink';
-import {TossFeedProvider} from '@/components/TossFeedProvider';
 import EventPublicationBoundary from '@/components/EventPublicationBoundary';
 import curatedEvents from '@/data/curated-events.json';
 import {liveEventDeadlines} from '@/lib/event-publication.mjs';
 
 export const metadata: Metadata = {
+  ...(publisher ? {other: {'google-adsense-account':'ca-'+publisher}} : {}),
   metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.name} · 전국 무료 전시·공연 정보`,
@@ -77,12 +77,10 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         {/* 게임 상세는 집중 화면(헤더·푸터 숨김), 그 외는 사이트 크롬 유지 */}
         <RenderDateProvider day={todayYmd()}>
-        <TossFeedProvider initial={readTossFeed()}>
         <EventPublicationBoundary deadlines={liveEventDeadlines(curatedEvents.events)}/>
         <ChromeGate header={<Header />} footer={<Footer />}>
           {children}
         </ChromeGate>
-        </TossFeedProvider>
         </RenderDateProvider>
         <Analytics />
       </body>

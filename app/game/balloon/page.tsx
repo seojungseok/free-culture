@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "풍선 터뜨리기 — 풍선 룰렛 벌칙 게임 (무료, 최대 10명)",
+  title: "풍선 터뜨리기 — 풍선 룰렛 벌칙 게임 (무료)",
   description:
-    "한 명씩 펌프! 풍선이 점점 커지다 터지는 순간 누른 사람이 독박. 조마조마 커지는 긴장감의 무료 풍선 룰렛 게임. 회식·술자리 벌칙 정할 때 딱, 설치·회원가입 없이 바로.",
-  keywords: ["풍선 터뜨리기", "풍선 룰렛", "풍선 게임", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙", "긴장감 게임"],
+    "한 명씩 펌프! 풍선이 점점 커지다 터지는 순간 누른 사람이 독박. 조마조마 커지는 긴장감의 무료 풍선 룰렛 게임. 회식·모임 벌칙 정할 때 딱, 설치·회원가입 없이 바로.",
+  keywords: ["풍선 터뜨리기", "풍선 룰렛", "풍선 게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙", "긴장감 게임"],
   alternates: { canonical: "/game/balloon" },
 };
 
@@ -41,7 +41,7 @@ export default function BalloonPage() {
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-[13px] text-white/60">
           <b className="text-white">규칙</b> · 인원·이름 입력 → ‘풍선 준비’ → 순서대로 한 번씩 ‘펌프!’로 바람을 넣어요. 풍선이 터지는 순간 펌프한 사람이 벌칙 독박! 언제 터질지 아무도 몰라요.
-          <Link href="/game/slot" className="ml-2 font-bold text-yellow-300 hover:underline">독박 슬롯머신도 →</Link>
+          <Link href="/game/slot" className="ml-2 font-bold text-yellow-300 hover:underline">여행 짝 맞추기도 →</Link>
         </div>
       </div>
     </div>

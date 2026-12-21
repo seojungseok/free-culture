@@ -9,8 +9,7 @@ import { getTourById } from '@/lib/tour';
 import guides from '@/data/ski-guides.json';
 import stays from '@/data/ski-stays.json';
 import stories from '@/data/ski-stories.json';
-import WinterFoodCoupang from '@/components/WinterFoodCoupang';
-import { Booking, Cost, Gear } from '../Compare';
+import { Booking, Cost } from '../Compare';
 import styles from '../ski.module.css';
 
 type Props = { params: Promise<{slug:string}> };
@@ -55,7 +54,7 @@ export default async function SkiStory({params}:Props){
   return <article className={styles.guide+' '+styles.story}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
     <nav aria-label="현재 위치"><Link href="/">홈</Link> / <Link href="/ski-stays">스키장 숙소</Link> / {s.resort}</nav>
-    <p className={styles.notice}>[광고] 세시간전 제휴 링크로 예약하거나 토스쇼핑 쉐어링크 및 쿠팡 파트너스 링크로 구매하면 수수료를 지급받습니다.</p>
+    <p className={styles.notice}>[광고] 세시간전 제휴 링크로 예약하면 수수료를 지급받습니다.</p>
     <header className={styles.headline}>
       <span>{s.region} {s.city}　/　1박 2일</span>
       <h1>{story.title}</h1>
@@ -108,8 +107,7 @@ export default async function SkiStory({params}:Props){
       {localTrips.map(trip=><div key={trip.slug}><Link className={styles.back} href={'/winter-travel/'+trip.slug} prefetch={false}>{trip.title} →</Link></div>)}
     </section>}
     <Cost/>
-    <Gear/>
-    {['konjiam','vivaldi','phoenix','yongpyong','muju'].includes(s.id)&&<WinterFoodCoupang slot="rail"/>}
+
     <section className={styles.prose}>
       <div id="booking" style={{scrollMarginTop:110}}>
        <h2>{s.city} 숙소를 예약하기 전에</h2>

@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "숫자 폭탄 — 목표 숫자 근접 벌칙 게임 (무료, 최대 10명)",
+  title: "숫자 폭탄 — 목표 숫자 근접 벌칙 게임 (무료)",
   description:
     "각자 1~3 중 원하는 수를 정하고, 합의한 목표 숫자까지 순서대로 합이 차근차근 올라가요. 합이 목표를 넘는 순간 가장 근접한 사람이 독박! 과정을 눈으로 보며 조마조마한 무료 숫자 벌칙 게임.",
-  keywords: ["숫자 폭탄", "숫자 게임", "목표 숫자 게임", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙", "카운트 게임"],
+  keywords: ["숫자 폭탄", "숫자 게임", "목표 숫자 게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙", "카운트 게임"],
   alternates: { canonical: "/game/number" },
 };
 

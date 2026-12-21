@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from '@/components/TossTopDeals';
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -57,7 +56,7 @@ export default async function GenrePage({
         </p>
       </Band>
       <Suspense fallback={<InitialIndexPreview title={`현재 등록된 ${label}`} items={preview}/> }>
-        <DateBrowser events={events} initial={{ genre: code }} advertisement={<TossTopDeals contained compact />} />
+        <DateBrowser events={events} initial={{ genre: code }} />
       </Suspense>
     </>
   );

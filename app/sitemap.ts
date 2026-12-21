@@ -43,7 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ski-stays', '/playgrounds',
     '/experiences', '/experiences/family', '/experiences/science', '/experiences/rural',
     '/classes', '/classes/free', '/classes/weekend', '/classes/family', '/accessible-travel',
-    '/shopping/winter-warmers', '/shopping/kimjang', '/shopping/winter-snacks', '/shopping/winter-drinks',
     ...(winterCourses.length ? ['/winter-travel'] : []),
     ...(getPrepArticles().length ? ['/weekend-prep'] : []),
     ...(getPrepArticles().some(isCookingPrepArticle) ? ['/camping/cooking'] : []),

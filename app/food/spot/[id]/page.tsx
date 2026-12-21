@@ -1,3 +1,4 @@
+import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import BadamaeulDetail from "@/components/BadamaeulDetail";
 import { badaId } from "@/lib/badamaeul";
@@ -171,7 +172,8 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
 
       {isBada ? <>
         <BadamaeulDetail r={r} gallery={gallery} mapUrl={mapUrl} />
-        <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
+        <LocalChoices origin={r} exclude={"food:"+r.id}/>
+      <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
       </> : <>
       <div className="mb-2 flex items-center gap-2">
         <span className="rounded-md bg-tint px-2 py-0.5 text-[11px] font-bold text-freedark">🍽️ {food}</span>
@@ -187,6 +189,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
         </div>
       )}
 
+      <LocalChoices origin={r} exclude={"food:"+r.id}/>
       <VisitChecklist pageId={`food:${r.id}`} items={plan} menu={menu} />
 
       {overview && (

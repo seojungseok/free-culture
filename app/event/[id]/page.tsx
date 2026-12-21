@@ -1,3 +1,4 @@
+import LocalChoices from '@/components/LocalChoices';
 import InformationAd from '@/components/InformationAd';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -150,7 +151,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         <a href="#event-guide">관람·신청</a>
         {(ev.sections?.length || contents.length || guide.detail?.programme?.length) ? <a href="#event-programme">소개·프로그램</a> : null}
         {canLocate && <a href="#event-location">장소·주변</a>}
-        <a href="#event-questions">자주 묻는 질문</a><a href="#event-sources">출처</a>
+        <a href="#event-sources">출처</a>
       </nav>
 
       <section id="event-guide" className={styles.section} aria-labelledby="event-guide-title">
@@ -183,10 +184,10 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         <h2>행사장 위치와 함께 둘러볼 곳</h2><p>{ev.place} · {ev.address}</p>
         {mapUrl && <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={styles.mapLink}>지도에서 위치·길찾기 확인 ↗</a>}
         <NearbyParking lon={Number(ev.gpsX)} lat={Number(ev.gpsY)} area={ev.area} address={ev.address} title="행사장 근처 주차 확인"/>
+        <LocalChoices origin={{mapx:ev.gpsX,mapy:ev.gpsY}} exclude={"event:"+ev.id}/>
         <NextStop anchor={{id:`event:${ev.id}`,title:ev.title,href:`/event/${ev.id}`,area:ev.area,kind:'event',image:ev.imgUrl,address:ev.address||ev.place,x:Number(ev.gpsX),y:Number(ev.gpsY),free:ev.priceType==='free',kids:ev.audiences?.includes('kids'),start:ev.startDate,end:ev.endDate}}/>
       </section>}
 
-      <section id="event-questions" className={styles.section} aria-labelledby="event-questions-title"><h2 id="event-questions-title">자주 묻는 질문</h2><dl className={styles.questions}>{guide.faq.map(item=><div key={item.question}><dt>{item.question}</dt><dd>{item.answer}</dd></div>)}</dl></section>
 
       <section id="event-sources" className={styles.sources} aria-labelledby="event-sources-title">
         <h2 id="event-sources-title">정보 출처와 확인 안내</h2>

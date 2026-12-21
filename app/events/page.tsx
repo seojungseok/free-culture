@@ -1,5 +1,4 @@
 import { withSearchMetadata } from '@/lib/searchMetadata';
-import TossTopDeals from "@/components/TossTopDeals";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getAllEvents, slimForClient } from "@/lib/data";
@@ -34,7 +33,7 @@ export default function EventsPage() {
         </p>
       </Band>
       <Suspense fallback={<InitialIndexPreview title="현재 등록된 문화행사" items={preview} />}>
-        <DateBrowser events={events} openFilters advertisement={<TossTopDeals contained compact />} />
+        <DateBrowser events={events} openFilters />
       </Suspense>
     </>
   );

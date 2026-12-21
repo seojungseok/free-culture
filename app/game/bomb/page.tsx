@@ -6,10 +6,10 @@ import GameShare from "@/components/GameShare";
 import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
-  title: "폭탄 돌리기 — 넘기다 터지면 벌칙 (무료, 최대 10명)",
+  title: "폭탄 돌리기 — 넘기다 터지면 벌칙 (무료)",
   description:
-    "순서대로 폭탄을 넘기다 터지는 순간 들고 있던 사람이 독박! 넘길 때마다 조마조마한 무료 폭탄 돌리기 게임. 회식·술자리 벌칙 정할 때 딱. 설치·회원가입 없이 바로.",
-  keywords: ["폭탄 돌리기", "폭탄게임", "벌칙 게임", "복불복", "술자리 게임", "회식 벌칙", "타이머 폭탄", "랜덤 뽑기"],
+    "순서대로 폭탄을 넘기다 터지는 순간 들고 있던 사람이 독박! 넘길 때마다 조마조마한 무료 폭탄 돌리기 게임. 회식·모임 벌칙 정할 때 딱. 설치·회원가입 없이 바로.",
+  keywords: ["폭탄 돌리기", "폭탄게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙", "타이머 폭탄", "랜덤 뽑기"],
   alternates: { canonical: "/game/bomb" },
 };
 

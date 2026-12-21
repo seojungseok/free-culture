@@ -1,4 +1,4 @@
-import WinterFoodCoupang from '@/components/WinterFoodCoupang';
+import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import NextStop from "@/components/NextStop";
 import VisitChecklist from "@/components/VisitChecklist";
@@ -121,6 +121,7 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
+      <LocalChoices origin={c} exclude={"camp:"+c.id}/>
       <VisitChecklist pageId={`camp:${id}`} items={plan} />
 
       {/* 소개글 — 원출처에서 받은 실제 안내 */}
@@ -176,7 +177,6 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
       )}
 
       <CampingCookingGuide compact />
-      <WinterFoodCoupang slot="rail"/>
 
 
       <SourceNote name="한국관광공사 고캠핑" href="https://www.gocamping.or.kr/" dates={[{ label: "기본정보 수집일", at: (c as typeof c & { checkedAt?: string }).checkedAt }, { label: "기본 목록 갱신일", at: campingData.generatedAt }]} officialUrl={c.homepage} />

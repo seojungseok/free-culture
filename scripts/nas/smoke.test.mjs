@@ -5,10 +5,11 @@ import {spawn} from 'node:child_process';
 test('a 200 response from the old release cannot pass the NAS smoke check',async()=>{
  const commit='a'.repeat(40);let served=commit,age=60000,hydrated=false;
  const server=http.createServer((request,response)=>{
-  if(request.url==='/')response.end('<div data-seasonal-hero="true"><section><a href="https://toss.shopping/_m/example" rel="sponsored">토스 상품</a></section><nav>');
+  if(request.url==='/')response.end('<section data-weekend-guide><form action="/search"></form></section>');
   else if(request.url==='/event/383591')response.end('https://mwohaji.kr/event/383591 <section id="event-guide">관람 안내</section>');
-  else if(request.url==='/places/spot/130344')response.end(hydrated?'https://sokchocul.or.kr/ <span hidden data-article-deal-slot=""></span>':'https://sokchocul.or.kr/ <section data-article-products=""><article data-product="1"><a href="https://toss.shopping/_m/test" rel="sponsored">상품</a></article></section>');
-  else if(request.url==='/api/affiliate/toss')response.end(JSON.stringify({checkedAt:new Date(Date.now()-age).toISOString(),products:[{price:8900,links:{home:'https://toss.shopping/_m/example'}}]}));
+  else if(request.url==='/places/spot/130344')response.end(hydrated?'https://sokchocul.or.kr/ <span hidden data-article-deal-slot=""></span>':'https://sokchocul.or.kr/ <h1>문화원</h1>');
+  else if(request.url==='/api/affiliate/coupang-food')response.end(JSON.stringify({products:[]}));
+  else if(request.url==='/api/affiliate/toss')response.end(JSON.stringify({products:age<3600000?[]:[{price:8900,links:{home:'https://toss.shopping/_m/example'}}]}));
   else if(request.url==='/api/site-status'){response.setHeader('content-type','application/json');response.end(JSON.stringify({ready:true,commit:served}));}
   else if(request.url==='/api/visitors'){response.setHeader('x-visitor-store','persistent-v1');response.end(JSON.stringify({total:20,today:2}));}
   else if(request.url==='/rss.xml'){response.setHeader('content-type','application/rss+xml');response.end('<rss version="2.0"><channel><item><link>/experiences/</link><content:encoded>안내</content:encoded></item></channel></rss>');}
