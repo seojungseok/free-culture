@@ -12,20 +12,19 @@ import {homeFilters,homeCandidates} from "@/lib/home-discovery.mjs";
 import styles from './HomeExplorer.module.css';
 
 export type HomeItem = { id: string; href: string; title: string; meta: string; image: string; imageAlt?:string; badge: string; area?: string; start?: string; end?: string; kids?:boolean;free?:boolean; description?:string; route?:string[]; duration?:string; tripDuration?:'당일'|'1박2일' };
-type Props = { winterFirst:boolean; experienceContent:ReactNode; regional: Record<string, HomeItem[]>; eventItems: HomeItem[]; freeItems: HomeItem[]; kidItems: HomeItem[]; dateItems: HomeItem[]; campItems: HomeItem[]; courseItems: HomeItem[]; winterContent: ReactNode; prepItems: HomeItem[]; placeItems: HomeItem[]; newItems: HomeItem[]; regions: { name: string; href: string }[]; siteName: string };
+type Props = { upcoming:HomeItem[]; experienceContent:ReactNode; regional: Record<string, HomeItem[]>; eventItems: HomeItem[]; freeItems: HomeItem[]; kidItems: HomeItem[]; dateItems: HomeItem[]; campItems: HomeItem[]; courseItems: HomeItem[]; winterContent: ReactNode; prepItems: HomeItem[]; placeItems: HomeItem[]; newItems: HomeItem[]; regions: { name: string; href: string }[]; siteName: string };
 const savedKey = SAVED_KEY;
 const regionalAreas: Record<string, string[]> = { 충청: ["충북", "충남", "대전", "세종"], 경상: ["경북", "경남", "부산", "대구", "울산"], 전라: ["전북", "전남", "광주"], 전국: [] };
 const categories = [["🔬", "체험·교육", "/experiences"], ["🎭", "문화행사", "/events"], ["🌿", "나들이", "/places"], ["🗺️", "여행코스", "/course"], ["❄️", "겨울여행", "/winter-travel"], ["🎿", "스키장", "/ski-stays"], ["🚌", "시티투어", "/city-tour"], ["⛺", "캠핑", "/camping"], ["🍽️", "맛집탐방", "/food"], ["🐾", "반려동물 여행", "/pet-travel"], ["👨‍👩‍👧", "아이와 함께", "/kids"], ["💛", "데이트", "/date"], ["🧺", "캠핑요리", "/weekend-prep"]];
 
-export default function HomeExplorer({ winterFirst, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
+export default function HomeExplorer({ upcoming, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
   const routes = [
     ['서울', '덕수궁에서 정동길까지', 'seoul-jeongdong-winter-daytrip', '126509-20261106.webp', '눈 덮인 덕수궁'],
     ['속초', '외옹치에서 속초해변까지', 'gangwon-sokcho-oeongchi-winter','gw-1932003-9463a4b85b.jpg','외옹치에서 바라본 속초 해안선'],
     ['강릉', '경포호 산책과 미디어아트', 'gangwon-gangneung-gyeongpo-arte','gw-2804197-dcf28568b0.jpg','강릉 아르떼뮤지엄의 달과 물결']
   ];
-  const [route,setRoute]=useState(0);
-  const [city,headline,slug,photo,alt]=routes[route];
   const day = useRenderDay();
+  const soon = upcoming.filter(item => item.start && item.start > day);
   const weekend = weekendRangeYmd(day);
   const currentEventItems = eventItems.filter((item) => item.start && item.end && item.start <= weekend.end && item.end >= weekend.start);
   const currentFreeItems = freeItems.filter((item) => !item.end || item.end >= day);
@@ -40,32 +39,50 @@ export default function HomeExplorer({ winterFirst, experienceContent, regional,
   const toggleSave = (item: HomeItem) => { try { const old = parseSaved(localStorage.getItem(savedKey)); const exists = old.some(t => t.stops.length === 1 && t.stops[0].href === item.href); if (!exists && old.length >= 100) { alert("보관함은 최대 100개까지 저장할 수 있어요."); return; } const kind: TripStop["kind"] = item.id.startsWith("event-") ? "event" : item.id.startsWith("camp-") ? "camp" : item.id.startsWith("course-") || item.id.startsWith("date-") ? "course" : "place"; const next = exists ? old.filter(t => !(t.stops.length === 1 && t.stops[0].href === item.href)) : [{ id: item.id, title: item.title, stops: [{ id: item.id, title: item.title, href: item.href, area: item.area || "", image: item.image, start: item.start, end: item.end, kind }] }, ...old]; localStorage.setItem(savedKey, JSON.stringify(next)); window.dispatchEvent(new Event("trip-saved")); } catch { alert("브라우저에서 저장을 허용한 뒤 다시 시도해 주세요."); } };
   return <div className={'home-explorer '+styles.home}>
     <section className={styles.cover} data-weekend-guide="" aria-label="주말 여행 추천">
-      <img key={photo} className={styles.scenery} src={'/winter-photos/'+photo} alt={alt} fetchPriority="high" width="940" height="620"/>
+      <img className={styles.scenery} src="/weekend-snow-1600.webp" srcSet="/weekend-snow-800.webp 800w, /weekend-snow-1600.webp 1600w" sizes="(max-width:799px) 100vw, (max-width:1240px) 760px, 1088px" alt="" fetchPriority="high" width="1600" height="640"/>
       <div className={styles.find}>
-      <Link href="/weekend" className={styles.when}>{weekendLabel} 일정 보기 ↗</Link>
-      <h1 className={styles.homeTitle}>이번 주말, 어디 갈까요?</h1>
+        <h1 className={styles.homeTitle}>주말에 뭐하지?</h1>
+        <p>고민될 땐 여기서<br/>딱 맞는 나들이를 찾아보세요.</p>
+      </div>
+      <small>AI 연출</small>
+    </section>
+    <div className={styles.discovery}>
       <form action="/search" method="get" onSubmit={submit} className={styles.searchForm} role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         <input name="q" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="지역·축제·캠핑요리" aria-label="지역·축제·여행지·캠핑요리 검색"/>
         <button type="submit">검색</button>
       </form>
-      <nav className={styles.shortcuts} aria-label="지역과 주제 바로 찾기">
-        <Link href={'/search?q='+encodeURIComponent(city)}>{city} 전체 검색</Link>
-        <Link href="/playgrounds">놀이터</Link>
-        <Link href="/weekend-prep">캠핑요리</Link>
-        <Link href="/winter-travel">겨울 코스</Link>
+      <nav className={styles.topicLinks} aria-label="이번 주 추천 주제">
+        <Link href="#home-events">문화행사</Link>
+        <Link href="#home-winter">겨울 여행지</Link>
+        <Link href="#home-public-discovery">체험·교육</Link>
       </nav>
-      </div>
-      <div className={styles.story}>
-       <div className={styles.cities}>{routes.map(([name],i)=><button key={name} type="button" aria-pressed={route===i} onClick={()=>setRoute(i)}>{name}</button>)}</div>
-       <Link aria-live="polite" href={'/winter-travel/'+slug}>{headline} →</Link>
-       <small>{city} · 사진 {route===0?'한국관광공사 이범수':'한국관광공사 TourAPI'}</small>
-      </div>
-    </section>
+    </div>
+    <div id="home-events">
+      <Section title={soon.length ? "다가오는 문화행사" : "이번 주말 문화행사"} href="/events">
+        <Rail items={soon.length ? soon : currentEventItems} saved={saved} toggleSave={toggleSave} emptyMessage="새 일정은 문화행사 목록에서 확인하세요."/>
+      </Section>
+    </div>
+    <div id="home-winter">
+      <Section title="겨울 여행지" href="/winter-travel">
+        <div className={styles.winterPicks}>
+          {routes.map(([name,title,slug,photo,alt],i)=><article key={slug}>
+            <Link className={styles.winterPhoto} href={'/winter-travel/'+slug} prefetch={false}>
+              <img src={'/winter-photos/'+photo} alt={alt} width="640" height="420" loading="lazy"/>
+              <strong>{name}</strong>
+              <span>{title}</span>
+            </Link>
+            <Link className={styles.citySearch} href={'/search?q='+encodeURIComponent(name)}>{name} 전체 검색 ↗</Link>
+            <small>사진 · {i===0?'한국관광공사 이범수':'한국관광공사 TourAPI'}</small>
+          </article>)}
+        </div>
+      </Section>
+    </div>
+    {experienceContent}
     <nav className={styles.categories} aria-label="여행 카테고리"><div className={styles.categoryGrid}>{categories.filter(item=>item[2]!=='/pet-travel').map(([icon,label,href],index)=><Link key={label} href={href} prefetch={index<5?undefined:false} className={styles.category+(['/winter-travel','/ski-stays'].includes(href)?' '+styles.seasonCategory:'')}><span className={styles.categoryIcon} aria-hidden="true">{icon}</span><span>{label}</span></Link>)}</div></nav>
-    <nav className={styles.quickNav} aria-label="빠른 나들이 찾기"><HomeNearbyButton/><Link href="/weekend">이번 주말</Link><Link href="/plan">맞춤 추천</Link><Link href="/saved">♡ 보관함</Link></nav>
+    <nav className={styles.quickNav} aria-label="빠른 나들이 찾기"><HomeNearbyButton/><Link href="/weekend" aria-label={weekendLabel+" 일정 보기"}>이번 주말</Link><Link href="/plan">맞춤 추천</Link><Link href="/saved">♡ 보관함</Link></nav>
     {currentFreeItems.length>0&&<Section title="무료 공연·전시와 체험" href="/free" description="일부 무료 행사는 대상과 신청 조건을 확인하세요."><Rail items={currentFreeItems} saved={saved} toggleSave={toggleSave}/></Section>}
-    {winterFirst ? winterContent : experienceContent}
+    {winterContent}
     <Section title="지역별 나들이" href="/places">
       <div className={styles.filterRow} role="group" aria-label="나들이 지역">{Object.keys(regional).map(name=><button type="button" key={name} onClick={()=>chooseRegion(name)} aria-pressed={region===name} className={styles.regionChip}>{name}</button>)}</div>
       <div role="group" aria-label="나들이 조건" className={styles.intentRow}>{homeFilters.map(([value,label])=><button type="button" key={value} onClick={()=>setIntent(value)} aria-pressed={intent===value} className={styles.intentChip}>{label}</button>)}</div>
@@ -73,7 +90,7 @@ export default function HomeExplorer({ winterFirst, experienceContent, regional,
       <Rail items={picks} limit={4} saved={saved} toggleSave={toggleSave} emptyMessage="선택한 지역·조건의 후보가 없습니다. 아래 지역 전체 목록에서 더 찾아보세요."/>
       <nav className={styles.regionLinks} aria-label={region+' 지역 전체 둘러보기'}>{regionLinks.map(item=><Link key={item.name} href={item.href} prefetch={false}>{item.name} 전체 둘러보기 →</Link>)}{region==='전국'&&<Link href="#home-region-title">방문할 지역 고르기 ↓</Link>}</nav>
     </Section>
-    {winterFirst ? experienceContent : winterContent}
+
 
     {kidItems.length>0&&<Section title="아이와 어디 가지?" href="/kids"><Rail items={kidItems} saved={saved} toggleSave={toggleSave}/></Section>}
     {dateItems.length>0&&<Section title="데이트·드라이브" href="/date" description="카페·산책·식사를 묶은 방문 후보예요. 상세에서 방문 순서와 실제 이동 경로를 확인하세요."><Rail items={dateItems} saved={saved} toggleSave={toggleSave}/></Section>}
