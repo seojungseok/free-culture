@@ -5,7 +5,7 @@ import ExperienceHome from '@/components/ExperienceHome';
 import PlaygroundHome from '@/components/PlaygroundHome';
 import type { Metadata } from "next";
 import HomeExplorer, { type HomeItem } from "@/components/HomeExplorer";
-import { getWeekend, getFree, getUpcoming } from "@/lib/data";
+import { getWeekend, getFree, getUpcoming, getAllEvents } from "@/lib/data";
 import { getAllPlaces } from "@/lib/tour";
 import { getIndexableCourses, slimCourse } from "@/lib/courses";
 import { getAllCamps } from "@/lib/camping";
@@ -13,7 +13,7 @@ import { getDateCourses } from "@/lib/dateCourses";
 import { SIDO_LIST, SIDO_SLUG } from "@/lib/classify";
 import { SITE } from "@/lib/site";
 import { fmtRange } from "@/lib/format";
-import { todayYmd } from "@/lib/dates";
+import { todayYmd, weekRangeYmd } from "@/lib/dates";
 import { eventContentsText } from "@/lib/eventContents";
 import HomeWinterCourses from '@/components/HomeWinterCourses';
 import { getPrepArticles, isCookingPrepArticle, cookingCategory } from "@/lib/weekend-prep/data";
@@ -93,7 +93,13 @@ export default function HomePage() {
   const newItems = editorialPlaces.filter((item) => !representativeItems.some((representative) => representative.id === item.id)).slice(0, 6);
   const activities=filterExperiences(undefined).slice(0,4);
   const playgrounds=getRecommendedPlaygroundGuides().slice(0,4);
+  const { end: sunday } = weekRangeYmd(today);
+  const performances = getAllEvents()
+    .filter(item => item.imgUrl && item.startDate && item.startDate <= sunday && item.endDate >= today && item.startDate <= item.endDate
+      && /음악|콘서트|연극|뮤지컬|오페라|국악|무용|발레/.test(item.realmName || ""))
+    .sort((a,b) => Number(a.startDate < today) - Number(b.startDate < today) || a.startDate.localeCompare(b.startDate))
+    .slice(0, 12).map(eventItem);
   const upcoming = getUpcoming(45).filter(item => item.imgUrl && item.endDate >= item.startDate).slice(0, 8).map(eventItem);
-  return <HomeExplorer upcoming={upcoming}
+  return <HomeExplorer performances={performances} upcoming={upcoming}
     experienceContent={<><ExperienceHome items={activities}/><PlaygroundHome items={playgrounds}/></>} regional={regional} eventItems={weekendItems.slice(0, 8)} kidItems={kidItems} dateItems={dateItems.slice(0, 6)} campItems={campItems.slice(0, 6)} courseItems={courseItems.filter((_, index) => courses[index].duration === "당일").slice(0, 6)} winterContent={<HomeWinterCourses/>} prepItems={prepItems} placeItems={representativeItems} newItems={newItems} freeItems={freeItems} regions={SIDO_LIST.map((name) => ({ name, href: `/region/${(SIDO_SLUG as Record<string, string>)[name]}` }))} siteName={SITE.name} />;
 }

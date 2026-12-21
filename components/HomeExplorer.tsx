@@ -1,6 +1,6 @@
 "use client";
 import Link from "./IntentLink";
-import { FormEvent, useEffect, useState, type ReactNode } from "react";
+import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { SAVED_KEY, parseSaved, type TripStop } from "@/lib/planner";
 import HomeRegionPicker from './HomeRegionPicker';
@@ -12,18 +12,19 @@ import {homeFilters,homeCandidates} from "@/lib/home-discovery.mjs";
 import styles from './HomeExplorer.module.css';
 
 export type HomeItem = { id: string; href: string; title: string; meta: string; image: string; imageAlt?:string; badge: string; area?: string; start?: string; end?: string; kids?:boolean;free?:boolean; description?:string; route?:string[]; duration?:string; tripDuration?:'당일'|'1박2일' };
-type Props = { upcoming:HomeItem[]; experienceContent:ReactNode; regional: Record<string, HomeItem[]>; eventItems: HomeItem[]; freeItems: HomeItem[]; kidItems: HomeItem[]; dateItems: HomeItem[]; campItems: HomeItem[]; courseItems: HomeItem[]; winterContent: ReactNode; prepItems: HomeItem[]; placeItems: HomeItem[]; newItems: HomeItem[]; regions: { name: string; href: string }[]; siteName: string };
+type Props = { performances:HomeItem[]; upcoming:HomeItem[]; experienceContent:ReactNode; regional: Record<string, HomeItem[]>; eventItems: HomeItem[]; freeItems: HomeItem[]; kidItems: HomeItem[]; dateItems: HomeItem[]; campItems: HomeItem[]; courseItems: HomeItem[]; winterContent: ReactNode; prepItems: HomeItem[]; placeItems: HomeItem[]; newItems: HomeItem[]; regions: { name: string; href: string }[]; siteName: string };
 const savedKey = SAVED_KEY;
 const regionalAreas: Record<string, string[]> = { 충청: ["충북", "충남", "대전", "세종"], 경상: ["경북", "경남", "부산", "대구", "울산"], 전라: ["전북", "전남", "광주"], 전국: [] };
 const categories = [["🔬", "체험·교육", "/experiences"], ["🎭", "문화행사", "/events"], ["🌿", "나들이", "/places"], ["🗺️", "여행코스", "/course"], ["❄️", "겨울여행", "/winter-travel"], ["🎿", "스키장", "/ski-stays"], ["🚌", "시티투어", "/city-tour"], ["⛺", "캠핑", "/camping"], ["🍽️", "맛집탐방", "/food"], ["🐾", "반려동물 여행", "/pet-travel"], ["👨‍👩‍👧", "아이와 함께", "/kids"], ["💛", "데이트", "/date"], ["🧺", "캠핑요리", "/weekend-prep"]];
 
-export default function HomeExplorer({ upcoming, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
+export default function HomeExplorer({ performances, upcoming, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
   const routes = [
     ['서울', '덕수궁에서 정동길까지', 'seoul-jeongdong-winter-daytrip', '126509-20261106.webp', '눈 덮인 덕수궁'],
     ['속초', '외옹치에서 속초해변까지', 'gangwon-sokcho-oeongchi-winter','gw-1932003-9463a4b85b.jpg','외옹치에서 바라본 속초 해안선'],
     ['강릉', '경포호 산책과 미디어아트', 'gangwon-gangneung-gyeongpo-arte','gw-2804197-dcf28568b0.jpg','강릉 아르떼뮤지엄의 달과 물결']
   ];
   const day = useRenderDay();
+  const shows = performances.filter(item => item.start && item.end && item.start <= weekendRangeYmd(day).end && item.end >= day);
   const soon = upcoming.filter(item => item.start && item.start > day);
   const weekend = weekendRangeYmd(day);
   const currentEventItems = eventItems.filter((item) => item.start && item.end && item.start <= weekend.end && item.end >= weekend.start);
@@ -38,29 +39,23 @@ export default function HomeExplorer({ upcoming, experienceContent, regional, ev
   const submit = (event: FormEvent) => { event.preventDefault(); if (query.trim()) router.push(`/search?q=${encodeURIComponent(query.trim())}`); };
   const toggleSave = (item: HomeItem) => { try { const old = parseSaved(localStorage.getItem(savedKey)); const exists = old.some(t => t.stops.length === 1 && t.stops[0].href === item.href); if (!exists && old.length >= 100) { alert("보관함은 최대 100개까지 저장할 수 있어요."); return; } const kind: TripStop["kind"] = item.id.startsWith("event-") ? "event" : item.id.startsWith("camp-") ? "camp" : item.id.startsWith("course-") || item.id.startsWith("date-") ? "course" : "place"; const next = exists ? old.filter(t => !(t.stops.length === 1 && t.stops[0].href === item.href)) : [{ id: item.id, title: item.title, stops: [{ id: item.id, title: item.title, href: item.href, area: item.area || "", image: item.image, start: item.start, end: item.end, kind }] }, ...old]; localStorage.setItem(savedKey, JSON.stringify(next)); window.dispatchEvent(new Event("trip-saved")); } catch { alert("브라우저에서 저장을 허용한 뒤 다시 시도해 주세요."); } };
   return <div className={'home-explorer '+styles.home}>
-    <section className={styles.cover} data-weekend-guide="" aria-label="주말 여행 추천">
-      <img className={styles.scenery} src="/weekend-snow-1600.webp" srcSet="/weekend-snow-800.webp 800w, /weekend-snow-1600.webp 1600w" sizes="(max-width:799px) 100vw, (max-width:1240px) 760px, 1088px" alt="" fetchPriority="high" width="1600" height="640"/>
-      <div className={styles.find}>
-        <h1 className={styles.homeTitle}>주말에 뭐하지?</h1>
-        <p>고민될 땐 여기서<br/>딱 맞는 나들이를 찾아보세요.</p>
-      </div>
-      <small>AI 연출</small>
-    </section>
+    <h1 className="sr-only">주말에 뭐하지?</h1>
+    <WeekendBanners hasShows={shows.length > 0}/>
     <div className={styles.discovery}>
       <form action="/search" method="get" onSubmit={submit} className={styles.searchForm} role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input name="q" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="지역·축제·캠핑요리" aria-label="지역·축제·여행지·캠핑요리 검색"/>
+        <input name="q" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="지역·공연·체험 검색" aria-label="지역·축제·여행지·캠핑요리 검색"/>
         <button type="submit">검색</button>
       </form>
       <nav className={styles.topicLinks} aria-label="이번 주 추천 주제">
-        <Link href="#home-events">문화행사</Link>
+        <Link href="#home-events">{shows.length ? "문화공연" : "문화행사"}</Link>
         <Link href="#home-winter">겨울 여행지</Link>
         <Link href="#home-public-discovery">체험·교육</Link>
       </nav>
     </div>
     <div id="home-events">
-      <Section title={soon.length ? "다가오는 문화행사" : "이번 주말 문화행사"} href="/events">
-        <Rail items={soon.length ? soon : currentEventItems} saved={saved} toggleSave={toggleSave} emptyMessage="새 일정은 문화행사 목록에서 확인하세요."/>
+      <Section title={shows.length ? "이번 주 문화공연" : soon.length ? "다가오는 문화행사" : "이번 주말 문화행사"} href="/events">
+        <Rail items={shows.length ? shows : soon.length ? soon : currentEventItems} saved={saved} toggleSave={toggleSave} emptyMessage="새 일정은 문화행사 목록에서 확인하세요."/>
       </Section>
     </div>
     <div id="home-winter">
@@ -110,4 +105,34 @@ function Section({title,href,description,children}:{title:string;href:string;des
 function Rail({items,saved,toggleSave,limit=4,emptyMessage="추천할 콘텐츠를 준비하고 있어요."}:{items:HomeItem[];saved:string[];toggleSave:(item:HomeItem)=>void;limit?:number;emptyMessage?:string}){
  if(!items.length)return <p className={styles.empty}>{emptyMessage}</p>;
  return <div className={styles.cardGrid}>{items.slice(0,limit).map((item,index)=><article key={item.id} className={styles.card}><Link href={item.href} prefetch={index===0?undefined:false} className={styles.cardLink}><div className={styles.cardImage}>{item.image?.trim()&&<img src={item.image} alt={item.imageAlt||item.title} onError={event=>{event.currentTarget.hidden=true;}} loading="lazy" decoding="async" width={360} height={225}/>}<span className={item.id.startsWith("prep-")?"camp-dish-label":styles.cardBadge}>{item.badge}</span></div><div className={styles.cardBody}><h3>{item.id.startsWith("prep-")?item.title.split(" | ")[0]:item.title}</h3><p className={styles.cardMeta}>{item.meta}</p></div></Link><button type="button" onClick={()=>toggleSave(item)} aria-label={item.title+' '+(saved.includes(item.href)?'보관 취소':'보관')} aria-pressed={saved.includes(item.href)} className={styles.saveButton}>{saved.includes(item.href)?'♥':'♡'}</button></article>)}</div>;
+}
+
+function WeekendBanners({hasShows}:{hasShows:boolean}) {
+  const slides = [
+    {image:"concert", title:hasShows ? "이번 주 문화공연" : "문화행사", target:"#home-events"},
+    {image:"snow", title:"겨울 여행지", target:"#home-winter"},
+    {image:"learn", title:"체험·교육", target:"#home-public-discovery"},
+  ];
+  const [active,setActive] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  return <section className={styles.cover} data-weekend-guide="" aria-label="주말 추천" aria-roledescription="슬라이드">
+    <div className={styles.track} ref={track} onScroll={event=>{
+      const el=event.currentTarget;
+      setActive(Math.max(0,Math.min(slides.length-1,Math.round(el.scrollLeft/el.clientWidth))));
+    }}>
+      {slides.map(({image,title,target},index)=>
+        <a key={image} href={target} className={styles.slide} data-light={image==="snow"} tabIndex={active===index?0:-1}>
+          <img className={styles.scenery} src={"/weekend-"+image+"-1600.webp"}
+            srcSet={"/weekend-"+image+"-800.webp 800w, /weekend-"+image+"-1600.webp 1600w"}
+            sizes="(max-width:799px) 100vw, (max-width:1240px) 760px, 1088px"
+            alt="" fetchPriority={index===0?"high":"low"} width="1600" height="640"/>
+          <strong>{title} <span aria-hidden="true">›</span></strong>
+        </a>)}
+    </div>
+    <div className={styles.pager} data-light={active===1}>
+      {slides.map(({title},i)=><button type="button" key={title} aria-label={title+" 배너"} aria-pressed={i===active}
+        onClick={()=>{const el=track.current;if(el)el.scrollTo({left:i*el.clientWidth});}}/>)}
+    </div>
+    <small>AI 연출</small>
+  </section>;
 }
