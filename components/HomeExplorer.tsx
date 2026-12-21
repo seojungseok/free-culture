@@ -66,7 +66,7 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
       </Section>
     </div>
     <div id="home-winter">
-      <Section title="겨울 여행지" href="/winter-travel">
+      <Section title="겨울 여행지" href="/winter-travel" description="오늘은 어떤 길을 걸을까요? 사진을 누르면 하루 코스와 들를 곳을 볼 수 있어요.">
         <div className={styles.winterPicks}>
           {routes.map(([name,title,slug,photo,alt],i)=><article key={slug}>
             <Link className={styles.winterPhoto} href={'/winter-travel/'+slug} prefetch={false}>
@@ -74,6 +74,11 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
               <strong>{name}</strong>
               <span>{title}</span>
             </Link>
+            <p className="col-span-full px-1 pt-2 text-sm leading-6 text-slate-700">{[
+              "도심에서 짧게 걷고 싶다면 덕수궁을 먼저 둘러보고, 남은 시간에 맞춰 정동길 산책을 더해 보세요.",
+              "바다를 따라 걷는 날엔 외옹치 바다향기로의 개방 여부부터 확인하세요. 통제 중이면 속초해변에서 시작해요.",
+              "추위를 많이 탄다면 경포호를 한 바퀴 다 돌기보다 호숫가를 잠깐 걷고 실내 전시를 길게 즐겨 보세요."
+            ][i]}</p>
             <Link className={styles.citySearch} href={'/search?q='+encodeURIComponent(name)}>{name} 전체 검색 ↗</Link>
             <small>사진 · {i===0?'한국관광공사 이범수':'한국관광공사 TourAPI'}</small>
           </article>)}
