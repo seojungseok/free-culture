@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T00:18:29.382Z",
+  "checkedAt": "2026-12-21T12:20:13.865Z",
   "healthy": false,
   "sources": [
     {
@@ -142,9 +142,9 @@
       "label": "과학관 교육·체험",
       "provider": "국립중앙과학관·인천학생과학관",
       "interval": "매일 공식 교육 일정 확인",
-      "count": 0,
-      "checkedAt": "2026-12-21T00:13:00.457Z",
-      "status": "missing"
+      "count": 2,
+      "checkedAt": "2026-12-21T12:20:06.831Z",
+      "status": "fresh"
     },
     {
       "id": "playgrounds",
