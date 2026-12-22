@@ -39,13 +39,14 @@ export default function PrivacyPage() {
 
       <h3>Google AdSense와 맞춤형 광고</h3>
       <p>Google 광고가 게재되는 경우 Google 등 제3자 광고 공급업체는 쿠키를 사용해 이용자가 이 사이트와 다른 웹사이트를 방문한 기록을 바탕으로 광고를 제공할 수 있습니다. Google과 파트너는 Google 광고 쿠키를 통해 이용자의 관심사에 맞는 광고를 표시할 수 있습니다.</p>
+      <p>광고를 표시할 때 Google과 광고 파트너는 쿠키와 웹 비콘 등을 통해 IP 주소, 브라우저·기기 식별자, 방문한 페이지와 광고 반응 정보를 수집하거나 공유할 수 있습니다. 이 정보는 광고 제공, 효과 측정, 부정 트래픽 방지에 사용될 수 있습니다.</p>
       <p><a href="https://adssettings.google.com/">Google 광고 설정</a>에서 맞춤형 광고를 끄거나 <a href="https://www.aboutads.info/">AboutAds</a>에서 참여 업체의 맞춤형 광고를 거부할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 파트너 사이트 데이터 사용 안내</a>에서 자세한 내용을 확인할 수 있습니다.</p>
       <h2>6. 외부 사이트</h2>
       <p>공식 홈페이지, 지도, 예약 안내와 같은 외부 링크를 열면 해당 사이트의 개인정보처리방침이 적용됩니다. 외부 사이트에 정보를 입력하기 전에 해당 서비스의 안내를 확인해 주세요.</p>
 
       <h2>7. 개인정보 관련 문의</h2>
       <p>개인정보와 이메일 문의 내용에 관한 요청은 <Link href="/contact">문의 페이지</Link> 또는 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>로 접수할 수 있습니다.</p>
-      <p className="text-sm text-ink-faint">시행일: 2026년 7월 25일 · 최종 수정: 2026년 12월 21일</p>
+      <p className="text-sm text-ink-faint">시행일: 2026년 7월 25일 · 최종 수정: 2026년 12월 22일</p>
     </div>
   );
 }
