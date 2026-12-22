@@ -146,9 +146,6 @@ function WeekendBanners() {
           </div>
         </a>)}
     </div>
-    <div className={styles.pager} data-light={slides[active].image==="snow"}>
-      {slides.map(({title},i)=><button type="button" key={title} aria-label={title+" 배너"} aria-pressed={i===active} onClick={()=>goTo(i)}/>)}
-    </div>
     <button type="button" className={styles.nextSlide} aria-label={"다음 배너 보기, "+slides[(active+1)%slides.length].title}
       onClick={()=>goTo((active+1)%slides.length)}>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7"/></svg>

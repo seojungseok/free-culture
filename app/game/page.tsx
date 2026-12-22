@@ -52,7 +52,7 @@ export default function GameHub() {
           오늘의 <span className="bg-gradient-to-r from-fuchsia-400 to-lime-300 bg-clip-text text-transparent">독박</span>은 누구?
         </h1>
         <p className="mt-2 max-w-[560px] text-[15px] text-white/70">
-          혼자서는 사진 짝 맞추기로 기록에 도전하고, 여럿이 모였다면 사다리로 여행지나 간식 순서를 정해 보세요.
+          주말 나들이를 앞두고 갈 곳이 고민이라면 후보를 적어 사다리를 타 보세요. 공연을 기다리는 동안엔 사진 짝 맞추기로 기록에 도전해 보세요.
         </p>
         <div className="mt-4">
           <GameShare label="🔗 독박게임 공유하기" text="🎯🪜🎲💣🎡👆⚡🖼️🎈⏱️🎒🔥🎤🔢🧠 룰렛·사다리·배낭 기억하기·데시벨·숫자폭탄·기억력 등! 무료 독박게임 18종" />

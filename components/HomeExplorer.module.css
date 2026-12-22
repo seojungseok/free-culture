@@ -171,11 +171,6 @@
 .slide[data-light=true] span{background:#102344;color:white}
 .nextSlide{position:absolute;right:2%;width:clamp(36px,5cqw,52px);aspect-ratio:1;background:#fffe;box-shadow:0 2px 12px #081a3833}
 .nextSlide:hover,.slide:hover .copy span{background:#dceeff;color:#102344}
-.pager{position:absolute;display:flex;left:calc(6% - 10px);bottom:6%;color:white}
-.pager[data-light=true]{color:#132f4e}
-.pager button{display:grid;place-items:center;width:44px;height:44px}
-.pager button::before{content:"";width:24px;height:4px;border-radius:4px;background:currentColor;opacity:.45}
-.pager button[aria-pressed=true]::before{opacity:1}
 @media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
 .cover small{position:absolute;bottom:6px;right:10px;background:#152639ab;color:white;padding:2px 6px;border-radius:6px;font-size:10px}
 .discovery{display:flex;align-items:center;gap:20px;width:calc(100% - 36px);max-width:920px;margin:16px auto 0}
@@ -202,7 +197,6 @@
  .cover{width:calc(100% - 36px);aspect-ratio:2.25;border-radius:15px}
  .scenery{object-position:68% center}
 
- .pager{bottom:0}
  .cover small{font-size:9px;bottom:4px;right:6px}
  .winterPhoto{aspect-ratio:2.25}
 }
@@ -223,7 +217,6 @@
 @media(max-width:359px){
  .category{font-size:10.5px;letter-spacing:-.06em}
  .categoryIcon{width:42px;height:42px;font-size:23px}
- .pager{bottom:-2px}
 }
 
 @container (max-width:540px){
@@ -231,6 +224,4 @@
  .copy{margin-bottom:7%}
  .copy strong{font-size:5.25cqw}
  .copy span{padding:.42em .85em}
- .pager button{width:32px;height:30px}
- .pager button::before{width:16px;height:3px}
 }

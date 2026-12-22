@@ -64,6 +64,14 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   const today = todayYmd();
   const ended = ev.endDate < today;
   const guide = cultureGuide(ev);
+  // Compare only explicit seat tiers, excluding discounts and package prices.
+  const seatPrices = (ev.priceRaw || '').split(/,\s+|\s*\/\s*/).map(tier => {
+    const match = tier.trim().match(/^([A-Z]+)석\s*([0-9,]+)원$/);
+    return match ? Number(match[2].replaceAll(',', '')) : NaN;
+  });
+  const compareSeats = !ended && ev.priceType === 'paid' && seatPrices.length >= 2 &&
+    seatPrices.every(price => Number.isFinite(price) && price > 0) &&
+    Math.min(...seatPrices) === ev.priceMin && Math.max(...seatPrices) === ev.priceMax;
   const countdown = dday(ev.startDate, ev.endDate, today);
   const regionSlug = (SIDO_SLUG as Record<string, string>)[ev.area];
   const canLocate = !ev.addressConflict && Number(ev.gpsX) > 0 && Number(ev.gpsY) > 0;
@@ -163,6 +171,8 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           {ev.priceType === 'free' ? <li>무료로 안내된 행사입니다. 초대권 배부 방식과 사전 신청 여부를 확인한 뒤 방문하세요.</li> : ev.priceType === 'partial_free' ? <li>일부 대상·조건에 무료 혜택이 적용됩니다. 본인에게 적용되는 요금과 증빙 조건을 확인하세요.</li> : <li>좌석·회차·대상에 따라 요금이 달라질 수 있습니다. 선택할 관람 조건을 공식 안내와 대조하세요.</li>}
           {!guide.age && <li>관람연령 안내를 확보하지 못했습니다. 어린이와 동반한다면 공식 안내 또는 문의처에서 입장 기준을 확인하세요.</li>}
           {!guide.booking.length && <li>사전 신청 방법과 접수 마감 여부를 확인해 주세요. 행사 기간과 예약 가능한 기간은 다를 수 있습니다.</li>}
+          {compareSeats && ev.priceMin != null && ev.priceMax != null && ev.priceMax > ev.priceMin &&
+            <li>가장 비싼 좌석과 가장 저렴한 좌석의 가격 차이는 두 장에 {((ev.priceMax - ev.priceMin) * 2).toLocaleString('ko-KR')}원입니다. 할인과 예매 수수료를 제외한 금액이므로 좌석을 고른 뒤 결제 총액을 확인하세요.</li>}
           <li>{guide.time ? '안내된 시간과 선택한 회차를 확인하고 이동 일정을 정하세요.' : '출발 전에 세부 시간과 휴관·회차별 운영 여부를 확인하세요.'}</li>
         </ul>
       </section>
@@ -185,7 +195,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         {mapUrl && <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={styles.mapLink}>지도에서 위치·길찾기 확인 ↗</a>}
         <NearbyParking lon={Number(ev.gpsX)} lat={Number(ev.gpsY)} area={ev.area} address={ev.address} title="행사장 근처 주차 확인"/>
         <LocalChoices origin={{mapx:ev.gpsX,mapy:ev.gpsY}} exclude={"event:"+ev.id}/>
-        <NextStop anchor={{id:`event:${ev.id}`,title:ev.title,href:`/event/${ev.id}`,area:ev.area,kind:'event',image:ev.imgUrl,address:ev.address||ev.place,x:Number(ev.gpsX),y:Number(ev.gpsY),free:ev.priceType==='free',kids:ev.audiences?.includes('kids'),start:ev.startDate,end:ev.endDate}}/>
+        <NextStop anchor={{id:`event:${ev.id}`,title:ev.title,href:`/event/${ev.id}`,area:ev.area,kind:'event',image:ev.imgUrl,address:ev.address||ev.place,x:Number(ev.gpsX),y:Number(ev.gpsY),free:ev.priceType==='free',priceLabel:ev.priceLabel,kids:ev.audiences?.includes('kids'),start:ev.startDate,end:ev.endDate}}/>
       </section>}
 
 

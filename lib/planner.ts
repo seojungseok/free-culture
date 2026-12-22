@@ -1,7 +1,7 @@
 /** Client-safe planner rules. No API, geolocation, or paid service calls. */
 export type TripStop = {
   id: string; title: string; href: string; area: string; kind: "place" | "event" | "food" | "camp" | "course" | "pet";
-  address?: string; image?: string; x?: number; y?: number; free?: boolean; kids?: boolean; start?: string; end?: string;
+  address?: string; image?: string; x?: number; y?: number; free?: boolean; priceLabel?: string; kids?: boolean; start?: string; end?: string;
   summary?: string; hoursText?: string; restText?: string; parkingText?: string; parkingAvailable?: boolean; accessText?: string; wheelchairEntry?: boolean; walk?: boolean; culture?: boolean;
 };
 export type TripOption = { anchor: TripStop; nearby: TripStop[] };
@@ -56,7 +56,7 @@ export const SAVED_KEY = "mwohaji.saved.v1";
 export function validStop(v: unknown): v is TripStop {
   if (!v || typeof v !== "object") return false;
   const s = v as TripStop;
-  return typeof s.id === "string" && s.id.length <= 200 && typeof s.title === "string" && s.title.length <= 300 &&
+  return (s.priceLabel === undefined || typeof s.priceLabel === "string") && typeof s.id === "string" && s.id.length <= 200 && typeof s.title === "string" && s.title.length <= 300 &&
     typeof s.area === "string" && s.area.length <= 40 &&
     typeof s.href === "string" && /^\/(?:places\/spot|event|food\/spot|camping|course\/c|date\/c|pet-travel|city-tour)\/[a-zA-Z0-9_-]+$/.test(s.href) &&
     ["place","event","food","camp","course","pet"].includes(s.kind);

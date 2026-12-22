@@ -17,7 +17,7 @@ import { getDateCourses } from "@/lib/dateCourses";
 import { SIDO_LIST, SIDO_SLUG } from "@/lib/classify";
 import { SITE } from "@/lib/site";
 import { fmtRange } from "@/lib/format";
-import { todayYmd, weekRangeYmd } from "@/lib/dates";
+import { todayYmd, weekendRangeYmd } from "@/lib/dates";
 import { eventContentsText } from "@/lib/eventContents";
 import HomeWinterCourses from '@/components/HomeWinterCourses';
 import { getPrepArticles, isCookingPrepArticle, cookingCategory } from "@/lib/weekend-prep/data";
@@ -69,6 +69,11 @@ function rotateItems<T>(items: T[], key: string): T[] {
 export default function HomePage() {
   const weekendEvents = getWeekend().filter((item) => item.imgUrl).sort(eventPriority);
   const today = todayYmd();
+  const {start: weekendStart, end: sunday} = weekendRangeYmd(today);
+  const onWeekend = (item: ReturnType<typeof getWeekend>[number]) =>
+    Number(!!item.startDate && item.startDate <= sunday && item.endDate >= weekendStart && item.startDate <= item.endDate);
+  const weekendFirst = (a: ReturnType<typeof getWeekend>[number], b: ReturnType<typeof getWeekend>[number]) =>
+    onWeekend(b) - onWeekend(a);
   const places = getAllPlaces().filter((item) => item.image && hasSubstantivePlaceInfo(item.id));
   const courses = getIndexableCourses().map(slimCourse).filter((item) => item.image);
   const camps = getAllCamps().filter((item) => item.image && hasSubstantiveCampInfo(item));
@@ -87,7 +92,7 @@ export default function HomePage() {
     const choices=[...within(promotedItems),...rotateItems(items, `${today}:${region}`),...within(weekendItems).slice(0,8),...within(placeItems).filter(p=>p.kids).slice(0,8),...within(weekendItems).filter(p=>p.free).slice(0,8)];
     return [region, Array.from(new Map(choices.map(item=>[item.id,item])).values())];
   }));
-  const freeItems = getFree(true).filter((item) => item.imgUrl && item.endDate >= today).sort(eventPriority).slice(0, 8).map((item) => ({ ...eventItem(item), badge: item.priceLabel || "무료 여부 확인" }));
+  const freeItems = getFree(true).filter((item) => item.imgUrl && item.endDate >= today).sort((a,b) => weekendFirst(a,b) || eventPriority(a,b)).slice(0, 8).map((item) => ({ ...eventItem(item), badge: item.priceLabel || "무료 여부 확인" }));
   const kidItems = placeItems.filter((_, index) => places[index]?.isKid).slice(0, 6);
   const prepItems: HomeItem[] = getPrepArticles().filter(isCookingPrepArticle).slice(0, 8).map((item) => ({ id: `prep-${item.slug}`, href: `/weekend-prep/${item.slug}`, title: item.title, meta: [cookingCategory(item), item.recipe?.servings].filter(Boolean).join(" · "), image: item.cover.url, imageAlt: item.cover.alt, badge: item.dishName || item.coverLabel || "캠핑요리" }));
   const publishedPlaces = getAllArticles().filter((article) => article.status === "published" && article.publishedAt && article.content.length >= 300).sort((a, b) => Date.parse(b.publishedAt || "") - Date.parse(a.publishedAt || ""));
@@ -101,11 +106,10 @@ export default function HomePage() {
     return isUsefulVisitText(text) && !/체험\s*(없음|불가)|운영\s*종료|중단/.test(text || "");
   }),today).slice(0,4-activities.length) : [];
   const playgrounds=getRecommendedPlaygroundGuides().slice(0,4);
-  const { end: sunday } = weekRangeYmd(today);
   const performances = getAllEvents()
     .filter(item => item.imgUrl && item.startDate && item.startDate <= sunday && item.endDate >= today && item.startDate <= item.endDate
       && /음악|콘서트|연극|뮤지컬|오페라|국악|무용|발레/.test(item.realmName || ""))
-    .sort((a,b) => Number(a.startDate < today) - Number(b.startDate < today) || a.startDate.localeCompare(b.startDate))
+    .sort((a,b) => weekendFirst(a,b) || Number(a.startDate < today) - Number(b.startDate < today) || a.startDate.localeCompare(b.startDate))
     .slice(0, 12).map(eventItem);
   const upcoming = getUpcoming(45).filter(item => item.imgUrl && item.endDate >= item.startDate).slice(0, 8).map(eventItem);
   const extraGroups = [
