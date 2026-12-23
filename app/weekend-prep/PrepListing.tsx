@@ -23,6 +23,7 @@ export default function PrepListing({params:p={},directory}:{params?:PrepListPar
     <p className="prep-eyebrow">CAMP COOKING</p>
     <h1>{prepCollectionTitle}</h1>
     <p className="prep-lead">{prepCollectionDescription}</p>
+    <p className="mb-4 text-sm leading-6 text-slate-600">일부 레시피에는 재료나 조리도구를 살 수 있는 제휴 링크가 있습니다. 링크를 통해 구매하면 사이트 운영자가 수수료를 받을 수 있습니다.</p>
     <form action="/weekend-prep" className="prep-search"><input name="q" defaultValue={q} aria-label="요리·재료·준비물 검색" placeholder="메뉴·재료 검색 (예: 만두, 깻잎)"/>{category&&<input type="hidden" name="category" value={category}/>} {cooking&&<input type="hidden" name="cooking" value={cooking}/>}<button>검색</button></form>
     <nav className="prep-filters" aria-label="준비물 분류"><Link href={href('')} aria-current={!category?'page':undefined}>전체 보기</Link>{PREP_CATEGORIES.filter(c=>all.some(a=>prepCategoryLabel(a.category,a)===c)).map(c=><Link key={c} href={href(c)} aria-current={category===c?'page':undefined}>{c}</Link>)}</nav>
     {!!cookingMenus.length&&<nav className="prep-filters" aria-label="메뉴 종류">

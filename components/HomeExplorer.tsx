@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { SAVED_KEY, parseSaved, type TripStop } from "@/lib/planner";
 import HomeRegionPicker from './HomeRegionPicker';
 import HomeNearbyButton from './HomeNearbyButton';
-import GamePromoBanner from './GamePromoBanner';
 import { useRenderDay } from "./RenderDate";
 import { formatKoreanDate, weekendRangeYmd } from "@/lib/dates";
 import {homeFilters,homeCandidates} from "@/lib/home-discovery.mjs";
@@ -45,7 +44,7 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
   const toggleSave = (item: HomeItem) => { try { const old = parseSaved(localStorage.getItem(savedKey)); const exists = old.some(t => t.stops.length === 1 && t.stops[0].href === item.href); if (!exists && old.length >= 100) { alert("보관함은 최대 100개까지 저장할 수 있어요."); return; } const kind: TripStop["kind"] = item.id.startsWith("food-") ? "food" : item.id.startsWith("pet-") ? "pet" : item.id.startsWith("bus-") ? "course" : item.id.startsWith("event-") ? "event" : item.id.startsWith("camp-") ? "camp" : item.id.startsWith("course-") || item.id.startsWith("date-") ? "course" : "place"; const next = exists ? old.filter(t => !(t.stops.length === 1 && t.stops[0].href === item.href)) : [{ id: item.id, title: item.title, stops: [{ id: item.id, title: item.title, href: item.href, area: item.area || "", image: item.image, start: item.start, end: item.end, kind }] }, ...old]; localStorage.setItem(savedKey, JSON.stringify(next)); window.dispatchEvent(new Event("trip-saved")); } catch { alert("브라우저에서 저장을 허용한 뒤 다시 시도해 주세요."); } };
   return <div className={'home-explorer '+styles.home}>
     <h1 className="sr-only">주말에 뭐하지?</h1>
-    <WeekendBanners hasShows={shows.length > 0}/>
+    <WeekendBanners/>
     <div className={styles.discovery}>
       <form action="/search" method="get" onSubmit={submit} className={styles.searchForm} role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -104,7 +103,6 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
       <Rail items={group.items} saved={saved} toggleSave={toggleSave}/>
     </Section> : null)}
     <HomeRegionPicker regions={regions}/>
-    <GamePromoBanner/>
   </div>;
 }
 function Section({title,href,description,children}:{title:string;href:string;description?:string;children:React.ReactNode}){
@@ -117,32 +115,41 @@ function Rail({items,saved,toggleSave,limit=4,emptyMessage="추천할 콘텐츠�
  {items.length>limit && <button type="button" aria-expanded={expanded} className={styles.reveal} onClick={()=>setExpanded(!expanded)}>{expanded ? "접기 ↑" : "추천 "+(Math.min(items.length,8)-limit)+"개 더 보기 ↓"}</button>}</>;
 }
 
-function WeekendBanners({hasShows}:{hasShows:boolean}) {
-  const slides = [
-    {image:"concert", line:hasShows ? "공연 보러 갈까?" : "어디로 가볼까?", title:hasShows ? "이번 주 문화공연" : "문화행사", target:"#home-events"},
-    {image:"snow", line:"눈길 따라 사뿐사뿐", title:"겨울 여행지", target:"#home-winter"},
-    {image:"learn", line:"두 손으로 조물조물", title:"체험·교육", target:"#home-public-discovery"},
-  ];
+const slides = [
+  { image: "learn", title: "아이와 함께", line: "작은 손으로 빚는 주말", query: "체험" },
+  { image: "concert", title: "문화공연", line: "공연 보러 갈까?", query: "공연" },
+  { image: "snow", title: "겨울여행", line: "눈길 따라 떠나요", query: "겨울여행" },
+];
+
+function WeekendBanners() {
   const [active,setActive] = useState(0);
   const track = useRef<HTMLDivElement>(null);
+  function goTo(index: number) {
+    const el = track.current;
+    if (el) el.scrollTo({left: index * el.clientWidth});
+  }
   return <section className={styles.cover} data-weekend-guide="" aria-label="주말 추천" aria-roledescription="슬라이드">
     <div className={styles.track} ref={track} onScroll={event=>{
       const el=event.currentTarget;
       setActive(Math.max(0,Math.min(slides.length-1,Math.round(el.scrollLeft/el.clientWidth))));
     }}>
-      {slides.map(({image,title,line,target},index)=>
-        <a key={image} href={target} className={styles.slide} data-light={image==="snow"} tabIndex={active===index?0:-1}>
+      {slides.map(({image,title,line,query},index)=>
+        <a key={image} href={"/search?q="+encodeURIComponent(query)} className={styles.slide} data-light={image==="snow"} tabIndex={active===index?0:-1} aria-hidden={active!==index}>
           <img className={styles.scenery} src={"/weekend-"+image+"-1600.webp"}
             srcSet={"/weekend-"+image+"-800.webp 800w, /weekend-"+image+"-1600.webp 1600w"}
             sizes="(max-width:799px) 100vw, (max-width:1240px) 760px, 1088px"
             alt="" fetchPriority={index===0?"high":"low"} width="1600" height="640"/>
-          <strong><em>{title}</em>{line} <span aria-hidden="true">›</span></strong>
+          <div className={styles.copy}>
+            <em>{title}</em>
+            <strong>{line}</strong>
+            <span>전국 {query} 찾기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </div>
         </a>)}
     </div>
-    <div className={styles.pager} data-light={active===1}>
-      {slides.map(({title},i)=><button type="button" key={title} aria-label={title+" 배너"} aria-pressed={i===active}
-        onClick={()=>{const el=track.current;if(el)el.scrollTo({left:i*el.clientWidth});}}/>)}
-    </div>
+    <button type="button" className={styles.nextSlide} aria-label={"다음 배너 보기, "+slides[(active+1)%slides.length].title}
+      onClick={()=>goTo((active+1)%slides.length)}>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
     <small>AI 연출</small>
   </section>;
 }

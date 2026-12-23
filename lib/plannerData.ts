@@ -15,7 +15,7 @@ export function placeStops(): TripStop[] {
 function eventStops(): TripStop[] {
   return getAllEvents().filter(e=>e.endDate>=todayYmd() && e.startDate<=addDaysYmd(todayYmd(),60))
     .map(e=>({id:"event:"+e.id,title:e.title,href:"/event/"+e.id,area:e.area,kind:"event" as const,
-      image:e.imgUrl,address:e.address || e.place,x:Number(e.gpsX),y:Number(e.gpsY),free:e.priceType==="free",
+      image:e.imgUrl,address:e.address || e.place,x:Number(e.gpsX),y:Number(e.gpsY),free:e.priceType==="free",priceLabel:e.priceLabel,
       kids:e.audiences?.includes("kids") || false,start:e.startDate,end:e.endDate}))
     .filter(e=>validCoordinates(e.x!,e.y!)).map(stopFacts);
 }
