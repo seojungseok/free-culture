@@ -8,7 +8,7 @@ import {
   useCallback,
   Fragment,
 } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { CultureEvent } from "@/lib/types";
 import PosterCard from "./PosterCard";
@@ -82,7 +82,6 @@ export default function DateBrowser({
   openFilters?: boolean;
   advertisement?: React.ReactNode;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const today = todayYmd();
@@ -211,9 +210,10 @@ export default function DateBrowser({
       p.delete("date"); p.delete("period");
       if (k === "day") { if (d !== today) p.set("date", ymdToDash(d)); } else p.set("period", k);
       const qs = p.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      // Filtering is local. Keep the URL shareable without reloading the event list.
+      window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
     },
-    [pathname, router, searchParams, region, genre, price, ending, kids, kind, day, today]
+    [pathname, searchParams, region, genre, price, ending, kids, kind, day, today]
   );
 
   const resetVis = () => setVisible(PAGE);
@@ -228,7 +228,7 @@ export default function DateBrowser({
   function shiftMonth(delta: number) { setView((v) => { const d = new Date(Date.UTC(v.y, v.m + delta, 1)); return { y: d.getUTCFullYear(), m: d.getUTCMonth() }; }); }
   function resetAll() {
     setRegion(""); setGenre(""); setPrice("all"); setEnding(false); setKids(false); setKind("all"); setDay(today); resetVis();
-    router.replace(pathname, { scroll: false });
+    window.history.replaceState(null, "", pathname);
   }
 
   const headerLabel = kind === "all" ? "전체 행사" : kind === "day" ? formatKoreanDate(day) : kind === "weekend" ? "이번 주말" : kind === "week" ? "이번 주" : kind === "nextweek" ? "다음 주" : "이번 달";

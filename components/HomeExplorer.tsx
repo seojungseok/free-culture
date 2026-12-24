@@ -1,5 +1,6 @@
 "use client";
 import Link from "./IntentLink";
+import { useLinkStatus } from "next/link";
 import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { SAVED_KEY, parseSaved, type TripStop } from "@/lib/planner";
@@ -21,11 +22,18 @@ const categories = [
   ["⛺","캠핑","/camping"],["🧺","캠핑요리","/weekend-prep"],["🍽️","맛집탐방","/food"],["🎮","미니게임","/game"],
 ];
 
+function CategoryIcon({ icon }: { icon: string }) {
+  const { pending } = useLinkStatus();
+  return <span className={styles.categoryIcon} aria-hidden="true">
+    {pending ? <span className="block h-5 w-5 rounded-full border-2 border-slate-300 border-t-brandblue motion-safe:animate-spin" /> : icon}
+  </span>;
+}
+
 export default function HomeExplorer({ extraGroups, performances, upcoming, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
   const routes = [
-    ['서울', '덕수궁에서 정동길까지', 'seoul-jeongdong-winter-daytrip', '126509-20261106.webp', '눈 덮인 덕수궁'],
-    ['속초', '외옹치에서 속초해변까지', 'gangwon-sokcho-oeongchi-winter','gw-1932003-9463a4b85b.jpg','외옹치에서 바라본 속초 해안선'],
-    ['강릉', '경포호 산책과 미디어아트', 'gangwon-gangneung-gyeongpo-arte','gw-2804197-dcf28568b0.jpg','강릉 아르떼뮤지엄의 달과 물결']
+    ['서울', '덕수궁에서 정동길까지', 'seoul-jeongdong-winter-daytrip', 'home-winter-0-v1.webp', '눈 덮인 덕수궁'],
+    ['속초', '외옹치에서 속초해변까지', 'gangwon-sokcho-oeongchi-winter','home-winter-1-v1.webp','외옹치에서 바라본 속초 해안선'],
+    ['강릉', '경포호 산책과 미디어아트', 'gangwon-gangneung-gyeongpo-arte','home-winter-2-v1.webp','강릉 아르떼뮤지엄의 달과 물결']
   ];
   const day = useRenderDay();
   const shows = performances.filter(item => item.start && item.end && item.start <= weekendRangeYmd(day).end && item.end >= day);
@@ -34,13 +42,13 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
   const currentEventItems = eventItems.filter((item) => item.start && item.end && item.start <= weekend.end && item.end >= weekend.start);
   const currentFreeItems = freeItems.filter((item) => !item.end || item.end >= day);
   const weekendLabel = weekend.start === weekend.end ? formatKoreanDate(weekend.start) : `${formatKoreanDate(weekend.start)} ~ ${formatKoreanDate(weekend.end)}`;
-  const router = useRouter(); const [intent,setIntent]=useState("all"); const [query, setQuery] = useState(""); const [region, setRegion] = useState("서울"); const [saved, setSaved] = useState<string[]>([]);
+  const router = useRouter(); const [intent,setIntent]=useState("all"); const [region, setRegion] = useState("서울"); const [saved, setSaved] = useState<string[]>([]);
   useEffect(()=>{try{const last=localStorage.getItem('mwohaji-home-region');if(last&&Object.hasOwn(regional,last))setRegion(last);}catch{}},[regional]);
   const chooseRegion=(name:string)=>{setRegion(name);try{localStorage.setItem('mwohaji-home-region',name);}catch{}};
   const picks=homeCandidates(regional[region]||[],intent,day,weekend);
   const regionLinks = regions.filter((item) => (regionalAreas[region] || [region]).includes(item.name));
   useEffect(() => { const sync = () => { try { setSaved(parseSaved(localStorage.getItem(savedKey)).filter(t => t.stops.length === 1).map(t => t.stops[0].href)); } catch {} }; sync(); window.addEventListener("trip-saved", sync); window.addEventListener("storage", sync); return () => { window.removeEventListener("trip-saved", sync); window.removeEventListener("storage", sync); }; }, []);
-  const submit = (event: FormEvent) => { event.preventDefault(); if (query.trim()) router.push(`/search?q=${encodeURIComponent(query.trim())}`); };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); const query = new FormData(event.currentTarget).get("q")?.toString().trim(); if (query) router.push(`/search?q=${encodeURIComponent(query)}`); };
   const toggleSave = (item: HomeItem) => { try { const old = parseSaved(localStorage.getItem(savedKey)); const exists = old.some(t => t.stops.length === 1 && t.stops[0].href === item.href); if (!exists && old.length >= 100) { alert("보관함은 최대 100개까지 저장할 수 있어요."); return; } const kind: TripStop["kind"] = item.id.startsWith("food-") ? "food" : item.id.startsWith("pet-") ? "pet" : item.id.startsWith("bus-") ? "course" : item.id.startsWith("event-") ? "event" : item.id.startsWith("camp-") ? "camp" : item.id.startsWith("course-") || item.id.startsWith("date-") ? "course" : "place"; const next = exists ? old.filter(t => !(t.stops.length === 1 && t.stops[0].href === item.href)) : [{ id: item.id, title: item.title, stops: [{ id: item.id, title: item.title, href: item.href, area: item.area || "", image: item.image, start: item.start, end: item.end, kind }] }, ...old]; localStorage.setItem(savedKey, JSON.stringify(next)); window.dispatchEvent(new Event("trip-saved")); } catch { alert("브라우저에서 저장을 허용한 뒤 다시 시도해 주세요."); } };
   return <div className={'home-explorer '+styles.home}>
     <h1 className="sr-only">주말에 뭐하지?</h1>
@@ -48,11 +56,11 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
     <div className={styles.discovery}>
       <form action="/search" method="get" onSubmit={submit} className={styles.searchForm} role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input name="q" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="지역·공연·체험 검색" aria-label="지역·축제·여행지·캠핑요리 검색"/>
+        <input name="q" type="search" placeholder="지역·공연·체험 검색" aria-label="지역·축제·여행지·캠핑요리 검색"/>
         <button type="submit">검색</button>
       </form>
     </div>
-    <nav className={styles.categories} aria-label="여행 카테고리"><div className={styles.categoryGrid}>{categories.map(([icon,label,href],index)=><Link key={label} href={href} prefetch={index<5?undefined:false} className={styles.category}><span className={styles.categoryIcon} aria-hidden="true">{icon}</span><span>{label}</span></Link>)}</div></nav>
+    <nav className={styles.categories} aria-label="여행 카테고리"><div className={styles.categoryGrid}>{categories.map(([icon,label,href],index)=><Link key={label} href={href} prefetch={index<5?undefined:false} className={styles.category}><CategoryIcon icon={icon}/><span>{label}</span></Link>)}</div></nav>
     <nav className={styles.quickNav} aria-label="빠른 나들이 찾기"><HomeNearbyButton/><Link href="/weekend" aria-label={weekendLabel+" 일정 보기"}>이번 주말</Link><Link href="/plan">맞춤 추천</Link><Link href="/saved">♡ 보관함</Link></nav>
     <div id="home-events">
       <Section title={shows.length ? "이번 주 문화공연" : soon.length ? "다가오는 문화행사" : "이번 주말 문화행사"} href="/events">
@@ -64,7 +72,7 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
         <div className={styles.winterPicks}>
           {routes.map(([name,title,slug,photo,alt],i)=><article key={slug}>
             <Link className={styles.winterPhoto} href={'/winter-travel/'+slug} prefetch={false}>
-              <img src={'/winter-photos/'+photo} alt={alt} width="640" height="420" loading="lazy"/>
+              <img src={'/'+photo} alt={alt} width="720" height="480" decoding="async" loading="lazy" fetchPriority="low"/>
               <strong>{name}</strong>
               <span>{title}</span>
             </Link>
@@ -138,7 +146,7 @@ function WeekendBanners() {
           <img className={styles.scenery} src={"/weekend-"+image+"-1600.webp"}
             srcSet={"/weekend-"+image+"-800.webp 800w, /weekend-"+image+"-1600.webp 1600w"}
             sizes="(max-width:799px) 100vw, (max-width:1240px) 760px, 1088px"
-            alt="" fetchPriority={index===0?"high":"low"} width="1600" height="640"/>
+            alt="" loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"low"} width="1600" height="640"/>
           <div className={styles.copy}>
             <em>{title}</em>
             <strong>{line}</strong>

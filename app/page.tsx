@@ -66,7 +66,19 @@ function rotateItems<T>(items: T[], key: string): T[] {
   return [...items.slice(offset), ...items.slice(0, offset)];
 }
 
+// These two catalogues come from bundled JSON. Reuse them until the next
+// deployment, keeping dates, event expiry and rotations in the ISR render.
+function buildCatalogues() {
+  const places = getAllPlaces().filter((item) => item.image && hasSubstantivePlaceInfo(item.id));
+  const camps = getAllCamps().filter((item) => item.image && hasSubstantiveCampInfo(item));
+  const placeItems: HomeItem[] = places.map((item) => ({ id: `place-${item.id}`, href: `/places/spot/${item.id}`, title: item.title, meta: item.area, image: item.image, badge: item.isKid ? "아이와" : "나들이", area: item.area, kids:item.isKid===true }));
+  const campItems: HomeItem[] = camps.map((item) => ({ id: `camp-${item.id}`, href: `/camping/${item.id}`, title: item.name, meta: [item.area, item.sigungu].filter(Boolean).join(" · "), image: item.image, badge: "캠핑", area: item.area }));
+  return { placeItems, campItems };
+}
+let catalogues: ReturnType<typeof buildCatalogues> | undefined;
+
 export default function HomePage() {
+  const { placeItems, campItems } = catalogues ??= buildCatalogues();
   const weekendEvents = getWeekend().filter((item) => item.imgUrl).sort(eventPriority);
   const today = todayYmd();
   const {start: weekendStart, end: sunday} = weekendRangeYmd(today);
@@ -74,13 +86,9 @@ export default function HomePage() {
     Number(!!item.startDate && item.startDate <= sunday && item.endDate >= weekendStart && item.startDate <= item.endDate);
   const weekendFirst = (a: ReturnType<typeof getWeekend>[number], b: ReturnType<typeof getWeekend>[number]) =>
     onWeekend(b) - onWeekend(a);
-  const places = getAllPlaces().filter((item) => item.image && hasSubstantivePlaceInfo(item.id));
   const courses = getIndexableCourses().map(slimCourse).filter((item) => item.image);
-  const camps = getAllCamps().filter((item) => item.image && hasSubstantiveCampInfo(item));
   const dateCourses = getDateCourses().filter((item) => item.image);
-  const placeItems: HomeItem[] = places.map((item) => ({ id: `place-${item.id}`, href: `/places/spot/${item.id}`, title: item.title, meta: item.area, image: item.image, badge: item.isKid ? "아이와" : "나들이", area: item.area, kids:item.isKid===true }));
   const courseItems: HomeItem[] = courses.map((item) => ({ id: `course-${item.id}`, href: `/course/c/${item.id}`, title: item.title, meta: [item.area, item.duration].filter(Boolean).join(" · "), image: item.image, badge: "여행코스", area: item.area }));
-  const campItems: HomeItem[] = camps.map((item) => ({ id: `camp-${item.id}`, href: `/camping/${item.id}`, title: item.name, meta: [item.area, item.sigungu].filter(Boolean).join(" · "), image: item.image, badge: "캠핑", area: item.area }));
   const dateItems: HomeItem[] = dateCourses.map((item) => ({ id: `date-${item.id}`, href: `/date/c/${item.id}`, title: item.title, meta: `${item.area} ${item.city} · 도보 이동 약 ${item.walkMin}분`, image: item.image, badge: "데이트 코스", area: item.area }));
   const weekendItems = weekendEvents.map(eventItem);
   const promotedItems = weekendEvents.filter(promotedEvent).map(eventItem);
@@ -93,7 +101,7 @@ export default function HomePage() {
     return [region, Array.from(new Map(choices.map(item=>[item.id,item])).values())];
   }));
   const freeItems = getFree(true).filter((item) => item.imgUrl && item.endDate >= today).sort((a,b) => weekendFirst(a,b) || eventPriority(a,b)).slice(0, 8).map((item) => ({ ...eventItem(item), badge: item.priceLabel || "무료 여부 확인" }));
-  const kidItems = placeItems.filter((_, index) => places[index]?.isKid).slice(0, 6);
+  const kidItems = placeItems.filter(item => item.kids).slice(0, 6);
   const prepItems: HomeItem[] = getPrepArticles().filter(isCookingPrepArticle).slice(0, 8).map((item) => ({ id: `prep-${item.slug}`, href: `/weekend-prep/${item.slug}`, title: item.title, meta: [cookingCategory(item), item.recipe?.servings].filter(Boolean).join(" · "), image: item.cover.url, imageAlt: item.cover.alt, badge: item.dishName || item.coverLabel || "캠핑요리" }));
   const publishedPlaces = getAllArticles().filter((article) => article.status === "published" && article.publishedAt && article.content.length >= 300).sort((a, b) => Date.parse(b.publishedAt || "") - Date.parse(a.publishedAt || ""));
   const byPlaceId = new Map(placeItems.map((item) => [item.id.slice(6), item]));

@@ -1,4 +1,5 @@
 .home {
+  display: flow-root; /* Keep the first banner margin inside the home page. */
   --home-navy: #102344;
   --home-blue: #2563eb;
   --home-muted: #526174;

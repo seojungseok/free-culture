@@ -1,7 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
 import Link from 'next/link';
-import {useRouter} from 'next/navigation';
 import type {WinterCourse} from '@/lib/winterCourses';
 import {winterCourseImage} from '@/lib/winterCourseImage.mjs';
 
@@ -14,15 +13,26 @@ function matching(courses:WinterCoursePreview[],filters:Filters){
 }
 
 export default function WinterCourseBrowser({courses}:{courses:WinterCoursePreview[]}){
- const router=useRouter();
  const [filters,setFilters]=useState<Filters>({});
  useEffect(()=>{const sync=()=>{const params=new URLSearchParams(window.location.search),duration=params.get('duration');setFilters({collection:params.get('collection')==='gangwon-20'?'gangwon-20':undefined,q:params.get('q')||undefined,area:params.get('area')||undefined,duration:duration==='daytrip'||duration==='overnight'?duration:undefined});};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync);},[]);
  const areas=useMemo(()=>[...new Set(courses.map(course=>course.area))].sort((a,b)=>areaOrder.indexOf(a)-areaOrder.indexOf(b)),[courses]);
  const list=matching(courses,filters);
  const gangwon=courses.filter(course=>course.id.startsWith('gangwon-'));
  const choices=[['바다','동해 묵호항','gangwon-donghae-mukho-nongol'],['실내 전시','속초 박물관','gangwon-sokcho-mountain-balhae'],['산과 강','철원 한탄강','gangwon-cheorwon-hantan-rocks']].map(([theme,label,slug])=>({theme,label,course:gangwon.find(c=>c.slug===slug)}));
- const go=(patch:Filters)=>{const next:Filters={...filters,...patch};if(!patch.collection&&('area' in patch||'duration' in patch))delete next.collection;const query=new URLSearchParams();setFilters(next);for(const [key,value] of Object.entries(next))if(value)query.set(key,value);router.replace('/winter-travel'+(query.size?'?'+query:''),{scroll:false});};
- const reset=()=>{setFilters({});router.replace('/winter-travel',{scroll:false});};
+ // All results are already in memory. Updating the share URL must not
+ // request the same server component payload again for every chip.
+ const applyFilters=(next:Filters)=>{
+  const query=new URLSearchParams();
+  for(const [key,value] of Object.entries(next)) if(value)query.set(key,value);
+  setFilters(next);
+  window.history.replaceState(null,'','/winter-travel'+(query.size?'?'+query:''));
+ };
+ const go=(patch:Filters)=>{
+  const next={...filters,...patch};
+  if(!patch.collection&&('area' in patch||'duration' in patch))delete next.collection;
+  applyFilters(next);
+ };
+ const reset=()=>applyFilters({});
  return <section className="bg-[#f7f9fc]" aria-labelledby="winter-list-title">
   <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
    {!!gangwon.length&&<section className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 sm:p-5" aria-label="강원 겨울 당일치기">
