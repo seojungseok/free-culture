@@ -74,7 +74,7 @@ test('warm server data, search, nearby, festival and child-course caches drop th
     assert.equal(data.getEventById(event.id).sourceDetail.title,'주최 측 안내');
     assert.ok(data.getFree().some(item=>item.id===event.id));
     assert.ok(search.search('성동 한장').groups.flatMap(group=>group.items).some(item=>item.id===event.id));
-    const nearPool=near.nearbyPool(),query={point:{lat:37.546,lng:127.043},kind:'event',radius:5,offset:0,limit:10000};
+    const nearPool=near.nearbyPool(),query={point:{lat:37.546,lng:127.043},kind:'festival',radius:5,offset:0,limit:10000};
     assert.ok(nearSearch.queryNearby(nearPool,query,'20261108').items.some(item=>item.id==='event:'+event.id));
     assert.ok(festivals.getAllFestivals().some(item=>item.id==='event-'+event.id));
     const childBefore=kids.getKidCourses();
@@ -112,7 +112,7 @@ test('already expired server records cause no client HEAD requests or route refr
 test('middleware sends no-store before expiry and 410/noindex for HTML, RSC and image requests after expiry',()=>{
   const originalNow=Date.now;
   try{
-    const {middleware}=sourceLoader().load('@/middleware');
+    const {middleware}=sourceLoader({'@/data/event-route-ids.json':{ids:[event.id,'existing-event']}}).load('@/middleware');
     for(const resource of [`/event/${event.id}`,`/event/${event.id}?_rsc=prefetched`,event.imgUrl,event.gallery[0].src,`/_next/image?url=${encodeURIComponent(event.imgUrl)}&w=640&q=75`]){
       const request={nextUrl:new URL(resource,'https://mwohaji.kr')};
       Date.now=()=>deadline-1;

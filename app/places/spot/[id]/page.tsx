@@ -7,6 +7,9 @@ import SourceNote from "@/components/SourceNote";
 import { placeFacilityFees, visitChecks } from "@/lib/visitPlanning";
 import { visitInfoDates } from "@/lib/tourExtra";
 import placeData from "@/data/places.json";
+import WeekendIndex from "@/components/WeekendIndex";
+import visitData from "@/data/visit-index.json";
+const forecastById: Record<string, Record<string,number|null>> = visitData.values;
 import NearbyParking from "@/components/NearbyParking";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -243,7 +246,9 @@ export default async function SpotDetailPage({
       <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
         {spot.title}
       </h1>
-      <VisitShortcuts mapUrl={mapUrl} address={spot.addr} tel={tel} info={tipRows.length > 0} hours={cachedIntro?.usetime} closed={cachedIntro?.restdate} />
+      <VisitShortcuts underAddress={forecastById[spot.id] && <WeekendIndex
+        asOf={visitData.asOf} values={forecastById[spot.id]}
+        rendered={new Date(Date.now()+32400000).toISOString().slice(0,10)} />} mapUrl={mapUrl} address={spot.addr} tel={tel} info={tipRows.length > 0} hours={cachedIntro?.usetime} closed={cachedIntro?.restdate} />
       {hasSubstantivePlaceInfo(id) && <AdSlot label="본문 상단 광고" />}
 
       {gallery.length > 0 && (

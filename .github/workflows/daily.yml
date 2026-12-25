@@ -93,6 +93,13 @@ jobs:
           PLACE_IMAGE_DAILY: ${{ steps.api_budget.outputs.images }}
         run: node scripts/run-collector.mjs scripts/collectPlaceImages.mjs
 
+      - name: 관광지별 주말 방문 집중도 갱신
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: node scripts/collectVisitIndex.mjs
+
       - name: 문화행사 수집 (cultureinfo) — 신규·종료 반영 위해 매일 최신화
         id: events
         continue-on-error: true
@@ -281,7 +288,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/data-freshness.json data/playgrounds.json data/playground-tour.json data/playground-operations.json public/experience-images data/experience-venues.json data/experience-media.json data/rural-experiences.json data/youth-experiences.json data/science-experiences.json data/learning-classes.json data/accessible-travel.json data/winter-courses.json data/winter-budget.json data/winter-place-verifications.json data/events.json data/events-archive.json data/festivals.json data/chuseok.json data/place-articles.json data/place-research.json \
+          git add data/visit-index.json data/data-freshness.json data/playgrounds.json data/playground-tour.json data/playground-operations.json public/experience-images data/experience-venues.json data/experience-media.json data/rural-experiences.json data/youth-experiences.json data/science-experiences.json data/learning-classes.json data/accessible-travel.json data/winter-courses.json data/winter-budget.json data/winter-place-verifications.json data/events.json data/events-archive.json data/festivals.json data/chuseok.json data/place-articles.json data/place-research.json \
                   data/courses.json data/courses-auto.json data/course-articles.json data/place-overviews.json data/place-details.json \
                   data/pet-travel.json data/city-tour-articles.json data/course-stop-checks.json data/course-place-details.json data/event-source-details.json
           if git diff --staged --quiet; then
