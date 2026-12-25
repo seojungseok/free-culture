@@ -1,3 +1,4 @@
+import VisitOverview from "@/components/VisitOverview";
 import VisitShortcuts from "@/components/VisitShortcuts";
 import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
@@ -191,7 +192,7 @@ async function RestaurantDetail({ r }: { r: Restaurant }) {
 
 
       {overview && (
-        <p className="mt-5 whitespace-pre-line text-[15px] leading-[1.8] text-ink-soft">{overview}</p>
+        <VisitOverview text={overview} />
       )}
 
       <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">

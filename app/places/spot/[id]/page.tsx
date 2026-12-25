@@ -1,3 +1,4 @@
+import VisitOverview from "@/components/VisitOverview";
 import VisitShortcuts from "@/components/VisitShortcuts";
 import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
@@ -280,9 +281,7 @@ export default async function SpotDetailPage({
           )}
         </>
       ) : overview ? (
-        <p className="mt-5 whitespace-pre-line text-[15px] leading-[1.8] text-ink-soft">
-          {overview}
-        </p>
+        <VisitOverview text={overview} placeId={id} />
       ) : null}
 
       {hasSubstantivePlaceInfo(id) && <AdSlot label="본문 중간 광고" />}
