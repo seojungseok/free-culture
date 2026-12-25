@@ -246,9 +246,10 @@ export default async function SpotDetailPage({
       <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
         {spot.title}
       </h1>
-      <VisitShortcuts underAddress={forecastById[spot.id] && <WeekendIndex
+      {forecastById[spot.id] && <WeekendIndex
         asOf={visitData.asOf} values={forecastById[spot.id]}
-        rendered={new Date(Date.now()+32400000).toISOString().slice(0,10)} />} mapUrl={mapUrl} address={spot.addr} tel={tel} info={tipRows.length > 0} hours={cachedIntro?.usetime} closed={cachedIntro?.restdate} />
+        rendered={new Date(Date.now()+32400000).toISOString().slice(0,10)} />}
+      <VisitShortcuts mapUrl={mapUrl} address={spot.addr} tel={tel} info={tipRows.length > 0} hours={cachedIntro?.usetime} closed={cachedIntro?.restdate} />
       {hasSubstantivePlaceInfo(id) && <AdSlot label="본문 상단 광고" />}
 
       {gallery.length > 0 && (
