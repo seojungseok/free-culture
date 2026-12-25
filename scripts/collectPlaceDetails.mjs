@@ -68,6 +68,21 @@ export function selectDetailIds(items, store, { requested = [], max = 20, nowMs 
     });
   }
   const targets = requested.length ? eligible : roundRobin([...categories.values()]);
+  if (!requested.length) {
+    // Reserve a fifth for ordinary rotation, including restaurants and older entries.
+    const groups = new Map();
+    for (const item of eligible) {
+      if (!item.needsOverview) continue;
+      const area = item.addr?.split(/\s+/)[0] || "";
+      if (!groups.has(area)) groups.set(area, []);
+      groups.get(area).push(item);
+    }
+    const priority = roundRobin([...groups.values()]);
+    priority.sort((a,b) => (lastCheckTime(store,a.id,nowMs) ?? 0) - (lastCheckTime(store,b.id,nowMs) ?? 0));
+    const first = priority.slice(0, Math.floor(max * .8));
+    return uniqueItems([...first, ...targets.filter(t => !t.needsOverview), ...priority])
+      .slice(0,max).map(item => String(item.id));
+  }
   return targets.slice(0, max).map((item) => String(item.id));
 }
 
@@ -127,6 +142,14 @@ async function main() {
   const store = readCache("place-details.json", { details: {}, successfulChecks: {} });
   const overviews = readCache("place-overviews.json", {});
   const items = queueDetailItems(readCache("places.json", { spots: [] }).spots || [], readCache("restaurants.json", { restaurants: [] }).restaurants || []);
+  const excluded = readCache("camping-dupe-ids.json", {}).ids || {};
+  const articles = readCache("place-articles.json", {}).articles || {};
+  for (const item of items) {
+    const id = item.id, article = articles[id];
+    item.needsOverview = item.detailQueueCategory === "places" && !(id in excluded)
+      && String(id) !== "3353336" && !(article?.status === "published" && article.qualityAudit?.priority !== "high")
+      && !store.details?.[id]?.overview?.trim() && !overviews[id]?.trim();
+  }
   const result = await collectDetails({ items, store, overviews, requested, max });
   if (result.checked) writeCache("place-details.json", store);
   if (result.overviewChanged) writeCache("place-overviews.json", overviews);

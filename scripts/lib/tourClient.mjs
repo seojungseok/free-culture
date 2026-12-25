@@ -207,6 +207,7 @@ export async function detailCommon(contentId, budget) {
   const it = j?.response?.body?.items?.item;
   const o = Array.isArray(it) ? it[0] : it;
   if (!o) return { overview: "", homepage: "", tel: "" };
+  if (o.contentid != null && String(o.contentid) !== String(contentId)) throw Error("Unexpected place ID");
   return { overview: cleanText(o.overview), homepage: extractUrl(o.homepage), tel: String(o.tel || "").trim() };
 }
 

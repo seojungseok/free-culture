@@ -97,10 +97,10 @@ export default async function WinterCoursePage({params}:{params:Promise<{slug:st
   </aside>
   {localSki.length>0&&<section className="mt-8 rounded-2xl bg-sky-50 p-5" aria-labelledby="local-ski-heading">
    <h2 id="local-ski-heading" className="text-lg font-black text-ink">{course.city}에서 스키도 탈 계획이라면</h2>
-   <p className="mt-2 text-sm leading-6 text-ink-soft">같은 시·군 안에서도 산길을 돌아갈 수 있어요. 당일 일정과 나눠 다음 날 들를 스키장과 숙소를 비교해 보세요.</p>
-   <ul className="mt-2">{localSki.map(stay=><li key={stay.id}><Link href={'/ski-stays/'+stay.id} prefetch={false} className="inline-flex min-h-11 items-center font-bold text-sky-900 underline underline-offset-4">{stay.resort} 숙소와 주변 여행지 →</Link></li>)}</ul>
+   <p className="mt-2 text-sm leading-6 text-ink-soft">같은 시·군 안에서도 산길을 돌아갈 수 있어요. 스키장까지 걸리는 시간과 이용할 코스를 미리 확인하세요.</p>
+   <ul className="mt-2">{localSki.map(stay=><li key={stay.id}><Link href={'/ski-stays/'+stay.id} prefetch={false} className="inline-flex min-h-11 items-center font-bold text-sky-900 underline underline-offset-4">{stay.resort} 스키 일정과 주변 여행지 →</Link></li>)}</ul>
   </section>}
-  {!course.stayArea&&<Link href="/ski-stays" prefetch={false} className="mt-8 flex min-h-12 items-center rounded-xl bg-sky-50 px-5 py-4 font-bold text-sky-900">스키 여행을 계획 중이라면? 전국 숙소 12곳 비교하기 →</Link>}
+  {!course.stayArea&&<Link href="/ski-stays" prefetch={false} className="mt-8 flex min-h-12 items-center rounded-xl bg-sky-50 px-5 py-4 font-bold text-sky-900">스키 여행을 계획 중이라면? 전국 스키장 12곳 비교하기 →</Link>}
   <section className="mt-10" aria-labelledby="related-winter-title">
    <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="related-winter-title" className="text-xl font-black text-ink">다른 겨울여행 코스</h2><Link href={'/winter-travel?area='+encodeURIComponent(course.area)} className="inline-flex min-h-11 items-center text-sm font-bold text-brandblue">{course.area} 코스 보기 →</Link></div>
    <div className="mt-3 grid gap-4 sm:grid-cols-3">{related.map(item=>{const image=winterCourseImage(item);return <Link key={item.slug} href={'/winter-travel/'+item.slug} prefetch={false} className="overflow-hidden rounded-xl border border-slate-200">{image&&<img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" className={'aspect-[16/10] w-full '+(image.usage==='original-only'?'object-contain bg-slate-50':'object-cover')}/>}<div className="p-4">{image?.usage==='original-only'&&<p className="mb-1 text-[11px] text-slate-500">자료 사진 · {image.credit}</p>}<p className="text-xs font-semibold text-brandblue">{[item.area,item.city].filter(Boolean).join(' · ')}</p><h3 className="mt-2 break-keep text-sm font-bold leading-6 text-ink">{item.title}</h3></div></Link>;})}</div>

@@ -9,7 +9,7 @@ import { getTourById } from '@/lib/tour';
 import guides from '@/data/ski-guides.json';
 import stays from '@/data/ski-stays.json';
 import stories from '@/data/ski-stories.json';
-import { Booking, Cost } from '../Compare';
+import points from '@/data/ski-points.json';
 import styles from '../ski.module.css';
 
 type Props = { params: Promise<{slug:string}> };
@@ -39,10 +39,11 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 
 export default async function SkiStory({params}:Props){
   const {story,stay:s,cover,url}=article((await params).slug);
-  const crumbs=[['홈',''],['스키장 숙소','/ski-stays'],[s.resort,'/ski-stays/'+s.id]];
+  const refs=points.find(p=>p.id===s.id)!.links;
+  const crumbs=[['홈',''],['스키장','/ski-stays'],[s.resort,'/ski-stays/'+s.id]];
   const schema=[
     {'@context':'https://schema.org','@type':'Article',headline:story.title,description:story.intro,
-      mainEntityOfPage:url,image:[SITE.url+cover],datePublished:'2026-12-09',dateModified:'2026-12-12',citation:[s.source,...('extra' in story?[story.extra]:[])],
+      mainEntityOfPage:url,image:[SITE.url+cover],datePublished:'2026-12-09',dateModified:'2026-12-26',citation:refs.map(r=>r[1]),
       author:{'@type':'Organization',name:SITE.name,url:SITE.url}},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,path],i)=>({
       '@type':'ListItem',position:i+1,name,item:SITE.url+path,
@@ -53,10 +54,9 @@ export default async function SkiStory({params}:Props){
     Number(b.city===s.city)-Number(a.city===s.city)||Number(b.region===s.region)-Number(a.region===s.region));
   return <article className={styles.guide+' '+styles.story}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-    <nav aria-label="현재 위치"><Link href="/">홈</Link> / <Link href="/ski-stays">스키장 숙소</Link> / {s.resort}</nav>
-    <p className={styles.notice}>[광고] 세시간전 제휴 링크로 예약하면 수수료를 지급받습니다.</p>
+    <nav aria-label="현재 위치"><Link href="/">홈</Link> / <Link href="/ski-stays">스키장</Link> / {s.resort}</nav>
     <header className={styles.headline}>
-      <span>{s.region} {s.city}　/　1박 2일</span>
+      <span>{s.region} {s.city}　/　스키 일정</span>
       <h1>{story.title}</h1>
       <p>{story.intro}</p>
     </header>
@@ -64,30 +64,21 @@ export default async function SkiStory({params}:Props){
       <img width="1200" height="800" fetchPriority="high" src={cover} srcSet={cover.replace('.webp','-w640.webp')+' 640w, '+cover+' 1200w'} sizes="(max-width:640px) 95vw, 802px" alt="스키 여행의 겨울 풍경을 담은 AI 연출 이미지"/>
       <figcaption>AI 연출 이미지 · 실제 시설과 풍경은 다를 수 있습니다.</figcaption>
     </figure>
-    <div className={styles.quick}>{guides.filter(g=>g.ids[0]===s.id&&g.category==='스키장별 안내').map(g=><Link key={g.slug} href={'/ski-stays/guides/'+g.slug}>{g.short} · 예보</Link>)}<a href="#stay">객실 정보 ↓</a><a href="#booking">숙박비 비교 ↓</a><a href="#nearby">주변 명소 ↓</a><a href="#cost">경비 계산 ↓</a></div>
+    <div className={styles.quick}>{guides.filter(g=>g.ids[0]===s.id&&g.category==='스키장별 안내').map(g=><Link key={g.slug} href={'/ski-stays/guides/'+g.slug}>{g.short} · 예보</Link>)}<a href="#nearby">주변 명소 ↓</a><Link href="/ski-stays#cost">경비 계산</Link></div>
     <section className={styles.prose}>
       <h2>{story.whyTitle}</h2>
       <p>{story.why}</p>
     </section>
-    <section className={styles.prose} id="stay">
-      <span>{s.stay}</span>
-      <h2>{s.headline}</h2>
-      <p>{s.detail}</p><p>{s.tip}</p>
-      <div className={styles.sources}>
-        <a href={s.source} target="_blank" rel="noopener noreferrer">{s.id==='high1'?'하이원 단지 지도':s.id==='jisan'||s.id==='elysian'?'한국관광공사 숙소 안내':'리조트 공식 객실 안내'} ↗</a>
-        {'extra' in story&&<a href={story.extra} target="_blank" rel="noopener noreferrer">{story.extraName} ↗</a>}
-      </div>
-    </section>
-
-    <a className={styles.back} href="#booking">{s.city} 숙소와 요금 비교하기 ↓</a>
     <section className={styles.prose}>
-      <h2>{s.resort} 1박 2일 일정</h2>
-      <h3>첫날</h3><p>{story.first}</p>
+      <h2>{s.resort}에서 하루 보내기</h2>
+      <h3>{story.before}</h3><p>{story.first}</p>
       <figure className={styles.middle}>
         <img loading="lazy" width="1200" height="800" src={photo(story.photo)} srcSet={photo(story.photo).replace('.webp','-w640.webp')+' 640w, '+photo(story.photo)+' 1200w'} sizes="(max-width:640px) 95vw, 802px" alt={scenes[story.photo]+' · AI 연출'}/>
         <figcaption>{scenes[story.photo]} · AI 연출</figcaption>
       </figure>
-      <h3>이튿날</h3><p>{story.next}</p>
+      <h3>{story.after}</h3><p>{story.next}</p>
+      <h3>방문일에 확인할 공식 안내</h3>
+      <div className={styles.sources}>{refs.map(([label,href])=><a key={href} href={href} rel="noopener noreferrer" target="_blank">{label} ↗</a>)}</div>
     </section>
     <section id="nearby" className={styles.around}>
       <h2>{s.city} 여행에 더할 주변 명소</h2>
@@ -103,24 +94,16 @@ export default async function SkiStory({params}:Props){
     </section>
     {localTrips.length>0&&<section className={styles.prose}>
       <h2>하루 더 머문다면 가볼 만한 {s.city} 여행지</h2>
-      <p>지도에서 숙소와 가까운 곳을 찾고 이동 순서를 살펴보세요.</p>
+      <p>지도에서 스키장과 가까운 곳을 찾고 이동 순서를 살펴보세요.</p>
       {localTrips.map(trip=><div key={trip.slug}><Link className={styles.back} href={'/winter-travel/'+trip.slug} prefetch={false}>{trip.title} →</Link></div>)}
     </section>}
-    <Cost/>
-
     <section className={styles.prose}>
-      <div id="booking" style={{scrollMarginTop:110}}>
-       <h2>{s.city} 숙소를 예약하기 전에</h2>
-       <p>{story.decision}</p>
-       <Booking city={s.region+' '+s.city} ids={[s.id]}/>
-      </div>
       <h2>다른 스키장과 비교하고 싶다면</h2>
       <div className={styles.related}>{related.slice(0,2).map(item=><Link key={item.id} href={'/ski-stays/'+item.id} prefetch={false}>
         <img loading="lazy" width="144" height="96" src={photo(stays.indexOf(item)+1).replace('.webp','-w640.webp')} alt=""/>
         <span><small>{item.city} · AI 연출</small>{stories[item.id as keyof typeof stories].title} →</span>
       </Link>)}</div>
-      <Link className={styles.back} href="/ski-stays">전국 스키장 숙소 12곳 모두 보기 →</Link>
+      <Link className={styles.back} href="/ski-stays">전국 스키장 12곳 모두 보기 →</Link>
     </section>
-    <p className={styles.notice}>2026년 12월 9일 객실·장소 정보 확인. 출발 전에 방문일의 슬로프 운영과 교통편, 숙소의 판매 조건과 요금을 다시 확인하세요.</p>
   </article>;
 }

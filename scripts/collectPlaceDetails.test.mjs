@@ -133,3 +133,19 @@ test("place and restaurant queues alternate after deduplication and retain prior
   assert.deepEqual(selectDetailIds(items, store, { max: 6, nowMs: Date.parse(fixed) }), ["p-next", "r-new", "p-new", "shared", "p-old", "r-old"]);
   assert.deepEqual({ places, restaurants }, previous);
 });
+
+import {districtNames} from './lib/visitDistrict.mjs';
+test('park aliases require the reviewed address and district, collisions fail closed',()=>{
+ const r={lDongRegnNm:'서울특별시',lDongSignguNm:'양천구',lDongRegnCd:'11',lDongSignguCd:'470'};
+ const x={id:'1116925',title:'갈산공원',addr:'서울특별시 양천구 신정동 162-56',type:'12'};
+ const other={...x,id:'2755829',addr:'경기도 양평군 양평읍'};
+ assert.equal(districtNames(r,[x,other]).get('갈산근린공원'),x.id);
+ for(const altered of [other,{...x,addr:x.addr+'1'},{...x,id:'2'},{...x,addr:'서울특별시 양천구동'}])
+   assert(!districtNames(r,[altered]).has('갈산근린공원'));
+ assert.equal(districtNames(r,[x,{...x,id:'2',title:'갈산 근린공원'}]).get('갈산근린공원'),null);
+});
+test('backfill keeps restaurant capacity and moves past blank responses',()=>{
+ const priority=Array.from({length:8},(_,i)=>({id:String(i+1),needsOverview:true}));
+ const items=queueDetailItems(priority,[{id:'9'}]);
+ assert.deepEqual(selectDetailIds(items,{successfulChecks:{1:fixed}},{max:5,nowMs:Date.parse(fixed)}),['2','3','4','5','9']);
+});

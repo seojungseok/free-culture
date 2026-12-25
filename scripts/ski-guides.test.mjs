@@ -4,12 +4,12 @@ import {readFileSync,existsSync} from 'node:fs';
 import {createReader,compactForecast} from '../lib/ski-forecast.mjs';
 
 const read=k=>JSON.parse(readFileSync('data/'+k+'.json','utf8'));
-test('all 30 guides have distinct images, valid sources and destinations',()=>{
+test('all 31 guides have distinct images, valid sources and destinations',()=>{
  const guides=read('ski-guides'),points=read('ski-points');
- assert.equal(guides.length,30);
+ assert.equal(guides.length,31);
  assert.equal(guides.filter(g=>g.category==='눈썰매장').length,10);
  assert.deepEqual(points.map(p=>p.id).sort(),read('ski-stays').map(p=>p.id).sort());
- for(const k of ['slug','title','intro','image'])assert.equal(new Set(guides.map(a=>a[k])).size,30,k);
+ for(const k of ['slug','title','intro','image'])assert.equal(new Set(guides.map(a=>a[k])).size,31,k);
  for(const a of guides){
   assert.equal(a.sections.length,3);
   assert.equal(a.facts.length,3);
@@ -39,16 +39,16 @@ test('concurrent clients share cache, temporary upstream errors cannot revive ex
  time+=13*hour;assert.equal(await get(p),null);assert.equal(await get(p),null);assert.equal(calls,2);
 });
 
-test('ski safety, snow conditions and lodging choices match the guide topics',()=>{
+test('ski safety, snow conditions and day plans match the guide topics',()=>{
  const guides=read('ski-guides'),stories=Object.values(read('ski-stories'));
- for(const texts of [guides.map(a=>a.bookingTitle),guides.map(a=>a.note),stories.map(a=>a.decision)]){
+ for(const texts of [guides.map(a=>a.intro),stories.map(a=>a.why),stories.map(a=>a.next)]){
   assert.ok(texts.every(t=>t?.trim()));
   assert.equal(new Set(texts).size,texts.length);
  }
  const guide=slug=>JSON.stringify(guides.find(a=>a.slug===slug));
  for(const word of ['빙판','정설','파우더','강수량'])assert.ok(guide('ski-snow-wind').includes(word));
  for(const word of ['합류','둔덕','안전요원'])assert.ok(guide('first-lesson').includes(word));
- assert.doesNotMatch(JSON.stringify([...guides,...stories]),/도시 이름을 한 단계|실질 순위|강습 접수|휘센|와이낫/);
+ assert.doesNotMatch(JSON.stringify([...guides,...stories]),/3ha[.]in|세시간전|bookingTitle|숙소 기획전|도시 이름을 한 단계|실질 순위|강습 접수|휘센|와이낫/);
 });
 test('thunder takes precedence over snow and rain in the weather summary',()=>{
  for(const code of ['snowshowersandthunder_day','rainandthunder']){

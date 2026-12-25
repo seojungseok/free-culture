@@ -32,6 +32,14 @@ const context:[RegExp,string][]=[
  [/이용|운영|예약|대여/,"이용 안내"],
 ];
 function heading(body:string, title:string, used:Set<string>){
+ if(/순교/.test(body)&&/순교|성지|천주교/.test(title)&&!used.has("순교")){
+   used.add("순교");
+   return body.includes("박해")?"박해와 순교의 역사":"순교의 기록";
+ }
+ if(/순례/.test(body)&&!used.has("순례")){
+   used.add("순례");
+   return "순례길에서 만나는 장소";
+ }
  const year=body.match(/(?:^|\s)((?:1[0-9]{3}|[5-9][0-9]{2})년(?: \d{1,2}월(?: \d{1,2}일)?)?)/)?.[1];
  if(year && /의거|항일|독립운동|시위|폭탄|전투|사건|전쟁/.test(body) && !used.has(year)){
    used.add(year);

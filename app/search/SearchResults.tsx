@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const SUGGESTIONS = ["스키장 숙소", "강원도 당일치기", "인천 캠핑장", "경기 글램핑", "반려동물 캠핑장", "인천 나들이", "서울 무료 공연", "해운대 가볼만한 곳"];
+const SUGGESTIONS = ["스키장", "강원도 당일치기", "인천 캠핑장", "경기 글램핑", "반려동물 캠핑장", "인천 나들이", "서울 무료 공연", "해운대 가볼만한 곳"];
 
 function winterMatches(query:string) {
   const normalize=(s:string)=>s.toLowerCase().replace(/강원(?:특별자치)?도/g,'강원').replace(/경기도/g,'경기').replace(/전북특별자치도/g,'전북').replace(/\s+/g,'').replace(/지산포레스트리조트/g,'지산리조트');
@@ -26,7 +26,7 @@ function winterMatches(query:string) {
   if(!tokens.length)return {ski:[],trips:[],snow:[]};
   const ski=skiStays.flatMap(stay=>{
     const story=skiStories[stay.id as keyof typeof skiStories];
-    const fields=[stay.region,stay.city,stay.resort,stay.stay,story.title,'스키장숙소 스키여행 스노보드 보드장 1박2일'];
+    const fields=[stay.region,stay.city,stay.resort,story.whyTitle,story.title,'스키장 초급 코스 스키여행 스노보드 보드장 1박2일'];
     return matches(fields)?[{title:story.title,href:'/ski-stays/'+stay.id}]:[];
   });
   const trips=getPublicWinterCourses().filter(c=>matches([c.area,c.city||'',c.title,'겨울여행',c.duration==='당일'?'당일치기':'1박2일',...c.stops.map(s=>s.name)]))
@@ -55,7 +55,7 @@ export default function SearchResults({q=""}:{q?:string}) {
         </div>
         {[
           {name:'스키장 날씨와 눈썰매장',items:snow,href:'/ski-stays/guides',all:'스키와 눈썰매장 가이드 전체 보기'},
-          {name:'스키장 숙소와 주변 여행지',items:ski,href:'/ski-stays',all:'전국 12곳 비교와 경비 계산'},
+          {name:'스키장과 주변 여행지',items:ski,href:'/ski-stays',all:'전국 12곳 비교와 경비 계산'},
           {name:'겨울여행 코스',items:trips,href:trips.length&&trips.every(t=>t.gangwon)?'/winter-travel?area=강원&duration=daytrip&collection=gangwon-20':'/winter-travel',all:'겨울여행 코스 더보기'}
         ].map(group=>group.items.length>0&&<section key={group.href} aria-label={group.name} className="mt-7">
           <h2 className="font-extrabold text-ink">{group.name} <span className="text-brandblue">{group.items.length}편</span></h2>

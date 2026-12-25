@@ -5,7 +5,7 @@ const key = process.env.DATA_GO_KR_KEY || process.env.TOUR_API_KEY;
 if(!key) throw Error('Missing data credential');
 const file = 'data/visit-index.json';
 const spots = JSON.parse(fs.readFileSync('data/places.json')).spots;
-const norm = value => value.replace(/\s+/g,'').normalize('NFC');
+import {districtNames, norm} from './lib/visitDistrict.mjs';
 const kst = new Date(Date.now()+9*3600000);
 const ymd = offset => new Date(+kst+offset*86400000).toISOString().slice(0,10).replaceAll('-','');
 const dates = new Set(Array.from({length:10},(_,i)=>ymd(i)));
@@ -16,6 +16,7 @@ async function load(path,params={}) {
   if([401,403,429].includes(res.status)) halted=true;
   if(!res.ok) throw Error('Provider unavailable');
   const {response}=await res.json();
+  if(['22','30','31','32'].includes(String(response?.header?.resultCode))) halted=true;
   if(response?.header?.resultCode!=='0000') throw Error('Provider rejected query');
   const rows=response.body.items?.item || [];
   if(!Array.isArray(rows)||rows.length!==Number(response.body.totalCount))throw Error('Incomplete list');
@@ -23,18 +24,23 @@ async function load(path,params={}) {
 }
 const regions=await load('KorService2/ldongCode2',{lDongListYn:'Y'}).catch(()=>{throw Error('District list unavailable')});
 const queue=[];
+const districtById=new Map();
+const code = r => r.lDongRegnCd==='36110' ? '36110' : r.lDongRegnCd+r.lDongSignguCd;
+// A city can contain districts also returned as individual rows. Use the most specific address.
+const specificity=new Map();
 for(const r of regions){
-  const city = r.lDongSignguNm;
-  const names=new Map();
-  for(const s of spots){
-    if(s.type!=='12'||!s.addr||!s.title)continue;
-    const [area,...parts]=s.addr.split(/\s+/);
-    if(area!==r.lDongRegnNm||!(area==='세종특별자치시'||parts.slice(0,2).join('').startsWith(norm(city))))continue;
-    const name=norm(s.title);
-    names.set(name,names.has(name)?null:s.id);
+  const names=districtNames(r,spots);
+  for(const id of names.values()){
+    if(!id)continue;
+    const rank=norm(r.lDongSignguNm).length;
+    if(rank>(specificity.get(id)??0)){
+      districtById.set(id,code(r));
+      specificity.set(id,rank);
+    }else if(rank===specificity.get(id)&&districtById.get(id)!==code(r))districtById.set(id,null);
   }
-  if(names.size)queue.push({names,areaCd:r.lDongRegnCd,signguCd:r.lDongRegnCd+r.lDongSignguCd});
+  if(names.size)queue.push({names,areaCd:code(r).slice(0,2),signguCd:code(r)});
 }
+if(queue.length>300)throw Error('Unexpected district count, retaining snapshot');
 const values={};
 let failed=0,done=0;
 async function worker(){
@@ -44,9 +50,9 @@ async function worker(){
       const rows=await load('TatsCnctrRateService/tatsCnctrRatedList',{areaCd,signguCd});
       for(const row of rows){
         const day=String(row.baseYmd), rate=Number(row.cnctrRate);
-        if(String(row.signguCd)!==signguCd||!dates.has(day)||!String(row.cnctrRate??'').trim()||!Number.isFinite(rate)||rate<0||rate>100)continue;
+        if(String(row.areaCd)!==String(areaCd)||String(row.signguCd)!==signguCd||!dates.has(day)||!String(row.cnctrRate??'').trim()||!Number.isFinite(rate)||rate<0||rate>100)continue;
         const id=names.get(norm(row.tAtsNm||''));
-        if(!id)continue;
+        if(!id||districtById.get(id)!==signguCd)continue;
         const series=values[id]??={};
         series[day]=day in series && series[day]!==rate?null:rate;
       }

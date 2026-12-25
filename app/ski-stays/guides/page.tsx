@@ -12,7 +12,7 @@ export default function Guides(){
  <Link href="/winter-travel">겨울여행으로 돌아가기</Link>
  <h1>스키장 날씨와 코스, 보드와 눈썰매 가이드</h1>
  <p>{description} 사진은 AI로 만든 예시이며 실제 시설과 다를 수 있습니다.</p>
- <nav className={css.jump}>{groups.map(([key,name])=><a key={key} href={'#'+key}>{key==="compare"?"날씨와 스키장 비교":name}</a>)}<Link href="/ski-stays">숙소와 경비 계산</Link></nav>
+ <nav className={css.jump}>{groups.map(([key,name])=><a key={key} href={'#'+key}>{key==="compare"?"날씨와 스키장 비교":name}</a>)}<Link href="/ski-stays">스키장 비교와 경비 계산</Link></nav>
  {groups.map(([key,name])=>{const items=guides.filter(a=>a.category===name);return <section key={key} id={key}><h2>{key==="compare"?"날씨와 스키장 비교":name} <small>{items.length}편</small></h2><Cards items={items}/></section>})}
  </div>
 }

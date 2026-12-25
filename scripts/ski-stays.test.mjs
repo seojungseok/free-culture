@@ -35,17 +35,17 @@ test('ski cover and supporting pictures have both desktop and mobile WebP assets
   assert.equal(image.toString('ascii',8,12),'WEBP',path);
  }
 });
-test('ski guide has distinct sourced lodging for all four regions and no fabricated affiliate links',()=>{
+test('ski guide has distinct ski plans for all four regions and no fabricated affiliate links',()=>{
  assert.equal(stays.length,12);
  assert.equal(new Set(stays.map(s=>s.id)).size,12);
  assert.deepEqual(new Set(stays.map(s=>s.region)),new Set(['경기','강원','전북','경남']));
  for(const s of stays){
-  assert.ok(s.stay&&s.city&&s.resort&&s.detail&&s.tip);
-  assert.equal(new URL(s.source).protocol,'https:');
-  assert.doesNotMatch(s.source,/3ha\.in/);
+  assert.ok(s.city&&s.resort&&stories[s.id].before&&stories[s.id].after);
+  const refs=JSON.parse(read('data/ski-points.json')).find(p=>p.id===s.id).links;
+  assert.ok(refs.length&&refs.every(r=>new URL(r[1]).protocol==='https:'));
  }
- assert.ok(read('app/ski-stays/Compare.tsx').includes('https://3ha.in/r/722026'));
- assert.ok(read('components/WinterStay.tsx').includes('https://3ha.in/r/722026'));
+ for(const path of ['Compare.tsx','page.tsx','[slug]/page.tsx','guides/[slug]/page.tsx','guides/page.tsx'])
+  assert.doesNotMatch(read('app/ski-stays/'+path),/3ha[.]in|세시간전|Booking|sponsored|숙소 기획전|affiliateTrack/);
  for(const file of ['app/sitemap.ts','app/search/SearchResults.tsx','components/HomeExplorer.tsx','app/winter-travel/page.tsx'])assert.ok(read(file).includes('/ski-stays'));
 });
 test('lodging and seasonal supplies use accepted placement names for impressions and clicks',()=>{

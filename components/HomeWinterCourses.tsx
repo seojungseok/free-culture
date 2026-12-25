@@ -20,7 +20,7 @@ export default function HomeWinterCourses() {
   <section className={styles.skiFeature} aria-labelledby="home-ski-title">
     <div className={styles.sectionHeading}>
       <h2 id="home-ski-title">스키·보드와 눈썰매장</h2>
-      <Link href="/ski-stays/guides" className={styles.moreLink}>30편 보기 ›</Link>
+      <Link href="/ski-stays/guides" className={styles.moreLink}>31편 보기 ›</Link>
     </div>
     <div className={styles.skiGrid}>
       {['gangwon-weather','ski-snow-wind','gangwon-sled-comparison'].map(slug=>{
@@ -31,7 +31,7 @@ export default function HomeWinterCourses() {
         </Link>;
       })}
     </div>
-    <div className={styles.snowNav}><Link href="/ski-stays">스키장 숙소 12곳 비교</Link><Link href="/ski-stays/guides#sled">눈썰매장 10편</Link><Link href="/ski-stays/guides#start">첫 스키 준비</Link></div>
+    <div className={styles.snowNav}><Link href="/ski-stays">스키장 12곳 비교</Link><Link href="/ski-stays/guides#sled">눈썰매장 10편</Link><Link href="/ski-stays/guides#start">첫 스키 준비</Link></div>
     <small className={styles.skiCaption}>스키 사진은 여행 분위기를 담은 AI 연출 이미지입니다.</small>
   </section>
   <section className={styles.winterSection} aria-labelledby="home-winter-title">

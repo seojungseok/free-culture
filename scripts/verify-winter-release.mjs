@@ -52,7 +52,8 @@ for(const item of list)await check(item.path,async()=>{
  }else{
    assert((isSki?directory:winter)('a[href="'+path+'"]').length>0,'directory');
    const a=$('article a[rel~="sponsored"][href^="https://3ha.in/"]');
-   assert(a.length&&lodging.has(a.attr('href')),'unverified lodging link');
+   if(isSki)assert(!a.length&&!/세시간전|숙소 기획전/.test($("body").text()));
+   else assert(a.length&&lodging.has(a.attr('href')),'unverified lodging link');
    for(const id of spots){const href='/places/spot/'+id;assert($('a[href="'+href+'"]').length,'missing '+href);places.add(href);}
    if(isSki){assert($('img[src^="/ski-photos/"]').length>=2);assert($('article').text().includes('AI 연출'));}
    if(course)for(const s of course.stops){assert($('img[src="'+s.photo.src+'"]').length>0,'photo '+s.placeId);pictures.set(s.photo.src,s.photo.originalSha256)}
