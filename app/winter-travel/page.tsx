@@ -9,7 +9,7 @@ export const revalidate=3600;
 export function generateMetadata():Metadata{
  const count=getPublicWinterCourses().length;
  const title='전국 겨울여행'+(count?' '+count+'코스':'')+' · 당일치기와 1박 2일';
- const description='강원도 겨울 당일치기부터 수도권과 전국의 1박 2일 여행까지. 당일치기와 1박 2일 코스를 지역별로 고르고 일정, 이동 방법, 숙박 권역과 공식 안내를 확인하세요.';
+ const description='지역별로 겨울 당일치기와 1박 2일 코스를 찾아보세요. 어디서 출발해 얼마나 걷는지, 날씨가 좋지 않을 때는 어떤 실내 여행지에 들르면 좋을지 정리했습니다.';
  return withSearchMetadata({title,description,alternates:{canonical:'/winter-travel'},robots:{index:count>0,follow:true},openGraph:{type:'website',title,description,url:'/winter-travel'}});
 }
 export default function WinterTravelPage(){
@@ -23,7 +23,7 @@ export default function WinterTravelPage(){
    <nav aria-label="현재 위치" className="mb-5 text-xs text-ink-soft"><Link href="/" className="inline-flex min-h-11 items-center hover:underline">홈</Link> <span aria-hidden="true">/</span> <span aria-current="page">겨울 여행</span></nav>
    <h1 className="break-keep text-3xl font-black leading-tight tracking-tight text-ink sm:text-4xl">전국 겨울여행 <span className="text-brandblue">{courses.length}코스</span></h1>
    <p className="mt-3 text-sm leading-7 text-ink-soft sm:text-base">당일치기 {courses.filter(c=>c.duration==='당일').length}개 · 1박 2일 {courses.filter(c=>c.duration==='1박2일').length}개. 겨울 바다부터 실내 전시까지, 지역과 일정으로 골라보세요.</p>
-   <Link href="/ski-stays/guides" className="mr-2 mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-100 px-4 py-3 text-sm font-bold text-sky-900">스키장 날씨와 눈썰매장 31편 →</Link><Link href="/ski-stays" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-900 px-4 py-3 text-sm font-bold text-white">스키장 12곳 비교 · 1인당 경비 계산 →</Link>
+   <Link href="/ski-stays/guides" className="mr-2 mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-100 px-4 py-3 text-sm font-bold text-sky-900">스키장 코스와 첫 강습 가이드 →</Link><Link href="/ski-stays" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-sky-900 px-4 py-3 text-sm font-bold text-white">스키장 12곳 비교 · 1인당 경비 계산 →</Link>
   </header>
   <WinterCourseBrowser courses={cards}/>
 
