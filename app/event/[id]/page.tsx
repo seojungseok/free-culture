@@ -194,7 +194,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         <h2>행사장 위치와 함께 둘러볼 곳</h2><p>{ev.place} · {ev.address}</p>
         {mapUrl && <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={styles.mapLink}>지도에서 위치·길찾기 확인 ↗</a>}
         <NearbyParking lon={Number(ev.gpsX)} lat={Number(ev.gpsY)} area={ev.area} address={ev.address} title="행사장 근처 주차 확인"/>
-        <LocalChoices origin={{mapx:ev.gpsX,mapy:ev.gpsY}} exclude={"event:"+ev.id}/>
+        <LocalChoices origin={{area:ev.area,mapx:ev.gpsX,mapy:ev.gpsY}} exclude={"event:"+ev.id}/>
         <NextStop anchor={{id:`event:${ev.id}`,title:ev.title,href:`/event/${ev.id}`,area:ev.area,kind:'event',image:ev.imgUrl,address:ev.address||ev.place,x:Number(ev.gpsX),y:Number(ev.gpsY),free:ev.priceType==='free',priceLabel:ev.priceLabel,kids:ev.audiences?.includes('kids'),start:ev.startDate,end:ev.endDate}}/>
       </section>}
 

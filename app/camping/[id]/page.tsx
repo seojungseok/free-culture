@@ -14,7 +14,7 @@ import { notFound } from "next/navigation";
 import { getCamp, getAllCamps, type Camp } from "@/lib/camping";
 import { hasSubstantiveCampInfo } from "@/lib/placeQuality";
 import { isUsefulVisitText } from "@/lib/tourExtra";
-import { nearbyPlaces, nearbyRestaurants, distanceLabel, foodTypeLabel } from "@/lib/nearby";
+import { nearbyPlaces, nearbyRestaurants } from "@/lib/nearby";
 import { SIDO_SLUG } from "@/lib/classify";
 import { SITE } from "@/lib/site";
 import { Container } from "@/components/Band";
@@ -116,7 +116,7 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
           {c.listed === false ? "최근 고캠핑 목록에서 확인되지 않은 곳입니다." : "고캠핑에 휴장으로 등록되어 있습니다."} 방문 전 운영 여부를 확인하세요.
         </p>
       )}
-      <VisitShortcuts mapUrl={mapUrl} address={c.addr} tel={c.tel} info hours={c.operationStatus === "휴장" ? undefined : visit?.rows.find(([key]) => key === "운영 요일")?.[1]} />
+      <VisitShortcuts days mapUrl={mapUrl} address={c.addr} tel={c.tel} info hours={c.operationStatus === "휴장" ? undefined : visit?.rows.find(([key]) => key === "운영 요일")?.[1]} />
       {c.image && (
         <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-black/[0.04]">
           <Image src={c.image} alt={c.name} fill sizes="820px" className="object-cover" unoptimized priority />
@@ -168,23 +168,9 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
         <Link href={`/camping?area=${encodeURIComponent(c.area)}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-ink-soft transition hover:border-free/40 hover:text-free">{c.area} 다른 캠핑장 →</Link>
       </div>
 
-      <LocalChoices origin={c} exclude={"camp:"+c.id}/>
+      <LocalChoices foodLinks={nearFood} origin={c} exclude={"camp:"+c.id}/>
       <VisitChecklist pageId={`camp:${id}`} items={plan} />
       <NextStop camping anchor={{id:"camp:"+c.id,title:c.name,href:"/camping/"+c.id,area:c.area,kind:"camp",image:c.image,address:c.addr,x:Number(c.mapx),y:Number(c.mapy)}}/>
-      {nearFood.length > 0 && (
-        <section className="mt-8">
-          <h2 className="mb-2 text-[16px] font-extrabold text-ink">🍽️ 주변에서 식사하기</h2>
-          <div className="divide-y divide-line rounded-2xl border border-line bg-white">
-            {nearFood.map((r) => (
-              <Link key={r.id} href={`/food/spot/${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-tint/40">
-                <span className="min-w-0 flex-1"><span className="text-[14px] font-bold text-ink">{r.title}</span><span className="ml-1.5 text-[12px] text-ink-faint">{foodTypeLabel(r)}</span></span>
-                <span className="shrink-0 text-[12.5px] font-semibold text-free">{distanceLabel(r.dist)}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
       {nearPlaces.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 text-[16px] font-extrabold text-ink">📍 주변 관광지</h2>

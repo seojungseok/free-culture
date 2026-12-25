@@ -19,7 +19,7 @@ import { getArticle } from "@/lib/articles";
 import { fetchPlaceOverview, fetchPlaceImages, fetchAdmission } from "@/lib/tourDetail";
 import { getAdmission } from "@/lib/fees";
 import { getIntro, introRows, getInfo, isUsefulVisitText } from "@/lib/tourExtra";
-import { nearbyPlaces, nearbyPlacesByDistance, nearbyRestaurants, distanceLabel, foodTypeLabel, getRestaurantById } from "@/lib/nearby";
+import { nearbyPlaces, nearbyPlacesByDistance, nearbyRestaurants, getRestaurantById } from "@/lib/nearby";
 import TourCard from "@/components/TourCard";
 import CourseCard from "@/components/CourseCard";
 import { coursesContaining, slimCourse } from "@/lib/courses";
@@ -339,25 +339,7 @@ export default async function SpotDetailPage({
         </section>
       )}
 
-      {/* 주변에서 식사하기 (좌표 거리 계산, restaurants.json) */}
-      {nearFood.length > 0 && (
-        <section className="mt-6">
-          <h2 className="mb-2 text-[16px] font-extrabold text-ink">🍽️ 주변에서 식사하기</h2>
-          <div className="divide-y divide-line rounded-2xl border border-line bg-white">
-            {nearFood.map((r) => (
-              <Link key={r.id} href={`/food/spot/${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-tint/40">
-                <span className="min-w-0 flex-1">
-                  <span className="text-[14px] font-bold text-ink">{r.title}</span>
-                  <span className="ml-1.5 text-[12px] text-ink-faint">{foodTypeLabel(r)}</span>
-                </span>
-                <span className="shrink-0 text-[12.5px] font-semibold text-free">{distanceLabel(r.dist)}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <LocalChoices origin={spot} exclude={"place:"+spot.id}/>
+      <LocalChoices foodLinks={nearFood} origin={spot} exclude={"place:"+spot.id}/>
       <VisitChecklist pageId={`place:${id}`} items={plan} />
       <NextStop anchor={{id:"place:"+spot.id,title:spot.title,href:"/places/spot/"+spot.id,area:spot.area,kind:"place",image:spot.image,address:spot.addr,x:Number(spot.mapx),y:Number(spot.mapy),free:admission==="free",kids:!!spot.isKid}}/>
       {/* 이 장소가 포함된 여행코스 — 하루 동선을 통째로 제안해 다음 페이지로 이어준다 */}
