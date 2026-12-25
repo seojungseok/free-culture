@@ -64,3 +64,19 @@ test('current KST hour is selectable between old three-hour slots, including mid
  const rows=compactForecast({meta:{updated_at:new Date(t).toISOString()},timeseries},t).rows;
  assert.deepEqual(rows.map(r=>[r.day,r.h]),[['2026-12-12',23],['2026-12-13',0],['2026-12-13',1]]);
 });
+test('each resort has a course guide, directions, facilities and distinct slope rows',()=>{
+ const profiles=read('ski-profiles'), guides=read('ski-guides').filter(a=>a.category==='스키장별 안내');
+ assert.deepEqual(Object.keys(profiles).sort(),read('ski-stays').map(s=>s.id).sort());
+ for(const [id,p] of Object.entries(profiles)){
+  assert.equal(guides.filter(g=>g.ids[0]===id).length,1,id);
+  assert.match(p.address,/\d+$/);
+  assert.ok(p.facilities.length>=2&&p.arrival&&p.note);
+  assert.equal(new URL(p.map).protocol,'https:');
+  assert.equal(new Set(p.courses.map(row=>row[0])).size,p.courses.length);
+  assert.ok(p.courses.length>=3);
+  for(const [name,grade,length] of p.courses){
+   assert.ok(name&&grade);
+   assert.match(length,/^(미확인|(?:약 )?[0-9,.]+k?m)$/);
+  }
+ }
+});

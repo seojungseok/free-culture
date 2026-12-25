@@ -1,3 +1,4 @@
+import ResortInfo from '../ResortInfo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -60,6 +61,7 @@ export default async function SkiStory({params}:Props){
       <h1>{story.title}</h1>
       <p>{story.intro}</p>
     </header>
+    <ResortInfo compact id={s.id}/>
     <figure className={styles.opening}>
       <img width="1200" height="800" fetchPriority="high" src={cover} srcSet={cover.replace('.webp','-w640.webp')+' 640w, '+cover+' 1200w'} sizes="(max-width:640px) 95vw, 802px" alt="스키 여행의 겨울 풍경을 담은 AI 연출 이미지"/>
       <figcaption>AI 연출 이미지 · 실제 시설과 풍경은 다를 수 있습니다.</figcaption>

@@ -29,7 +29,7 @@ export function Cost({initialSkiers}:{initialSkiers?:number}={}){
   <small>당일치기라면 숙박비는 비워 두세요. 강습료와 식비는 따로 더하고, 이미 포함된 비용은 한 번만 입력하세요.</small>
  </section>;
 }
-export default function Compare({titles}:{titles:Record<string,string>}){
+export default function Compare({titles}:{titles:Record<string,{slug:string;title:string;address:string}>}){
  const [region,setRegion]=useState('전체');
  const visible=stays.filter(s=>region==='전체'||s.region===region);
  return <>
@@ -39,15 +39,16 @@ export default function Compare({titles}:{titles:Record<string,string>}){
    <nav aria-label="스키장 바로가기">{visible.map(s=><a key={s.id} href={'#'+s.id}>{s.resort}</a>)}</nav>
   </section>
   <div className={styles.grid}>{visible.map(s=><div key={s.id} className={styles.card} id={s.id}>
-   <Link className={styles.feature} href={'/ski-stays/'+s.id} prefetch={false}>
+   <Link className={styles.feature} href={'/ski-stays/guides/'+titles[s.id].slug} prefetch={false}>
     <div className={styles.cover}>
      <img src={'/ski-photos/'+String(stays.indexOf(s)+1).padStart(2,'0')+'-w640.webp'} alt="" width="640" height="427" loading="lazy"/>
      <span>AI 연출</span>
     </div>
     <span>{s.region} {s.city}　/　{s.resort}</span>
-    <h3>{titles[s.id]}</h3>
-    <strong>스키 일정과 주변 명소 보기 →</strong>
+    <h3>{titles[s.id].title}</h3><div>{titles[s.id].address}</div>
+    <strong>코스별 난이도와 시설 보기 →</strong>
    </Link>
+   <Link style={{padding:'8px 0',color:'#125e78'}} href={'/ski-stays/'+s.id} prefetch={false}>여행 일정과 주변 명소 →</Link>
   </div>)}</div>
   <Cost/>
  </>;
