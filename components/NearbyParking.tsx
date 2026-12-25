@@ -1,3 +1,4 @@
+import styles from "./NearbyParking.module.css";
 import { parkingFor, parkingSnapshot, PARKING_SOURCE } from "@/lib/parking";
 import ParkingAvailability from "./ParkingAvailability";
 
@@ -17,48 +18,51 @@ export default function NearbyParking({
   const fresh = Date.now()-Date.parse(parkingSnapshot.collectedAt) <= 216*3600000;
 
   return (
-    <section className="my-7 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5" aria-label={title}>
-      <h2 className="text-lg font-extrabold text-ink">{title}</h2>
-      <p className="mt-1 text-[13px] leading-5 text-slate-600">직선거리 700m 이내 후보입니다. 실제 이동 거리와 입차 조건은 다를 수 있어요.{!fresh && ' 운영 정보를 다시 확인 중입니다. 요금과 이용 시간은 방문 전 주차장에 확인해 주세요.'}</p>
-      <div className="mt-3 space-y-3">
-        {lots.map((lot) => {
-          const conflict = lot.feeType === "무료" && (!!lot.basicWon || !!lot.extraWon);
-          const facts = [
-            conflict ? "요금 현장 확인" : lot.feeType || (lot.basicWon ? null : "요금 미확인"),
-            lot.spaces ? `총 ${lot.spaces}면` : null,
-            !conflict && lot.basicMinutes && lot.basicWon
-              ? `기본 ${lot.basicMinutes}분 ${lot.basicWon.toLocaleString("ko-KR")}원`
-              : null,
-            !conflict && lot.basicWon && lot.extraMinutes && lot.extraWon ? `추가 ${lot.extraMinutes}분당 ${lot.extraWon.toLocaleString("ko-KR")}원` : null,
-            !conflict && lot.freeMinutes ? `기본 무료시간 ${lot.freeMinutes}분` : null,
-          ].filter(Boolean);
-          const hours = DAYS.filter(([key]) => lot.hours?.[key]);
-          return (
-            <article key={lot.id} className="min-w-0 rounded-xl border border-slate-100 bg-white p-3">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="min-w-0 break-keep text-sm font-bold">{lot.name}</h3>
-                <span className="shrink-0 text-xs text-ink-soft">직선 약 {Math.max(1, Math.round(lot.distanceKm * 100)) * 10}m</span>
-              </div>
-              <p className="mt-1 break-words text-[13px] leading-5 text-slate-600">{lot.address}</p>
-              {fresh && facts.length > 0 && <p className="mt-2 text-[13px] leading-5 text-slate-600">{facts.join(" · ")}</p>}
-              {fresh && hours.length > 0 && (
-                <details className="mt-1">
-                  <summary className="min-h-11 cursor-pointer py-3 text-xs font-semibold text-ink-soft">요일별 운영시간</summary>
-                  <ul className="space-y-1 text-[13px] leading-5 text-slate-600">
-                    {hours.map(([key, label]) => <li key={key}>{label} · {lot.hours?.[key]}</li>)}
-                  </ul>
-                </details>
-              )}
-              <a href={`https://map.naver.com/p/search/${encodeURIComponent(lot.address + " " + lot.name)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs font-bold text-brandblue">지도에서 위치 보기 ↗</a>
-              {fresh && lot.realtimePage ? <ParkingAvailability id={lot.id} /> : <span className="ml-2 inline-block text-xs text-slate-600">잔여면 확인 불가</span>}
-            </article>
-          );
-        })}
+    <section className={styles.panel} aria-label={title}>
+      <div className={styles.head}>
+        <h2>{title} <span>{lots.length}</span></h2>
+        <span>직선거리 700m 이내</span>
       </div>
-      <p className="mt-3 text-[11px] leading-5 text-ink-faint">
+      {lots.map(lot => {
+        const conflict = lot.feeType === "무료" && (!!lot.basicWon || !!lot.extraWon);
+        const fee = !fresh || conflict ? "요금 현장 확인"
+          : lot.basicMinutes && lot.basicWon ? `${lot.basicMinutes}분 ${lot.basicWon.toLocaleString("ko-KR")}원`
+          : lot.feeType === "혼합" ? "조건별 요금" : lot.feeType || "요금 미확인";
+        const hours = DAYS.filter(([key]) => lot.hours?.[key]);
+        const sameHours = hours.length === DAYS.length && hours.every(([key]) => lot.hours?.[key] === lot.hours?.Monday);
+        const live = fresh && !!lot.realtimePage;
+        return (
+          <article key={lot.id} className={styles.row}>
+            <details name="nearby-parking">
+              <summary>
+                <span className={styles.cells}>
+                  <strong>{lot.name}</strong>
+                  <span>{Math.max(1, Math.round(lot.distanceKm * 100)) * 10}m</span>
+                  <b>{fee}</b>
+                  <span>{fresh && lot.spaces ? `총 ${lot.spaces}대` : "규모 미확인"}</span>
+                  <span className={live ? styles.live : undefined}>{live ? "빈자리 조회" : "빈자리 정보 없음"}</span>
+                </span>
+              </summary>
+              <div className={styles.info}>
+                <p>{lot.address}</p>
+                {fresh && !conflict && !!lot.freeMinutes && <p>기본 무료 시간 {lot.freeMinutes}분</p>}
+                {fresh && !conflict && !!lot.basicWon && !!lot.extraMinutes && !!lot.extraWon &&
+                  <p>추가 {lot.extraMinutes}분당 {lot.extraWon.toLocaleString("ko-KR")}원</p>}
+                {fresh && hours.length > 0 && (sameHours ? <p>매일 {lot.hours?.Monday}</p> :
+                  <ul>{hours.map(([key,label]) => <li key={key}>{label} · {lot.hours?.[key]}</li>)}</ul>)}
+                {live ? <ParkingAvailability id={lot.id} spaces={lot.spaces}/> : <p>빈자리 정보 없음</p>}
+                <p>실제 이동 거리와 입차 조건은 다를 수 있어요. 방문지 전용 주차장이 아닐 수 있습니다.</p>
+              </div>
+            </details>
+            <a className={styles.map} href={`https://map.naver.com/p/search/${encodeURIComponent(lot.address + " " + lot.name)}`} aria-label={`${lot.name} 지도 보기 (새 창)`} target="_blank" rel="noopener noreferrer">지도 ↗</a>
+          </article>
+        );
+      })}
+      <div className={styles.note}>
+        <p>{fresh ? "이름을 누르면 운영시간과 빈자리 정보가 펼쳐져요." : "요금과 운영시간은 주차장에 확인해 주세요."}</p>
         <a href={PARKING_SOURCE} target="_blank" rel="noopener noreferrer" className="underline">한국교통안전공단 주차정보</a>
-        {" · "}수집 {new Date(Date.parse(parkingSnapshot.collectedAt)+32400000).toISOString().slice(0,10)} · 표시된 주차장은 방문 장소의 전용 주차장이 아닐 수 있습니다.
-      </p>
+        {" · "}{new Date(Date.parse(parkingSnapshot.collectedAt)+32400000).toISOString().slice(0,10)} 수집
+      </div>
     </section>
   );
 }

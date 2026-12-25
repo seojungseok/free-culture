@@ -10,13 +10,22 @@ async function requestPage(page:number){
 }
 // Cache both successes and failures across visitors. Only 5 fixed pages are allowed.
 // At steady state: 5 pages * 96 windows/day = 480 upstream calls, not calls per visitor.
-const cachedPage=unstable_cache(async(page:number)=>{const running=inFlight.get(page);if(running)return running;const task=requestPage(page);inFlight.set(page,task);try{return await task;}finally{inFlight.delete(page);}},['parking-realtime-v1'],{revalidate:900});
+const cachedPage=unstable_cache(async(page:number, _window:number)=>{const running=inFlight.get(page);if(running)return running;const task=requestPage(page);inFlight.set(page,task);try{return await task;}finally{inFlight.delete(page);}},['parking-realtime-v1'],{revalidate:900});
 export async function getParkingRealtime(id:string){
  const snapshotAge=Date.now()-Date.parse(parkingSnapshot.collectedAt);
  if(!Number.isFinite(snapshotAge)||snapshotAge<0||snapshotAge>30*86400000)return {state:'unavailable' as const};
  const lot=parkingSnapshot.lots.find(p=>p.id===id);if(!lot?.realtimePage)return {state:'unavailable' as const};
- const page=await cachedPage(lot.realtimePage);if(!page)return {state:'unavailable' as const};
+ const page=await cachedPage(lot.realtimePage,Math.floor(Date.now()/900000));if(!page)return {state:'unavailable' as const};
  const value=realtimeValue(page.rows,id);const age=Date.now()-Date.parse(page.checkedAt);
- if(!value||!Number.isFinite(age)||age<0||age>15*60*1000||(lot.spaces!==undefined&&lot.spaces!==value.total))return {state:'unavailable' as const};
+ if(!value||value.total>10000||!Number.isFinite(age)||age<0||age>15*60*1000)return {state:'unavailable' as const};
+ // Capacity can differ between the registry and live feed. Require matching
+ // identity and entrance before showing a separately labelled live total.
+ if(lot.spaces!==undefined && lot.spaces!==value.total){
+   const matches=page.rows.filter(row=>row.prk_center_id===id);
+   if(!matches.every(row=>row.prk_plce_nm===lot.name && row.prk_plce_adres===lot.address &&
+     Number(row.prk_plce_entrc_la)===lot.lat && Number(row.prk_plce_entrc_lo)===lot.lon)){
+     return {state:'unavailable' as const};
+   }
+ }
  return {state:'available' as const,...value,checkedAt:page.checkedAt};
 }

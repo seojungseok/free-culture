@@ -1,0 +1,32 @@
+.panel {container-type:inline-size;margin:28px 0;border:1px solid #dbe3ec;border-radius:16px;overflow:hidden;color:#485e74;background:#f6f9fc;font-size:13px;line-height:1.5}
+.head,.note {padding:10px 14px;font-size:12px}
+.head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.head h2 {font-size:17px;color:#112338;font-weight:800;overflow-wrap:anywhere}
+.head span:last-child {white-space:nowrap}
+.head h2 span,.cells b,.live {color:#087269}
+.row,.note {border-top:1px solid #e2e9ef}
+.row {position:relative;background:white}
+.row summary {display:flex;align-items:center;cursor:pointer;list-style:none;min-height:54px;gap:10px;padding:6px 8px 6px 14px;margin-right:78px}
+.row summary::-webkit-details-marker {display:none}
+.row summary:after {content:"";flex:none;width:8px;height:8px;border:solid #62748a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 4px}
+.row details[open] summary:after {transform:rotate(225deg);margin-top:6px}
+.row summary:hover,.row details[open] summary {background:#f8fafc}
+.cells {display:grid;grid-template-columns:minmax(0,1.6fr) .6fr 1.18fr .8fr 1fr;gap:6px;align-items:center;flex:1;min-width:0;overflow-wrap:anywhere}
+.cells strong {font-size:14px;color:#17283b}
+.cells b {font-size:14px}
+.map {position:absolute;top:5px;right:12px;display:grid;place-items:center;min-height:44px;padding:0 9px;border-radius:9px;background:#f0f6ff;color:#21569b;font-weight:bold}
+.map:hover {background:#deedff}
+.info {padding:4px 14px 12px;overflow-wrap:anywhere;line-height:1.7}
+.info p:last-child {font-size:12px;margin-top:4px}
+.info ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr))}
+.panel :focus-visible {outline:2px solid #21569b;outline-offset:-2px}
+@container (max-width:650px) {
+ .head,.note {padding:9px 10px}
+ .head h2 {font-size:16px}
+ .row summary {min-height:68px;margin-right:58px;gap:3px;padding:8px 2px 8px 10px}
+ .cells {grid-template-columns:minmax(0,1fr) auto;gap:3px 5px;font-size:12px}
+ .cells span {text-align:right}
+ .cells span:last-child {display:none}
+ .cells b,.cells strong {font-size:13px}
+ .map {top:12px;right:7px;font-size:12px;padding:0 7px}
+}
