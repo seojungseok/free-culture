@@ -1,3 +1,4 @@
+import {placeReading} from "@/lib/placeReading";
 type Section = {heading?:string; body:string};
 
 function sections(text:string,id?:string):Section[] {
@@ -30,8 +31,18 @@ function paragraphs(body:string){
  return parts;
 }
 
-export default function VisitOverview({text,placeId}:{text:string;placeId?:string}){
+export default function VisitOverview({text,placeId,title}:{text:string;placeId?:string;title?:string}){
  const groups=sections(text,placeId);
+ if(title && groups.length===1){
+   const reading=placeReading(text,title);
+   return <div className="mt-6 break-keep text-[15px] leading-[1.8] text-slate-700 [overflow-wrap:anywhere] sm:text-base" data-visit-overview="">
+     {reading.lead && <p className="mb-5 text-base font-semibold leading-7 text-slate-900 sm:text-[17px]">{reading.lead}</p>}
+     {reading.groups.map((group,index)=><section key={index} className="mt-6 first:mt-0">
+       <h2 className="mb-2.5 border-l-[3px] border-teal-600 pl-3 text-[17px] font-extrabold leading-snug text-slate-900 sm:text-lg">{group.heading}</h2>
+       {group.paragraphs.map((paragraph,n)=><p key={n} className="mb-4 last:mb-0">{!reading.lead && !index && !n ? <strong className="font-semibold text-slate-900">{paragraph}</strong> : paragraph}</p>)}
+     </section>)}
+   </div>;
+ }
  return <div className="mt-6 break-keep text-[15px] leading-[1.8] text-slate-700 [overflow-wrap:anywhere] sm:text-base" data-visit-overview="">
    {groups.map(({heading,body},i)=>{
      const blocks=paragraphs(body);

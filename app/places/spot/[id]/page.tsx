@@ -1,3 +1,4 @@
+import {placeArticleHeadings} from "@/lib/placeReading";
 import VisitOverview from "@/components/VisitOverview";
 import VisitShortcuts from "@/components/VisitShortcuts";
 import LocalChoices from '@/components/LocalChoices';
@@ -20,7 +21,7 @@ import { getArticle } from "@/lib/articles";
 import { fetchPlaceOverview, fetchPlaceImages, fetchAdmission } from "@/lib/tourDetail";
 import { getAdmission } from "@/lib/fees";
 import { getIntro, introRows, getInfo, isUsefulVisitText } from "@/lib/tourExtra";
-import { nearbyPlaces, nearbyPlacesByDistance, nearbyRestaurants, getRestaurantById } from "@/lib/nearby";
+import { distanceLabel, nearbyPlaces, nearbyPlacesByDistance, nearbyRestaurants, getRestaurantById } from "@/lib/nearby";
 import TourCard from "@/components/TourCard";
 import CourseCard from "@/components/CourseCard";
 import { coursesContaining, slimCourse } from "@/lib/courses";
@@ -138,8 +139,9 @@ export default async function SpotDetailPage({
   // 본문 내부 링크 후보 — 글을 쓸 때 프롬프트에 넣었던 주변 맛집·장소·코스와 같은 풀에서 뽑는다.
   //  카드로만 있던 이름이 문장 안에서 바로 눌리게 되어, 하단까지 스크롤하지 않아도 다음 글로 이어진다.
   //  ★ 여기서 만든 것만 링크되므로 죽은 링크가 생기지 않는다(존재하는 페이지만 넘어감).
+  const nearbyByDistance = nearbyPlacesByDistance(spot, 8);
   const bodyLinks = [
-    ...nearbyPlacesByDistance(spot, 8).map((p) => ({ name: p.title, href: `/places/spot/${p.id}` })),
+    ...nearbyByDistance.map((p) => ({ name: p.title, href: `/places/spot/${p.id}` })),
     ...nearbyRestaurants(spot, 10).map((r) => ({ name: r.title, href: `/food/spot/${r.id}` })),
     ...placeCourses.map((c) => ({ name: c.title, href: `/course/c/${c.id}` })),
   ].filter((l) => l.name && l.name !== spot.title);
@@ -154,6 +156,12 @@ export default async function SpotDetailPage({
     cachedAdmission ? Promise.resolve(cachedAdmission) : fetchAdmission(id, spot.type),
   ]);
   const overview = detail.overview;
+  const nextPlace = nearbyByDistance.find(p=>p.dist>=0.05 && p.dist<=3 && p.title!==spot.title && p.addr!==spot.addr);
+  const highlight = ["체험 안내","예약","이용요금","이용시간","주차"]
+    .map(label=>tipRows.find(r=>r.label===label && r.value.length>=5 && r.value.length<=85 && !/<|문의처|미확인|^[-–· ]+$/.test(r.value)))
+    .find(Boolean);
+  const location = spot.addr?.match(/^[가-힣]+[시도] [가-힣]+[시군구](?= |$)/)?.[0] || spot.area;
+  const showAddress = spot.addr && (article || overview || highlight || nextPlace);
   const homepage = detail.homepage;
   const tel = detail.tel || spot.tel;
   const facilityFees = placeFacilityFees(facilities);
@@ -263,7 +271,7 @@ export default async function SpotDetailPage({
       {article ? (
         <>
           {/* 본문 소제목마다 사진 한 장씩 — 대표사진은 위 갤러리에 이미 크게 있으므로 2번째부터 사용 */}
-          <ArticleBody content={article.content} images={gallery.slice(1).map((g) => g.full)} title={spot.title} links={bodyLinks} />
+          <ArticleBody content={placeArticleHeadings(article.content,spot.title)} images={gallery.slice(1).map((g) => g.full)} title={spot.title} links={bodyLinks} />
           {/* 글 작성에 참고한 공식 출처 — 신뢰도(E-E-A-T) 표기 */}
           {article.sources && article.sources.length > 0 && (
             <div className="mt-6 rounded-xl bg-panel px-4 py-3">
@@ -281,11 +289,22 @@ export default async function SpotDetailPage({
           )}
         </>
       ) : overview ? (
-        <VisitOverview text={overview} placeId={id} />
-      ) : null}
+        <VisitOverview text={overview} placeId={id} title={spot.title} />
+      ) : (
+        <section data-visit-brief="" className="mt-6 break-keep [overflow-wrap:anywhere]">
+          <h2 className="mb-3 border-l-[3px] border-teal-600 pl-3 text-lg font-extrabold leading-snug text-slate-900">
+            {highlight ? spot.title+" 방문 전 확인할 점" : nextPlace ? spot.title+" 근처 나들이" : location+" · "+spot.title+" 위치 안내"}
+          </h2>
+          {highlight ? <p className="text-base font-semibold leading-7 text-slate-900">{highlight.label} · {highlight.value}</p>
+           : !nextPlace && <p className="text-base font-semibold leading-7 text-slate-900">{spot.addr || spot.area} · {tourTypeLabel(spot.type)}</p>}
+          {nextPlace && <p className={highlight ? "mt-2 text-[15px] leading-7 text-slate-700" : "text-base font-semibold leading-7 text-slate-900"}>
+            {spot.title}에서 <Link prefetch={false} className="text-teal-800 underline underline-offset-4" href={`/places/spot/${nextPlace.id}`}>{nextPlace.title}</Link>까지 직선 {distanceLabel(nextPlace.dist)}입니다.
+          </p>}
+        </section>
+      )}
 
       {hasSubstantivePlaceInfo(id) && <AdSlot label="본문 중간 광고" />}
-      {(admission !== "unknown" || spot.addr || tel || homepage) && <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">
+      {((admission !== "unknown" && !cachedIntro?.fee?.trim()) || showAddress || tel || homepage) && <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">
         {admission !== "unknown" && !cachedIntro?.fee?.trim() && (
           <div className="flex gap-3 px-4 py-3">
             <dt className="w-14 shrink-0 text-[13px] font-bold text-ink-faint">입장료</dt>
@@ -294,7 +313,7 @@ export default async function SpotDetailPage({
             </dd>
           </div>
         )}
-        {spot.addr && <Row label="주소" value={spot.addr} />}
+        {showAddress && <Row label="주소" value={spot.addr} />}
         {tel && <Row label="전화" value={tel} />}
         {homepage && (
           <div className="flex gap-3 px-4 py-3">
