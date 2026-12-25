@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { SAVED_KEY, parseSaved, type SavedTrip } from "@/lib/planner";
-export default function TripSave({trip, className = "mt-3", variant = "button"}: {trip: SavedTrip; className?: string; variant?: "button" | "heart"}) {
+export default function TripSave({trip, className = "mt-3", variant = "button", label}: {label?:string;trip: SavedTrip; className?: string; variant?: "button" | "heart"}) {
   const [saved,setSaved] = useState(false), [message,setMessage] = useState("");
   useEffect(()=>{
     const sync=()=>{try {setSaved(parseSaved(localStorage.getItem(SAVED_KEY)).some(t=>t.id===trip.id));} catch {setSaved(false);}};
@@ -28,6 +28,14 @@ export default function TripSave({trip, className = "mt-3", variant = "button"}:
       <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg>
     </button>
     <span role="status" className={message ? "absolute right-0 top-12 z-20 w-36 rounded-lg bg-white p-2 text-xs leading-5 text-ink shadow-md" : "sr-only"}>{message}</span>
+  </div>;
+  if (label) return <div className={className}>
+    <button type="button" onClick={save} aria-pressed={saved} aria-label={trip.title+" "+(saved?"저장됨":label)}
+      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-bold text-teal-800 hover:bg-teal-50 aria-pressed:bg-teal-50">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill={saved?"currentColor":"none"} stroke="currentColor" strokeWidth="1.8"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
+      {saved?"저장됨":label}
+    </button>
+    <span role="status" className="block text-xs text-slate-600 empty:hidden">{message}</span>
   </div>;
   return <div className={`min-w-0 max-w-full shrink-0 ${className}`}>
     <button type="button" onClick={save} aria-pressed={saved} className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2.5 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brandblue ${saved ? "border-brandblue/25 bg-blue-50 text-brandblue" : "border-brandblue bg-brandblue text-white hover:brightness-95"}`}>

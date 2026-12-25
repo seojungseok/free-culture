@@ -30,7 +30,7 @@ export default function WeekendIndex({asOf,values,rendered}:Props) {
   const message=sunday ? "오늘의 예상 혼잡도" : similar
     ? "토·일 혼잡도가 비슷할 전망이에요"
     : days[quieter]+"이 덜 붐빌 전망이에요";
-  return <section aria-label="주말 혼잡도 예측" className="mt-2 max-w-xl rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4">
+  return <section aria-label="주말 혼잡도 예측" className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4">
     <h2 className="flex items-center gap-2 text-[15px] font-bold leading-6 tracking-tight text-slate-900 sm:text-base">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="shrink-0 text-teal-700">
         <circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 3.5q4 1 4 5"/>

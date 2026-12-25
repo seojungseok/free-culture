@@ -17,7 +17,7 @@ export default function VisitShortcuts({ address, tel, mapUrl, info, hours, clos
   if (!info && !callable && !mapUrl && !facts.length) return null;
   const button = "flex min-h-11 items-center justify-center whitespace-nowrap gap-1 rounded-lg text-xs min-[360px]:gap-1.5 min-[360px]:text-[13px] font-bold sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 ";
   const secondary = button+"border border-slate-200 text-slate-700 hover:bg-slate-50";
-  return <div className="my-3 max-w-xl rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+  return <div className="my-3 w-full rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
     {facts.length > 0 && <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-sm leading-[22px] text-slate-800">
       {facts.map(({label,value})=><div className="contents" key={label}>
         <dt className="text-[13px] font-semibold text-slate-500">{label}</dt>
