@@ -8,6 +8,7 @@ import points from '@/data/ski-points.json';
 import {Cost} from '../../Compare';
 import {Cards,base,Scene,photo} from '../Cards';
 import Forecast from '../Forecast';
+import PassTime from '../PassTime';
 import css from '../guides.module.css';
 
 type Props={params:Promise<{slug:string}>};
@@ -36,22 +37,25 @@ export default async function Guide(props:Props){
  {'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.intro,mainEntityOfPage:url,image:images,datePublished:a.slug==='lift-pass-hours'?'2026-12-26':'2026-12-12',dateModified:'2026-12-26',citation:refs.map(t=>t[1]),author:{'@type':'Organization',name:SITE.name,url:SITE.url}},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:SITE.url+path}))}];
  const related=guides.filter(g=>g!==a).sort((x,y)=>{
-  const score=(g:typeof a)=>Number(g.ids.some(id=>a.ids.includes(id)))*3+Number(g.category===a.category)*2+Number(g.category==='날씨와 비교');
+  const score=(g:typeof a)=>Number(a.slug==='lift-pass-hours'&&['rental-check','first-lesson','ski-budget'].includes(g.slug))*10+Number(g.ids.some(id=>a.ids.includes(id)))*3+Number(g.category===a.category)*2+Number(g.category==='날씨와 비교');
   return score(y)-score(x);
  }).slice(0,3);
- const forecast=first&&<Forecast ids={resorts.map(s=>s.id)}/>;
+ const pass=a.slug==="lift-pass-hours";
+ const forecast=!pass&&first&&<Forecast ids={resorts.map(s=>s.id)}/>;
  return <div className={css.story}>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
  <nav className={css.crumb}><Link href="/">홈</Link> / <Link href={base+(sled?'#sled':'')}>{sled?'눈썰매장':'스키 여행'}</Link> / {a.short}</nav>
  <article>
  <h1>{a.title}</h1><p className={css.lead}>{a.intro}</p>
  <small>2026. 12. 26. {a.slug==='lift-pass-hours'?'작성':'수정'}</small>
- <nav className={css.jump}>{first&&<a href="#weather">시간별 날씨</a>}<a href="#official">공식 안내</a>{a.slug==='ski-budget'&&<a href="#cost">경비 계산</a>}</nav>
+ <nav className={css.jump}>{pass?<a href="#pass-time">남은 시간 계산</a>:first&&<a href="#weather">시간별 날씨</a>}<a href="#official">공식 안내</a>{a.slug==='ski-budget'&&<a href="#cost">경비 계산</a>}</nav>
  <dl className={css.facts}>{a.facts.map(([label,v])=><div key={label}><dt>{label}</dt><dd>{v}</dd></div>)}</dl>
  {early&&forecast}
  {early&&<nav className={css.jump}><Link href={base+(a.slug==="gangwon-weather"?"/ski-snow-wind":"/gangwon-weather")}>{a.slug==="gangwon-weather"?"보드 타기 좋은 눈은?":"스키 타기 좋은 날씨는?"}</Link></nav>}
+ {pass&&<PassTime/>}
  <Scene n={a.image} lead/>
  {a.sections.map(({heading,ps},i)=><section key={heading}><h2>{heading}</h2>{ps.map(t=><p key={t}>{t}</p>)}
+ {pass&&i===0&&<p><a href={a.sources[0][1]} target="_blank" rel="noopener noreferrer">곤지암리조트 공식 이용 안내에서 시간 계산 기준 보기 ↗</a></p>}
  {i<2&&<Scene n={a.photos[i+1]}/>}</section>)}
  {a.slug==='ski-budget'&&<Cost initialSkiers={2}/>}
  <section id="official"><h2>운영 공지와 참고 자료</h2><p>지난겨울 공지도 함께 보일 수 있어요. 방문할 날짜에 적용되는 안내를 확인하세요.</p>

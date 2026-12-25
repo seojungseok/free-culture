@@ -32,6 +32,7 @@ function winterMatches(query:string) {
   const trips=getPublicWinterCourses().filter(c=>matches([c.area,c.city||'',c.title,'겨울여행',c.duration==='당일'?'당일치기':'1박2일',...c.stops.map(s=>s.name)]))
     .map(c=>({title:c.title,href:'/winter-travel/'+c.slug,gangwon:c.id.startsWith('gangwon-')}));
   const snow=snowGuides.filter(a=>matches([a.category,a.title,a.short,a.city,
+    a.slug==='lift-pass-hours'?'스키장 시간권 계산기 리프트권 시간 계산 초보 강습 3시간 4시간 곤지암 렌탈':'',
     a.slug==='ski-snow-wind'?'보드타기좋은눈 스노보드설질 스노우보드 파우더 빙판 습설 정설 강수량 적설량':'',
     a.slug==='first-lesson'?'스키초보 스키장안전 초보스키 주의사항 스노보드초보':'',
     a.slug==='gangwon-weather'?'강원날씨 강원스키장날씨 예상날씨 평창날씨 홍천날씨 정선날씨 주말날씨':'',
