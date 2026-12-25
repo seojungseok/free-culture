@@ -203,7 +203,7 @@
           "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=bc8d6333-bda7-43c8-a79d-334a607aacda",
           "timeLabel": "기념 촬영",
           "stay": "약 30~45분",
-          "description": "방탄소년단 앨범 사진으로 알려진 기념 촬영지이니 지도에서 향호리 촬영지를 찾아가야 해요. 실제 노선버스를 타는 승강장은 따로 찾아야 하고, 사람이 몰릴 때는 먼저 온 사람이 찍은 뒤 짧게 번갈아 촬영하세요.",
+          "description": "앨범 사진에 나오는 정류장은 촬영을 위해 잠시 설치했다가 철거한 시설입니다. 지금 보이는 정류장은 방문객이 사진을 찍을 수 있도록 같은 모습으로 다시 만든 거예요. 버스를 타고 돌아가려면 사진을 찍는 곳과 실제 승차할 정류장을 지도에 따로 표시해 두세요.",
           "image": "/winter-photos/gw-2638566-0aeebcb207.jpg",
           "photo": {
             "src": "/winter-photos/gw-2638566-0aeebcb207.jpg",
@@ -252,7 +252,7 @@
       "sourceCourseId": "gangwon-gangneung-jumunjin-bus-stop",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-2775500-82a4f60a7a.jpg",
@@ -287,7 +287,14 @@
         "straightLineLegsKm": [
           1.14
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 주문진 BTS 버스정류장",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=bc8d6333-bda7-43c8-a79d-334a607aacda",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-yangyang-hajodae-view",
@@ -343,7 +350,7 @@
           "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=c8c87d59-14eb-4f50-a8c9-a3310e7d0d12",
           "timeLabel": "전망대 산책",
           "stay": "약 30~45분",
-          "description": "해변 남쪽 안내를 따라 바다로 뻗은 전망대에 오르면 방금 걸었던 모래밭과 해안선이 한눈에 펼쳐져요. 하조대 정자와 전망대는 서로 다른 지점이므로 길을 찾을 때 목적지 이름을 꼭 확인해야 헤매지 않아요.",
+          "description": "해변을 따라 조성된 산책로는 하조대 스카이워크와 이어집니다. 투명한 바닥 아래로 절벽과 바다가 보이기 때문에 높이가 부담스럽다면 유리 바닥까지 나가지 않아도 좋아요. 산책로에서 소나무 사이로 보이는 바다와 백사장의 곡선을 감상한 뒤 돌아오세요.",
           "image": "/winter-photos/gw-2913906-fcc1cab223.jpg",
           "photo": {
             "src": "/winter-photos/gw-2913906-fcc1cab223.jpg",
@@ -392,7 +399,7 @@
       "sourceCourseId": "gangwon-yangyang-hajodae-view",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-125701-7bbb797a96.jpg",
@@ -427,7 +434,14 @@
         "straightLineLegsKm": [
           0.39
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 양양 하조대 스카이워크",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=4e46a791-abf8-48d6-9744-b429850cce06",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-yangyang-hyuhyuam-namae",
@@ -483,7 +497,7 @@
           "officialUrl": "https://tour.yangyang.go.kr/pub/yysea?mode=v&seq=142&sfld=hit",
           "timeLabel": "항구 산책",
           "stay": "약 40~60분",
-          "description": "휴휴암에서 남쪽으로 내려가면 어선이 묶인 안쪽 물결과 바다를 향한 등대가 한눈에 담기는 항구 풍경을 만날 수 있어요. 어구가 놓인 작업장과 차량 통행로는 피하고 보행이 허용된 구역에서만 천천히 둘러보세요.",
+          "description": "남애항에서 항구 안과 바깥 바다를 한눈에 보고 싶다면 방파제 입구 쪽 스카이워크를 찾아보세요. 조선 시대에 양야도라고 불리던 섬의 봉수대가 있던 자리입니다. 전망대가 열려 있다면 마을과 배가 모여 있는 쪽을 먼저 보고 시선을 먼바다로 옮겨 보세요.",
           "image": "/winter-photos/gw-126738-3d3c39c485.jpg",
           "photo": {
             "src": "/winter-photos/gw-126738-3d3c39c485.jpg",
@@ -532,7 +546,7 @@
       "sourceCourseId": "gangwon-yangyang-hyuhyuam-namae",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-126738-3d3c39c485.jpg",
@@ -567,7 +581,14 @@
         "straightLineLegsKm": [
           2.5
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 남애항과 전망대",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=87f3bd7b-072d-4d1f-8228-508e03e55b29",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-sokcho-oeongchi-winter",
@@ -593,7 +614,7 @@
           "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=e45ec752-6454-4cb6-86a4-7f094ab860af",
           "timeLabel": "출발",
           "stay": "약 30~50분",
-          "description": "대포항과 속초해수욕장 사이에 자리한 작은 해변으로 외옹치항과는 출발 위치가 달라요. 바다향기로 전체를 걷는 일정이 아니라면 지도에서 해오름로 쪽 해변 입구를 선택해 바로 바다로 나가세요.",
+          "description": "외옹치해변에서 속초해수욕장으로 바로 걸을지, 바다향기로를 더 둘러볼지 먼저 정하세요. 속초시가 안내하는 10월부터 3월까지의 오전 7시~오후 6시는 바다향기로에 적용되는 시간입니다. 해변 전체의 개방 시간과는 구분하세요. 산책로 입구에 통제 안내가 있으면 해변 쪽으로 돌아오세요.",
           "image": "/winter-photos/gw-1932003-9463a4b85b.jpg",
           "photo": {
             "src": "/winter-photos/gw-1932003-9463a4b85b.jpg",
@@ -672,7 +693,7 @@
       "sourceCourseId": "gangwon-sokcho-oeongchi-winter",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-1932003-9463a4b85b.jpg",
@@ -707,7 +728,14 @@
         "straightLineLegsKm": [
           1.06
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "속초시 · 외옹치 바다향기로 이용 시간",
+          "url": "https://www.sokcho.go.kr/ct/tour/attraction/culture?contentSeq=70",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-sokcho-mountain-balhae",
@@ -915,7 +943,7 @@
           "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=00eb329d-23a5-41b2-9dcb-b5a183fcd69c",
           "timeLabel": "해변 관찰",
           "stay": "약 20~40분",
-          "description": "박물관을 나와 화진포길 쪽 해변 출입구로 나가면 모래 위의 조개 조각을 박물관에서 본 모양과 견주어 볼 수 있어요. 모래를 파거나 물가까지 다가가지 않아도 작은 조각과 파도 자국을 충분히 발견할 수 있어 겨울에도 부담이 적어요.",
+          "description": "해변에서 바다 쪽을 바라보면 대나무가 자라는 금구도를 찾아볼 수 있어요. 화진포의 모래는 오랜 세월 조개껍데기와 바위가 부서지며 만들어졌습니다. 아이와 함께라면 박물관에서 본 조개껍데기가 어떻게 모래알처럼 작아졌을지 이야기해 보세요.",
           "image": "/winter-photos/gw-2724982-188c3b6b9c.jpg",
           "photo": {
             "src": "/winter-photos/gw-2724982-188c3b6b9c.jpg",
@@ -964,7 +992,7 @@
       "sourceCourseId": "gangwon-goseong-hwajinpo-shells",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-2791407-91b23a8652.jpg",
@@ -999,7 +1027,14 @@
         "straightLineLegsKm": [
           0.1
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 화진포해변과 금구도",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=00eb329d-23a5-41b2-9dcb-b5a183fcd69c",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-goseong-songjiho-birds",
@@ -1025,7 +1060,7 @@
           "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=c1a081a3-74d6-4d53-bccd-1f43597cd66e",
           "timeLabel": "호수 관찰",
           "stay": "약 45~70분",
-          "description": "관망타워에 오르면 호수 전체를 먼저 훑어 물결이 유난히 잔잔한 곳을 찾아보세요. 새가 눈에 띄더라도 가까이 다가가기보다 한자리에서 움직임을 기다리는 편이 좋고, 겨울 철새의 종류와 개체 수는 날마다 달라질 수 있어요.",
+          "description": "지도에서 송지호관광타워로도 찾을 수 있는 4층 건물이에요. 안에 있는 조류 박제 전시관에서 청둥오리와 기러기, 고니가 어떻게 생겼는지 알아본 뒤 전망대로 올라가 보세요. 물 위에 새가 멀리 있을 때는 깃털 색보다 목의 길이와 몸집을 비교하면 구분하기 쉬워요.",
           "image": "/winter-photos/gw-925616-905ab4cd39.jpg",
           "photo": {
             "src": "/winter-photos/gw-925616-905ab4cd39.jpg",
@@ -1104,7 +1139,7 @@
       "sourceCourseId": "gangwon-goseong-songjiho-birds",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-127874-4916728888.jpg",
@@ -1139,7 +1174,14 @@
         "straightLineLegsKm": [
           1.09
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 송지호관광타워",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5ad7bc91-522e-4ab3-abdf-eef4c8e5dce9",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-donghae-mukho-nongol",
@@ -1195,7 +1237,7 @@
           "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=7ad8771a-33b9-45dc-84cd-64f1e871298c",
           "timeLabel": "골목 산책",
           "stay": "약 60~90분",
-          "description": "묵호항에서 살아온 사람들의 이야기를 그림으로 만나는 마을로, 올라갈 때는 집과 담의 벽화를 보고 내려올 때는 골목 사이로 항구를 찾아보세요. 주민이 사는 곳이니 대문 앞이나 창문 쪽을 향해 사진을 찍지 않는 배려가 필요해요.",
+          "description": "항구가 내려다보이는 사진을 남기고 싶다면 논골1길에서 바람의 언덕 전망대까지 먼저 올라가세요. 더 걸을 여유가 있으면 논골2길과 3길을 지나 묵호등대 쪽으로 가 보세요. 좁은 골목에 실제로 사는 주민이 있으니 집 안을 향해 사진을 찍지 않도록 주의하세요.",
           "image": "/winter-photos/gw-1223212-29bade8b69.jpg",
           "photo": {
             "src": "/winter-photos/gw-1223212-29bade8b69.jpg",
@@ -1244,7 +1286,7 @@
       "sourceCourseId": "gangwon-donghae-mukho-nongol",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-2774728-0de985a389.jpg",
@@ -1279,7 +1321,14 @@
         "straightLineLegsKm": [
           0.16
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 논골담길 골목 안내",
+          "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=144c4345-3602-4ae9-abb9-2c4dab9377e7",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-donghae-chuam-candle",
@@ -1302,10 +1351,10 @@
           "mapx": "129.1602292408",
           "mapy": "37.4794524764",
           "day": 1,
-          "officialUrl": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=3d80ed0f-e004-4032-b0a6-312f218c3d4b",
+          "officialUrl": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3d80ed0f-e004-4032-b0a6-312f218c3d4b",
           "timeLabel": "해 뜰 무렵",
           "stay": "약 40~60분",
-          "description": "입구 안내도에서 촛대바위가 보이는 개방 구역을 먼저 확인한 뒤, 가늘고 길게 솟은 기둥 좌우의 여백을 달리해 사진을 담아 보세요. 해가 바위 끝에 정확히 걸리는 모습은 계절과 서 있는 위치에 따라 달라지니 주변 풍경까지 함께 즐기면 좋아요.",
+          "description": "애국가 첫 소절의 배경으로 쓰인 해돋이 풍경에 촛대바위와 형제바위가 등장합니다. 해가 뜨기 전에는 가늘고 높게 솟은 촛대바위의 윤곽을 먼저 찾아보세요. 주변이 밝아지면 화면을 조금 넓혀 다른 바위와 파도까지 담아 보세요. 같은 자리에서도 전혀 다른 사진을 남길 수 있어요.",
           "image": "/winter-photos/gw-129000-26a9bfdc4e.jpg",
           "photo": {
             "src": "/winter-photos/gw-129000-26a9bfdc4e.jpg",
@@ -1372,7 +1421,7 @@
       "sources": [
         {
           "title": "추암 촛대바위 안내",
-          "url": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=3d80ed0f-e004-4032-b0a6-312f218c3d4b",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3d80ed0f-e004-4032-b0a6-312f218c3d4b",
           "checkedAt": "2026-12-09T11:39:29.197Z"
         },
         {
@@ -1384,7 +1433,7 @@
       "sourceCourseId": "gangwon-donghae-chuam-candle",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-129000-26a9bfdc4e.jpg",
@@ -1419,7 +1468,14 @@
         "straightLineLegsKm": [
           0
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 추암 촛대바위와 형제바위",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3d80ed0f-e004-4032-b0a6-312f218c3d4b",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-samcheok-chogok-jangho",
@@ -1475,7 +1531,7 @@
           "officialUrl": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2828d7e9-52cd-46d8-a1bc-b3d90241fc5d",
           "timeLabel": "오후 바닷가",
           "stay": "약 50~70분",
-          "description": "장호항길을 따라 이동해 물 밖으로 솟은 바위와 작은 섬들이 만을 감싸는 모습을 육지에서 먼저 살펴보세요. 카누와 물놀이 체험은 계절과 바다 상태에 따라 운영하므로 겨울에는 바다 풍경 감상에 집중하면 됩니다.",
+          "description": "장호항 주변은 작은 돌섬과 갯바위가 많아 항구 안쪽에서 바라봐도 바위 사이로 물길이 이어지는 모습이 보입니다. 투명 카누나 스노클링 사진을 보고 찾아왔다면 겨울에도 체험을 하는지 먼저 물어보세요. 체험이 없는 날에는 인근 삼척해상케이블카의 운행 여부를 확인해 봐도 좋습니다.",
           "image": "/winter-photos/gw-128604-8311016ce8.png",
           "photo": {
             "src": "/winter-photos/gw-128604-8311016ce8.png",
@@ -1524,7 +1580,7 @@
       "sourceCourseId": "gangwon-samcheok-chogok-jangho",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-2715341-ed8a12c7c9.jpg",
@@ -1559,7 +1615,14 @@
         "straightLineLegsKm": [
           3.49
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 장호어촌체험마을",
+          "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2828d7e9-52cd-46d8-a1bc-b3d90241fc5d",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-cheorwon-hantan-rocks",
@@ -2071,7 +2134,7 @@
           "officialUrl": "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_20&levelId=kc_r200367",
           "timeLabel": "경내 산책",
           "stay": "약 50~80분",
-          "description": "절 마당에서 탑과 조금 거리를 두고 서면 팔각형 지붕이 층층이 쌓인 모습이 보입니다. 시선을 위로 올리며 층마다 지붕 너비가 달라지는 모습도 살펴보세요. 탑 앞 보살상과 석탑을 함께 볼 때는 참배하는 분들이 지나갈 자리를 비워 둡니다.",
+          "description": "월정사 마당의 석탑은 고려 시대에 만든 국보입니다. 이름에 붙은 팔각은 위에서 본 탑의 모양을, 구층은 층수를 뜻합니다. 마당에서 조금 떨어져 지붕돌을 아래부터 세어 보세요. 탑 앞의 보살상도 함께 보려면 참배하는 분들이 지나갈 자리를 비워 두세요.",
           "image": "/winter-photos/gw-2799214-a858a2a1d6.jpg",
           "photo": {
             "src": "/winter-photos/gw-2799214-a858a2a1d6.jpg",
@@ -2120,7 +2183,7 @@
       "sourceCourseId": "gangwon-pyeongchang-woljeongsa-pagoda",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-2799214-a858a2a1d6.jpg",
@@ -2155,7 +2218,14 @@
         "straightLineLegsKm": [
           1.67
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국가유산청 · 평창 월정사 팔각 구층석탑",
+          "url": "https://heritage.go.kr/heri/cul/culSelectDetail.do?ccbaAsno=0000480000100&ccbaCpno=1113200480000&ccbaCtcd=51&ccbaKdcd=11&pageNo=1_1_1_0",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-chuncheon-forest-sculpture",
@@ -2181,7 +2251,7 @@
           "officialUrl": "https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=179",
           "timeLabel": "오전 관람",
           "stay": "약 70~100분",
-          "description": "강원특별자치도립화목원 안 산림박물관은 숲의 동물과 식물을 만나는 공간이에요. 전시 설명을 다 읽어 주기보다 아이가 마음에 드는 모양 두 가지를 골라 보세요. 종이에 간단히 그려 두면 다음 장소에서 조각과 비교하며 즐길 수 있어요.",
+          "description": "산림박물관은 도립화목원 안에 있습니다. 다섯 전시실에서 야생동물 박제와 화석, 곤충과 나무 표본 등을 볼 수 있어요. 아이에게 가장 궁금한 것을 하나 골라 보게 하세요. 화목원은 매달 첫째 월요일에 쉬며 그날이 공휴일이면 다음 날에 쉽니다.",
           "image": "/winter-photos/gw-130728-1ebb0212ba.jpg",
           "photo": {
             "src": "/winter-photos/gw-130728-1ebb0212ba.jpg",
@@ -2260,7 +2330,7 @@
       "sourceCourseId": "gangwon-chuncheon-forest-sculpture",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-129004-92e6a87208.jpg",
@@ -2295,7 +2365,14 @@
         "straightLineLegsKm": [
           5.76
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 강원특별자치도립화목원",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=9a1c7672-673a-4464-8510-b7abfc9c46b9",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-hongcheon-sutasa-forest",
@@ -2321,7 +2398,7 @@
           "officialUrl": "https://www.hongcheon.go.kr/tour/contents.do?key=1818",
           "timeLabel": "절 마당",
           "stay": "약 40~60분",
-          "description": "수타사로를 따라 도착하면 주차 구역에서 경내와 생태숲 갈림길부터 살펴보세요. 절 마당에서는 전각 사이 나뭇가지와 기와지붕의 선을 따라 천천히 걷기 좋아요. 법당에 기도하는 분이 있다면 앞을 비켜 바깥에서 조용히 바라보세요.",
+          "description": "수타사에서는 조선 시대 불전인 대적광전을 찾아보세요. 2024년에 보물로 지정된 건물입니다. 절 마당에서 정면을 본 뒤 옆으로 몇 걸음 옮기면 처마가 얼마나 깊게 뻗었는지 보입니다. 법당에 들어가지 않아도 건물의 모습을 충분히 살펴볼 수 있어요.",
           "image": "/winter-photos/gw-125764-3594f94c05.jpg",
           "photo": {
             "src": "/winter-photos/gw-125764-3594f94c05.jpg",
@@ -2400,7 +2477,7 @@
       "sourceCourseId": "gangwon-hongcheon-sutasa-forest",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-125764-3594f94c05.jpg",
@@ -2435,7 +2512,14 @@
         "straightLineLegsKm": [
           0.46
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국가유산청 · 홍천 수타사 대적광전",
+          "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaAsno=22500000&ccbaCpno=1125122500000&ccbaCtcd=32&ccbaKdcd=12&pageNo=1_1_1_0",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-jeongseon-arirang-byeongbangchi",
@@ -2638,7 +2722,7 @@
           "officialUrl": "https://tour.taebaek.go.kr/tour/go/experience?cid=254340&mode=read",
           "timeLabel": "오후 전시",
           "stay": "약 70~100분",
-          "description": "동태백로를 따라 철암으로 가면 하천 쪽에 기둥을 받쳐 바닥을 넓힌 까치발 건물이 서 있어요. 길 앞쪽 간판과 하천 쪽 뒷모습을 비교한 뒤 공개된 전시 공간에서 옛 상점과 집을 살펴보세요. 보존 구역이나 사유지에는 들어가지 않도록 주의해요.",
+          "description": "철암에서는 상가의 앞과 뒤를 모두 살펴보세요. 하천 쪽에 기둥을 세워 가게 바닥을 넓힌 모습 때문에 까치발 건물이라고 부릅니다. 1960년대 음식점을 재현한 전시에서는 당시 손님이 어디에 앉았을지 살펴보세요. 밖에서 본 좁은 건물과 안쪽 공간의 크기가 다르게 느껴질 거예요.",
           "image": "/winter-photos/gw-2524183-e297bc98c4.jpg",
           "photo": {
             "src": "/winter-photos/gw-2524183-e297bc98c4.jpg",
@@ -2687,7 +2771,7 @@
       "sourceCourseId": "gangwon-taebaek-hwangji-cheoram",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-2524183-e297bc98c4.jpg",
@@ -2722,7 +2806,14 @@
         "straightLineLegsKm": [
           7.67
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "태백시 · 철암탄광역사촌 전시 안내",
+          "url": "https://tour.taebaek.go.kr/tour/go/experience?cid=254340&mode=read",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "gangwon-yeongwol-gwanpungheon-center",
@@ -2748,7 +2839,7 @@
           "officialUrl": "https://www.yw.go.kr/tour/selectTourCntntsWebView.do?ctgry=16&key=587&pageIndex=1&pageUnit=9&searchCnd=all&tourNo=224",
           "timeLabel": "오전 답사",
           "stay": "약 40~60분",
-          "description": "중앙로에서 관풍헌을 찾고 동쪽에 자리한 자규루의 위치까지 함께 살펴보세요. 청령포에 유배됐던 단종이 홍수를 피해 옮겨 온 이야기를 읽으면 두 건물이 함께 남은 까닭이 자연스럽게 이어져요. 누각은 출입이 허용된 범위에서만 올려다보면 돼요.",
+          "description": "관풍헌 동쪽의 자규루는 정면 세 칸, 옆면 두 칸으로 지은 누각입니다. 기둥과 기둥 사이의 공간을 세어 보면 한옥에서 말하는 한 칸의 뜻을 알 수 있어요. 단종이 관풍헌에 머물 때 이곳에 올라 자규시를 지었다고 전해집니다. 두 건물 사이를 걸으며 당시 모습을 떠올려 보세요.",
           "image": "/winter-photos/gw-250294-4db0cb198a.jpg",
           "photo": {
             "src": "/winter-photos/gw-250294-4db0cb198a.jpg",
@@ -2827,7 +2918,7 @@
       "sourceCourseId": "gangwon-yeongwol-gwanpungheon-center",
       "status": "published",
       "publishedAt": "2026-12-09T11:39:29.197Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-12-09T11:39:29.197Z",
       "image": {
         "src": "/winter-photos/gw-250294-4db0cb198a.jpg",
@@ -2862,8 +2953,15 @@
         "straightLineLegsKm": [
           2.19
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "영월군 · 자규루와 관풍헌",
+          "url": "https://www.yw.go.kr/tour/selectTourCntntsWebView.do?ctgry=16&key=587&pageIndex=1&pageUnit=9&searchCnd=all&tourNo=224",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-26T02:19:27+09:00"
+  "updatedAt": "2026-12-26T02:34:22+09:00"
 }

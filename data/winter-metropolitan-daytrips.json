@@ -18,7 +18,7 @@
           "name": "서울숲 곤충식물원",
           "timeLabel": "오전",
           "stay": "약 40~60분",
-          "description": "야외를 오래 걷기 전에 따뜻한 실내에서 식물을 먼저 살펴보기 좋습니다. 관람 뒤에는 공원으로 나와 나무 사이 산책로를 날씨에 맞춰 짧게 걸어 보세요. 겨울철 운영시간과 휴관일은 바뀔 수 있으니 출발 전 확인하세요.",
+          "description": "서울숲역 4번 출구에서 곤충식물원까지 걸어서 약 10분 걸립니다. 11월부터 2월까지는 화요일부터 일요일까지 오전 10시에 열고 오후 4시에 닫습니다. 월요일은 휴관이에요. 성수동에서 점심을 먹고 늦게 돌아오기보다 오전에 온실을 먼저 둘러보세요.",
           "day": 1,
           "addr": "서울특별시 성동구 뚝섬로 273 (성수동1가)",
           "mapx": "127.0418131384",
@@ -105,7 +105,7 @@
       "status": "published",
       "sourceCourseId": "capital-seoul-seongsu-forest-winter-daytrip",
       "publishedAt": "2026-11-07T04:21:17.610Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-07T04:21:17.610Z",
       "image": {
         "src": "/winter-photos/capital-extra-3442142-7-20261107.webp",
@@ -135,7 +135,14 @@
           "photos",
           "daytrip"
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "서울시 · 서울숲 곤충식물원 겨울 이용 안내",
+          "url": "https://mediahub.seoul.go.kr/archives/2013181",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "seoul-namsangol-namsan-winter-daytrip",
@@ -154,7 +161,7 @@
           "name": "남산골한옥마을",
           "timeLabel": "오전",
           "stay": "약 60~90분",
-          "description": "충무로역에서 이동해 전통 가옥과 정원을 차분히 살펴보기 좋습니다. 마당과 한옥의 모습을 천천히 둘러보고, 체험이나 해설을 원한다면 해당 날짜에 운영하는지 미리 확인하세요. 가옥 관람과 정원 개방 조건은 다를 수 있으니 참고하세요.",
+          "description": "지금 한옥마을이 있는 필동은 조선 시대에 계곡을 찾아 더위를 식히던 곳이었어요. 서울 곳곳에서 옮겨 오거나 복원한 한옥 다섯 채를 둘러본 뒤에는 전통정원으로 나가 보세요. 남산의 옛 지형을 살린 정원이라 집을 나서면서 산자락이 어떻게 이어지는지 살펴보기 좋습니다.",
           "day": 1,
           "addr": "서울특별시 중구 퇴계로34길 28 (필동2가)",
           "mapx": "126.9932865315",
@@ -258,7 +265,7 @@
       "status": "published",
       "sourceCourseId": "capital-seoul-namsangol-namsan-winter-daytrip",
       "publishedAt": "2026-11-07T04:21:17.610Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-07T04:21:17.610Z",
       "image": {
         "src": "/winter-photos/capital-126747-2-20261107.webp",
@@ -288,7 +295,14 @@
           "photos",
           "daytrip"
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "서울시 · 남산골한옥마을과 전통정원",
+          "url": "https://news.seoul.go.kr/culture/archives/66",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "seoul-seodaemun-history-winter-daytrip",
@@ -477,7 +491,7 @@
           "name": "월미공원",
           "timeLabel": "오전",
           "stay": "약 60~90분",
-          "description": "정문 쪽 한국전통정원부터 둘러보며 날씨에 맞춰 숲길 산책 거리를 조절하기 좋습니다. 출입구별 주소가 다를 수 있으니 월미로 131-22 등 목적지 입구를 확인하세요. 걷기 어려운 동행이 있다면 공원 안내소에서 접근 가능한 길을 물어보세요.",
+          "description": "월미산 오르막이 부담스럽다면 공원에서 물범카를 이용할 수 있는지 알아보세요. 12월과 2월에는 40분 간격으로 운행하며 월요일과 목요일에 쉽니다. 노면이 미끄러우면 운행을 멈출 수 있어요. 출발 전에 월미공원 안내소(032-765-4133)에 물어보면 헛걸음을 줄일 수 있습니다.",
           "day": 1,
           "addr": "인천광역시 제물포구 월미로 131-31 (북성동1가)",
           "mapx": "126.6041549279",
@@ -560,7 +574,7 @@
       "status": "published",
       "sourceCourseId": "capital-incheon-wolmi-park-winter-daytrip",
       "publishedAt": "2026-11-07T04:21:17.610Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-07T04:21:17.610Z",
       "image": {
         "src": "/winter-photos/capital-879086-1-20261107.webp",
@@ -590,7 +604,14 @@
           "photos",
           "daytrip"
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "인천시 · 월미공원 물범카 운행표",
+          "url": "https://www.incheon.go.kr/park/park010702",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "incheon-songdo-park-tower-winter-daytrip",
@@ -897,7 +918,7 @@
           "name": "부천식물원",
           "timeLabel": "오전",
           "stay": "약 60~90분",
-          "description": "추위를 피해 실내에서 다양한 식물의 잎과 생육 환경을 가까이 살펴볼 수 있습니다. 가족과 함께라면 관람 구역을 한두 곳 정해 천천히 둘러보는 편이 덜 지칩니다. 동절기 이용 시간과 휴관일은 방문 전 부천시 공식 안내를 확인하세요.",
+          "description": "부천식물원은 11월부터 2월까지 오전 9시 30분에 열고 오후 5시에 닫아요. 다섯 테마관 중 수생식물관과 다육식물관을 차례로 보면 물이 많은 곳과 건조한 곳에서 사는 식물의 잎이 어떻게 다른지 비교할 수 있어요. 공휴일 다음 날에는 휴관 여부도 살펴보세요.",
           "day": 1,
           "addr": "경기도 부천시 원미구 길주로 660 (춘의동)",
           "mapx": "126.8156736899",
@@ -1011,7 +1032,7 @@
       "status": "published",
       "sourceCourseId": "capital-gyeonggi-bucheon-ecology-winter-daytrip",
       "publishedAt": "2026-11-07T04:21:17.610Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-07T04:21:17.610Z",
       "image": {
         "src": "/winter-photos/capital-extra-407030-3-20261107.webp",
@@ -1041,7 +1062,14 @@
           "photos",
           "daytrip"
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "부천시 · 부천식물원 운영 시간",
+          "url": "https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006001004010",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gyeonggi-bucheon-comics-lake-winter-daytrip",
@@ -1230,7 +1258,7 @@
           "name": "일산호수공원",
           "timeLabel": "오전",
           "stay": "약 50~80분",
-          "description": "정발산역에서 걸어가 호수 풍경을 보며 컨디션에 맞게 짧게 산책하기 좋습니다. 공원 전체를 다 돌 필요는 없으니 무리하지 않고 천천히 걸어 보세요. 겨울에는 물가 얼음 위에 들어가지 말고 바람이 세면 실내에서 먼저 쉬는 편이 좋습니다.",
+          "description": "고양시가 안내하는 9.1km는 공원에 조성된 산책로의 전체 길이예요. 4.7km는 자전거도로 길이여서 걸어서 호수를 한 바퀴 도는 거리로 계산하면 안 됩니다. 꽃전시관까지 갈 예정이라면 그쪽으로 이어지는 산책로를 골라 호숫가를 일부만 걸어 보세요.",
           "day": 1,
           "addr": "경기도 고양시 일산동구 호수로 595 (장항동)",
           "mapx": "126.7638550000",
@@ -1312,7 +1340,7 @@
       "status": "published",
       "sourceCourseId": "capital-gyeonggi-goyang-lake-winter-daytrip",
       "publishedAt": "2026-11-07T04:21:17.610Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-07T04:21:17.610Z",
       "image": {
         "src": "/winter-photos/capital-final-127197-1-20261107.webp",
@@ -1342,7 +1370,14 @@
           "photos",
           "daytrip"
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "고양시 · 일산호수공원 산책로 안내",
+          "url": "https://newportal.goyang.go.kr/park/park01/park01_2.jsp",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "seoul-childrens-park-winter-daytrip",
@@ -1505,5 +1540,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-26T02:19:27+09:00"
+  "updatedAt": "2026-12-26T02:34:22+09:00"
 }

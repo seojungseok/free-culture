@@ -24,6 +24,45 @@ function safeSourceUrl(value:string):string|null{
 function formatDate(value:string){
  return Number.isFinite(Date.parse(value))?new Date(value).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'}):'';
 }
+function CourseSources({sources}: {sources: {title:string;url:string;checkedAt?:string}[]}) {
+ const groups = new Map<string, {title:string;url:string}[]>();
+ let count = 0;
+ for(const source of sources) {
+  const url = safeSourceUrl(source.url);
+  if(!url) continue;
+  const day = source.checkedAt?.slice(0,10) || '';
+  const links = groups.get(day) ?? [];
+  links.push({title:source.title,url});
+  groups.set(day,links);
+  count++;
+ }
+ if(!count) return null;
+ const dates = [...groups.keys()].sort().reverse();
+ return <aside className="mt-8" aria-label="여행 정보 출처">
+  <details className="group rounded-2xl border border-slate-200 bg-slate-50" id="course-sources">
+   <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 focus-visible:outline-2 focus-visible:outline-teal-700 sm:px-5 [&::-webkit-details-marker]:hidden">
+    <svg aria-hidden="true" className="shrink-0 text-teal-700" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/></svg>
+    <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+     <span className="text-sm font-bold text-ink">출처와 확인일 <span className="ml-1 text-teal-800">{count}개</span></span>
+     {dates[0]&&<span className="text-xs text-ink-soft">최근 확인 <time dateTime={dates[0]}>{dates[0].replaceAll('-','.')}</time></span>}
+    </span>
+    <svg aria-hidden="true" width="18" height="18" className="shrink-0 text-ink-soft group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+   </summary>
+   <div className="rounded-b-2xl border-t border-slate-200 bg-white px-4 pb-4 sm:px-5">
+    {dates.map(day=><div className="pt-3" key={day}>
+     <h3 className="text-xs font-semibold leading-5 text-ink-soft">{day?<time dateTime={day}>{formatDate(day)} 확인</time>:'참고 자료'}</h3>
+     <ul className="mt-1 grid gap-x-5 gap-y-1 sm:grid-cols-2">
+      {groups.get(day)!.map(link=><li key={link.url} className="min-w-0 only:col-span-full">
+       <a className="flex min-h-11 items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm font-semibold leading-5 text-teal-800 hover:bg-teal-50 hover:underline focus-visible:outline-teal-700" href={link.url} target="_blank" rel="noopener noreferrer"><span className="break-keep [overflow-wrap:anywhere]">{link.title}</span><span aria-hidden="true">↗</span><span className="sr-only">새 창</span></a>
+      </li>)}
+     </ul>
+    </div>)}
+    <p className="mt-3 text-xs leading-5 text-ink-soft">휴무일과 요금, 겨울철 출입 제한은 방문 전 공식 안내를 확인하세요.</p>
+   </div>
+  </details>
+ </aside>;
+}
+
 function CoursePhoto({photo,priority=false}:{photo:WinterPhoto;priority?:boolean}){
  return <figure className="mt-5">
   <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':undefined} decoding="async" className={'h-auto max-h-[580px] w-full rounded-2xl '+(photo.usage==='original-only'?'object-contain bg-slate-50':'object-cover')}/>
@@ -89,11 +128,7 @@ export default async function WinterCoursePage({params}:{params:Promise<{slug:st
    </section></div>;
   })}
   {course.sections.map((section,index)=><section id={overnight&&index===2?'winter-stay':'plan-'+index} key={section.heading+'-'+index} className="mt-10 scroll-mt-24" ><h2 className="break-keep text-xl font-black leading-8 text-ink">{section.heading}</h2>{section.paragraphs.map((paragraph,i)=><p key={i} className="mt-3 whitespace-pre-line text-[15px] leading-8 text-ink-soft">{paragraph}</p>)}</section>)}
-  <aside className="mt-10 rounded-2xl border border-slate-200 p-5">
-   <h2 className="text-base font-extrabold text-ink">출처와 확인일</h2>
-   <p className="mt-2 text-sm leading-7 text-ink-soft">휴무·예약·요금과 겨울철 통제 여부는 출발 전 공식 안내를 확인하세요.</p>
-   <ul className="mt-3 space-y-2">{(course.sources||[]).map((source,index)=>{const url=safeSourceUrl(source.url);return url?<li key={url+'-'+index} className="text-sm leading-6"><a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brandblue underline underline-offset-4">{source.title} ↗</a>{source.checkedAt&&<time dateTime={source.checkedAt} className="mt-0.5 block text-xs text-ink-soft">{formatDate(source.checkedAt)} 확인</time>}</li>:null;})}</ul>
-  </aside>
+  <CourseSources sources={course.sources ?? []}/>
   {localSki.length>0&&<section className="mt-8 rounded-2xl bg-sky-50 p-5" aria-labelledby="local-ski-heading">
    <h2 id="local-ski-heading" className="text-lg font-black text-ink">{course.city}에서 스키도 탈 계획이라면</h2>
    <p className="mt-2 text-sm leading-6 text-ink-soft">같은 시·군 안에서도 산길을 돌아갈 수 있어요. 스키장까지 걸리는 시간과 이용할 코스를 미리 확인하세요.</p>

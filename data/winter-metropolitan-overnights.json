@@ -1003,7 +1003,7 @@
           "officialUrl": "https://ggtour.or.kr/gmice/?p=29&page=1&reqIdx=202610261338588564&viewMode=view",
           "timeLabel": "10:00",
           "stay": "약 60~90분",
-          "description": "둘째 날 오전에는 프랑스 문화마을의 전시와 건물을 여유 있게 둘러봐요. 공연과 체험 일정은 방문일에 따라 바뀔 수 있으므로 당일 안내를 확인하는 편이 좋아요. 청평역 쪽에서 이동한다면 순환버스의 배차와 마지막 운행편을 미리 적어 두세요.",
+          "description": "쁘띠프랑스의 기본 관람 시간은 오전 9시부터 오후 6시까지예요. 두 마을을 모두 볼 계획이라면 오전에는 쁘띠프랑스의 골목과 전시 공간을 구경하고 점심 뒤에 이탈리아마을로 건너가세요. 저녁 조명을 기대한다면 공식 공지에서 방문일에 야간 개장을 하는지 먼저 살펴보세요.",
           "placeId": "604009",
           "addr": "경기도 가평군 청평면 호반로 1063",
           "mapx": "127.4903145832",
@@ -1063,7 +1063,7 @@
       "status": "published",
       "sourceCourseId": "capital-gyeonggi-gapyeong-garden-lake-winter-2days",
       "publishedAt": "2026-11-07T04:21:17.610Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-07T04:21:17.610Z",
       "image": {
         "src": "/winter-photos/capital-126668-1-20261107.webp",
@@ -1094,7 +1094,14 @@
           "overnight",
           "day-plan"
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "쁘띠프랑스 · 관람 및 야간 개장 안내",
+          "url": "https://www.pfcamp.com/page/page6",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gyeonggi-pocheon-quarry-lake-winter-2days",
@@ -1115,7 +1122,7 @@
           "officialUrl": "https://www.ggtour.or.kr/gmice/?p=21&rIdx=202410291724387884&viewMode=view",
           "timeLabel": "10:00",
           "stay": "약 60~90분",
-          "description": "첫날은 옛 채석장 공간에서 천주호와 주변 절벽을 바라보며 시작합니다. 야외 호수를 먼저 둘러본 뒤 실내 전시로 옮기면 찬 바람을 피하기 좋습니다. 모노레일 운행 여부는 날씨와 시설 사정에 따라 달라지니 미리 확인하세요.",
+          "description": "천주호를 둘러싼 바위가 유난히 반듯해 보이는 데는 이유가 있습니다. 이곳은 화강암을 캐던 채석장이었어요. 호수 앞에서 절벽의 곧은 면과 가장자리에 남은 울퉁불퉁한 바위를 비교해 보세요. 천문과학관에 갈 시간이 정해져 있다면 호수 사진을 찍고 남은 산책은 관람 뒤로 미뤄도 됩니다.",
           "placeId": "2464201",
           "addr": "경기도 포천시 신북면 아트밸리로 234",
           "mapx": "127.2389752164",
@@ -1268,7 +1275,7 @@
       "status": "published",
       "sourceCourseId": "capital-gyeonggi-pocheon-quarry-lake-winter-2days",
       "publishedAt": "2026-11-07T04:21:17.610Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-07T04:21:17.610Z",
       "image": {
         "src": "/winter-photos/capital-2464201-3-20261107.webp",
@@ -1299,7 +1306,14 @@
           "overnight",
           "day-plan"
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "포천시 · 포천아트밸리와 천주호",
+          "url": "https://www.pocheon.go.kr/ktour/viewTursmResrceWeb.do?key=9675&resrceNo=21",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gyeonggi-yongin-folklore-museum-winter-2days",
@@ -2254,5 +2268,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-26T02:19:27+09:00"
+  "updatedAt": "2026-12-26T02:34:22+09:00"
 }

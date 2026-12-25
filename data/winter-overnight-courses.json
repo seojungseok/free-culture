@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-26T02:19:27+09:00",
+  "updatedAt": "2026-12-26T02:34:22+09:00",
   "collection": "winter-overnights-20261107",
   "courses": [
     {
@@ -523,7 +523,7 @@
           "officialUrl": "https://german.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=77616",
           "timeLabel": "10:00",
           "stay": "약 60~90분",
-          "description": "첫날 남한강 곁 신륵사에서 전각과 탑을 보며 강 풍경을 감상해요. 나뭇잎이 적은 겨울에는 건물과 강의 윤곽이 또렷해 보기 좋아요. 긴 강변 산책보다 사찰 안에 집중하고, 돌길이 얼었거나 바람이 세면 물가에 가까이 가지 마세요.",
+          "description": "신륵사에서는 고려 시대에 세운 보물인 다층전탑을 찾아보세요. 전탑은 벽돌을 쌓아 만든 탑입니다. 멀리서 층마다 달라지는 너비를 보고, 가까이에서는 벽돌이 맞물린 자리를 살펴보세요. 남한강에서 바람이 세게 불면 강변 산책을 줄이고 경내를 먼저 돌아보세요.",
           "placeId": "128926",
           "sourceTitle": "신륵사(여주)",
           "addr": "경기도 여주시 신륵사길 73 (천송동)",
@@ -703,7 +703,7 @@
       "id": "winter-editorial-gyeonggi-yeoju-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-gyeonggi-yeoju-winter-2days",
       "image": {
@@ -742,7 +742,14 @@
           3.33,
           4.23
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국가유산청 · 여주 신륵사 다층전탑",
+          "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=12%2C02260000%2C31&pageNo=1_2_1_0",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gangwon-donghae-winter-2days",
@@ -832,7 +839,7 @@
           "officialUrl": "https://www.dh.go.kr/tour/selectTourCntntsWebView.do?ctgryNo=6&key=1622&tourNo=94",
           "timeLabel": "14:30",
           "stay": "약 60~90분",
-          "description": "오후에는 천곡동의 자연 석회암 동굴에서 종유석과 동굴 지형을 관찰해요. 바깥 바람은 피할 수 있지만 바닥이 젖어 있고 계단과 낮은 곳이 있어 미끄럽지 않은 신발이 필수예요. 이름에 박쥐가 들어가지만 실제로 박쥐를 꼭 볼 수 있는 곳은 아니에요.",
+          "description": "천곡황금박쥐동굴은 1991년 아파트를 짓던 중 발견됐습니다. 전체 길이 1,510m 가운데 관람객에게 개방된 구간은 810m입니다. 나머지는 보존 구역이에요. 이름에 들어간 황금박쥐를 꼭 볼 수 있는 것은 아니니 동굴 안에서 자라는 종유석에 눈을 돌려 보세요.",
           "placeId": "126666",
           "sourceTitle": "천곡황금박쥐동굴",
           "addr": "강원특별자치도 동해시 동굴로 50",
@@ -978,7 +985,7 @@
       "id": "winter-editorial-gangwon-donghae-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-gangwon-donghae-winter-2days",
       "image": {
@@ -1018,7 +1025,14 @@
           6.13,
           1.46
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 천곡황금박쥐동굴",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b0c640c5-b694-4cb9-9762-0a56cbd912d4",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gangwon-chuncheon-winter-2days",
@@ -1040,7 +1054,7 @@
           "officialUrl": "https://chuncheon.museum.go.kr/kor/index.do",
           "timeLabel": "10:00",
           "stay": "약 90~120분",
-          "description": "첫날은 강원 지역의 역사와 미술을 담은 상설전시로 시작해요. 유물의 시대와 발견 장소를 함께 읽으면 이후 춘천의 지명을 이해하기 쉬워요. 특별전과 체험까지 다 보기보다 관심 전시를 골라 천천히 보고 바깥 정원은 짧게 둘러보세요.",
+          "description": "본관은 오전 9시에 열고 어린이박물관은 오전 9시 30분에 열어요. 영유아 공간은 오전 10시부터 이용할 수 있습니다. 아이와 일찍 도착했다면 본관을 먼저 들르세요. 어린이박물관 입장은 오후 5시, 본관 입장은 오후 5시 30분에 끝납니다.",
           "placeId": "130654",
           "sourceTitle": "국립춘천박물관",
           "addr": "강원특별자치도 춘천시 우석로 70",
@@ -1218,7 +1232,7 @@
       "id": "winter-editorial-gangwon-chuncheon-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-gangwon-chuncheon-winter-2days",
       "image": {
@@ -1258,7 +1272,14 @@
           8.35,
           8.61
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국립춘천박물관 · 본관과 어린이박물관",
+          "url": "https://chuncheon.museum.go.kr/kor/sub01_0101.do",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "chungbuk-cheongju-winter-2days",
@@ -1280,7 +1301,7 @@
           "officialUrl": "https://tour.chungbuk.go.kr/www/contents.do?key=303",
           "timeLabel": "10:00",
           "stay": "약 90분",
-          "description": "흥덕사지 가까이에서 직지와 옛 인쇄 원리를 살펴보는 곳이에요. 글자를 만들고 판을 짜는 과정에 주목하면 다음 공예 전시도 더 깊이 이해할 수 있어요. 전시 안내에서 자료 성격을 확인하고 체험 조건도 미리 살피세요.",
+          "description": "박물관에서 안내하는 관람 시간은 약 1시간 30분입니다. 오전 10시에 시작하면 11시 반쯤 전시를 보고 점심을 먹은 뒤 문화제조창으로 갈 수 있어요. 활자 한 자를 만드는 과정과 활자를 나란히 놓아 한 페이지를 만드는 과정을 구분해서 보면 인쇄 원리가 더 쉽게 이해됩니다.",
           "placeId": "2804708",
           "sourceTitle": "청주고인쇄박물관",
           "addr": "충청북도 청주시 흥덕구 직지대로 713 (운천동)",
@@ -1458,7 +1479,7 @@
       "id": "winter-editorial-chungbuk-cheongju-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-chungbuk-cheongju-winter-2days",
       "image": {
@@ -1498,7 +1519,14 @@
           20.53,
           4.93
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "청주고인쇄박물관 · 관람 안내",
+          "url": "https://www.cheongju.go.kr/jikjiworld/index.do",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "chungnam-gongju-winter-2days",
@@ -1520,7 +1548,7 @@
           "officialUrl": "https://www.gongju.go.kr/tour/sub01_01_02.do",
           "timeLabel": "11:00",
           "stay": "약 90~120분",
-          "description": "금강을 내려다보며 백제 왕도의 지형을 먼저 익히는 곳이에요. 성벽을 전부 돌기보다 입구 안내도에서 경사가 무리 없는 길과 돌아올 방향을 정해 문루와 강이 어우러진 풍경을 둘러보세요. 눈이 남았다면 미끄러운 성벽길은 피하는 게 안전해요.",
+          "description": "공산성은 11월부터 2월까지 오전 9시에 열고 오후 5시에 닫습니다. 오후 4시 30분이면 입장이 끝나므로 공주에 늦게 도착한 날에는 성벽을 따라 오래 걷기 어렵습니다. 이럴 때는 금강신관공원에서 강 건너 성곽을 바라보고 다음 날 아침에 성 안을 둘러보세요.",
           "placeId": "125949",
           "sourceTitle": "공주 공산성 [유네스코 세계유산]",
           "addr": "충청남도 공주시 웅진로 280",
@@ -1700,7 +1728,7 @@
       "id": "winter-editorial-chungnam-gongju-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-chungnam-gongju-winter-2days",
       "image": {
@@ -1739,7 +1767,14 @@
           1.42,
           0.55
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 공산성 겨울 관람 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=e9a2d704-24ee-429d-bf0f-4964f9f372de",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "daejeon-art-history-winter-2days",
@@ -2548,7 +2583,7 @@
           "timeLabel": "14:00",
           "stay": "약 90~120분",
           "officialUrl": "https://gwangju.museum.go.kr/kor/sub01_01.do",
-          "description": "점심 뒤 같은 북구의 국립광주박물관에서 광주·전남의 도자기와 생활유물을 살펴보세요. 미술관의 현대 작품과 분위기가 달라 흥미롭게 비교할 수 있어요. 별도 건물이니 출입구 이동을 챙기고 어린이박물관은 예약 조건을 따로 확인하세요.",
+          "description": "미술관에서 점심시간을 넘겼다면 오후 5시 30분을 기준으로 박물관에 얼마나 머물 수 있을지 계산해 보세요. 전시실은 오전 10시부터 오후 6시까지 열지만 입장은 30분 먼저 끝납니다. 야외 정원을 더 늦게까지 개방하더라도 전시실부터 들르는 게 좋습니다.",
           "placeId": "129782",
           "sourceTitle": "국립광주박물관",
           "addr": "전남광주통합특별시 북구 하서로 110",
@@ -2654,7 +2689,7 @@
       "id": "winter-editorial-gwangju-mudeungsan-art-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-gwangju-mudeungsan-art-winter-2days",
       "image": {
@@ -2693,7 +2728,14 @@
           10.35,
           0.22
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국립광주박물관 · 전시 관람 안내",
+          "url": "https://gwangju.museum.go.kr/",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "mokpo-port-museums-winter-2days",
@@ -2782,7 +2824,7 @@
           "timeLabel": "10:00",
           "stay": "약 75~90분",
           "officialUrl": "https://biz.mokpo.go.kr/tour/attraction/museum?idx=7449&mode=view",
-          "description": "둘째 날은 붉은 벽돌 건물에서 개항 이후 목포의 변화를 전시 순서대로 살펴보세요. 실내를 본 뒤 주변 거리와 항구 방향을 바라보면 원도심 풍경이 더 잘 이해돼요. 별도 장소인 2관은 임시 휴관 공지가 있으니 미리 확인하세요.",
+          "description": "지도에 목포근대역사관을 검색하면 두 건물이 나옵니다. 이번에 들를 1관은 옛 일본영사관이고 2관은 옛 동양척식주식회사 건물입니다. 노적봉까지 걸어갈 계획이라면 1관을 목적지로 저장하세요. 전시에서 개항 당시의 거리 모습을 본 뒤 지금의 원도심과 비교해 보세요.",
           "placeId": "2607311",
           "sourceTitle": "목포근대역사관 1관",
           "addr": "전남광주통합특별시 목포시 영산로29번길 6",
@@ -2872,7 +2914,7 @@
       "id": "winter-editorial-mokpo-port-museums-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-mokpo-port-museums-winter-2days",
       "image": {
@@ -2911,7 +2953,14 @@
           3.61,
           0.13
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 목포근대역사관 1관과 2관",
+          "url": "https://access.visitkorea.or.kr/cos/detail.do?cotId=526461ce-fe98-43b4-91ac-a122b22eb09c",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "yeosu-ocean-dolsan-winter-2days",
@@ -2932,7 +2981,7 @@
           "timeLabel": "11:00",
           "stay": "약 120~150분",
           "officialUrl": "https://www.aquaplanet.co.kr/yeosu/index.do",
-          "description": "여수에 도착해 실내에서 수조와 생물 안내를 천천히 둘러보기 좋은 곳이에요. 공연과 생태설명회를 다 맞추려 서두르지 말고 기본 입장과 추가 체험 중 필요한 구성을 먼저 정하세요. 관람 뒤 점심과 휴식을 챙기면 오후가 편해요.",
+          "description": "아쿠아플라넷은 생태설명회와 공연 일정을 따로 안내합니다. 아이가 해양 동물을 어떻게 돌보는지 궁금해한다면 생태설명회 시각을 먼저 고르고 가까운 수조부터 둘러보세요. 바다거북에 관심이 있다면 공식 홈페이지에서 종을 보전하기 위해 어떤 연구를 하는지도 살펴볼 수 있습니다.",
           "placeId": "2037230",
           "sourceTitle": "아쿠아플라넷 여수",
           "addr": "전남광주통합특별시 여수시 오동도로 61-11 (수정동)",
@@ -3090,7 +3139,7 @@
       "id": "winter-editorial-yeosu-ocean-dolsan-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-yeosu-ocean-dolsan-winter-2days",
       "image": {
@@ -3129,7 +3178,14 @@
           18.45,
           10.38
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "아쿠아플라넷 여수 · 프로그램 안내",
+          "url": "https://www.aquaplanet.co.kr/yeosu/index.do",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "daegu-suseong-art-winter-2days",
@@ -3151,7 +3207,7 @@
           "timeLabel": "11:00",
           "stay": "약 90~120분",
           "officialUrl": "https://daegu.museum.go.kr/kor/sub01_01.do",
-          "description": "복식문화실에서는 실과 옷감, 색, 옷으로 이어지는 생활 속 의복의 역사를 살펴볼 수 있어요. 전시실을 빠르게 다 돌기보다 관심 있는 주제에 천천히 머물러 보세요. 어린이박물관과 디지털 체험은 별도 예약 조건을 따로 확인하세요.",
+          "description": "국립대구박물관은 오전 9시에 문을 열고 오후 5시 30분에 입장을 마감합니다. 월요일과 1월 1일, 설·추석 당일은 쉬어요. 수성못에서 해 질 무렵의 풍경을 보고 싶다면 박물관에 먼저 들러 전시를 관람한 뒤 해가 남아 있을 때 호숫가로 이동하세요.",
           "placeId": "130132",
           "sourceTitle": "국립대구박물관",
           "addr": "대구광역시 수성구 청호로 321",
@@ -3326,7 +3382,7 @@
       "id": "winter-editorial-daegu-suseong-art-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-daegu-suseong-art-winter-2days",
       "image": {
@@ -3365,7 +3421,14 @@
           5.11,
           7.14
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국립대구박물관 · 관람 시간과 휴관일",
+          "url": "https://daegu.museum.go.kr/",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gyeongju-bomun-temples-winter-2days",
@@ -3455,7 +3518,7 @@
           "timeLabel": "10:00",
           "stay": "약 90~120분",
           "officialUrl": "https://gyeongju.go.kr/epg/?c=5%2F28",
-          "description": "둘째 날은 동궁식물원 온실에서 잎 모양과 생육 환경을 비교하며 전날과 다른 분위기를 즐겨보세요. 유적지인 동궁과 월지와 이름이 비슷하니 목적지를 꼭 확인하세요. 버드파크 등 주변 시설은 입장권이 다를 수 있어 필요한 곳만 고르세요.",
+          "description": "동궁식물원은 오전 9시 30분부터 오후 7시까지 열지만 입장은 오후 6시에 끝납니다. 월요일이 공휴일이면 다음 평일에 쉬어요. 같은 동궁원 안에 있는 버드파크는 별도로 운영하니 새를 보러 갈 계획이라면 식물원 표를 사기 전에 이용 조건을 비교하세요.",
           "placeId": "2603463",
           "sourceTitle": "경주 동궁원",
           "addr": "경상북도 경주시 보문로 74-14",
@@ -3562,7 +3625,7 @@
       "id": "winter-editorial-gyeongju-bomun-temples-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-gyeongju-bomun-temples-winter-2days",
       "image": {
@@ -3601,7 +3664,14 @@
           10.34,
           3.43
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "경주 동궁원 · 식물원 이용 안내",
+          "url": "https://www.gyeongju.go.kr/epg/portal/page.do?menuId=300",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "andong-hahoe-dosan-winter-2days",
@@ -3623,7 +3693,7 @@
           "timeLabel": "11:00",
           "stay": "약 120분",
           "officialUrl": "https://new.tourandong.com/public/sub1/sub2_2.cshtml?day_idx=1&id=13&idx=4&seq=196",
-          "description": "들어가기 전 안내 지도에서 걸을 길과 출구를 먼저 정하세요. 기와집과 초가 골목을 둘러보되 주민이 사는 집 안쪽은 들여다보지 말고, 강바람이 거세면 마을 안길 위주로 걷습니다. 탈놀이 공연은 일정이 달라질 수 있어 따로 확인합니다.",
+          "description": "안내 지도에서 낙동강을 먼저 찾아보세요. 강이 마을의 동쪽과 남쪽, 서쪽을 감싸며 굽어 흐릅니다. 지도에서 강이 휘는 방향을 짚어 보고 골목을 지나 강가로 나가면 하회라는 이름을 이해하기 쉬워요. 주민이 생활하는 집은 열린 대문 밖에서 조용히 지나가세요.",
           "placeId": "894027",
           "sourceTitle": "안동 하회마을 [유네스코 세계유산]",
           "addr": "경상북도 안동시 풍천면 전서로 186-8",
@@ -3803,7 +3873,7 @@
       "id": "winter-editorial-andong-hahoe-dosan-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-andong-hahoe-dosan-winter-2days",
       "image": {
@@ -3842,7 +3912,14 @@
           34.28,
           3.95
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국가유산청 · 안동 하회마을",
+          "url": "https://www.heritage.go.kr/html/heritage/heritage_play25.html",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "busan-yeongdo-history-winter-2days",
@@ -4146,7 +4223,7 @@
           "timeLabel": "14:00",
           "stay": "약 90~120분",
           "officialUrl": "https://www.ulsan.go.kr/s/museum/contents.do?mId=001002001000000000",
-          "description": "점심 뒤 역사와 산업 전시를 보며 오늘의 도시가 만들어진 과정을 살펴봅니다. 모든 체험보다 상설전시의 관심 주제부터 선택해 천천히 관람하세요. 어린이박물관과 실감영상은 인원과 회차 조건이 다를 수 있으니 방문 전 확인하는 편이 좋습니다.",
+          "description": "태화강국가정원에서 시간을 더 보내고 싶다면 울산박물관이 오후 6시에 문을 닫는다는 점을 기억하세요. 오전 9시부터 관람할 수 있고 월요일과 1월 1일에는 쉽니다. 상설전은 무료지만 일부 기획전은 별도 관람료가 있어 매표소에서 전시 이름을 확인하면 좋습니다.",
           "placeId": "1556541",
           "sourceTitle": "울산박물관",
           "addr": "울산광역시 남구 두왕로 277",
@@ -4274,7 +4351,7 @@
       "id": "winter-editorial-ulsan-taehwagang-jangsaengpo-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-ulsan-taehwagang-jangsaengpo-winter-2days",
       "image": {
@@ -4313,7 +4390,14 @@
           7.07,
           0.41
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "울산박물관 · 이용 안내",
+          "url": "https://www.ulsan.go.kr/s/museum/contents.ulsan?mId=001002001000000000",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "tongyeong-art-coast-winter-2days",
@@ -4369,7 +4453,7 @@
           "timeLabel": "14:30",
           "stay": "약 60~75분",
           "officialUrl": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=1274035e-f6be-453a-91df-6c3b791043b5",
-          "description": "오후에는 이순신 동상과 바다가 보이는 공원을 천천히 걷습니다. 겨울에는 수국 대신 해안과 섬 풍경을 즐기고, 수변 데크는 바람과 길 상태를 봐서 내려갈지 정하세요. 밝을 때 나와 숙소로 옮기면 체온이 떨어지기 전에 쉬기 좋습니다.",
+          "description": "공원에 도착하면 이순신 장군 동상이 바라보는 쪽을 따라 한산도 앞바다를 찾아보세요. 바다 가까이 걷고 싶다면 해안 데크길을, 계단을 피하고 싶다면 무장애나눔길을 먼저 살펴보세요. 아이와 함께라면 놀이터와 잔디광장이 있는 쪽에서 잠시 쉬어 가기 좋습니다.",
           "placeId": "584970",
           "sourceTitle": "통영 이순신공원",
           "addr": "경상남도 통영시 정량동",
@@ -4492,7 +4576,7 @@
       "id": "winter-editorial-tongyeong-art-coast-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-tongyeong-art-coast-winter-2days",
       "image": {
@@ -4531,7 +4615,14 @@
           5.84,
           3.71
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 통영 이순신공원",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=bf5a3ae6-a555-4a38-aaac-381c594bb40a",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "jeju-jungmun-gardens-winter-2days",
@@ -4655,7 +4746,7 @@
           "timeLabel": "11:30",
           "stay": "약 60~90분",
           "officialUrl": "https://www.jipc.or.kr/AboutJIPC",
-          "description": "가까운 평화센터에서 제주가 평화의 섬으로 소개되는 배경을 보며 차가워진 몸을 녹입니다. 밀랍인형 전시 등 개별 공간은 운영이 달라질 수 있어 당일 관람 범위를 확인하세요. 점심 뒤에는 렌터카 반납과 공항 이동 시간을 넉넉히 남기세요.",
+          "description": "주상절리대에서 바람이 거세면 국제평화센터에 먼저 들러 보세요. 11월부터 2월까지는 오전 9시부터 오후 5시까지 운영하고 입장은 오후 4시 30분에 끝납니다. 매달 둘째·넷째 월요일에는 쉬므로 월요일에 중문을 여행한다면 달력부터 확인하세요.",
           "placeId": "130872",
           "sourceTitle": "제주국제평화센터",
           "addr": "제주특별자치도 서귀포시 중문관광로 227-24",
@@ -4728,7 +4819,7 @@
       "id": "winter-editorial-jeju-jungmun-gardens-winter-2days",
       "status": "published",
       "publishedAt": "2026-11-06T15:53:09.183Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T15:53:09.183Z",
       "sourceCourseId": "editorial-20261107-jeju-jungmun-gardens-winter-2days",
       "image": {
@@ -4767,7 +4858,14 @@
           2.05,
           1.06
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "제주관광공사 · 제주국제평화센터",
+          "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500540&menuId=DOM_000001718000000000",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     }
   ]
 }

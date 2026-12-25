@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-26T02:19:27+09:00",
+  "updatedAt": "2026-12-26T02:34:22+09:00",
   "collection": "winter-daytrips-20261106",
   "courses": [
     {
@@ -405,7 +405,7 @@
           "name": "계산예가",
           "timeLabel": "늦은 오전",
           "stay": "약 40~60분",
-          "description": "근대골목의 이야기와 문화를 살피며 앞서 걸은 청라언덕과 골목 위치를 지도에서 짚어 볼 수 있어요. 근처 계산성당은 종교 공간이니 예배 시간 출입을 피하고 외관을 조용히 둘러보세요. 복식 체험이나 해설은 상시 운영이 아니므로 미리 확인하세요.",
+          "description": "계산예가의 영상관에서 계산동 골목이 어떻게 이어지는지 먼저 살펴보세요. 입체 패널에서 이상화와 서상돈의 고택을 찾은 뒤 밖으로 나가면, 처음 온 골목에서도 두 집의 위치를 가늠하기 쉽습니다. 추운 날에는 이곳에서 골목 산책을 시작해도 좋아요.",
           "placeId": "2366217",
           "sourceTitle": "근대문화체험관 계산예가",
           "addr": "대구광역시 중구 서성로 6-1",
@@ -492,7 +492,7 @@
       "id": "winter-editorial-daegu-modern-alley-winter-daytrip",
       "status": "published",
       "publishedAt": "2026-11-06T12:23:04.375Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T12:23:04.375Z",
       "sourceCourseId": "editorial-20261106-daegu-modern-alley-winter-daytrip",
       "image": {
@@ -526,7 +526,14 @@
           0.27,
           0.67
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 계산예가 전시 안내",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=f8637acf-6ee5-4b87-a51e-bf80d149b527",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "incheon-open-port-winter-daytrip",
@@ -575,7 +582,7 @@
           "name": "짜장면박물관",
           "timeLabel": "점심 이후",
           "stay": "약 40~60분",
-          "description": "옛 공화춘 건물을 활용한 공간에서 차이나타운과 짜장면의 역사를 살펴볼 수 있어요. 음식점에서 본 메뉴를 생활사 전시와 이어 보는 재미가 있어 겨울 실내 관람지로 알맞아요. 다른 전시관과 묶인 관람권을 고를 때는 실제 갈 곳과 휴관 여부를 확인하세요.",
+          "description": "옛 공화춘 건물 안에는 1960년대 주방을 재현한 공간이 있어요. 지금의 배달 가방과 옛 철가방이 어떻게 다른지도 찾아보세요. 화요일부터 일요일까지 오전 9시에 열고 오후 5시 30분에 입장을 마감해요. 문을 닫는 오후 6시까지 둘러보려면 개항장거리보다 먼저 들르세요.",
           "placeId": "1931699",
           "sourceTitle": "짜장면박물관",
           "addr": "인천광역시 제물포구 차이나타운로 56-14",
@@ -657,7 +664,7 @@
       "id": "winter-editorial-incheon-open-port-winter-daytrip",
       "status": "published",
       "publishedAt": "2026-11-06T12:23:04.375Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T12:23:04.375Z",
       "sourceCourseId": "editorial-20261106-incheon-open-port-winter-daytrip",
       "image": {
@@ -693,7 +700,14 @@
           0.09,
           0.33
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "인천관광공사 · 짜장면박물관",
+          "url": "https://itour.incheon.go.kr/thmtour/thmtour/detail.do?cotId=ITA21121015134202600",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gwangju-yangnim-winter-daytrip",
@@ -1774,7 +1788,7 @@
           "name": "오죽헌",
           "timeLabel": "오전",
           "stay": "약 60~90분",
-          "description": "신사임당과 율곡 이이의 이야기가 담긴 고택과 마당을 둘러보며 하루를 시작합니다. 바깥 마당을 오가는 시간이 있으므로 모두 실내라고 생각하지 말고 따뜻하게 입으세요. 당일 개방한 전시 공간에 들러 몸을 녹이며 쉬어 가기 좋습니다.",
+          "description": "오죽헌과 강릉시립박물관은 같은 곳에서 함께 둘러볼 수 있습니다. 율곡 이이에 관심이 있다면 오죽헌 건물과 율곡기념관을 먼저 보고, 강릉의 역사가 궁금하다면 시립박물관에 시간을 더 남겨 두세요. 경포해변으로 떠날 시각을 정해 두면 관람 범위를 고르기 쉽습니다.",
           "placeId": "129784",
           "sourceTitle": "강릉 오죽헌·시립박물관",
           "addr": "강원특별자치도 강릉시 율곡로3139번길 24 (죽헌동)",
@@ -1884,7 +1898,7 @@
       "id": "winter-editorial-gangneung-coast-winter-daytrip",
       "status": "published",
       "publishedAt": "2026-11-06T12:23:04.375Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T12:23:04.375Z",
       "sourceCourseId": "editorial-20261106-gangneung-coast-winter-daytrip",
       "image": {
@@ -1918,7 +1932,14 @@
           3.81,
           4.81
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 오죽헌과 시립박물관",
+          "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b4e76408-f34d-4778-8641-dbcceb340ece",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "sokcho-museum-sea-winter-daytrip",
@@ -2135,7 +2156,7 @@
           "name": "의림지역사박물관",
           "timeLabel": "늦은 오전",
           "stay": "약 60~90분",
-          "description": "의림지 바로 인근에서 저수지의 역사와 제천의 생활사를 함께 살펴봅니다. 방금 본 물길이 농업과 사람들의 삶에 어떤 역할을 했는지 떠올리며 전시를 보면 이해가 깊어집니다. 방문 전 휴관일과 특별전, 체험실 운영 여부를 미리 확인하세요.",
+          "description": "의림지는 오랫동안 제천의 농지에 물을 대던 저수지입니다. 호숫가를 걸으며 물이 어디로 흘러나가는지 살펴본 뒤 박물관으로 가 보세요. 다섯 공간으로 나뉜 전시를 보면서 저수지 아래 마을 사람들이 물을 어떻게 이용했는지 찾아보는 재미가 있습니다.",
           "placeId": "2638587",
           "sourceTitle": "의림지 역사박물관",
           "addr": "충청북도 제천시 의림대로47길 7",
@@ -2223,7 +2244,7 @@
       "id": "winter-editorial-jecheon-uirimji-winter-daytrip",
       "status": "published",
       "publishedAt": "2026-11-06T12:23:04.375Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T12:23:04.375Z",
       "sourceCourseId": "editorial-20261106-jecheon-uirimji-winter-daytrip",
       "image": {
@@ -2257,7 +2278,14 @@
           0.26,
           4.4
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "한국관광공사 · 의림지와 역사박물관",
+          "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=e97d1d22-db67-4687-a56d-131b71b19490",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "seocheon-ecorium-winter-daytrip",
@@ -2819,7 +2847,7 @@
           "name": "오동도",
           "timeLabel": "오전",
           "stay": "약 90~120분",
-          "description": "방파제 길을 건너면 상록숲과 바다 전망을 함께 즐길 수 있는 산책로가 이어집니다. 동백 개화는 날씨에 따라 다르니 꽃이 적어도 초록 잎과 해안 풍경을 보며 걷는 편이 좋습니다. 계단과 경사는 체력에 맞춰 선택하세요.",
+          "description": "섬 안쪽 숲길을 오래 걷고 싶다면 방파제를 건널 때 동백열차를 이용해 보세요. 여수시는 겨울에 열차 운행 시간을 단축합니다. 돌아올 때도 타고 싶다면 섬에 내리면서 마지막 출발 시각을 확인하세요. 동백꽃이 적은 날에도 잎이 푸른 숲과 바다를 함께 볼 수 있습니다.",
           "placeId": "128025",
           "sourceTitle": "한려해상국립공원 (오동도)",
           "addr": "전남광주통합특별시 여수시 오동도로 222",
@@ -2936,7 +2964,7 @@
       "id": "winter-editorial-yeosu-odongdo-winter-daytrip",
       "status": "published",
       "publishedAt": "2026-11-06T12:23:04.375Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T12:23:04.375Z",
       "sourceCourseId": "editorial-20261106-yeosu-odongdo-winter-daytrip",
       "image": {
@@ -2970,7 +2998,14 @@
           1.95,
           0.8
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "여수시 · 오동도 동백열차 안내",
+          "url": "https://yeosu.go.kr/tour/leisure/experience/observation_inst?idx=623&mode=view",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "gyeongju-silla-winter-daytrip",
@@ -3217,7 +3252,7 @@
           "name": "통영삼도수군통제영",
           "timeLabel": "오후",
           "stay": "약 60~90분",
-          "description": "세병관과 주변 공간을 보며 통영의 수군 역사와 공예 배경을 살피는 곳입니다. 실외 마당과 계단을 지나므로 실내 박물관만으로 오해하지 말고, 야간 미디어아트는 별도 행사이니 구분하세요. 개별 전시와 체험 운영은 미리 확인하세요.",
+          "description": "통제영 안에서 먼저 찾을 곳은 세병관입니다. 1605년에 세운 객사로, 통제영을 찾은 손님을 맞던 건물이에요. 정면에서는 길게 뻗은 지붕을 보고 옆으로 옮겨 기둥이 몇 줄로 이어지는지 살펴보세요. 동피랑의 좁은 골목과는 사뭇 다른 공간을 만날 수 있습니다.",
           "placeId": "231923",
           "sourceTitle": "통영 삼도수군통제영",
           "addr": "경상남도 통영시 세병로 27 (문화동)",
@@ -3276,7 +3311,7 @@
       "id": "winter-editorial-tongyeong-harbor-winter-daytrip",
       "status": "published",
       "publishedAt": "2026-11-06T12:23:04.375Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T12:23:04.375Z",
       "sourceCourseId": "editorial-20261106-tongyeong-harbor-winter-daytrip",
       "image": {
@@ -3310,7 +3345,14 @@
           0.27,
           0.43
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "국가유산청 · 통영 세병관",
+          "url": "https://www.heritage.go.kr/heri/cul/culGuidePostDetail.do?ccbaCpno=1113803050000&ccgbGbtype=IND&ccgbGbtypeNo=1&pageNo=1_5_0_0",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "slug": "jeju-seogwipo-winter-daytrip",
@@ -3328,7 +3370,7 @@
           "name": "천지연폭포",
           "timeLabel": "오전",
           "stay": "약 60~90분",
-          "description": "폭포만 보고 나오기보다 진입로의 상록수와 난대림을 함께 살펴보세요. 겨울에도 잎이 남는 숲과 담팔수 자생지는 보호 공간이니 정해진 길로만 다니고 식물을 꺾지 마세요. 비 뒤 젖은 바닥에 주의하고 물에 들어가는 행동은 삼가세요.",
+          "description": "천지연폭포로 들어가는 길에는 겨울에도 잎이 푸른 나무가 많습니다. 담팔수 자생지를 따라 정해진 길로 걸으며 숲도 함께 둘러보세요. 오전에 비가 온다면 시장을 먼저 다녀와도 됩니다. 관람 시간은 오전 9시부터 오후 10시까지이며 마지막 입장은 오후 9시 20분입니다.",
           "placeId": "126438",
           "sourceTitle": "천지연폭포",
           "addr": "제주특별자치도 서귀포시 서홍동 666-1",
@@ -3445,7 +3487,7 @@
       "id": "winter-editorial-jeju-seogwipo-winter-daytrip",
       "status": "published",
       "publishedAt": "2026-11-06T12:23:04.375Z",
-      "updatedAt": "2026-12-26T02:19:27+09:00",
+      "updatedAt": "2026-12-26T02:34:22+09:00",
       "lastReviewedAt": "2026-11-06T12:23:04.375Z",
       "sourceCourseId": "editorial-20261106-jeju-seogwipo-winter-daytrip",
       "image": {
@@ -3479,7 +3521,14 @@
           0.46,
           0.53
         ]
-      }
+      },
+      "visitNotes": [
+        {
+          "title": "제주관광공사 · 천지연폭포 입장 안내",
+          "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500618",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     }
   ]
 }
