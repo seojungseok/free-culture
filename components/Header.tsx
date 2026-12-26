@@ -1,5 +1,6 @@
 import Link from "./IntentLink";
 import { SITE } from "@/lib/site";
+import HomeShortcut from "./HomeShortcut";
 import BackButton from "./BackButton";
 import HeaderNav, { MobileHeaderNav } from "./HeaderNav";
 import { season } from "@/lib/finder";
@@ -28,6 +29,7 @@ export default function Header() {
           <HeaderNav seasonLabel={s.label} />
         </div>
 
+        <HomeShortcut />
         <Link
           href="/search"
           aria-label="검색"

@@ -16,6 +16,9 @@ import {liveEventDeadlines} from '@/lib/event-publication.mjs';
 
 export const metadata: Metadata = {
   ...(publisher ? {other: {'google-adsense-account':'ca-'+publisher}} : {}),
+  manifest: '/weekend.webmanifest',
+  icons: { apple: '/weekend-180.png', icon: '/weekend-192.png' },
+  appleWebApp: { capable:true, title:SITE.name },
   metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.name} · 전국 무료 전시·공연 정보`,
