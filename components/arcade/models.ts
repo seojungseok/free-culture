@@ -1,3 +1,4 @@
+import { emblem } from "./emblems";
 import { spinProgress } from "./round";
 import { ladder } from "./ladder";
 import { shark } from "./shark";
@@ -10,6 +11,8 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
   if (id === "reef") return shark(scene);
   if (bug) return insect(scene, bug);
   if (id === "finger" || id === "catch") return viper(scene, id === "catch");
+  const symbol = emblem(scene, id);
+  if (symbol) return symbol;
   const root = new T.Group();
   scene.add(root);
   const climb = id === "ladder" ? ladder(scene) : null;
@@ -144,33 +147,6 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
       tilt = 0.58;
       break;
     }
-    case "pick":
-    case "slot":
-      for (let i = -1; i <= 1; i++) {
-        const card = new T.Group();
-        root.add(card);
-        card.position.set(i * 1.43, -Math.abs(i) * 0.24, -Math.abs(i) * 0.44);
-        card.rotation.z = -i * 0.37;
-        box(white, 0, 0, 0, 2.36, 3.32, 0.22, 0.14, card);
-        box(i ? black : c, 0, 0, 0.11, 2.1, 3.06, 0.09, 0.1, card);
-        box(gold, 0, 0, 0.21, 0.89, 0.89, 0.13, 0.07, card).rotation.z = 0.785;
-        if (id === "slot") {
-          ball(white, 0.5, 0.92, 0.21, 0.24, card);
-          box(
-            "#375976",
-            -0.29,
-            -0.46,
-            0.38,
-            1.02,
-            1.02,
-            0.12,
-            0.1,
-            card,
-          ).rotation.z = 0.785;
-        }
-        parts.push(card);
-      }
-      break;
     case "bomb":
     case "balloon":
       if (id === "bomb") {
@@ -239,37 +215,8 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
         box(black, s * 0.93, 0.97, 0.91, 0.32, 1.16, 0.29);
       box(white, 0, 0.97, 0.94, 0.66, 0.66, 0.11).rotation.z = 0.785;
       break;
-    case "tap":
-    case "reaction":
-      face(black, 2.21, 0);
-      ring(gold, 2, 0.11, 0.18);
-      face(c, 1.67, 0.41);
-      ring(id === "reaction" ? white : c, 1.54, 0.12, 0.56);
-      for (const s of [-1, 1])
-        box(white, s * 0.21, -s * 0.41, 0.64, 0.49, 1.27, 0.14).rotation.z =
-          -0.61;
-      root.rotation.x = 0.28;
-      tilt = 0.06;
-      break;
-    case "memory":
-    case "number":
-      for (let i = 0; i < 9; i++)
-        parts.push(
-          box(
-            [c, "#3676ef", gold, "#fa587c"][i % 4],
-            ((i % 3) - 1) * 1.38,
-            (1 - Math.floor(i / 3)) * 1.38,
-            0,
-            1.25,
-            1.25,
-            0.71,
-            0.21,
-          ),
-        );
-      root.rotation.z = -0.22;
-      break;
     default: {
-      const wheel = id === "mission" || id === "roulette";
+      const wheel = id === "roulette";
       face(black, 2.18, 0);
       ring(gold, 2.19, 0.13, 0.16);
       for (let i = 0; i < 12; i++) {
@@ -301,31 +248,13 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
           0.39,
         ).rotation.z = Math.PI;
       else {
-        box(
-          id === "stop" ? gold : c,
-          0,
-          0.77,
-          0.23,
-          0.17,
-          1.81,
-          0.17,
-          0.07,
-          knob,
-        );
+        box(c, 0, 0.77, 0.23, 0.17, 1.81, 0.17, 0.07, knob);
         box(gold, 0, 2.48, 0, 0.87, 0.36, 0.46);
       }
       ball(gold, 0, 0, 0.32, 0.41);
       tilt = 0.12;
     }
   }
-  const buttonMaterial =
-    id === "reaction"
-      ? (
-          root.children.find(
-            (o) => o instanceof T.Mesh && o.position.z === 0.41,
-          ) as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>
-        )?.material
-      : undefined;
   const base = root.rotation.x;
   let at = -1,
     initialX = 0,
@@ -371,11 +300,6 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
       (id === "balloon" && active ? 0.54 + m.value * 0.034 : 1) + hit * 0.075,
     );
 
-    if (buttonMaterial)
-      buttonMaterial.color.set(
-        m.phase === "wait" ? red : active ? "#4fff8a" : c,
-      );
-    if (id === "tap" || id === "reaction") root.position.y -= hit * 0.19;
     if (burst.length) {
       const age = Math.max(0, (performance.now() - m.pulse) / 1000);
       const exploded = m.phase === "done";
@@ -429,36 +353,30 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
       }
     }
     const frozen = m.phase === "between" || m.phase === "done";
-    if ((id === "timer" || id === "stop") && (active || frozen)) {
+    if (id === "timer" && (active || frozen)) {
       root.rotation.set(0, 0, 0);
       root.position.y = 0;
       root.scale.setScalar(1);
     }
     knob.rotation.z =
-      id === "stop" && frozen
-        ? -m.value * 1.4
-        : id === "timer" && frozen
-          ? (-m.value * tau) / 5
-          : id === "bomb"
-            ? 0
-            : id === "stop" && active
-              ? -m.value * 1.4
-              : id === "timer" && active && m.value >= 1.5
-                ? (-1.5 * tau) / 5
-                : id === "timer" && active
-                  ? (-m.value * tau) / 5
-                  : spin
-                    ? -t * 12
-                    : id === "vault"
-                      ? active
-                        ? m.value * 0.35 - hit * 0.44
-                        : t * 0.27
-                      : -t * 0.6;
+      id === "timer" && frozen
+        ? (-m.value * tau) / 5
+        : id === "bomb"
+          ? 0
+          : id === "timer" && active && m.value >= 1.5
+            ? (-1.5 * tau) / 5
+            : id === "timer" && active
+              ? (-m.value * tau) / 5
+              : spin
+                ? -t * 12
+                : id === "vault"
+                  ? active
+                    ? m.value * 0.35 - hit * 0.44
+                    : t * 0.27
+                  : -t * 0.6;
     if (id === "voice" && active)
       root.scale.setScalar(0.85 + Math.min(0.32, m.value * 0.006));
     if (id === "bridge")
       parts.forEach((p, i) => (p.position.z = m.used?.includes(i) ? 0.44 : 0));
-    if (id === "memory" || id === "number")
-      parts.forEach((p, i) => (p.position.z = i === m.value ? 0.35 : 0));
   };
 }

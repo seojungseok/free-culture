@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
-import { games, Game } from "./catalog";
+import { games, Game, iconUrl } from "./catalog";
 const groups: Record<string, Game[]> = {
   전체: Object.keys(games) as Game[],
   함께: ["finger", "roulette", "mission", "ladder", "pick", "dice"],
@@ -39,7 +39,7 @@ export default function Shelf() {
                 unoptimized
                 width={600}
                 height={400}
-                src={"/arcade/" + id + ".webp"}
+                src={iconUrl(id)}
                 loading={i < 9 ? "eager" : "lazy"}
                 alt=""
               />

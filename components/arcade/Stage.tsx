@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { Game, Motion } from "./catalog";
+import { iconUrl, type Game, type Motion } from "./catalog";
 export default function Stage({
   id,
   motion,
@@ -198,7 +198,9 @@ export default function Stage({
     <div
       className="absolute inset-0"
       style={{
-        background: pt ? "none" : "center/cover url(/arcade/" + id + ".webp)",
+        background: pt
+          ? "none"
+          : "center/contain no-repeat url(" + iconUrl(id) + ")",
       }}
     >
       {pt && (

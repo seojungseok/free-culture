@@ -200,6 +200,9 @@
   border-radius: 12px;
   border: 1px solid #fff6;
 }
+.board-stop:has(canvas[data-drawn]) .track {
+  display: none;
+}
 .track i {
   position: absolute;
   top: -6px;

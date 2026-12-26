@@ -106,6 +106,7 @@ export const games = {
   ],
 } as const;
 export type Game = keyof typeof games;
+export const iconUrl = (id: Game) => `/arcade/${id}.webp?v=studio1`;
 export type Motion = {
   phase: string;
   count?: number;
