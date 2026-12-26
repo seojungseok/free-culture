@@ -141,8 +141,14 @@ export default function FingerRoulette() {
       if (phaseRef.current !== "idle") return;
       const [x, y] = pos(e);
       const next = { ...fingersRef.current };
+      const board = coords.current;
+      const field = areaRef.current!;
       const near = Object.entries(next).find(
-        ([, f]) => Math.hypot(x - f.x, y - f.y) < 34,
+        ([, f]) =>
+          Math.hypot(
+            ((x - f.x) * field.clientWidth) / board.width,
+            ((y - f.y) * field.clientHeight) / board.height,
+          ) < 34,
       );
       if (near) delete next[Number(near[0])];
       else {
@@ -439,21 +445,22 @@ export default function FingerRoulette() {
           </div>
         )}
 
-        {/* SVG: 손가락 + 뱀 (px 좌표계) */}
+        {/* Normalized positions follow a fold or rotation. The marker itself stays circular. */}
         <svg
-          viewBox={"0 0 " + board.width + " " + board.height}
-          preserveAspectRatio="none"
+          aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
           {/* 손가락 */}
           {Object.entries(shown).map(([id, f]) => {
             const on = Number(id) === chosen;
             const dim = phase === "bitten" && !on;
+            const x = (f.x / board.width) * 100 + "%";
+            const y = (f.y / board.height) * 100 + "%";
             return (
               <g key={id} opacity={dim ? 0.25 : 1}>
                 <circle
-                  cx={f.x}
-                  cy={f.y}
+                  cx={x}
+                  cy={y}
                   r={on ? 40 : 30}
                   fill={`${f.color}${on ? "55" : "22"}`}
                   stroke={f.color}
@@ -461,9 +468,11 @@ export default function FingerRoulette() {
                 />
                 {(on || seats || phase === "bitten" || phase === "hunting") && (
                   <text
-                    x={f.x}
-                    y={f.y + 1}
-                    fontSize="30"
+                    x={x}
+                    y={y}
+                    dy="1"
+                    fontWeight="800"
+                    fontSize="26"
                     textAnchor="middle"
                     dominantBaseline="middle"
                     fill="white"
@@ -478,11 +487,17 @@ export default function FingerRoulette() {
 
         {phase === "bitten" && (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center bg-black/70 py-2">
-            <p className="text-[15px] font-black text-white">콱! 물렸어요!</p>
-            <p className="text-[13px] text-white/60">
+            <p
+              style={{
+                fontSize: "clamp(19px,3.4vmin,32px)",
+                fontWeight: 900,
+                color: "#fff",
+              }}
+            >
               {seats ? chosen : Object.keys(shown).indexOf(String(chosen)) + 1}
-              번 · {task}
+              번 · 콱! 물렸어요!
             </p>
+            <p style={{ color: "#ecf8cc", fontWeight: 700 }}>{task}</p>
           </div>
         )}
       </div>
@@ -497,12 +512,10 @@ export default function FingerRoulette() {
         </button>
       )}
       {phase === "bitten" && (
-        <>
-          <p role="status" className="sr-only">
-            {seats ? chosen : Object.keys(shown).indexOf(String(chosen)) + 1}번
-            · 이번 벌칙은 {task}
-          </p>
-        </>
+        <p role="status" className="sr-only">
+          {seats ? chosen : Object.keys(shown).indexOf(String(chosen)) + 1}번 ·
+          이번 벌칙은 {task}
+        </p>
       )}
       <div className="chase-reset mt-4 flex items-center justify-center gap-2">
         <button
