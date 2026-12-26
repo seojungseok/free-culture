@@ -1,3 +1,4 @@
+import { toothX } from "./round";
 import { water } from "./water";
 import * as T from "three";
 import { toothCount, type Motion } from "./catalog";
@@ -222,7 +223,7 @@ export function shark(scene: T.Scene) {
     teeth.forEach(({ mesh, u, top, index }) => {
       const n = toothCount(m.count || 2);
       if (top) {
-        u = ((index - (n - 1) / 2) * 1.88) / n;
+        u = toothX(index, n);
         mesh.rotation.z = -0.32 * u;
         mesh.rotation.y = -u * 0.45;
         mesh.scale.x = 10 / n;
@@ -237,7 +238,8 @@ export function shark(scene: T.Scene) {
       );
     });
     root.rotation.y = m.phase === "setup" ? 0.24 * Math.sin(t) : 0;
-    root.position.y = -0.19 + 0.043 * Math.sin(t * 2.2);
+    root.position.y =
+      -0.19 + (m.phase === "setup" ? 0.043 * Math.sin(t * 2.2) : 0);
     root.scale.setScalar(
       m.phase === "done"
         ? 1.13 + 0.48 * hit

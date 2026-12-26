@@ -1,7 +1,7 @@
 export const games = {
   finger: [
     "손가락 추격전",
-    "마지막에 잡힌 손가락의 주인이 벌칙을 맡아요.",
+    "두 명 이상 자리를 잡으세요. 마지막에 잡힌 한 명이 벌칙을 맡아요.",
     "#9be768",
   ],
   reef: [
@@ -91,7 +91,7 @@ export const games = {
   ],
   voice: [
     "목소리 대결",
-    "3초 동안 편하게 말하세요. 마이크에 잡힌 최대 음량이 가장 작으면 걸려요.",
+    "3초 동안 편하게 말하세요. 주변 소리를 뺀 최고 점수가 가장 낮으면 걸려요.",
     "#f994d4",
   ],
   number: [
@@ -118,6 +118,8 @@ export type Motion = {
   mild?: boolean;
   used?: number[];
   face?: number;
+  started?: number;
+  until?: number;
 };
 export const random = (n: number) => Math.floor(Math.random() * n);
 export function mix<T>(array: T[]) {

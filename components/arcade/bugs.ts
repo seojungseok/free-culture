@@ -232,7 +232,34 @@ export function insect(scene: T.Scene, kind: Bug) {
   let bite = -1,
     heading = 0,
     prev = new T.Vector2(0.5, 0.5);
+  // Pose the articulated hierarchy off scene. Render one batch per shared
+  // geometry/material instead of a draw call for every leg joint and hair.
+  const batches = new Map<
+    string,
+    T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[]
+  >();
+  root.traverse((node) => {
+    if (!(node instanceof T.Mesh)) return;
+    const key = node.geometry.id + "-" + node.material.id;
+    if (!batches.has(key)) batches.set(key, []);
+    batches.get(key)!.push(node);
+  });
+  scene.remove(root);
+  const poses = Array.from(batches.values(), (parts) => {
+    const batch = new T.InstancedMesh(
+      parts[0].geometry,
+      parts[0].material,
+      parts.length,
+    );
+    batch.frustumCulled = false;
+    batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    scene.add(batch);
+    return { parts, batch };
+  });
+  let prevTime = 0;
   return (t: number, m: Motion, aspect: number) => {
+    const dt = Math.min(0.08, Math.max(0.001, t - prevTime));
+    prevTime = t;
     const pt = m.points?.at(-1);
     if (m.bite && bite < 0) bite = t;
     if (!m.bite) bite = -1;
@@ -245,7 +272,8 @@ export function insect(scene: T.Scene, kind: Bug) {
         dy = pt[1] - prev.y;
       if (Math.hypot(dx, dy) > 0.0001) {
         const d = Math.atan2(-dx, -dy) - heading;
-        heading += Math.atan2(Math.sin(d), Math.cos(d)) * 0.46;
+        heading +=
+          Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-dt * 15));
       }
       prev.set(pt[0], pt[1]);
     } else heading = 0.44 * Math.sin(t * 1.23) - 0.45;
@@ -253,7 +281,8 @@ export function insect(scene: T.Scene, kind: Bug) {
     root.rotation.set(
       0.19 + jump * 0.58,
       0.17 * Math.cos(t * 2) + sway,
-      (heading + sway) * (1 - jump),
+      Math.atan2(Math.sin(heading + sway), Math.cos(heading + sway)) *
+        (1 - jump),
     );
     const base = pt ? (long ? 0.31 : 0.396) : long ? 0.679 : 0.84;
     root.scale.setScalar(base + jump * 1.18);
@@ -283,5 +312,10 @@ export function insect(scene: T.Scene, kind: Bug) {
         p.rotation.z = (-0.32 * Math.cos(t * 6 - i * 0.44) * i) / 15;
       });
     moves.forEach((f) => f(pt ? t : t * 0.38));
+    root.updateMatrixWorld(true);
+    for (const { parts, batch } of poses) {
+      parts.forEach((part, i) => batch.setMatrixAt(i, part.matrixWorld));
+      batch.instanceMatrix.needsUpdate = true;
+    }
   };
 }

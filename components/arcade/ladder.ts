@@ -1,3 +1,4 @@
+import { trace } from "./round";
 import * as T from "three";
 import type { Motion } from "./catalog";
 export function ladder(scene: T.Scene) {
@@ -25,7 +26,7 @@ export function ladder(scene: T.Scene) {
     pads.push(pad);
     group.add(pad);
   }
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 14; i++) {
     const step = new T.Mesh(geo, copper);
     group.add(step);
     rungs.push(step);
@@ -45,31 +46,23 @@ export function ladder(scene: T.Scene) {
       bar.position.x = x(i);
       pads[i].position.set(x(i), -2.35, 0);
       pads[i].material.color.set(
-        (m.phase === "trace" || m.phase === "done") && i === m.exit
-          ? 0xff275a
-          : 0x20d2ab,
+        m.phase === "done" && i === m.exit ? 0xff275a : 0x20d2ab,
       );
     });
     const seq = m.path || [];
     rungs.forEach((r, i) => {
       r.visible = i < seq.length;
       r.scale.y = step;
-      r.position.set(x(seq[i] + 0.5), 1.87 - i * 0.34, 0);
+      if (r.visible)
+        r.position.set(
+          x(seq[i] + 0.5),
+          2.25 - (4.5 * (i + 1)) / (seq.length + 1),
+          0,
+        );
     });
     marble.visible = m.phase === "trace" || m.phase === "done";
     const v = m.phase === "trace" ? m.value : 1;
-    let col = m.used?.at(-1) || 0;
-    for (let i = 0; i < seq.length; i++) {
-      const k = seq[i],
-        delta = col === k ? 1 : col === k + 1 ? -1 : 0;
-      col +=
-        delta *
-        T.MathUtils.smoothstep(
-          v * 4.45,
-          2.25 - (1.87 - i * 0.34) - 0.145,
-          2.25 - (1.87 - i * 0.34) + 0.145,
-        );
-    }
-    marble.position.set(x(col), 2.25 - 4.45 * v, 0.12);
+    const { col, y } = trace(seq, m.used?.at(-1) ?? 0, v);
+    marble.position.set(x(col), y, 0.12);
   };
 }

@@ -60,7 +60,8 @@ export function habitat(
     far: 24,
   });
   light.shadow.camera.updateProjectionMatrix();
-  light.shadow.mapSize.set(768, 768);
+  const size = matchMedia("(pointer:coarse)").matches ? 384 : 768;
+  light.shadow.mapSize.set(size, size);
   light.shadow.bias = -0.0006;
   light.shadow.normalBias = 0.017;
   return () => light.shadow.dispose();

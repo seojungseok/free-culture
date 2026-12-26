@@ -1,3 +1,4 @@
+import { spinProgress } from "./round";
 import { ladder } from "./ladder";
 import { shark } from "./shark";
 import { insect, Bug } from "./bugs";
@@ -243,11 +244,12 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
       face(black, 2.21, 0);
       ring(gold, 2, 0.11, 0.18);
       face(c, 1.67, 0.41);
-      ring(c, 1.54, 0.12, 0.56);
+      ring(id === "reaction" ? white : c, 1.54, 0.12, 0.56);
       for (const s of [-1, 1])
         box(white, s * 0.21, -s * 0.41, 0.64, 0.49, 1.27, 0.14).rotation.z =
           -0.61;
-      root.rotation.x = 0.67;
+      root.rotation.x = 0.28;
+      tilt = 0.06;
       break;
     case "memory":
     case "number":
@@ -316,7 +318,38 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
       tilt = 0.12;
     }
   }
+  const buttonMaterial =
+    id === "reaction"
+      ? (
+          root.children.find(
+            (o) => o instanceof T.Mesh && o.position.z === 0.41,
+          ) as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>
+        )?.material
+      : undefined;
   const base = root.rotation.x;
+  let at = -1,
+    initialX = 0,
+    initialY = 0;
+  const dieAngles = (face: number) => [
+    (-[0, 0, 0, 0, 1, -1, 0][face] * Math.PI) / 2 + 0.09,
+    (-[0, 0, 1, -1, 0, 0, 2][face] * Math.PI) / 2 + 0.09,
+  ];
+  const burst =
+    id === "bomb" || id === "balloon"
+      ? Array.from({ length: 32 }, (_, i) =>
+          box(
+            [c, gold, white, red][i % 4],
+            0,
+            0,
+            2.1,
+            0.09,
+            0.26,
+            0.08,
+            0.03,
+            scene,
+          ),
+        )
+      : [];
   return (t: number, m: Motion, aspect: number) => {
     if (climb) {
       root.visible = m.phase === "setup";
@@ -330,34 +363,97 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
     }
     const spin = m.phase === "spin",
       active = m.phase === "play";
-    root.position.y = 0.09 * Math.sin(t * 2);
+    root.position.y = 0.065 * Math.sin(t * 2);
     root.rotation.y = tilt + 0.16 * Math.sin(t * 1.46);
     root.rotation.x = base + 0.21 + 0.07 * Math.sin(t);
     const hit = Math.max(0, 1 - (performance.now() - m.pulse) / 320);
     root.scale.setScalar(
       (id === "balloon" && active ? 0.54 + m.value * 0.034 : 1) + hit * 0.075,
     );
+
+    if (buttonMaterial)
+      buttonMaterial.color.set(
+        m.phase === "wait" ? red : active ? "#4fff8a" : c,
+      );
+    if (id === "tap" || id === "reaction") root.position.y -= hit * 0.19;
+    if (burst.length) {
+      const age = Math.max(0, (performance.now() - m.pulse) / 1000);
+      const exploded = m.phase === "done";
+      root.visible = !exploded;
+      burst.forEach((chip, i) => {
+        chip.visible = exploded && age < 1.4;
+        if (!chip.visible) return;
+        const a = i * 2.4,
+          r = (2 + (i % 6)) * (1 - Math.exp(-age * 4));
+        chip.position.set(
+          Math.cos(a) * r,
+          Math.sin(a) * r + age * 2 - age * age * 5,
+          1,
+        );
+        chip.rotation.set(a * age, age * 6, a + age * 4);
+        chip.scale.setScalar(1.6 - age);
+      });
+      if (id === "bomb") {
+        knob.rotation.z = 0;
+        root.rotation.z = 0;
+        const left = ((m.until ?? 0) - performance.now()) / 1000;
+        if (active)
+          root.rotation.z = 0.04 * Math.sin(t * 24) * Math.max(0, 1 - left / 6);
+      }
+    }
     if (id === "dice") {
-      if (spin) {
-        root.rotation.x = t * 17;
-        root.rotation.y = t * 12;
+      if (spin && m.face) {
+        if (at !== m.started) {
+          at = m.started!;
+          initialX = 0.52;
+          initialY = tilt + 0.16 * Math.sin((at / 1000) * 1.46);
+        }
+        const p = Math.max(0, Math.min(1, (performance.now() - at) / 1470));
+        const ease = spinProgress(p),
+          [x, y] = dieAngles(m.face);
+        root.rotation.set(
+          initialX + (x + 2 * tau - initialX) * ease,
+          initialY + (y + tau * 2 - initialY) * ease,
+          0.29 * Math.sin(p * 3 * Math.PI) * (1 - p),
+        );
+        root.position.y =
+          0.65 * Math.abs(Math.sin(p * 3.5 * Math.PI)) * (1 - p);
+        root.scale.setScalar(0.9 + 0.1 * ease);
       } else if (m.face) {
-        root.rotation.y =
-          (-[0, 0, 1, -1, 0, 0, 2][m.face] * Math.PI) / 2 + 0.09;
-        root.rotation.x =
-          (-[0, 0, 0, 0, 1, -1, 0][m.face] * Math.PI) / 2 + 0.09;
-      } else root.rotation.x = 0.52;
+        const [x, y] = dieAngles(m.face);
+        root.rotation.set(x, y, 0);
+        root.position.y = 0;
+        root.scale.setScalar(1);
+      } else {
+        root.rotation.set(0.52, root.rotation.y, 0);
+      }
+    }
+    const frozen = m.phase === "between" || m.phase === "done";
+    if ((id === "timer" || id === "stop") && (active || frozen)) {
+      root.rotation.set(0, 0, 0);
+      root.position.y = 0;
+      root.scale.setScalar(1);
     }
     knob.rotation.z =
-      id === "stop" && active
+      id === "stop" && frozen
         ? -m.value * 1.4
-        : id === "timer" && active
+        : id === "timer" && frozen
           ? (-m.value * tau) / 5
-          : spin
-            ? -t * 12
-            : id === "vault"
-              ? m.value * 0.35 + t * 0.27
-              : -t * 0.6;
+          : id === "bomb"
+            ? 0
+            : id === "stop" && active
+              ? -m.value * 1.4
+              : id === "timer" && active && m.value >= 1.5
+                ? (-1.5 * tau) / 5
+                : id === "timer" && active
+                  ? (-m.value * tau) / 5
+                  : spin
+                    ? -t * 12
+                    : id === "vault"
+                      ? active
+                        ? m.value * 0.35 - hit * 0.44
+                        : t * 0.27
+                      : -t * 0.6;
     if (id === "voice" && active)
       root.scale.setScalar(0.85 + Math.min(0.32, m.value * 0.006));
     if (id === "bridge")
