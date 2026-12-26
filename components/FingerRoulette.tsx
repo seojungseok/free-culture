@@ -76,7 +76,7 @@ export default function FingerRoulette() {
   const [chosen, setChosen] = useState<number | null>(null);
   const [frozen, setFrozen] = useState<Record<number, Finger>>({});
 
-  const areaRef = useRef<HTMLDivElement>(null);
+  const markers = useRef<SVGSVGElement>(null);
   const pathStep = useRef<((now: number) => void) | null>(null);
   const impact = useRef(0);
   const countT = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -120,19 +120,13 @@ export default function FingerRoulette() {
 
   const coords = useRef({ width: 1, height: 1 });
   function pos(e: React.PointerEvent): Pt {
-    const r = areaRef.current!.getBoundingClientRect();
+    // Use the overlay itself. Its origin excludes the border around the playfield.
+    const r = markers.current!.getBoundingClientRect();
     if (!Object.keys(fingersRef.current).length)
       coords.current = { width: r.width, height: r.height };
-    return [
-      Math.min(
-        coords.current.width - 19,
-        Math.max(19, ((e.clientX - r.left) * coords.current.width) / r.width),
-      ),
-      Math.min(
-        coords.current.height - 19,
-        Math.max(19, ((e.clientY - r.top) * coords.current.height) / r.height),
-      ),
-    ];
+    const u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const v = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    return [u * coords.current.width, v * coords.current.height];
   }
   function down(e: React.PointerEvent) {
     if (e.button !== 0) return;
@@ -142,12 +136,12 @@ export default function FingerRoulette() {
       const [x, y] = pos(e);
       const next = { ...fingersRef.current };
       const board = coords.current;
-      const field = areaRef.current!;
+      const field = markers.current!.getBoundingClientRect();
       const near = Object.entries(next).find(
         ([, f]) =>
           Math.hypot(
-            ((x - f.x) * field.clientWidth) / board.width,
-            ((y - f.y) * field.clientHeight) / board.height,
+            ((x - f.x) * field.width) / board.width,
+            ((y - f.y) * field.height) / board.height,
           ) < 34,
       );
       if (near) delete next[Number(near[0])];
@@ -358,7 +352,7 @@ export default function FingerRoulette() {
         {["동시에 터치", "한 명씩 자리 선택"].map((label, i) => (
           <button
             key={i}
-            disabled={phase !== "idle"}
+            disabled={phase !== "idle" || (!seats && n > 0)}
             aria-pressed={seats === !!i}
             onClick={() => {
               reset();
@@ -380,38 +374,45 @@ export default function FingerRoulette() {
       <label className="mb-3 flex justify-center gap-2 text-sm">
         <input
           type="checkbox"
+          disabled={phase !== "idle" || (!seats && n > 0)}
           checked={!mild}
           onChange={() => setMild(!mild)}
         />
         물릴 때 화면 앞으로 튀어나오기
       </label>
       <div
-        ref={areaRef}
         onContextMenu={(e) => e.preventDefault()}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
         onLostPointerCapture={up}
-        className={`chase-field relative aspect-[3/4] max-h-[67svh] w-full touch-none select-none overflow-hidden rounded-3xl border border-white/12 bg-[radial-gradient(circle_at_50%_45%,rgba(40,120,60,0.28),transparent_62%)] ring-1 ring-white/10 ${phase === "bitten" && !mild ? "game-shake" : ""}`}
+        className="chase-field relative aspect-[3/4] max-h-[67svh] w-full touch-none select-none overflow-hidden rounded-3xl border border-white/12 bg-[radial-gradient(circle_at_50%_45%,rgba(40,120,60,0.28),transparent_62%)] ring-1 ring-white/10"
         style={{ touchAction: "none" }}
       >
-        <Stage
-          id="finger"
-          sample={(now) => pathStep.current?.(now)}
-          bug={animal === "snake" ? undefined : animal}
-          motion={{
-            phase,
-            value: 0,
-            pulse: impact.current,
-            mild,
-            bite: phase === "bitten",
-            points:
-              phase === "hunting" || phase === "bitten"
-                ? [cursor.current]
-                : undefined,
-          }}
-        />
+        <div
+          className={
+            "absolute inset-0 pointer-events-none " +
+            (phase === "bitten" && !mild ? "game-shake" : "")
+          }
+        >
+          <Stage
+            id="finger"
+            sample={(now) => pathStep.current?.(now)}
+            bug={animal === "snake" ? undefined : animal}
+            motion={{
+              phase,
+              value: 0,
+              pulse: impact.current,
+              mild,
+              bite: phase === "bitten",
+              points:
+                phase === "hunting" || phase === "bitten"
+                  ? [cursor.current]
+                  : undefined,
+            }}
+          />
+        </div>
         {/* 안내 */}
         {n === 0 && phase === "idle" && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-end pb-5 px-3 text-center bg-gradient-to-t from-black/90 via-transparent">
@@ -447,6 +448,7 @@ export default function FingerRoulette() {
 
         {/* Normalized positions follow a fold or rotation. The marker itself stays circular. */}
         <svg
+          ref={markers}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
@@ -502,22 +504,22 @@ export default function FingerRoulette() {
         )}
       </div>
 
-      {seats && phase === "idle" && (
-        <button
-          disabled={n < 2}
-          className="chase-start mt-3 w-full rounded-xl bg-lime-300 py-3 font-bold text-black disabled:opacity-50"
-          onClick={startCount}
-        >
-          {n}명 추적 시작
-        </button>
-      )}
       {phase === "bitten" && (
         <p role="status" className="sr-only">
           {seats ? chosen : Object.keys(shown).indexOf(String(chosen)) + 1}번 ·
           이번 벌칙은 {task}
         </p>
       )}
-      <div className="chase-reset mt-4 flex items-center justify-center gap-2">
+      <div className="chase-reset mt-3 flex items-center justify-center gap-2">
+        {seats && phase === "idle" && (
+          <button
+            disabled={n < 2}
+            className="chase-start flex-1 rounded-xl bg-lime-300 px-2 font-bold text-black disabled:opacity-50"
+            onClick={startCount}
+          >
+            {n}명 추적 시작
+          </button>
+        )}
         <button
           onClick={() => {
             reset();

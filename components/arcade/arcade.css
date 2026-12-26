@@ -1300,14 +1300,19 @@
 .cabinet .preview-kit span {
   font-size: clamp(24px, 14cqmin, 82px);
 }
-.chase-panel:is([data-phase="hunting"], [data-phase="bitten"])
-  :is(.chase-mode, fieldset, label) {
-  display: none;
+/* Keep controls in the same slots from first touch to reveal. A change
+   in the field bounds would move every frozen fingertip on screen. */
+.chase-panel:not([data-phase="idle"]) :is(.chase-mode, fieldset, label) {
+  opacity: 0.65;
+}
+.chase-reset button {
+  height: 46px;
+  padding-block: 0;
+  white-space: nowrap;
 }
 .chase-panel[data-phase="bitten"] .chase-reset button {
   background: #c2ff65;
   color: #0d2015;
-  min-height: 48px;
   width: 100%;
 }
 
@@ -1345,12 +1350,7 @@
 .party.expanded .cabinet .brief p {
   font-size: clamp(12px, 2dvh, 17px);
 }
-.party.expanded
-  .cabinet:has(
-    .arena:not(.preview),
-    .chase-panel:is([data-phase="hunting"], [data-phase="bitten"])
-  )
-  .brief {
+.party.expanded .cabinet:has(.arena:not(.preview)) .brief {
   display: none;
 }
 .party.expanded .cabinet .arena {
@@ -1417,12 +1417,12 @@
   max-height: none;
   flex: 1;
 }
-.party.expanded .chase-panel .chase-reset,
-.party.expanded .chase-panel .chase-start {
+.party.expanded .chase-panel .chase-reset {
   margin: 0;
 }
 .party.expanded .chase-panel .chase-reset button {
-  padding: 8px 18px;
+  height: 42px;
+  padding: 0 12px;
 }
 .party.expanded .chase-panel .chase-mode button,
 .party.expanded .chase-panel fieldset button {
@@ -1437,9 +1437,6 @@
 }
 .party.expanded .chase-panel .chase-start:disabled {
   opacity: 0.5;
-}
-.party.expanded .chase-panel .chase-start {
-  padding: 10px;
 }
 @media (max-height: 740px) {
   .party.expanded .cabinet .roster input,
@@ -1530,30 +1527,23 @@
   .party.expanded.chase .cabinet .brief {
     display: none;
   }
-  .party.expanded
-    .chase-panel:is([data-phase="idle"], [data-phase="counting"]) {
+  .party.expanded .chase-panel {
     display: grid;
     grid-template-columns: minmax(0, 1.95fr) minmax(245px, 1fr);
-    grid-template-rows: 1fr repeat(5, auto) 1fr;
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
     align-items: center;
     gap: 5px 12px;
   }
-  .party.expanded
-    .chase-panel:is([data-phase="idle"], [data-phase="counting"])
-    .chase-field {
+  .party.expanded .chase-panel .chase-field {
     grid-column: 1;
-    grid-row: 1/8;
+    grid-row: 1/7;
     height: 100%;
     min-height: 0;
   }
-  .party.expanded
-    .chase-panel:is([data-phase="idle"], [data-phase="counting"])
-    > *:not(.chase-field) {
+  .party.expanded .chase-panel > *:not(.chase-field) {
     grid-column: 2;
   }
-  .party.expanded
-    .chase-panel:is([data-phase="idle"], [data-phase="counting"])
-    .chase-mode {
+  .party.expanded .chase-panel .chase-mode {
     grid-row: 2;
   }
 }
