@@ -1,5 +1,5 @@
 // components/DateCourseSections.tsx
-// 카페데이트 코스 목록을 "🚶 걸어서 데이트 / 🚗 차량 이동 데이트" 두 줄로 나눠 보여준다.
+// 카페데이트 코스 목록을 "🚶 가까운 세 곳 / 🚗 조금 더 넓게" 두 줄로 나눠 보여준다.
 // 도시·지역 페이지에서 공통으로 사용(서버 렌더 → SEO 친화).
 
 import ScrollRail from "@/components/ScrollRail";
@@ -30,8 +30,8 @@ export default function DateCourseSections({ courses }: { courses: DateCourse[] 
   if (!walk.length && !drive.length) return null;
   return (
     <div className="space-y-9">
-      <Sec emoji="🚶" title="걸어서 데이트" desc="카페·공원·맛집이 걸어서 이어지는 코스" courses={walk} mode="walk" />
-      <Sec emoji="🚗" title="차량 이동 데이트" desc="조금 떨어져 있어 차로 움직이면 편한 코스" courses={drive} mode="drive" />
+      <Sec emoji="🚶" title="가까운 세 곳" desc="두 구간 직선거리 합계 1.5km 이하" courses={walk} mode="walk" />
+      <Sec emoji="🚗" title="조금 더 넓게" desc="두 구간 직선거리 합계 1.5km 초과" courses={drive} mode="drive" />
     </div>
   );
 }

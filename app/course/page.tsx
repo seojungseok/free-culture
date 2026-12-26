@@ -1,7 +1,7 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Band } from "@/components/Band";
 import CourseBrowser from "@/components/CourseBrowser";
 import InjeAutumnCourse from "@/components/InjeAutumnCourse";
 import { filterCourses, getCourseAreaCounts, getCourseCount, slimCourse } from "@/lib/courses";
@@ -31,15 +31,8 @@ export default function CoursePage() {
 
   return (
     <>
-      <Band tone="tint" innerClassName="py-5">
-        <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
-          <span className="text-free">🧭 여행코스</span>
-        </h1>
-        <p className="mt-1 text-[14px] text-ink-soft">
-          전국 여행코스 <span className="whitespace-nowrap">{total.toLocaleString()}개</span> — 기간·테마·지역으로 골라보세요
-        </p>
-      </Band>
-      <div className="mx-auto max-w-6xl px-5 pt-4">
+      <CategoryHeader category="course" description={<>전국 {total}개 코스에서 여행 기간과 테마, 지역을 골라보세요.</>} />
+      <div className="mx-auto max-w-[1280px] px-5 pt-4 sm:px-6 lg:px-8">
         <Link href="/course/theme/hot-springs" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-teal-50 px-5 py-4 text-teal-950">
           <div><h2 className="font-extrabold">하루 온천 여행 10선</h2>
           <p className="mt-1 text-sm">가볍게 즐기는 족욕부터 가족 물놀이까지, 온천과 함께 들를 곳을 골라보세요.</p></div>

@@ -1,9 +1,9 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getPlaceCount, getPlacesSample, getTourAreaCounts, getTypeCounts, slimTours, tourTypeLabel } from "@/lib/tour";
 import PlacesBrowser from "@/components/PlacesBrowser";
-import { Band } from "@/components/Band";
 import InitialIndexPreview from "@/components/InitialIndexPreview";
 
 // 목록은 하루 1회 재생성 → 새 데이터 하루 내 반영
@@ -28,14 +28,7 @@ export default function PlacesPage() {
 
   return (
     <>
-      <Band tone="tint" innerClassName="py-5">
-        <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
-          <span className="text-free">나들이</span>
-        </h1>
-        <p className="mt-1 text-[14px] text-ink-soft">
-          전국 관광지·문화시설·체험 명소 <span className="whitespace-nowrap">{total.toLocaleString()}곳</span> — 지역·유형으로 골라보세요
-        </p>
-      </Band>
+      <CategoryHeader category="places" description={<>관광지와 문화시설 {total.toLocaleString()}곳에서 가고 싶은 지역과 장소를 골라보세요.</>} />
 
       <Suspense fallback={<InitialIndexPreview title="나들이 장소 미리보기" items={preview} />}>
         <PlacesBrowser spots={spots} areas={areas} total={total} typeTotals={getTypeCounts()} />

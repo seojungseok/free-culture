@@ -1,3 +1,4 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import Link from 'next/link';
 import {SIDO_LIST} from '@/lib/classify';
 import {ruralThemes} from '@/lib/experiences.mjs';
@@ -20,10 +21,10 @@ export default function ExperienceDirectory({kind,query={},region=''}:{kind?:Exp
  const size=24,pages=Math.max(1,Math.ceil(records.length/size)),page=Math.min(pages,Math.max(1,Math.floor(Number(queryValue(query,'page'))||1))),shown=records.slice((page-1)*size,page*size);
  const topicHref=(topic?:ExperienceKind)=>{const base=topic?'/experiences/'+topic:'/experiences';return area?topic?base+'?area='+encodeURIComponent(area):experienceRegionHref(area):base;};
  const areaHref=(sido:string)=>kind?'/experiences/'+kind+(sido?'?area='+encodeURIComponent(sido):''):sido?experienceRegionHref(sido):'/experiences';
- return <div className={styles.page}>
+ return <>{!kind && !region && <CategoryHeader category="experiences" description={<> 과학관부터 농어촌 체험까지, 지역별 프로그램과 신청 조건을 살펴보세요.</>} />}<div className={styles.page}>
   <PublicDiscoverySchema title={title} path={path} items={shown.map(item=>({name:experienceEditorial(item).title,url:experienceHref(item)}))}/>
-  <nav className={styles.breadcrumb} aria-label="현재 위치"><Link href="/">홈</Link><span>/</span><Link href="/experiences">체험·교육</Link>{(kind||region)&&<><span>/</span><span>{region||experienceTopics[kind!].short}</span></>}</nav>
-  <header className={styles.hero}><h1>{title}</h1><p>{editorial.introduction}</p></header>
+  {(kind || region) && <><nav className={styles.breadcrumb} aria-label="현재 위치"><Link href="/">홈</Link><span>/</span><Link href="/experiences">체험·교육</Link>{(kind||region)&&<><span>/</span><span>{region||experienceTopics[kind!].short}</span></>}</nav>
+  <header className={styles.hero}><h1>{title}</h1><p>{editorial.introduction}</p></header></>}
   <nav className={styles.topics} aria-label="체험 분야"><Link href={topicHref()} aria-current={!kind?'page':undefined}>전체</Link>{Object.keys(experienceTopics).map(key=><Link key={key} href={topicHref(key as ExperienceKind)} aria-current={key===kind?'page':undefined}>{({family:'가족·청소년',science:'과학관',rural:'농촌·어촌'})[key]}</Link>)}</nav>
   <nav className={styles.regions} aria-label="체험 지역"><Link href={areaHref('')} aria-current={!area?'page':undefined}>전국 <small>{scoped.length}</small></Link>{SIDO_LIST.map(sido=><Link key={sido} href={areaHref(sido)} aria-current={sido===area?'page':undefined}>{sido}<small>{areaCounts.get(sido)}</small></Link>)}</nav>
   <form action={path} className={styles.filters} aria-label="체험 찾기">
@@ -40,5 +41,5 @@ export default function ExperienceDirectory({kind,query={},region=''}:{kind?:Exp
   {kind!=='rural'&&villageCount>0&&<section className={styles.directoryGuide}><h2>체험마을은 예약 문의용 안내로 살펴보세요</h2><p>{area||'전국'} 체험마을 {villageCount.toLocaleString()}곳의 등록 체험과 사진·주소를 따로 모았습니다. 날짜별 모집·운영 상태가 없는 자료여서 현재 접수 중인 프로그램과 섞어 표시하지 않습니다.</p><Link href={villageHref}>농촌·어촌 체험마을 보기</Link></section>}
   <section className={styles.directoryGuide} aria-labelledby="experience-season-guide"><h2 id="experience-season-guide">겨울방학 체험·교육을 고르는 순서</h2><p>{editorial.winterNote}</p>{editorial.winterItems.length>0&&<ul>{editorial.winterItems.map(item=><li key={item.id}><Link href={experienceHref(item)}>{experienceEditorial(item).title}</Link><span> · {item.start}~{item.end}</span></li>)}</ul>}<ol><li>체험 내용에서 관심 있는 활동을 고르고, 실제 참여 가능한 나이와 학년을 확인하세요.</li><li>활동일과 접수기간을 따로 비교하세요. 일정이 남아 있어도 접수가 끝났을 수 있습니다.</li><li>농촌 체험은 계절·예약 인원, 강좌는 재료비·교재비와 보호자 동반 조건까지 확인하세요.</li></ol><p><Link href="/classes/family">어린이·가족 문화·체험 강좌</Link>에서 교육기간과 수강료도 함께 살펴볼 수 있습니다.</p></section>
   <details className={styles.source}><summary>자료 출처와 확인 시각</summary><p>청소년 활동: 성평등가족부 방학 중 프로그램 목록·상세 API · {sourceDate(experienceUpdatedAt.family)}</p><p>농어촌 체험: 한국농어촌공사·한국어촌어항공단 표준데이터 · {sourceDate(experienceUpdatedAt.rural)}</p><p>과학관 교육: 국립중앙과학관·인천학생과학관 공식 일정 · {sourceDate(experienceUpdatedAt.science)}</p><p>마을·과학관 소개와 일부 전경 사진: 한국관광공사 TourAPI. 기관 사진이 없는 프로그램은 안내 이미지를 표시합니다.</p></details>
- </div>;
+ </div></>;
 }

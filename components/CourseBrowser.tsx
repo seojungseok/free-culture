@@ -8,7 +8,6 @@ import { Container } from "@/components/Band";
 import type { CourseCardData } from "@/components/CourseCard";
 
 type SP = { area?: string; duration?: string; theme?: string };
-const CAP = 80;
 const DURATIONS: { key: string; slug: string; label: string }[] = [
   { key: "당일", slug: "day", label: "당일치기" },
   { key: "1박2일", slug: "1n2d", label: "1박2일" },
@@ -75,7 +74,7 @@ export default function CourseBrowser({
           ))}
         </FilterRow>
         <FilterRow label="지역">
-          <Chip onClick={() => go(qs(sp, { area: undefined }))} active={!sp.area} label="전국" count={total} />
+          <Chip onClick={() => go(qs(sp, { area: undefined }))} active={!sp.area} label="전국" count={cnt({area:undefined})} />
           {areas.map((a) => (
             <Chip key={a.area} onClick={() => go(qs(sp, { area: sp.area === a.area ? undefined : a.area }))} active={sp.area === a.area} label={a.area} count={cnt({ area: a.area })} />
           ))}
@@ -100,10 +99,9 @@ export default function CourseBrowser({
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {list.slice(0, CAP).map((c) => <CourseCard key={c.id} course={c} />)}
+            {list.map((c) => <CourseCard key={c.id} course={c} />)}
           </div>
         )}
-        {list.length > CAP && <p className="mt-8 text-center text-[13px] text-ink-faint">상위 {CAP}개 표시 · 필터로 좁혀보세요</p>}
       </Container>
     </div>
   );
@@ -112,6 +110,7 @@ export default function CourseBrowser({
 function Chip({ active, label, count, onClick }: { active: boolean; label: string; count?: number; onClick: () => void }) {
   return (
     <button
+      aria-pressed={active}
       onClick={onClick}
       className={[
         "flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[13px] font-bold transition",

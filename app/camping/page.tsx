@@ -1,3 +1,4 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -51,17 +52,8 @@ export default function CampingPage() {
 
   return (
     <>
-      <Band tone="tint" innerClassName="py-5">
-        <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
-          <span className="text-free">전국 캠핑장 추천</span>
-        </h1>
-        <p className="mt-2 max-w-4xl text-[13.5px] leading-7 text-ink-soft sm:text-[14px]">
-          이번 주말 캠핑장을 찾고 있다면 글램핑, 오토캠핑, 카라반, 일반야영장까지 지역과 시설 기준으로 비교해 보세요. 전기·샤워실·온수 같은 편의시설, 반려동물 동반 여부, 지도와 예약 정보를 함께 확인할 수 있어 가족 나들이나 1박 여행 계획을 세우기 좋습니다. 자주 바뀌지 않는 고캠핑 기반 데이터를 활용해 필요한 정보만 빠르게 살펴볼 수 있습니다.
-        </p>
-        <p className="mt-2 text-[13px] text-ink-faint">
-          전국 캠핑장 <span className="whitespace-nowrap">{total.toLocaleString()}곳</span> — 유형·시설·지역으로 골라보세요 · 출처: 한국관광공사 고캠핑
-        </p>
-        <details className="mt-3 text-[12.5px] leading-6 text-ink-faint">
+      <CategoryHeader category="camping" description={<>전국 캠핑장 {total.toLocaleString()}곳의 숙박 유형과 편의시설을 비교해 보세요. · 한국관광공사 고캠핑</>} />
+      <Band innerClassName="pb-3"><details className="mt-3 text-[12.5px] leading-6 text-ink-faint">
           <summary className="cursor-pointer font-semibold text-ink-soft underline decoration-line underline-offset-2">
             지역별 캠핑장 더보기
           </summary>

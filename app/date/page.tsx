@@ -1,7 +1,9 @@
+import DateThemes from "@/components/DateThemes";
+import CategoryHeader from "@/components/CategoryHeader";
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Band, Container } from "@/components/Band";
+import { Container } from "@/components/Band";
 import DateRegionBrowser from "@/components/DateRegionBrowser";
 import NearbyDateCourses from "@/components/NearbyDateCourses";
 import { SITE } from "@/lib/site";
@@ -11,8 +13,8 @@ export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const n = getDateCourses().length;
-  const title = `내 주변 카페데이트 코스 ${n}곳 — 카페·공원·맛집 반나절 코스`;
-  const description = `내 위치에서 가까운 카페데이트 코스를 걸어서·차로 나눠 찾아보세요. 카페에서 시작해 공원과 맛집까지 이어지는 반나절 데이트 코스 ${n}곳, 지역별로도 볼 수 있어요.`;
+  const title = "전국 데이트 코스 " + n + "개와 물가·정원 산책 데이트 20선";
+  const description = "카페에서 산책을 거쳐 식사로 이어지는 데이트 코스를 지역별로 비교하세요. 물가와 정원에서 둘이 걷기 좋은 길도 소개합니다.";
   return withSearchMetadata({
     title,
     description,
@@ -36,7 +38,7 @@ export default function DateHubPage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "전국 카페데이트 코스",
-    description: `카페·공원·맛집이 가까이 이어지는 반나절 카페데이트 코스 ${all.length}곳`,
+    description: `카페와 산책, 식사를 묶은 데이트 코스 ${all.length}곳`,
     url: `${SITE.url}/date`,
     isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
     about: { "@type": "Thing", name: "카페데이트 코스" },
@@ -67,20 +69,14 @@ export default function DateHubPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(regionsLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <Band tone="tint" innerClassName="py-4">
-        <h1 className="text-[22px] font-black tracking-[-0.02em] text-ink sm:text-[28px]">
-          ☕ <span className="text-free">전국 카페데이트</span>
-        </h1>
-        <p className="mt-1 text-[13.5px] text-ink-soft">
-          카페 → 공원 → 맛집으로 이어지는 반나절 데이트 코스 {all.length}곳
-        </p>
-      </Band>
+      <CategoryHeader category="date" description={<>카페와 산책, 식사를 묶은 전국 {all.length.toLocaleString()}개 코스</>} />
 
 
       <div className="bg-panel">
-        {/* 지역 선택기 — 전국 + 시도. 기본 서울, 걸어서/차량 데이트로 나눠 미리보기.
+        {/* 지역 선택기 — 전국 + 시도. 기본 전국, 구간 거리별로 나눠 미리보기.
             내 위치 찾기 버튼은 지역 탭 바로 아래(잘 보이게) 배치 */}
         <Container className="py-6">
+          <DateThemes />
           <DateRegionBrowser courses={geo} areas={areas} belowTabs={<NearbyDateCourses courses={geo} />} />
         </Container>
 

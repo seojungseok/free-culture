@@ -1,3 +1,4 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import FreeFinder from './FreeFinder';
 import { Suspense } from "react";
 import type { CultureEvent } from "@/lib/types";
@@ -27,7 +28,7 @@ export default function CollectionView({
     meta:`${event.area} · ${fmtRange(event.startDate,event.endDate)} · ${event.place}`}));
   return (
     <>
-      <Band tone="tint" innerClassName="flex flex-wrap items-end justify-between gap-3 py-6">
+      {upcoming ? <CategoryHeader category="free" description={subtitle} action={<ShareLinkButton label="이 목록 공유" size="md" />} /> : <Band tone="tint" innerClassName="flex flex-wrap items-end justify-between gap-3 py-6">
         <div>
           <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
             {title}
@@ -37,7 +38,7 @@ export default function CollectionView({
           )}
         </div>
         <ShareLinkButton label="이 목록 공유" size="md" />
-      </Band>
+      </Band>}
       <div className="bg-panel">
         <Container className="pb-10 pt-6">
           {children}

@@ -1,3 +1,4 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {SITE} from '@/lib/site';
@@ -19,15 +20,14 @@ export default function SkiStays(){
   {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['홈',''],['겨울여행','/winter-travel'],['스키장','/ski-stays']].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:SITE.url+path}))},
   {'@context':'https://schema.org','@type':'ItemList',numberOfItems:stays.length,itemListElement:stays.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.resort,url:url+'/guides/'+titles[s.id].slug}))}
  ];
- return <article className={styles.guide}>
+ return <><CategoryHeader category="ski-stays" description={<>전국 스키장 12곳의 슬로프 난이도와 주변 시설, 예상 경비를 비교해 보세요.</>} /><article className={styles.guide}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
   <nav aria-label="현재 위치"><Link href="/">홈</Link> / <Link href="/winter-travel">겨울여행</Link> / 스키장</nav>
   <header className={styles.album}>
     <img src="/ski-photos/14.webp" srcSet="/ski-photos/14-w640.webp 640w, /ski-photos/14.webp 1200w" sizes="(max-width:640px) 95vw, 992px" width="1200" height="800" fetchPriority="high" alt="아침 스키 강습을 담은 AI 연출 이미지"/>
     <div>
     <span>겨울 여행 가이드</span>
-    <h1>전국 스키장<br/>12곳 비교</h1>
-    <p>주소와 코스별 난이도, 주변 시설</p>
+    <strong className="block text-2xl font-black">첫 강습부터 야간 스키까지</strong>
     </div>
     <small>AI 연출</small>
   </header>
@@ -38,5 +38,5 @@ export default function SkiStays(){
    <p>퇴근 후에는 <Link href="/ski-stays/guides/gyeonggi-afterwork">곤지암과 지산의 야간 코스</Link>를 비교해 보세요. 아이와 눈썰매도 탈 계획이라면 <Link href="/ski-stays/guides/gangwon-sled-comparison">홍천과 평창의 눈썰매장</Link>에서 보호자 표가 필요한지 먼저 확인하세요.</p>
   </section>
   <Compare titles={titles}/>
- </article>;
+ </article></>;
 }

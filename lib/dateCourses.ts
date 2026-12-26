@@ -61,6 +61,7 @@ export function cityOf(addr: string): string {
 
 /** 거리 표기 — 1km 미만은 m 단위 */
 export function distLabel(km: number): string {
+  if (km < 0.01) return "10m 미만";
   return km < 1 ? `${Math.round(km * 100) * 10}m` : `${km.toFixed(1)}km`;
 }
 /** 도보 소요(분) */

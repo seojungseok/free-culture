@@ -1,9 +1,9 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getAllEvents, slimForClient } from "@/lib/data";
 import DateBrowser from "@/components/DateBrowser";
-import { Band } from "@/components/Band";
 import InitialIndexPreview from "@/components/InitialIndexPreview";
 import { todayYmd } from "@/lib/dates";
 import { fmtRange } from "@/lib/format";
@@ -24,14 +24,7 @@ export default function EventsPage() {
     .map((event) => ({ href: `/event/${event.id}`, title: event.title, meta: `${event.area} · ${fmtRange(event.startDate, event.endDate)} · ${event.place || "장소 확인 필요"}` }));
   return (
     <>
-      <Band tone="tint" innerClassName="py-5">
-        <h1 className="text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[30px]">
-          전국 <span className="text-free">문화행사</span>
-        </h1>
-        <p className="mt-1 text-[14px] text-ink-soft">
-          무료·저렴 전시·공연·축제를 날짜·지역·분야·가격으로 골라보세요
-        </p>
-      </Band>
+      <CategoryHeader category="events" description={<>전시와 공연, 축제를 지역과 날짜, 관람료로 찾아보세요.</>} />
       <Suspense fallback={<InitialIndexPreview title="현재 등록된 문화행사" items={preview} />}>
         <DateBrowser events={events} openFilters />
       </Suspense>

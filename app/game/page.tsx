@@ -1,3 +1,4 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import GameShare from "@/components/GameShare";
@@ -44,16 +45,10 @@ const GAMES = [
 
 export default function GameHub() {
   return (
-    <div className="min-h-[80vh] bg-[#0b0b18] bg-[radial-gradient(circle_at_20%_0%,rgba(120,0,180,0.25),transparent_45%),radial-gradient(circle_at_90%_20%,rgba(0,180,255,0.18),transparent_40%)] text-white">
+    <><CategoryHeader category="game" description={<>함께 갈 곳은 사다리로 정하고, 기다리는 동안 사진 짝 맞추기에 도전해 보세요.</>} /><div className="min-h-[80vh] bg-[#0b0b18] bg-[radial-gradient(circle_at_20%_0%,rgba(120,0,180,0.25),transparent_45%),radial-gradient(circle_at_90%_20%,rgba(0,180,255,0.18),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto w-full max-w-[980px] px-5 py-10 sm:px-6">
-        <p className="text-[12px] font-black uppercase tracking-[0.25em] text-lime-300">FREE MINI GAMES</p>
-        <h1 className="mt-2 text-[30px] font-black leading-tight tracking-tight sm:text-[40px]">
-          오늘의 <span className="bg-gradient-to-r from-fuchsia-400 to-lime-300 bg-clip-text text-transparent">독박</span>은 누구?
-        </h1>
-        <p className="mt-2 max-w-[560px] text-[15px] text-white/70">
-          주말 나들이를 앞두고 갈 곳이 고민이라면 후보를 적어 사다리를 타 보세요. 공연을 기다리는 동안엔 사진 짝 맞추기로 기록에 도전해 보세요.
-        </p>
+      <div className="mx-auto w-full max-w-[980px] px-5 py-3 sm:px-6">
+
         <div className="mt-4">
           <GameShare label="🔗 독박게임 공유하기" text="🎯🪜🎲💣🎡👆⚡🖼️🎈⏱️🎒🔥🎤🔢🧠 룰렛·사다리·배낭 기억하기·데시벨·숫자폭탄·기억력 등! 무료 독박게임 18종" />
         </div>
@@ -79,6 +74,6 @@ export default function GameHub() {
 
         <p className="mt-8 text-center text-[12px] text-white/40">✦ 게임을 고르면 각자 짧은 규칙이 있어요 · 한 번의 클릭, 피할 수 없는 운명 ✦</p>
       </div>
-    </div>
+    </div></>
   );
 }

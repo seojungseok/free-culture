@@ -1,3 +1,4 @@
+import {dateStories, dateHref, themeHref} from "@/lib/dateStories";
 import stayGuides from '@/data/stay-guides.json';
 import snowGuides from '@/data/ski-guides.json';
 import skiStays from '@/data/ski-stays.json';
@@ -218,6 +219,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...campRegionRoutes,
     ...courseAreaRoutes,
     ...dateRoutes,
+    ...[themeHref("water"),themeHref("garden"),...dateStories.map(dateHref)].map(path=>({url:base+path,changeFrequency:"monthly" as const,priority:0.6})),
     ...getPetTravelPlaces().map(p => ({url: `${base}/pet-travel/${p.id}`, lastModified:p.enrichedAt, changeFrequency: "weekly" as const})),
     // 2) 발행글 있는 상세 (최신 lastmod — 새 글 우선 크롤)
     ...articleSpotRoutes,

@@ -1,7 +1,8 @@
+import CategoryHeader from "@/components/CategoryHeader";
 import { withSearchMetadata } from '@/lib/searchMetadata';
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Band, Container } from "@/components/Band";
+import { Container } from "@/components/Band";
 import KidCoursesBrowser from "@/components/KidCoursesBrowser";
 import { kidCoursesLite, kidAreaCounts } from "@/lib/kidCourses";
 import { SITE } from "@/lib/site";
@@ -54,19 +55,7 @@ export default function KidsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       {/* 히어로 */}
-      <Band tone="tint" innerClassName="py-6">
-        <div className="flex items-center gap-1.5 text-[22px]">
-          <span>🦁</span><span>🎡</span><span>🔬</span><span>🌳</span><span>🎪</span>
-        </div>
-        <h1 className="mt-2 text-[24px] font-black tracking-[-0.02em] text-ink sm:text-[32px]">
-          아이와 <span className="text-free">함께</span>
-        </h1>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">
-          지역별 아이 동반 장소를 먼저 살펴보고, 테마 코스로 하루 일정을 비교해 보세요.
-          <br className="hidden sm:block" />
-          이동거리와 운영 조건은 각 장소 상세에서 확인하세요.
-        </p>
-      </Band>
+      <CategoryHeader category="kids" description={<>아이와 갈 만한 곳을 지역별로 찾고, 하루 코스도 함께 살펴보세요.</>} />
 
       <Container className="py-5"><Link href="/playgrounds" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-5 py-3 text-sm font-bold text-free">어린이 놀이터·물놀이터 찾기 →</Link></Container>
 
