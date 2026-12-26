@@ -16,9 +16,9 @@ type Props = { extraGroups: {title:string;href:string;items:HomeItem[]}[]; perfo
 const savedKey = SAVED_KEY;
 const regionalAreas: Record<string, string[]> = { 충청: ["충북", "충남", "대전", "세종"], 경상: ["경북", "경남", "부산", "대구", "울산"], 전라: ["전북", "전남", "광주"], 전국: [] };
 const categories = [
-  ["🎭","문화행사","/events"],["❄️","겨울여행","/winter-travel"],["🔬","체험·교육","/experiences"],["🎟️","무료행사","/free"],
-  ["🌿","나들이","/places"],["🗺️","여행코스","/course"],["🚌","시티투어","/city-tour"],["🎿","스키장","/ski-stays"],
-  ["🛝","놀이터","/playgrounds"],["👨‍👩‍👧","아이와 함께","/kids"],["🐾","반려동물 여행","/pet-travel"],["💛","데이트","/date"],
+  ["🎭","문화행사","/events"],["🎟️","무료행사","/free"],["🔬","체험·교육","/experiences"],["🌿","나들이","/places"],
+  ["🗺️","여행코스","/course"],["🚌","시티투어","/city-tour"],["❄️","겨울여행","/winter-travel"],["🎿","스키장","/ski-stays"],
+  ["👨‍👩‍👧","아이와 함께","/kids"],["🛝","놀이터","/playgrounds"],["🐾","반려동물 여행","/pet-travel"],["💛","데이트","/date"],
   ["⛺","캠핑","/camping"],["🧺","캠핑요리","/weekend-prep"],["🍽️","맛집탐방","/food"],["🎮","미니게임","/game"],
 ];
 
