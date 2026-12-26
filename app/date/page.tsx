@@ -1,3 +1,4 @@
+import { formatDateDistance } from "@/lib/dateDistance";
 import indoor from "@/data/date-indoor.json";
 import {dateStories,dateHref} from "@/lib/dateStories";
 import DatePicker, {type DatePick} from "@/components/DatePicker";
@@ -37,7 +38,8 @@ export default function DateHubPage() {
   const queues = Array.from(new Set(indoor.map(s=>s.area))).map(area=>indoor.filter(s=>s.area===area));
   const places = Array.from({length:Math.max(...queues.map(q=>q.length))},(_,i)=>queues.map(q=>q[i]).filter(Boolean)).flat();
   const picks:DatePick[] = [
-    ...places.map(s=>({category:s.type,area:s.area,district:s.place.addr+" "+s.place.title,title:s.title,
+    ...places.map(s=>({category:s.type,area:s.area,district:[s.place.addr,s.place.title,s.second.addr,s.second.title,s.second.kind].join(" "),title:s.title,
+      route:{first:s.place.title,second:s.second.title,detail:[s.second.kind,formatDateDistance(s.second.meters),s.second.travel].filter(Boolean).join(" · ")},
       subtitle:s.lead,image:s.place.image,href:"/date/indoor/"+s.id})),
     ...dateStories.map(s=>({category:s.theme,area:s.area,district:s.city+" "+s.park.title+" "+s.cafe.title,title:s.title,
       subtitle:s.lead,image:s.park.image||s.cafe.image,href:dateHref(s)})),
@@ -80,7 +82,7 @@ export default function DateHubPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(regionsLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <CategoryHeader category="date" description="실내 전시부터 산책까지, 둘이 갈 곳을 찾아보세요." />
+      <CategoryHeader category="date" description="전시를 보고 카페로, 산책을 마치고 식당으로. 둘이 함께 갈 코스를 골라보세요." />
 
 
       <div className="bg-panel">
@@ -92,7 +94,7 @@ export default function DateHubPage() {
           <details className="rounded-xl border border-line bg-white p-4">
             <summary className="cursor-pointer font-bold">전국 실내 데이트 {places.length}편 한눈에 보기</summary>
             <div className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-              {places.map(s=><Link prefetch={false} key={s.id} className="py-1 hover:underline" href={"/date/indoor/"+s.id}>{s.area} · {s.title}</Link>)}
+              {places.map(s=><Link prefetch={false} key={s.id} className="py-1 hover:underline" href={"/date/indoor/"+s.id}>{s.area} · {s.place.title} → {s.second.title}</Link>)}
             </div>
           </details>
         </Container>

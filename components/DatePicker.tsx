@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect, type ReactNode } from "react";
 
 export interface DatePick {
+  route?: { first: string; second: string; detail: string };
   title:string; href:string; area:string; image:string; category:string; subtitle:string; district:string;
 }
 const filters = [
@@ -78,7 +79,14 @@ export default function DatePicker({picks,cafes}:{picks:DatePick[];cafes:ReactNo
         <div className="min-w-0 p-3 sm:p-4">
           <span className="text-xs font-bold text-teal-800">{p.area} · {indoor(p)?"실내 "+p.category:filters.find(([id])=>p.category===id)?.[1]}</span>
           <h3 className="mt-1 line-clamp-3 break-keep text-base font-extrabold leading-snug text-ink">{p.title}</h3>
-          <p className="mt-1.5 line-clamp-1 sm:line-clamp-2 text-sm leading-5 text-ink-soft">{p.subtitle}</p>
+          {p.route ? <div className="mt-2 border-t border-line pt-2 text-sm leading-5">
+            <ol className="space-y-1">
+              {[p.route.first,p.route.second].map((name,i)=><li className="flex gap-1.5 break-keep text-ink-soft" key={name}>
+                <span className="shrink-0 font-bold text-teal-800">{i+1}.</span>{name}
+              </li>)}
+            </ol>
+            <p className="mt-1 text-xs font-bold text-teal-800">{p.route.detail}</p>
+          </div> : <p className="mt-1.5 line-clamp-1 sm:line-clamp-2 text-sm leading-5 text-ink-soft">{p.subtitle}</p>}
         </div>
       </Link>)}
     </div>

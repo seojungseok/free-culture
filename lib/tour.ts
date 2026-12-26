@@ -30,7 +30,12 @@ const DUPE_MAP = (dupeData as unknown as { ids: Record<string, string> }).ids ||
 const DUPE = new Set(Object.keys(DUPE_MAP));
 // Same attraction and address with two TourAPI IDs: retain the record with fuller visit facts.
 const SAME_PLACE_TARGET: Record<string, string> = { "3353336": "2774564" };
-const RAW = (data.spots || []).map((spot) => ({ ...spot, addr: displayAddress(spot.addr, spot.area) }));
+const RAW = (data.spots || []).map((spot) => {
+  // 인천투어 ITD21122913472152590. 원본이 국내 좌표로 수정되면 보정하지 않는다.
+  const fix = spot.id === "3456754" && spot.area === "인천" && spot.addr.includes("장제로 267") &&
+    Number(spot.mapy) < 33 ? { mapx: "126.73076450122", mapy: "37.5093266840179" } : {};
+  return { ...spot, ...fix, addr: displayAddress(spot.addr, spot.area) };
+});
 const LIVE = RAW.filter((s) => !DUPE.has(s.id) && !SAME_PLACE_TARGET[s.id]);
 
 /** 이 장소가 캠핑으로 분리됐는지(상세 페이지 301 판단용) */
