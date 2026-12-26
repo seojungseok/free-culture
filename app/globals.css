@@ -188,6 +188,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:110p
 .site-header-inner{padding-left:max(.75rem,env(safe-area-inset-left));padding-right:max(.75rem,env(safe-area-inset-right))}
 @media(min-width:640px){.site-header-inner{padding-left:max(1.5rem,env(safe-area-inset-left));padding-right:max(1.5rem,env(safe-area-inset-right))}}
 @media(min-width:1024px){.site-header-inner{padding-left:max(2rem,env(safe-area-inset-left));padding-right:max(2rem,env(safe-area-inset-right))}}
+@media(min-width:1280px){.site-header-inner{max-width:1280px;gap:8px}}
+@media(max-width:409px){
+  .site-header-inner{gap:0}
+  .site-header-inner>button[aria-label="이전 화면으로"]+a>svg{display:none}
+  .site-header-inner .font-logo{font-size:16px}
+  .site-header-inner .home-shortcut>span{padding-inline:5px}
+}
+@media(max-width:349px){
+  .site-header-inner .home-shortcut svg{display:none}
+}
 @media(max-width:330px){.site-header-inner{gap:0}.site-header-inner>a[aria-label$=" 홈"]{gap:4px}.site-header-inner .font-logo{font-size:16px}.site-header-inner>a[aria-label$=" 홈"]>svg{width:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 

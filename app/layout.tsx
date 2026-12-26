@@ -16,8 +16,8 @@ import {liveEventDeadlines} from '@/lib/event-publication.mjs';
 
 export const metadata: Metadata = {
   ...(publisher ? {other: {'google-adsense-account':'ca-'+publisher}} : {}),
-  manifest: '/weekend.webmanifest',
-  icons: { apple: '/weekend-180.png', icon: '/weekend-192.png' },
+  manifest: '/weekend.webmanifest?v=2',
+  icons: { apple: '/weekend-type-180.png', icon: '/weekend-type-192.png' },
   appleWebApp: { capable:true, title:SITE.name },
   metadataBase: new URL(SITE.url),
   title: {
@@ -75,6 +75,21 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className="bg-white font-sans antialiased">
+        {/* Keep the one-shot mobile install event even if it precedes hydration. */}
+        <script dangerouslySetInnerHTML={{__html: `
+          if (/Android|Mobi/i.test(navigator.userAgent) && !window.weekendInstallListener) {
+            window.weekendInstallListener = true;
+            window.addEventListener('beforeinstallprompt', function (event) {
+              if (matchMedia('(display-mode: standalone)').matches) return;
+              event.preventDefault();
+              window.weekendInstall = event;
+            });
+            window.addEventListener('appinstalled', function () {
+              delete window.weekendInstall;
+              window.weekendInstalled = true;
+            });
+          }
+        `}} />
         <DeferredFonts />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
