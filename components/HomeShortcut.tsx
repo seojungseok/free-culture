@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 type InstallRequest = Event & {
   prompt: () => Promise<void>;
@@ -103,7 +104,7 @@ export default function HomeShortcut(){
               onClick={()=>setApple(Boolean(i))}>{label}</button>)}
           </div>}
           <Instructions apple={apple} desktop={desktop}/>
-          {!desktop && pathname!=='/' && <p className="text-sm leading-6">첫 화면으로 바로 열려면 <a className="font-bold text-blue-800 underline" href="/">홈으로 이동</a>한 뒤 추가하세요.</p>}
+          {!desktop && pathname!=='/' && <p className="text-sm leading-6">첫 화면으로 바로 열려면 <Link className="font-bold text-blue-800 underline" href="/" onClick={()=>help.current?.close()}>홈으로 이동</Link>한 뒤 추가하세요.</p>}
         </>)}
       <button type="button" onClick={()=>help.current?.close()} className="mt-3 min-h-11 w-full rounded-xl bg-blue-50 font-bold text-blue-900">닫기</button>
     </dialog>
