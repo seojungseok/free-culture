@@ -22,7 +22,7 @@ const categories = {
 
 export default function CategoryHeader({category, description, action}: {
   category: keyof typeof categories;
-  description: ReactNode;
+  description?: ReactNode;
   action?: ReactNode;
 }) {
   const [icon, name, backgroundColor] = categories[category];
@@ -30,9 +30,9 @@ export default function CategoryHeader({category, description, action}: {
     <header className="border-b border-line bg-white text-ink">
       <Container className="flex flex-wrap items-center justify-between gap-2 py-4 sm:py-5">
         <div className="grid min-w-0 grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 sm:gap-x-4">
-          <span aria-hidden="true" className="grid size-10 place-items-center rounded-2xl text-xl sm:row-span-2 sm:size-14 sm:text-[27px]" style={{ backgroundColor }}>{icon}</span>
+          <span aria-hidden="true" className={`grid size-10 place-items-center rounded-2xl text-xl sm:size-14 sm:text-[27px] ${description ? "sm:row-span-2" : ""}`} style={{ backgroundColor }}>{icon}</span>
           <h1 className="text-[23px] font-black leading-tight tracking-tight sm:text-[28px]">{name === "데이트" ? "데이트 코스" : name}</h1>
-          <p className="col-span-2 break-keep text-sm leading-6 text-ink-soft sm:col-span-1 sm:col-start-2">{description}</p>
+          {description && <p className="col-span-2 break-keep text-sm leading-6 text-ink-soft sm:col-span-1 sm:col-start-2">{description}</p>}
         </div>
         {action}
       </Container>

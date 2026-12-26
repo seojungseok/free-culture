@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useMemo, type ReactNode } from "react";
 
 export interface DatePick {
   route?: { first: string; second: string; detail: string };
@@ -42,8 +42,19 @@ export default function DatePicker({picks,cafes}:{picks:DatePick[];cafes:ReactNo
     if(show>12) params.set("show",String(show));
     window.history.replaceState(null,"",params.size?"/date?"+params:"/date");
   }
-  const results=picks.filter(p=>matches(p,theme) && (area==="전국"||p.area===area) &&
-    (p.title+p.area+p.district+p.subtitle).replace(/\s/g,"").includes(query.replace(/\s/g,"")));
+  // Count all matches before applying the selected region or display limit.
+  const byArea = useMemo(() => {
+    const term = query.replace(/\s/g, "");
+    const groups = new Map<string, DatePick[]>(regions.map(name => [name, []]));
+    for (const pick of picks) {
+      if (!matches(pick, theme)) continue;
+      if (term && !(pick.title + pick.area + pick.district + pick.subtitle).replace(/\s/g, "").includes(term)) continue;
+      groups.get("전국")!.push(pick);
+      groups.get(pick.area)?.push(pick);
+    }
+    return groups;
+  }, [picks, theme, query]);
+  const results = byArea.get(area) ?? [];
   const heading=filters.find(([id])=>id===theme)?.[1];
   return <>
     <div className="mb-4 space-y-3 rounded-2xl border border-line bg-white p-3 sm:p-5">
@@ -54,12 +65,28 @@ export default function DatePicker({picks,cafes}:{picks:DatePick[];cafes:ReactNo
       <div role="group" aria-label="데이트 종류" className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap sm:gap-1.5">
         {filters.map(([id,label])=><button className={chip(theme===id)+" whitespace-nowrap"} key={id} aria-label={label} aria-pressed={theme===id} onClick={()=>choose(id,area)}><span className="min-[390px]:hidden">{({indoor:"실내",water:"물가",garden:"정원",cafe:"카페",전시:"전시",문화:"문화"} as Record<string,string>)[id]||label}</span><span className="hidden min-[390px]:inline">{id==="indoor"?"실내":label}</span></button>)}
       </div>
-      <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_auto] items-center gap-1 border-t border-line pt-3 sm:flex sm:flex-wrap sm:gap-1.5" role="group" aria-label="데이트 지역">
-        {regions.slice(0,4).map(a=><button key={a} aria-pressed={area===a} onClick={()=>choose(theme,a)} className={chip(area===a)}>{a}</button>)}
-        <select className={"min-h-10 max-w-full rounded-xl border px-1 text-xs font-bold sm:px-2 sm:text-sm "+(regions.slice(0,4).includes(area)?"border-line":"border-teal-800 bg-teal-50 text-teal-900")} aria-label="다른 지역 선택" value={regions.slice(0,4).includes(area)?"":area} onChange={e=>choose(theme,e.target.value)}>
-          <option value="" disabled>다른 지역</option>
-          {regions.slice(4).map(a=><option key={a}>{a}</option>)}
-        </select>
+      <div
+        role="group"
+        aria-label="데이트 지역"
+        className="grid grid-cols-3 gap-1.5 border-t border-line pt-3 min-[350px]:grid-cols-4 min-[540px]:grid-cols-6 lg:grid-cols-9"
+      >
+        {regions.map(name => {
+          const selected = area === name;
+          const count = byArea.get(name)?.length ?? 0;
+          return (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={selected}
+              aria-label={name + " " + count + "개"}
+              onClick={() => choose(theme, name)}
+              className={chip(selected) + " inline-flex items-center justify-center gap-1 whitespace-nowrap tabular-nums"}
+            >
+              {name}
+              <span className={selected ? "text-white/90" : "text-slate-500"}>{count}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
     {theme==="cafe" && !query && area==="전국" && <div className="mb-5">{cafes}</div>}
