@@ -27,7 +27,7 @@ for (const [w, h] of [
       center,
       target,
     ];
-    const sample = chasePath(path, w, h);
+    const sample = chasePath(path, w, h, true);
     const point = [0, 0];
     const length = path
       .slice(1)

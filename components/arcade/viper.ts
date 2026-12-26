@@ -214,8 +214,10 @@ export function viper(scene: T.Scene, gold: boolean) {
       : smooth(age / STRIKE_SECONDS) * (1 - smooth((age - 0.56) / 0.55));
     const x = pt ? (pt[0] - 0.5) * 6 * aspect : 0.38 * Math.sin(t * 0.9);
     const y = pt ? (0.5 - pt[1]) * 6 : 0.35 + 0.13 * Math.cos(t * 1.3);
-    const scale = pt ? (gold ? 0.56 : 0.74) : 1.12;
-    const step = (scale * 6.6) / links;
+    // Fit to the shorter side in portrait so the head never fills a lane.
+    const fit = Math.min(1, Math.max(0.78, aspect));
+    const scale = fit * (pt ? (gold ? 0.47 : 0.49) : 0.9);
+    const step = (scale * 7.25) / links;
     // Keep the travelling spine on the floor during a strike. Only the
     // front coils lift towards the camera, then settle back on their path.
     if (!pt || !wasTracking) {
@@ -225,8 +227,9 @@ export function viper(scene: T.Scene, gold: boolean) {
           x +
             Math.sin(u * 8.5 + 0.75 * Math.sin(t * 0.74)) *
               smooth(u * 5) *
-              1.36,
-          y - u * 3.6,
+              1.12 *
+              fit,
+          y - u * 3.15 * fit,
           0.59 - smooth(u * 3) * 0.5,
         );
       }
@@ -296,7 +299,7 @@ export function viper(scene: T.Scene, gold: boolean) {
       heading = Math.atan2(Math.sin(heading), Math.cos(heading));
       for (let i = 0; i <= links; i++) {
         const p = chain[i];
-        p.z = 0.02 + 0.43 * (1 - smooth(i / 13));
+        p.z = -0.267 + scale * radius[i] + 0.32 * (1 - smooth(i / 14));
       }
     }
     // Filter only the body. The head stays exactly on the touch target.
@@ -340,10 +343,10 @@ export function viper(scene: T.Scene, gold: boolean) {
     }
     pos.needsUpdate = normal.needsUpdate = true;
     skull.position.set(x * (1 - jump), y * (1 - jump), chain[0].z + jump * 2);
-    const headScale = pt ? scale * (gold ? 0.69 : 0.79) : scale;
-    skull.scale.setScalar(headScale + (2.45 - headScale) * jump);
+    const headScale = pt ? scale * 0.66 : scale;
+    skull.scale.setScalar(headScale + (1.72 * fit - headScale) * jump);
     skull.rotation.z = pt ? heading * (1 - jump) : Math.sin(t) * 0.1;
-    skull.rotation.x = pt ? 1.12 * (1 - jump) : 0.29;
+    skull.rotation.x = pt ? 1.28 * (1 - jump) : 0.29;
     skull.rotation.y = pt ? 0 : 0.29 * Math.sin(t * 0.92);
     const close = smooth((age - STRIKE_SECONDS) / 0.12);
     const gape = jump * (0.87 - 0.6 * close) + (!pt ? 0.19 : 0) + 0.035;

@@ -262,7 +262,7 @@ export default function FingerRoulette() {
     }
     way.push(center, [snap[target].x, snap[target].y]); // 마지막에만 정확히 물기
 
-    const at = chasePath(way, rect.width, rect.height);
+    const at = chasePath(way, rect.width, rect.height, animal === "snake");
     const targets = Object.values(snap);
     const h: Pt = [0, 0];
     impact.current = 0;

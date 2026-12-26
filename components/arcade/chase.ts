@@ -4,7 +4,12 @@ type Pt = [number, number];
 
 // Build a distance table once per round. Short, tightly spaced stops must
 // not produce a burst of speed or a discontinuity at the next tangent.
-export function chasePath(way: Pt[], width: number, height: number) {
+export function chasePath(
+  way: Pt[],
+  width: number,
+  height: number,
+  snake = false,
+) {
   const points: Pt[] = [way[0]],
     dist = [0];
   const length = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -19,17 +24,35 @@ export function chasePath(way: Pt[], width: number, height: number) {
     const len = length(a, b);
     if (len < 0.001) continue;
     const count = Math.max(8, Math.ceil(len / 6));
+    const span = Math.min(width, height);
+    // Bend long runs across the line of travel. The wave and its first
+    // derivative both vanish at the approach to each fingertip.
+    const amplitude = snake
+      ? Math.min(span * 0.058, len * 0.106) * (i === last - 1 ? 0.42 : 1)
+      : 0;
+    const waves = Math.max(1, len / (span * 0.46));
+    const left = -(b[1] - a[1]) / len,
+      up = (b[0] - a[0]) / len;
     const start = len / (length(prev, a) + len),
       end = len / (length(b, next) + len);
     for (let j = 1; j <= count; j++) {
       const k = j / count,
         kr = 1 - k;
+      const offset =
+        amplitude *
+        16 *
+        k *
+        k *
+        kr *
+        kr *
+        Math.sin(2 * Math.PI * k * waves + i * 1.92);
       const curve = (n: number, bound: number) =>
         Math.min(
           bound - 10,
           Math.max(
             10,
             a[n] +
+              (n === 0 ? left : up) * offset +
               (b[n] - a[n]) * k * k * (3 - 2 * k) +
               k *
                 kr *
@@ -56,7 +79,7 @@ export function chasePath(way: Pt[], width: number, height: number) {
     const run = Math.max(0, (progress - 0.86) / 0.14);
     const d =
       roam < 1
-        ? sprint * (roam + 0.025 * Math.sin(roam * 6 * Math.PI))
+        ? sprint * (roam - 0.025 * Math.sin(roam * 6 * Math.PI))
         : sprint + (total - sprint) * run * run;
     while (index < dist.length - 1 && dist[index] < d) index++;
     const p = points[index - 1],
