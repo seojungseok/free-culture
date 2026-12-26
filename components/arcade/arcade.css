@@ -61,7 +61,6 @@
   box-shadow: inset 0 -15px 48px #05051880;
 }
 .arena.hunt {
-  height: min(52svh, 510px);
   touch-action: none;
   cursor: crosshair;
 }
@@ -613,28 +612,6 @@
   user-select: none;
   touch-action: manipulation;
 }
-.party .arena.preview {
-  height: clamp(138px, 24svh, 242px);
-}
-.party .cabinet .arena.hunt {
-  touch-action: none;
-}
-.cabinet .arena:not(.preview) {
-  height: min(42svh, 105vw, 430px);
-}
-.cabinet .arena.hunt:not(.preview) {
-  height: min(53svh, 125vw, 570px);
-}
-.cabinet .arena.final {
-  height: clamp(145px, 26svh, 275px);
-}
-.cabinet .arena:has(.disc-shell) {
-  height: min(46svh, 91vw, 440px);
-}
-.cabinet .arena.board-slot.in-board,
-.cabinet .arena.board-pick.in-board {
-  height: min(38svh, 82vw, 360px);
-}
 .party
   .cabinet
   .arena:is(
@@ -1055,14 +1032,6 @@
   min-height: 32px;
   margin-bottom: 4px;
 }
-.party:not(.expanded) .cabinet .arena.final {
-  height: clamp(150px, 29svh, 300px);
-}
-.party:not(.expanded) .arena.board-reef[data-phase="play"],
-.party:not(.expanded) .arena.board-ladder[data-phase="play"],
-.party:not(.expanded) .arena.board-ladder[data-phase="trace"] {
-  height: min(35svh, 89vw, 375px);
-}
 .cabinet .chase-panel [aria-pressed="true"] {
   background: var(--accent);
   color: #122011;
@@ -1077,48 +1046,13 @@
   .cabinet nav button[aria-label] {
     min-width: 40px;
   }
-  .party:has(.arena:not(.preview)) .brief h1 {
-    font-size: 20px;
-  }
-  .party:has(.arena:not(.preview)) .brief summary {
-    padding: 5px;
-  }
 }
 @media (max-height: 700px) and (orientation: portrait) {
-  .party .cabinet .arena.board-reef[data-phase="play"],
-  .party .cabinet .arena.board-ladder[data-phase="play"] {
-    height: 32svh;
-  }
   .cabinet .play-panel {
     padding: 8px;
   }
   .cabinet .play-panel .choices button {
     height: 48px;
-  }
-}
-@media (min-width: 970px) {
-  .party:not(.expanded):not(.chase) .cabinet {
-    max-width: 1170px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(350px, 1fr);
-    column-gap: 32px;
-    grid-template-rows: auto auto auto auto 1fr;
-    align-items: start;
-  }
-  .party:not(.expanded):not(.chase) nav {
-    grid-column: 1/-1;
-    margin-bottom: 14px;
-  }
-  .party:not(.expanded):not(.chase) .cabinet .arena {
-    grid-column: 1;
-    grid-row: 2/7;
-    height: min(62svh, 48vw);
-    margin: 0;
-  }
-  .party:not(.expanded):not(.chase)
-    .cabinet
-    :is(.brief, section, .sub, .resting, p[role="alert"]) {
-    grid-column: 2;
   }
 }
 
@@ -1162,9 +1096,6 @@
   font-size: 22px;
   letter-spacing: 0.12em;
   margin-top: 3px;
-}
-.cabinet .in-board:has(.keypad) {
-  min-height: 250px;
 }
 .cabinet .play-panel button {
   touch-action: manipulation;
@@ -1249,9 +1180,6 @@
   to {
     visibility: hidden;
   }
-}
-.cabinet .play-panel[hidden] {
-  display: none;
 }
 .pack-board {
   position: absolute;
@@ -1350,23 +1278,10 @@
 .party.expanded .cabinet .brief p {
   font-size: clamp(12px, 2dvh, 17px);
 }
-.party.expanded .cabinet:has(.arena:not(.preview)) .brief {
-  display: none;
-}
-.party.expanded .cabinet .arena {
-  flex: 1 1 0;
-  min-height: 160px;
-  height: auto;
-  width: 100%;
-  margin: 0;
-}
-.party.expanded .cabinet .arena.preview {
-  min-height: 85px;
-}
 .party.expanded .cabinet section {
   margin: 0;
   padding: clamp(7px, 1.45dvh, 16px);
-  flex: none;
+  flex: 0 1 auto;
 }
 .party.expanded .cabinet section p {
   font-size: clamp(13px, 2.1dvh, 19px);
@@ -1383,15 +1298,6 @@
 }
 .party.expanded .cabinet h2 {
   font-size: clamp(19px, 3dvh, 31px);
-}
-.party.expanded .cabinet .roster {
-  max-height: 22dvh;
-  overflow: auto;
-  margin-top: 6px;
-  gap: 5px;
-}
-.party.expanded .cabinet .task {
-  margin-top: 5px;
 }
 .party.expanded .cabinet .choices:not(.deck, .ice-keys, .pads) button {
   height: auto;
@@ -1469,61 +1375,6 @@
   }
 }
 @media (min-width: 600px) and (orientation: landscape) {
-  .party.expanded:not(.chase) .cabinet {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr);
-    align-items: center;
-    gap: 5px 12px;
-  }
-  .party.expanded:not(.chase) .cabinet nav {
-    grid-column: 1/-1;
-    grid-row: 1;
-  }
-  .party.expanded:not(.chase) .cabinet .arena {
-    grid-column: 1;
-    grid-row: 2/7;
-    height: 100%;
-    min-height: 0;
-  }
-  .party.expanded:not(.chase) .cabinet .brief {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: end;
-  }
-  .party.expanded:not(.chase) .cabinet section {
-    grid-column: 2;
-    grid-row: 3;
-    max-height: calc(100dvh - 106px);
-    overflow: auto;
-  }
-  .party.expanded:not(.chase) .cabinet:has(.preview) section {
-    grid-row: 3/7;
-    align-self: start;
-    max-height: calc(100dvh - 185px);
-  }
-  .party.expanded:not(.chase) .cabinet .sub {
-    grid-column: 2;
-    grid-row: 5;
-  }
-  .party.expanded:not(.chase) .cabinet [role="alert"] {
-    grid-column: 2;
-    grid-row: 4;
-  }
-  .party.expanded:not(.chase) .cabinet:has(.relay) .arena {
-    grid-column: 1/-1;
-    grid-row: 2/5;
-  }
-  .party.expanded:not(.chase) .cabinet:has(.relay) {
-    grid-template-rows: auto 1fr auto auto auto;
-  }
-  .party.expanded:not(.chase) .cabinet:has(.relay) .sub {
-    grid-column: 1/-1;
-  }
-  .party.expanded:not(.chase) .cabinet:has(.relay) [role="alert"] {
-    grid-column: 1/-1;
-    grid-row: 4;
-  }
   .party.expanded.chase .cabinet .brief {
     display: none;
   }
@@ -1548,30 +1399,6 @@
   }
 }
 
-@media (min-width: 600px) and (orientation: landscape) {
-  .party.expanded:not(.chase) .cabinet:has(.preview) {
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
-  }
-  .party.expanded:not(.chase) .cabinet:has(.preview) section {
-    max-height: 100%;
-    grid-row: 3/7;
-  }
-  .party.expanded:not(.chase) .cabinet:has(.preview) .brief {
-    align-self: start;
-  }
-  .party.expanded .cabinet .brief {
-    position: relative;
-    z-index: 5;
-  }
-  .party.expanded .brief details[open] ol {
-    position: absolute;
-    left: 0;
-    right: 0;
-    background: #171f39;
-    max-height: 51dvh;
-    overflow: auto;
-  }
-}
 @media (max-height: 485px) and (orientation: landscape) {
   .party.expanded .brief p,
   .party.expanded .cabinet:has(.preview) section > .sub {
@@ -1644,9 +1471,6 @@
   max-width: 94%;
   width: max-content;
 }
-.party:not(.expanded) .cabinet .arena.board-catch.final {
-  height: min(40svh, 94vw, 520px);
-}
 .party.expanded .cabinet .relay .turn-start {
   min-height: clamp(48px, 13cqh, 80px);
   font-size: clamp(19px, 6cqmin, 32px);
@@ -1654,5 +1478,312 @@
 @media (max-height: 460px) and (orientation: landscape) {
   .party.expanded .cabinet .relay .turn-start {
     min-height: 45px;
+  }
+}
+
+/* The same tracks stay mounted for setup, handoff, countdown and play.
+   Only viewport size, never phase or score text, determines the playfield. */
+.party:not(.chase) .cabinet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto var(--field) var(--controls);
+  gap: 10px;
+  --field: clamp(260px, min(43svh, 106vw), 460px);
+  --controls: 278px;
+}
+.party.game-catch .cabinet {
+  --controls: 320px;
+}
+.party:not(.chase) .cabinet .arena {
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.party:not(.chase) .brief {
+  position: relative;
+  z-index: 5;
+}
+.party:not(.chase) .brief details[open] ol {
+  position: absolute;
+  z-index: 1;
+  inset: 100% 0 auto;
+  background: #171f39;
+  border: 1px solid #ffffff30;
+  border-radius: 16px;
+  max-height: 44svh;
+  overflow-y: auto;
+  box-shadow: 0 8px 22px #0006;
+}
+.round-controls {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  justify-content: center;
+}
+.cabinet .round-controls > section {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px 12px;
+}
+.cabinet .round-controls > .sub,
+.cabinet .round-controls > [role="alert"] {
+  flex: none;
+  padding: 6px 10px;
+}
+.cabinet .round-controls .setup-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.cabinet .setup-panel :is(header, .roster, .task, .primary, [aria-label="추격자 선택"]) {
+  margin: 0;
+}
+.cabinet .setup-panel .roster {
+  grid-template-columns: repeat(auto-fit, minmax(max(60px, 22%), 1fr));
+  gap: 5px;
+  min-height: 42px;
+  max-height: 90px;
+  overflow: auto;
+}
+.cabinet .setup-panel :is(input, header button, .task select) {
+  min-height: 42px;
+}
+.cabinet .setup-panel [aria-label="추격자 선택"] button {
+  padding: 9px 0;
+  font-size: 14px;
+}
+.cabinet .setup-panel .primary {
+  min-height: 48px;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.cabinet .setup-panel .sub {
+  padding: 2px;
+}
+.cabinet .turn-guide > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cabinet .turn-guide span {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #c0cbe8;
+  background: #29334e;
+  border-radius: 12px;
+  padding: 7px 12px;
+}
+.cabinet .turn-guide span[aria-current] {
+  font-weight: 800;
+  background: var(--accent);
+  color: #090e20;
+}
+.cabinet .play-panel .choices {
+  margin-top: 6px;
+  gap: 5px;
+}
+.cabinet .play-panel .choices button {
+  height: 46px;
+}
+.party.expanded:not(.chase) .cabinet {
+  --controls: clamp(202px, 26dvh, 260px);
+  grid-template-rows: auto auto minmax(180px, 1fr) var(--controls);
+  gap: 6px;
+}
+.party.expanded.game-catch .cabinet {
+  --controls: clamp(244px, 30dvh, 310px);
+}
+.party.expanded:not(.chase) .brief {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-inline: 6px;
+}
+.party.expanded:not(.chase) .brief details {
+  margin: 0;
+}
+.party.expanded:not(.chase) .brief summary {
+  white-space: nowrap;
+  font-size: clamp(12px, 3.6vw, 15px);
+}
+.party.expanded:not(.chase) .brief > p,
+.party.expanded .setup-panel > p {
+  display: none;
+}
+.party.expanded .round-controls .setup-panel {
+  gap: 5px;
+  padding: 7px 10px;
+}
+.party.expanded .setup-panel .roster {
+  margin-top: 0;
+  min-height: 41px;
+  max-height: 41px;
+  grid-auto-rows: 41px;
+  scroll-snap-type: y proximity;
+}
+.party.expanded .round-controls .setup-panel :is(input, header button, .task select) {
+  min-height: 40px;
+  scroll-snap-align: start;
+}
+.party.expanded .round-controls .setup-panel .task {
+  margin-top: 0;
+}
+.party.expanded .round-controls .setup-panel .primary {
+  margin: 0;
+  min-height: 46px;
+}
+.party.expanded .round-controls .setup-panel [aria-label="추격자 선택"] {
+  margin: 0;
+}
+.party.expanded .round-controls .setup-panel [aria-label="추격자 선택"] button {
+  padding: 8px 0;
+}
+.party.expanded .round-controls .play-panel {
+  padding: 7px 10px;
+}
+.party.expanded .round-controls .play-panel p {
+  margin-top: 0;
+  min-height: 0;
+}
+.party.expanded .round-controls .play-panel .choices button {
+  height: 44px;
+  min-height: 44px;
+}
+.party.expanded:is(.game-ladder,.game-reef) .cabinet {
+  --controls: clamp(230px, 30dvh, 300px);
+}
+@media (min-width: 970px), (min-width: 600px) and (orientation: landscape) {
+  .party.expanded:not(.chase) .cabinet {
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 6px 12px;
+  }
+  .party.expanded:not(.chase) .cabinet nav {
+    grid-column: 1/-1;
+  }
+  .party.expanded:not(.chase) .cabinet .arena {
+    grid-column: 1;
+    grid-row: 2/4;
+  }
+  .party.expanded:not(.chase) .brief {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .party.expanded:not(.chase) .round-controls {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .party.expanded .setup-panel .roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: min(32dvh, 230px);
+  }
+}
+@media (min-width: 970px) {
+  .party:not(.expanded):not(.chase) .cabinet {
+    max-width: 1170px;
+    grid-template-columns: minmax(0, 1.45fr) minmax(350px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px 32px;
+    --field: clamp(420px, 65svh, 670px);
+  }
+  .party:not(.expanded):not(.chase) .cabinet nav {
+    grid-column: 1/-1;
+  }
+  .party:not(.expanded):not(.chase) .cabinet .arena {
+    grid-column: 1;
+    grid-row: 2/4;
+    height: var(--field);
+  }
+  .party:not(.expanded):not(.chase) .round-controls {
+    grid-column: 2;
+    grid-row: 3;
+    max-height: calc(var(--field) - 140px);
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .party.expanded .round-controls .setup-panel .roster {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    max-height: 41px;
+  }
+  .party.expanded:not(.chase) .brief h1 {
+    font-size: 15px;
+  }
+  .party.expanded .cabinet .brief summary {
+    font-size: 12px;
+  }
+}
+@container (max-height: 290px) {
+  .relay {
+    gap: 4px;
+    padding: 6px;
+  }
+  .relay b {
+    font-size: min(26px, 10cqh);
+  }
+  .relay .last-turn {
+    max-height: 22cqh;
+    overflow-y: auto;
+  }
+}
+
+/* Short phones in landscape need their controls beside the board even
+   without the Fullscreen API. Scrolling the roster cannot move the game. */
+@media (min-width: 600px) and (max-width: 969px) and (max-height: 530px) {
+  .party:not(.expanded):not(.chase) .cabinet {
+    max-width: none;
+    padding: 6px 10px;
+    height: 100svh;
+    gap: 6px 12px;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .party:not(.expanded):not(.chase) nav {
+    grid-column: 1/-1;
+  }
+  .party:not(.expanded):not(.chase) .arena {
+    grid-column: 1;
+    grid-row: 2/4;
+  }
+  .party:not(.expanded):not(.chase) .brief {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .party:not(.expanded):not(.chase) .brief h1 {
+    font-size: 15px;
+    margin: 0;
+  }
+  .party:not(.expanded):not(.chase) .brief summary {
+    padding: 2px;
+    font-size: 12px;
+  }
+  .party:not(.expanded):not(.chase) .brief > p,
+  .party:not(.expanded):not(.chase) .setup-panel > p {
+    display: none;
+  }
+  .cabinet .setup-panel .roster {
+    max-height: 42px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (orientation: landscape) and (min-height: 550px) and (min-width: 600px) {
+  .party.expanded.game-tap .round-controls:has(.play-panel) {
+    justify-content: flex-end;
+    padding-bottom: 3dvh;
+  }
+  .party.expanded.game-tap .play-panel .primary {
+    min-height: clamp(140px, 30dvh, 300px);
+    font-size: clamp(26px, 5dvh, 52px);
   }
 }

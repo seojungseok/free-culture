@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import GameScreen from "./GameScreen";
 import CreaturePicker, { Creature } from "./CreaturePicker";
 import Stage from "./Stage";
-import { Game, mix, random, toothCount } from "./catalog";
+import { Game, games, mix, random, toothCount } from "./catalog";
 import { packRound, checkPack } from "./packing";
 import { STRIKE_SECONDS } from "./chase";
 import { Dial, PlayBoard } from "./PlayBoard";
@@ -210,13 +210,11 @@ export default function Arcade({
   }, [id]);
   useEffect(() => {
     if (setup) return;
-    const container = panel.current?.closest(".party");
-    if (!container) return;
-    container.querySelector("details")?.removeAttribute("open");
-    if (container.classList.contains("expanded")) container.scrollTop = 0;
-    else if (container.getBoundingClientRect().top < 0)
-      container.scrollIntoView({ block: "start" });
-  }, [setup, done, handoff]);
+    panel.current
+      ?.closest(".party")
+      ?.querySelector("details")
+      ?.removeAttribute("open");
+  }, [setup, handoff]);
 
   const label = (i: number) => names[i]?.trim() || String(i + 1) + "번";
   function update(p: Partial<State>) {
@@ -1165,87 +1163,98 @@ export default function Arcade({
           </strong>
         )}
       </div>
-      {setup ? (
-        <section>
-          {id === "catch" && <CreaturePicker animal={animal} pick={pick} />}
-          <header>
-            <b>참가자 {count}명</b>
-            <button
-              aria-label="인원 줄이기"
-              disabled={count <= 2}
-              onClick={() => rename(names.slice(0, -1))}
-            >
-              −
-            </button>
-            <button
-              aria-label="인원 늘리기"
-              disabled={count >= 10}
-              onClick={() => rename([...names, count + 1 + "번"])}
-            >
-              ＋
-            </button>
-          </header>
-          <div className="roster">
-            {names.map((n, i) => (
-              <input
-                key={i}
-                aria-label={i + 1 + "번째 참가자"}
-                value={n}
-                maxLength={10}
-                onFocus={(e) => e.target.select()}
-                onChange={(e) =>
-                  rename(names.map((v, j) => (j === i ? e.target.value : v)))
-                }
-              />
-            ))}
-          </div>
-          {id !== "mission" && (
-            <label className="task">
-              이번 벌칙
-              <select value={task} onChange={(e) => setTask(e.target.value)}>
-                <option value="">가벼운 미션 무작위 선택</option>
-                {missions.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          <button className="primary" onClick={begin}>
-            {count}명 {group && id !== "bomb" ? "시작하기" : "준비하기"}
-          </button>
-          <p>
-            {wheel
-              ? "결과가 정해지면 새 판을 시작할 수 있어요."
-              : group
-                ? "입력한 순서대로 돌아가며 진행해요."
-                : "입력한 순서대로 도전해요. 동점이면 해당자끼리 추첨해요."}
-          </p>
-          {children && (
-            <button className="sub" onClick={() => switchMode(true)}>
-              기존 방식으로 플레이
-            </button>
-          )}
-        </section>
-      ) : done ? (
-        <section role="status" className="outcome" key={s.loser}>
-          <p>이번 판 벌칙 담당</p>
-          <h2>{label(s.loser)}</h2>
-          <b>{mission}</b>
-          <p>{info}</p>
-          {s.scores.map((n, i) => (
-            <div key={i} className={i === s.loser ? "bad" : ""}>
-              {label(i)} ·{" "}
-              {id === "number" ? s.seq[i] + " 선택 · 차이 " + n : n + unit}{" "}
-              {s.notes[i]}
+      <div className="round-controls">
+        {setup ? (
+          <section className="setup-panel">
+            {id === "catch" && <CreaturePicker animal={animal} pick={pick} />}
+            <header>
+              <b>참가자 {count}명</b>
+              <button
+                aria-label="인원 줄이기"
+                disabled={count <= 2}
+                onClick={() => rename(names.slice(0, -1))}
+              >
+                −
+              </button>
+              <button
+                aria-label="인원 늘리기"
+                disabled={count >= 10}
+                onClick={() => rename([...names, count + 1 + "번"])}
+              >
+                ＋
+              </button>
+            </header>
+            <div className="roster">
+              {names.map((n, i) => (
+                <input
+                  key={i}
+                  aria-label={i + 1 + "번째 참가자"}
+                  value={n}
+                  maxLength={10}
+                  onFocus={(e) => e.target.select()}
+                  onChange={(e) =>
+                    rename(names.map((v, j) => (j === i ? e.target.value : v)))
+                  }
+                />
+              ))}
             </div>
-          ))}
-          <button className="primary" onClick={reset}>
-            처음부터 새 게임
-          </button>
-        </section>
-      ) : (
-        <section hidden={handoff} className="play-panel">
-          {!handoff && (
+            {id !== "mission" && (
+              <label className="task">
+                이번 벌칙
+                <select value={task} onChange={(e) => setTask(e.target.value)}>
+                  <option value="">가벼운 미션 무작위 선택</option>
+                  {missions.map((m) => (
+                    <option key={m}>{m}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <button className="primary" onClick={begin}>
+              {count}명 {group && id !== "bomb" ? "시작하기" : "준비하기"}
+            </button>
+            <p>
+              {wheel
+                ? "결과가 정해지면 새 판을 시작할 수 있어요."
+                : group
+                  ? "입력한 순서대로 돌아가며 진행해요."
+                  : "입력한 순서대로 도전해요. 동점이면 해당자끼리 추첨해요."}
+            </p>
+            {children && (
+              <button className="sub" onClick={() => switchMode(true)}>
+                기존 방식으로 플레이
+              </button>
+            )}
+          </section>
+        ) : done ? (
+          <section role="status" className="outcome" key={s.loser}>
+            <p>이번 판 벌칙 담당</p>
+            <h2>{label(s.loser)}</h2>
+            <b>{mission}</b>
+            <p>{info}</p>
+            {s.scores.map((n, i) => (
+              <div key={i} className={i === s.loser ? "bad" : ""}>
+                {label(i)} ·{" "}
+                {id === "number" ? s.seq[i] + " 선택 · 차이 " + n : n + unit}{" "}
+                {s.notes[i]}
+              </div>
+            ))}
+            <button className="primary" onClick={reset}>
+              처음부터 새 게임
+            </button>
+          </section>
+        ) : handoff ? (
+          <section className="turn-guide">
+            <p>{games[id][1]}</p>
+            <div aria-label="참가 순서">
+              {names.map((name, i) => (
+                <span key={i} aria-current={i === upcoming ? "step" : undefined}>
+                  {name}
+                </span>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="play-panel">
             <h2 aria-live="polite">
               {wheel
                 ? phase === "spin"
@@ -1253,122 +1262,122 @@ export default function Arcade({
                   : info || "누가 걸릴까요?"
                 : label(turn) + " 차례"}
             </h2>
-          )}
-          {!wheel && !handoff && (
-            <p className="next-player">
-              {info ||
-                (group
-                  ? "다음 · " + label((turn + 1) % count)
-                  : turn + 1 + " / " + count + "명")}
-            </p>
-          )}
-          {id === "russian" && phase === "show" && (
-            <p>남은 시간 {step || 5}초 · 순서는 상관없어요</p>
-          )}
-          {id === "russian" && play && (
-            <button
-              className="primary"
-              disabled={used.length !== 6}
-              onClick={() => act(-1)}
-            >
-              짐 싸기 완료 · {used.length}/6
-            </button>
-          )}
-          {phase === "permission" && (
-            <p>마이크 사용을 허용해 주세요. 음성은 저장하지 않아요.</p>
-          )}
-          {(phase === "wait" || play) && button[id] && (
-            <button
-              className={
-                "primary " +
-                (phase === "wait" ? "wait" : id === "reaction" ? "go" : "")
-              }
-              onPointerDown={(e) => {
-                if (
-                  e.button === 0 &&
-                  e.isPrimary &&
-                  ["reaction", "tap", "timer", "stop"].includes(id)
-                )
-                  act(0, e.timeStamp);
-              }}
-              onClick={(e) => {
-                if (
-                  !e.detail ||
-                  !["reaction", "tap", "timer", "stop"].includes(id)
-                )
-                  act();
-              }}
-            >
-              {phase === "wait" ? "빨간불 · 기다려요" : button[id]}
-            </button>
-          )}
-          {play && id === "reef" && <p>윗니 또는 아래 번호를 눌러요.</p>}
-          {play && id === "pick" && <p>위에서 카드를 한 장 고르세요.</p>}
-          {play && id === "ladder" && <p>출발할 번호를 고르세요.</p>}
-          {play && ["reef", "ladder"].includes(id) && (
-            <div
-              className="choices"
-              style={{
-                gridTemplateColumns:
-                  "repeat(" + (grid > 5 ? Math.ceil(grid / 2) : grid) + ",1fr)",
-              }}
-            >
-              {Array.from({ length: grid }, (_, i) => (
-                <button
-                  disabled={used.includes(i)}
-                  key={i}
-                  onClick={() => act(i)}
-                >
-                  {used.includes(i) ? "✓" : i + 1}
-                </button>
-              ))}
-            </div>
-          )}
-          {play && ["vault", "number"].includes(id) && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                act();
-              }}
-            >
-              <label>
-                {s.low} ~ {id === "number" ? 100 : s.high}
-                <input
-                  aria-label="숫자 입력"
-                  inputMode="none"
-                  placeholder="번호"
-                  autoComplete="off"
-                  value={input}
-                  maxLength={3}
-                  onChange={(e) => enter(e.target.value.replace(/\D/g, ""))}
-                />
-              </label>
-              <button disabled={!input}>결정</button>
-            </form>
-          )}
-          {recall && (play || phase === "show") && (
-            <>
-              <p>
-                {play
-                  ? "순서대로 누르세요 · " + used.length
-                  : "기억하세요 · " + (step + 1)}{" "}
-                / {seq.length}
+            {!wheel && (
+              <p className="next-player">
+                {info ||
+                  (group
+                    ? "다음 · " + label((turn + 1) % count)
+                    : turn + 1 + " / " + count + "명")}
               </p>
-            </>
-          )}
-          {id === "roulette" && (
-            <p>
-              남은 사람 · {names.filter((_, i) => !used.includes(i)).join(", ")}
-            </p>
-          )}
-        </section>
-      )}
-      {s.error && <p role="alert">{s.error}</p>}
-      {!setup && !done && (
-        <button className="sub" onClick={reset}>
-          처음으로
-        </button>
-      )}
+            )}
+            {id === "russian" && phase === "show" && (
+              <p>남은 시간 {step || 5}초 · 순서는 상관없어요</p>
+            )}
+            {id === "russian" && play && (
+              <button
+                className="primary"
+                disabled={used.length !== 6}
+                onClick={() => act(-1)}
+              >
+                짐 싸기 완료 · {used.length}/6
+              </button>
+            )}
+            {phase === "permission" && (
+              <p>마이크 사용을 허용해 주세요. 음성은 저장하지 않아요.</p>
+            )}
+            {(phase === "wait" || play) && button[id] && (
+              <button
+                className={
+                  "primary " +
+                  (phase === "wait" ? "wait" : id === "reaction" ? "go" : "")
+                }
+                onPointerDown={(e) => {
+                  if (
+                    e.button === 0 &&
+                    e.isPrimary &&
+                    ["reaction", "tap", "timer", "stop"].includes(id)
+                  )
+                    act(0, e.timeStamp);
+                }}
+                onClick={(e) => {
+                  if (
+                    !e.detail ||
+                    !["reaction", "tap", "timer", "stop"].includes(id)
+                  )
+                    act();
+                }}
+              >
+                {phase === "wait" ? "빨간불 · 기다려요" : button[id]}
+              </button>
+            )}
+            {play && id === "reef" && <p>윗니 또는 아래 번호를 눌러요.</p>}
+            {play && id === "pick" && <p>위에서 카드를 한 장 고르세요.</p>}
+            {play && id === "ladder" && <p>출발할 번호를 고르세요.</p>}
+            {play && ["reef", "ladder"].includes(id) && (
+              <div
+                className="choices"
+                style={{
+                  gridTemplateColumns:
+                    "repeat(" + (grid > 5 ? Math.ceil(grid / 2) : grid) + ",1fr)",
+                }}
+              >
+                {Array.from({ length: grid }, (_, i) => (
+                  <button
+                    disabled={used.includes(i)}
+                    key={i}
+                    onClick={() => act(i)}
+                  >
+                    {used.includes(i) ? "✓" : i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
+            {play && ["vault", "number"].includes(id) && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  act();
+                }}
+              >
+                <label>
+                  {s.low} ~ {id === "number" ? 100 : s.high}
+                  <input
+                    aria-label="숫자 입력"
+                    inputMode="none"
+                    placeholder="번호"
+                    autoComplete="off"
+                    value={input}
+                    maxLength={3}
+                    onChange={(e) => enter(e.target.value.replace(/\D/g, ""))}
+                  />
+                </label>
+                <button disabled={!input}>결정</button>
+              </form>
+            )}
+            {recall && (play || phase === "show") && (
+              <>
+                <p>
+                  {play
+                    ? "순서대로 누르세요 · " + used.length
+                    : "기억하세요 · " + (step + 1)}{" "}
+                  / {seq.length}
+                </p>
+              </>
+            )}
+            {id === "roulette" && (
+              <p>
+                남은 사람 · {names.filter((_, i) => !used.includes(i)).join(", ")}
+              </p>
+            )}
+          </section>
+        )}
+        {s.error && <p role="alert">{s.error}</p>}
+        {!setup && !done && (
+          <button className="sub" onClick={reset}>
+            처음으로
+          </button>
+        )}
+      </div>
     </GameScreen>
   );
 }

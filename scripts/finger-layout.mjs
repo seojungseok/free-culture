@@ -1,9 +1,11 @@
-// Run a production server, then: node scripts/finger-layout.mjs [port]
-// Requires Chrome and Playwright on NODE_PATH. Only the local server is used.
+// node scripts/finger-layout.mjs [port|live]
+// Requires Chrome and Playwright on NODE_PATH. Defaults to localhost.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const base = "http://127.0.0.1:" + (Number(process.argv[2]) || 3000);
+const base = process.argv[2] === "live"
+  ? "https://mwohaji.kr"
+  : "http://127.0.0.1:" + (Number(process.argv[2]) || 3000);
 const browser = await chromium.launch({
   channel: "chrome",
   headless: true,
@@ -39,6 +41,8 @@ try {
   const scene = async (width, height, large) => {
     await page.setViewportSize({ width, height });
     await page.goto(base + "/game/finger", { waitUntil: "domcontentloaded" });
+    // Rendering is suspended when the playfield starts below the fold.
+    await field.scrollIntoViewIfNeeded();
     await page.locator("canvas[data-drawn]").waitFor();
     const mode = page.getByRole("button", { name: "동시에 터치", exact: true });
     if ((await mode.getAttribute("aria-pressed")) !== "true") await mode.tap();
