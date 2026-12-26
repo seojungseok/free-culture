@@ -104,7 +104,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
     "@type": "Article",
     headline: c.title,
     image: [c.image, ...c.stops.map((s) => s.image).filter(Boolean)].filter(Boolean).slice(0, 6),
-    ...(c.publishedAt ? { datePublished: c.publishedAt, dateModified: c.publishedAt } : {}),
+    ...(c.publishedAt ? { datePublished: c.publishedAt, dateModified: c.revisedAt || c.publishedAt } : {}),
     articleSection: `${c.area} 여행코스`,
     publisher: { "@type": "Organization", name: SITE.name },
     mainEntityOfPage: canonical,
@@ -137,7 +137,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
         <span className="rounded-full bg-tint px-2 py-0.5 text-[11px] font-bold text-freedark">{c.area}</span>
         {(c.themes || []).slice(0, 3).map((t) => (
           <span key={t} className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold text-ink-soft">
-            {themeEmoji(t)} {t === "바다피서" ? "바다·피서" : t === "문화유적" ? "문화유적" : t === "자연힐링" ? "자연·힐링" : t === "가족체험" ? "가족·체험" : "맛집"}
+            {themeEmoji(t)} {t === "바다피서" ? "바다·피서" : t === "문화유적" ? "문화유적" : t === "자연힐링" ? "자연·힐링" : t === "가족체험" ? "가족·체험" : t}
           </span>
         ))}
         <span className="text-[12px] text-ink-faint">· 📍 {courseStopCount(c)}곳</span>
@@ -174,6 +174,18 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
       {/* 블로그 글 — 각 스팟 소제목 뒤에 사진 삽입 */}
       <CourseArticleBody content={c.content} stops={mapStops} />
 
+      {c.sources && <section aria-label="공식 안내" className="my-6 border-y border-slate-200 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold">방문 전 확인할 공식 안내</h2>
+          <span className="text-xs text-ink-soft">2026년 12월 26일 확인</span>
+        </div>
+        <ul className="mt-2 grid gap-x-4 divide-y divide-slate-100 sm:grid-cols-2">
+          {c.sources.map(({label,url})=><li key={url}>
+            <a href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm font-bold text-brandblue hover:underline">{label}<span aria-hidden="true">↗</span></a>
+          </li>)}
+        </ul>
+        <Link className="mt-3 inline-block text-sm font-bold text-teal-800 underline" href="/course/theme/hot-springs">다른 온천 코스 보기</Link>
+      </section>}
       <CoursePhotoGallery photos={galleryPhotos} />
 
       {c.format !== "list" && mapStops[0] && <NearbyParking lon={Number(mapStops[0].mapx)} lat={Number(mapStops[0].mapy)} area={c.area} address={mapStops[0].addr} title={`첫 방문지 ${mapStops[0].name} 근처 주차`} />}

@@ -18,6 +18,7 @@ const DURATIONS: { key: string; label: string }[] = [
   { key: "2박3일", label: "2박3일" },
 ];
 const THEMES: { key: string; emoji: string }[] = [
+  { key: "온천", emoji: "♨️" },
   { key: "바다피서", emoji: "🌊" },
   { key: "문화유적", emoji: "🏛" },
   { key: "자연힐링", emoji: "🌿" },
@@ -70,7 +71,7 @@ export default function CourseCard({ course }: { course: CourseCardData }) {
           </span>
           {(course.themes || []).slice(0, 2).map((t) => (
             <span key={t} className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold text-ink-soft">
-              {themeEmoji(t)} {t === "바다피서" ? "바다" : t === "문화유적" ? "유적" : t === "자연힐링" ? "자연" : t === "가족체험" ? "가족" : "맛집"}
+              {themeEmoji(t)} {t === "바다피서" ? "바다" : t === "문화유적" ? "유적" : t === "자연힐링" ? "자연" : t === "가족체험" ? "가족" : t}
             </span>
           ))}
         </div>

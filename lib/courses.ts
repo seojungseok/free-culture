@@ -2,6 +2,8 @@
 // 목록·상세는 "블로그 글이 발행된 코스"만 노출(품질 보장). 필터: 지역·기간·테마.
 import coursesData from "@/data/courses.json";
 import coursesAuto from "@/data/courses-auto.json";
+import springTrips from "@/data/spa-courses.json";
+import editions from "@/data/course-editions.json";
 import courseArticles from "@/data/course-articles.json";
 import { SIDO_LIST, SIDO_SLUG } from "@/lib/classify";
 import { season } from "@/lib/finder";
@@ -52,6 +54,8 @@ export interface Course extends CourseRaw {
   content: string;
   publishedAt: string;
   themeLabels: string[];
+  revisedAt?: string;
+  sources?: {label:string; url:string}[];
 }
 
 // 배편이 필요한 원거리 섬과 육지 명소를 한 코스로 묶은 자료는 실제 일정으로 성립하지 않음.
@@ -79,6 +83,7 @@ export const DURATIONS: { key: string; slug: string; label: string }[] = [
   { key: "2박3일", slug: "2n3d", label: "2박3일" },
 ];
 export const THEMES: { key: string; slug: string; label: string; emoji: string }[] = [
+  { key: "온천", slug: "hot-springs", label: "온천", emoji: "♨️" },
   { key: "바다피서", slug: "beach", label: "바다·피서", emoji: "🌊" },
   { key: "문화유적", slug: "heritage", label: "문화유적", emoji: "🏛" },
   { key: "자연힐링", slug: "nature", label: "자연·힐링", emoji: "🌿" },
@@ -109,7 +114,7 @@ export const areaSlug = (area: string) => (SIDO_SLUG as Record<string, string>)[
 export { sidoFromSlug } from "@/lib/classify";
 
 // ── 발행된 코스(블로그 글 있는 것)만 병합 ──
-const PUBLISHED: Course[] = RAW.filter((c) => ARTS[c.id]?.status === "published").map((c) => {
+const originalCourses: Course[] = RAW.filter((c) => ARTS[c.id]?.status === "published").map((c) => {
   const a = ARTS[c.id]!;
   return {
     ...c,
@@ -120,7 +125,27 @@ const PUBLISHED: Course[] = RAW.filter((c) => ARTS[c.id]?.status === "published"
   };
 }).sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
 
-const INDEXABLE_IDS = indexableCourseIds(PUBLISHED);
+// Preserve the original selection and duplicate checks when shortening copy.
+const INDEXABLE_IDS = indexableCourseIds(originalCourses);
+const revisedAt = '2026-12-26T16:00:00+09:00';
+const edited = originalCourses.map(course=>{
+  const content=(editions as Record<string,string>)[course.id];
+  return content && Date.parse(ARTS[course.id]?.generatedAt || course.publishedAt)<=Date.parse(revisedAt)
+    ? {...course,content,revisedAt,
+       title:course.id==='jeju-beaches'?'제주 해수욕장 9곳과 탑동해변공연장, 해안 나들이 10선':course.title} : course;
+});
+const spa: Course[] = springTrips.map(trip=>{
+  const stops: CourseStop[]=trip.stops.map((s,num)=>({image:'',...s,num,food:false}));
+  return {...trip,stops,stopCount:stops.length,image:stops.find(s=>s.image)?.image||'',
+    mapx:'',mapy:'',tel:'',overview:trip.content.split('\n')[0].replaceAll('**',''),
+    source:'editorial',duration:'당일',themes:['온천'],themeLabels:['온천'],publishedAt:revisedAt};
+});
+for(const trip of spa){
+  if(trip.sources && trip.sources.length>=2 && trip.content.length>=750 && trip.image &&
+    trip.stops.length>=2 && trip.stops.every(stop=>stop.name && stop.addr && stop.overview) &&
+    new Set(trip.stops.map(stop=>stop.name)).size===trip.stops.length)INDEXABLE_IDS.add(trip.id);
+}
+const PUBLISHED:Course[]=[...spa,...edited];
 const INDEXABLE = PUBLISHED.filter((course) => INDEXABLE_IDS.has(course.id));
 export function isIndexableCourse(id: string): boolean { return INDEXABLE_IDS.has(id); }
 
@@ -206,7 +231,7 @@ export const isFoodStop = (s: CourseStop) => isCourseFoodStop(s);
 // 관광지 상한(당일 3 · 1박2일 6 · 2박3일 7 = 하루 최대 3곳) + 동선 최적화.
 // 페이지 요약과 블로그가 "똑같은 모듈"로 고르므로 항상 일치한다.
 export const courseAttractions = (c: Course): CourseStop[] => selectCourseStops(c) as CourseStop[];
-export const courseFoodStops = (c: Course): CourseStop[] => (c.stops || []).filter((s) => isFoodStop(s));
+export const courseFoodStops = (c: Course): CourseStop[] => (c.stops || []).filter((s) => s.food !== false && isFoodStop(s));
 // 화면에 표시하는 "○곳" — 실제 노출되는 관광지 수(식당 제외·상한 적용). 원본 stopCount와 다를 수 있음.
 export const courseStopCount = (c: Course): number => courseAttractions(c).length;
 

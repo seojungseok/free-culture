@@ -13,8 +13,8 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = withSearchMetadata({
   title: "전국 여행코스 — 당일치기·1박2일·2박3일 국내 여행 코스",
-  description: "전국 여행코스를 지역·기간·테마로 골라보세요. 공식 축제 일정이 확인된 지역은 가을여행과 축제를 함께 찾을 수 있는 코스로 안내합니다.",
-  keywords: ["국내여행 코스", "당일치기", "1박2일", "여행코스 추천", "가을여행", "가을축제"],
+  description: "전국 여행코스를 지역·기간·테마로 골라보세요. 온천과 족욕, 가족 물놀이를 즐길 수 있는 당일 코스와 여행지별 방문 순서를 안내합니다.",
+  keywords: ["국내여행 코스", "당일치기", "1박2일", "여행코스 추천", "온천 여행", "국내 온천"],
   alternates: { canonical: "/course" },
 });
 
@@ -39,12 +39,13 @@ export default function CoursePage() {
           전국 여행코스 <span className="whitespace-nowrap">{total.toLocaleString()}개</span> — 기간·테마·지역으로 골라보세요
         </p>
       </Band>
-      <section className="mx-auto max-w-6xl px-5 py-6 text-sm leading-7 text-ink-soft sm:px-6">
-        <h2 className="text-lg font-extrabold text-ink">내 일정에 맞는 코스 고르기</h2>
-        <p className="mt-2">당일치기는 이동 시간을 먼저 보고 방문지를 좁혀 보세요. 1박 2일이나 2박 3일 코스는 숙박과 운영일을 함께 확인하면 계획을 세우기 쉽습니다. 아래에서 지역·기간·테마를 고를 수 있으며, 각 코스에 포함된 장소와 이동 순서는 상세페이지에서 확인할 수 있습니다. 행사와 묶어 가려면 날짜가 겹치는지도 따로 살펴보세요.</p>
-        <p className="mt-2">지역부터 정했다면 <Link href="/region/seoul" className="font-semibold text-brandblue underline">서울 이번 주말 정보</Link>처럼 지역 페이지를 보고, 캠핑을 포함한 일정은 <Link href="/camping" className="font-semibold text-brandblue underline">캠핑장 조건 검색</Link>에서 시설과 예약 정보를 비교할 수 있습니다.</p>
-      </section>
-
+      <div className="mx-auto max-w-6xl px-5 pt-4">
+        <Link href="/course/theme/hot-springs" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-teal-50 px-5 py-4 text-teal-950">
+          <div><h2 className="font-extrabold">하루 온천 여행 10선</h2>
+          <p className="mt-1 text-sm">가볍게 즐기는 족욕부터 가족 물놀이까지, 온천과 함께 들를 곳을 골라보세요.</p></div>
+          <span className="text-sm font-bold text-teal-800">온천 코스 보기 →</span>
+        </Link>
+      </div>
       {injeFestival && <InjeAutumnCourse festival={injeFestival} />}
       <Suspense fallback={<InitialIndexPreview title="등록된 여행코스" items={preview} />}>
         <CourseBrowser courses={courses} areas={getCourseAreaCounts()} total={total} />

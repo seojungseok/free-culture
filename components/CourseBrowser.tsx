@@ -15,6 +15,7 @@ const DURATIONS: { key: string; slug: string; label: string }[] = [
   { key: "2박3일", slug: "2n3d", label: "2박3일" },
 ];
 const THEMES: { key: string; slug: string; label: string; emoji: string }[] = [
+  { key: "온천", slug: "hot-springs", label: "온천", emoji: "♨️" },
   { key: "바다피서", slug: "beach", label: "바다·피서", emoji: "🌊" },
   { key: "문화유적", slug: "heritage", label: "문화유적", emoji: "🏛" },
   { key: "자연힐링", slug: "nature", label: "자연·힐링", emoji: "🌿" },

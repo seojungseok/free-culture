@@ -195,7 +195,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 개별 코스 상세 (/course/c/[id])
   const courseDetailRoutes = getAllCourses().filter((c) => isIndexableCourse(c.id)).map((c) => ({
     url: `${base}/course/c/${c.id}`,
-    lastModified: c.publishedAt && Number.isFinite(Date.parse(c.publishedAt)) ? new Date(c.publishedAt) : undefined,
+    lastModified: c.revisedAt ? new Date(c.revisedAt) : c.publishedAt && Number.isFinite(Date.parse(c.publishedAt)) ? new Date(c.publishedAt) : undefined,
     changeFrequency: "monthly" as const, priority: 0.6,
   }));
   const kidDetailRoutes = getKidCourses().filter(isIndexableKidCourse).map((course) => ({
