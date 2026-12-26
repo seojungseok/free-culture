@@ -1,3 +1,4 @@
+import FreeFinder from './FreeFinder';
 import { Suspense } from "react";
 import type { CultureEvent } from "@/lib/types";
 import FilterableGrid from "./FilterableGrid";
@@ -11,16 +12,18 @@ export default function CollectionView({
   title,
   subtitle,
   events,
+  upcoming,
   hidePriceFilter = false,
   children,
 }: {
   title: React.ReactNode;
   subtitle?: string;
   events: CultureEvent[];
+  upcoming?: CultureEvent[];
   hidePriceFilter?: boolean;
   children?: React.ReactNode;
 }) {
-  const preview=events.slice(0,18).map(event=>({href:`/event/${event.id}`,title:event.title,
+  const preview=(upcoming ? events.concat(upcoming) : events).slice(0,18).map(event=>({href:`/event/${event.id}`,title:event.title,
     meta:`${event.area} · ${fmtRange(event.startDate,event.endDate)} · ${event.place}`}));
   return (
     <>
@@ -39,10 +42,15 @@ export default function CollectionView({
         <Container className="pb-10 pt-6">
           {children}
           <Suspense fallback={<InitialIndexPreview title="현재 등록된 문화행사" items={preview}/> }>
-            <FilterableGrid events={slimForClient(events)} showControls hidePriceFilter={hidePriceFilter} />
+            {upcoming ? <FreeFinder current={forSearch(events)} upcoming={forSearch(upcoming)} /> :
+            <FilterableGrid events={slimForClient(events)} showControls hidePriceFilter={hidePriceFilter} />}
           </Suspense>
         </Container>
       </div>
     </>
   );
+}
+
+function forSearch(events:CultureEvent[]){
+  return slimForClient(events).map((event,i)=>({...event,area:['서울시','서울특별시'].includes(event.area)?'서울':event.area,sigungu:events[i].sigungu,realmName:events[i].realmName}));
 }

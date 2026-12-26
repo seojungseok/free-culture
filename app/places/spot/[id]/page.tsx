@@ -133,7 +133,6 @@ export default async function SpotDetailPage({
   const facilities = getInfo(id).filter((item) => isUsefulVisitText(item.text));
   // 주변 나들이 장소·맛집: 좌표 거리 계산(결정론적, 사실만)
   const nearPlaces = nearbyPlaces(spot, 5);
-  const nearFood = nearbyRestaurants(spot, 3);
   // 이 장소가 들어간 발행 코스 — 날짜에 매이지 않아 30일 ISR 캐시에도 낡지 않는다.
   const placeCourses = coursesContaining(id, 3);
   // 본문 내부 링크 후보 — 글을 쓸 때 프롬프트에 넣었던 주변 맛집·장소·코스와 같은 풀에서 뽑는다.
@@ -357,7 +356,7 @@ export default async function SpotDetailPage({
         </section>
       )}
 
-      <LocalChoices foodLinks={nearFood} origin={spot} exclude={"place:"+spot.id}/>
+      <LocalChoices origin={spot} exclude={"place:"+spot.id}/>
       <VisitChecklist pageId={`place:${id}`} items={plan} />
       <NextStop anchor={{id:"place:"+spot.id,title:spot.title,href:"/places/spot/"+spot.id,area:spot.area,kind:"place",image:spot.image,address:spot.addr,x:Number(spot.mapx),y:Number(spot.mapy),free:admission==="free",kids:!!spot.isKid}}/>
       {/* 이 장소가 포함된 여행코스 — 하루 동선을 통째로 제안해 다음 페이지로 이어준다 */}

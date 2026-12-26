@@ -124,9 +124,9 @@ function Rail({items,saved,toggleSave,limit=4,emptyMessage="추천할 콘텐츠�
 }
 
 const slides = [
-  { image: "learn", title: "아이와 함께", line: "작은 손으로 빚는 주말", query: "체험" },
-  { image: "concert", title: "문화공연", line: "공연 보러 갈까?", query: "공연" },
-  { image: "snow", title: "겨울여행", line: "눈길 따라 떠나요", query: "겨울여행" },
+  { image: "learn", title: "아이와 함께", line: "작은 손으로 빚는 주말", query: "체험", hint: "우리 동네에서 아이와 즐길 체험을 찾아보세요.", action: "전국 체험 찾기" },
+  { image: "concert", title: "문화공연", line: "공연 보러 갈까?", query: "공연", hint: "가까운 공연장과 공연 일정을 확인하세요.", action: "전국 공연 찾기" },
+  { image: "snow", title: "겨울여행", line: "눈길 따라 떠나요", query: "겨울여행", hint: "당일치기부터 1박 2일까지, 겨울 추천 코스", action: "겨울 여행지 보기" },
 ];
 
 function WeekendBanners() {
@@ -141,8 +141,8 @@ function WeekendBanners() {
       const el=event.currentTarget;
       setActive(Math.max(0,Math.min(slides.length-1,Math.round(el.scrollLeft/el.clientWidth))));
     }}>
-      {slides.map(({image,title,line,query},index)=>
-        <a key={image} href={"/search?q="+encodeURIComponent(query)} className={styles.slide} data-light={image==="snow"} tabIndex={active===index?0:-1} aria-hidden={active!==index}>
+      {slides.map(({image,title,line,query,hint,action},index)=>
+        <a key={image} href={image==="snow"?"/winter-travel":"/search?q="+encodeURIComponent(query)} className={styles.slide} data-light={image==="snow"} tabIndex={active===index?0:-1} aria-hidden={active!==index}>
           <img className={styles.scenery} src={"/weekend-"+image+"-1600.webp"}
             srcSet={"/weekend-"+image+"-800.webp 800w, /weekend-"+image+"-1600.webp 1600w"}
             sizes="(max-width:799px) 100vw, (max-width:1240px) 760px, 1088px"
@@ -150,7 +150,8 @@ function WeekendBanners() {
           <div className={styles.copy}>
             <em>{title}</em>
             <strong>{line}</strong>
-            <span>전국 {query} 찾기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            <p>{hint}</p>
+            <span>{action} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
           </div>
         </a>)}
     </div>

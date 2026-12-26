@@ -14,7 +14,7 @@ import { notFound } from "next/navigation";
 import { getCamp, getAllCamps, type Camp } from "@/lib/camping";
 import { hasSubstantiveCampInfo } from "@/lib/placeQuality";
 import { isUsefulVisitText } from "@/lib/tourExtra";
-import { nearbyPlaces, nearbyRestaurants } from "@/lib/nearby";
+import { nearbyPlaces } from "@/lib/nearby";
 import { SIDO_SLUG } from "@/lib/classify";
 import { SITE } from "@/lib/site";
 import { Container } from "@/components/Band";
@@ -64,7 +64,6 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
   const areaSlug = (SIDO_SLUG as Record<string, string>)[c.area];
   const spotLike = { id: c.id, area: c.area, mapx: c.mapx, mapy: c.mapy } as unknown as Parameters<typeof nearbyPlaces>[0];
   const nearPlaces = nearbyPlaces(spotLike, 6);
-  const nearFood = nearbyRestaurants({ area: c.area, mapx: c.mapx, mapy: c.mapy }, 3);
   const visits = visitData as Record<string, { name: string; story: string; rows: string[][]; checkedAt: string }>;
   const visit = visits[c.id]?.name === c.name && c.listed !== false ? visits[c.id] : undefined;
   const story = visit?.story || c.intro.trim();
@@ -168,7 +167,7 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
         <Link href={`/camping?area=${encodeURIComponent(c.area)}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-ink-soft transition hover:border-free/40 hover:text-free">{c.area} 다른 캠핑장 →</Link>
       </div>
 
-      <LocalChoices foodLinks={nearFood} origin={c} exclude={"camp:"+c.id}/>
+      <LocalChoices origin={c} exclude={"camp:"+c.id}/>
       <VisitChecklist pageId={`camp:${id}`} items={plan} />
       <NextStop camping anchor={{id:"camp:"+c.id,title:c.name,href:"/camping/"+c.id,area:c.area,kind:"camp",image:c.image,address:c.addr,x:Number(c.mapx),y:Number(c.mapy)}}/>
       {nearPlaces.length > 0 && (
