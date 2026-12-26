@@ -1,7 +1,9 @@
+import Arcade from '@/components/arcade/Arcade'
 import Link from 'next/link';
 import TripPuzzle from '@/components/TripPuzzle';
 export const metadata={title:'배낭 기억하기',description:'불이 들어온 순서대로 준비물을 눌러 보세요. 한 단계씩 물건이 추가됩니다.',alternates:{canonical:'/game/russian'}};
-export default function Page(){
+export default function GamePage(){return <Arcade id="russian"><Classic/></Arcade>}
+function Classic(){
  return <div className="min-h-screen bg-slate-950 px-4 py-8 text-white">
    <div className="mx-auto max-w-md">
     <Link href="/game" className="text-teal-200">← 모임 게임 전체</Link>

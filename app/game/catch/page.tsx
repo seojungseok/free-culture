@@ -1,3 +1,4 @@
+import Arcade from '@/components/arcade/Arcade'
 import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -19,7 +20,8 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
 };
 
-export default function CatchPage() {
+export default function GamePage(){return <Arcade id="catch"><Classic/></Arcade>}
+function Classic() {
   return (
     <div className="min-h-screen bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(0,255,157,0.18),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(0,229,255,0.13),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

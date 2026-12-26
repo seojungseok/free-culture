@@ -1,3 +1,4 @@
+import Arcade from '@/components/arcade/Arcade'
 import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -22,7 +23,8 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
 };
 
-export default function RoulettePage() {
+export default function GamePage(){return <Arcade id="roulette"><Classic/></Arcade>}
+function Classic() {
   return (
     <div className="min-h-[85vh] bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(255,46,136,0.2),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(0,229,255,0.15),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

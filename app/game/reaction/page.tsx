@@ -1,3 +1,4 @@
+import Arcade from '@/components/arcade/Arcade'
 import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,8 +9,8 @@ import SoundToggle from "@/components/SoundToggle";
 export const metadata: Metadata = {
   title: "반응속도 대결 — 가장 느린 사람이 벌칙 (무료)",
   description:
-    "화면이 초록으로 바뀌는 순간 탭! 가장 느리거나 미리 누른 사람이 독박. 순발력 테스트로 벌칙 정하는 무료 반응속도 게임. 회식·모임·친구 내기에 딱, 최대 10명.",
-  keywords: ["반응속도 게임", "반응속도 테스트", "순발력 게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙", "내기 게임"],
+    "화면이 초록으로 바뀌는 순간 탭! 가장 느리거나 미리 누른 사람이 독박. 순발력 테스트로 벌칙 정하는 무료 반응속도 게임. 회식·모임·친구 당번에 딱, 최대 10명.",
+  keywords: ["반응속도 게임", "반응속도 테스트", "순발력 게임", "벌칙 게임", "복불복", "모임 게임", "회식 벌칙", "당번 게임"],
   alternates: { canonical: "/game/reaction" },
 };
 
@@ -19,7 +20,8 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
 };
 
-export default function ReactionPage() {
+export default function GamePage(){return <Arcade id="reaction"><Classic/></Arcade>}
+function Classic() {
   return (
     <div className="min-h-screen bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(166,255,0,0.16),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(0,229,255,0.14),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

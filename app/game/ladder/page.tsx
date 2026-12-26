@@ -1,3 +1,4 @@
+import Arcade from '@/components/arcade/Arcade'
 import GameFoodBreak from "@/components/GameFoodBreak";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,8 +9,8 @@ import SoundToggle from "@/components/SoundToggle";
 export const metadata: Metadata = {
   title: "사다리타기 — 이름 넣고 벌칙 뽑기 (무료)",
   description:
-    "이름만 입력하면 사다리 완성! 쭉 내려와 벌칙 칸에 도착한 한 명이 독박. 회식·모임·내기 정할 때 딱 좋은 무료 사다리게임. 설치·회원가입 없이 바로.",
-  keywords: ["사다리타기", "사다리게임", "벌칙 사다리", "제비뽑기", "랜덤 뽑기", "내기 정하기", "복불복"],
+    "이름만 입력하면 사다리 완성! 쭉 내려와 벌칙 칸에 도착한 한 명이 독박. 회식·모임·당번 정할 때 딱 좋은 무료 사다리게임. 설치·회원가입 없이 바로.",
+  keywords: ["사다리타기", "사다리게임", "벌칙 사다리", "제비뽑기", "랜덤 뽑기", "당번 정하기", "복불복"],
   alternates: { canonical: "/game/ladder" },
 };
 
@@ -22,7 +23,8 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
 };
 
-export default function LadderPage() {
+export default function GamePage(){return <Arcade id="ladder"><Classic/></Arcade>}
+function Classic() {
   return (
     <div className="min-h-[85vh] bg-[#0b0b18] bg-[radial-gradient(circle_at_15%_0%,rgba(0,229,255,0.18),transparent_45%),radial-gradient(circle_at_90%_10%,rgba(166,255,0,0.12),transparent_40%)] text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
