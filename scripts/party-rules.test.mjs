@@ -9,11 +9,74 @@ import {
   spinProgress,
 } from "../components/arcade/round.ts";
 import { random, mix, toothCount } from "../components/arcade/catalog.ts";
+import { chasePath } from "../components/arcade/chase.ts";
+
+// Simulate a tight reversal, repeated points, edge targets and dropped frames.
+for (const [w, h] of [
+  [320, 420],
+  [1380, 720],
+]) {
+  const center = [w / 2, h / 2];
+  for (const target of [[20, h - 20], center, [w - 20, 20]]) {
+    const path = [
+      center,
+      [20, 20],
+      [w - 20, h - 20],
+      [20, 21],
+      center,
+      center,
+      target,
+    ];
+    const sample = chasePath(path, w, h);
+    const point = [0, 0];
+    const length = path
+      .slice(1)
+      .reduce(
+        (d, p, i) => d + Math.hypot(p[0] - path[i][0], p[1] - path[i][1]),
+        0,
+      );
+    let last = center,
+      prev = 0;
+    for (let j = 0; j <= 600; j++) {
+      if (j % 41 === 1) continue;
+      sample(j / 600, point);
+      assert.ok(
+        point[0] >= 10 &&
+          point[0] <= w - 10 &&
+          point[1] >= 10 &&
+          point[1] <= h - 10,
+      );
+      assert.ok(
+        Math.hypot(last[0] - point[0], last[1] - point[1]) <=
+          (length * 3 * (j - prev)) / 600,
+      );
+      last = [...point];
+      prev = j;
+    }
+    assert.deepEqual(point, target);
+  }
+}
+console.log("Snake routes and exact final targets passed");
+import { packRound, checkPack, trips } from "../components/arcade/packing.ts";
 let seed = 1249;
 const saved = Math.random;
 try {
   Math.random = () =>
     (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  let previous = -1;
+  for (let i = 0; i < 1000; i++) {
+    const { trip, seq } = packRound(previous);
+    assert.notEqual(trip, previous);
+    previous = trip;
+    assert.equal(new Set(trips[trip].items).size, 9);
+    assert.equal(new Set(seq).size, 6);
+    assert.equal(checkPack(trip, seq, [...seq].reverse()).hits, 6);
+    const extra = trips[trip].items
+      .map((_, k) => k)
+      .filter((k) => !seq.includes(k));
+    assert.equal(checkPack(trip, seq, [...extra, ...seq.slice(0, 3)]).hits, 3);
+  }
+  console.log("1000 packing lists passed");
   for (let n = 2; n <= 10; n++) {
     const indexes = Array.from({ length: n }, (_, i) => i);
     const hist = () => Array(n).fill(0);

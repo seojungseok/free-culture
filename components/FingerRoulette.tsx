@@ -2,6 +2,7 @@
 
 import CreaturePicker, { Creature, animals } from "./arcade/CreaturePicker";
 import Stage from "./arcade/Stage";
+import { chasePath, STRIKE_SECONDS } from "./arcade/chase";
 import { useGameBreak } from "./GameFoodBreak";
 
 import { useRef, useState, useEffect } from "react";
@@ -39,17 +40,12 @@ const jit = (v: number, d = 26) => v + (Math.random() - 0.5) * d;
 
 // 뱀 머리가 손가락에 가까울수록 진동을 더 자주·길게(안드로이드 등). iOS Safari는 vibrate 미지원이라 무시됨.
 let lastVibeTs = 0;
-function vibeNear(h: Pt, fingers: { x: number; y: number }[]) {
+function vibeNear(nd: number) {
   if (
     typeof navigator === "undefined" ||
     typeof navigator.vibrate !== "function"
   )
     return;
-  let nd = Infinity;
-  for (const f of fingers) {
-    const d = Math.hypot(h[0] - f.x, h[1] - f.y);
-    if (d < nd) nd = d;
-  }
   const NEAR = 95;
   if (nd > NEAR) return;
   const now = performance.now();
@@ -61,8 +57,6 @@ function vibeNear(h: Pt, fingers: { x: number; y: number }[]) {
 
 export default function FingerRoulette() {
   const [seats, seatMode] = useState(false);
-  const [redrawn, reroll] = useState(false);
-  const [resting, rest] = useState<number | null>(null);
   const [task, assign] = useState("");
   const [animal, pick] = useState<Creature>("snake");
   const [mild, setMild] = useState(false);
@@ -83,7 +77,8 @@ export default function FingerRoulette() {
   const [frozen, setFrozen] = useState<Record<number, Finger>>({});
 
   const areaRef = useRef<HTMLDivElement>(null);
-  const raf = useRef<number | null>(null);
+  const pathStep = useRef<((now: number) => void) | null>(null);
+  const impact = useRef(0);
   const countT = useRef<ReturnType<typeof setInterval> | null>(null);
   const beatT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const biteT = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -117,7 +112,7 @@ export default function FingerRoulette() {
     };
   }, [seats]);
   function stopAll() {
-    if (raf.current) cancelAnimationFrame(raf.current);
+    pathStep.current = null;
     if (countT.current) clearInterval(countT.current);
     if (beatT.current) clearTimeout(beatT.current);
     if (biteT.current) clearTimeout(biteT.current);
@@ -225,7 +220,7 @@ export default function FingerRoulette() {
     }, 1000);
   }
 
-  function startHunt(replay?: { skip: number[]; redraw: boolean }) {
+  function startHunt() {
     const snap = { ...fingersRef.current };
     const ids = Object.keys(snap).map(Number);
     if (ids.length < 2) {
@@ -235,19 +230,16 @@ export default function FingerRoulette() {
     setFrozen(snap);
     const rect = coords.current;
     const center: Pt = [rect.width / 2, rect.height / 2];
-    const eligible = ids.filter((id) => !replay?.skip.includes(id));
-    const target = eligible[Math.floor(Math.random() * eligible.length)];
-    reroll(!!replay?.redraw);
-    if (!replay?.redraw) rest(replay?.skip[0] ?? null);
+    const target = ids[Math.floor(Math.random() * ids.length)];
     const near = (id: number): Pt => [
       Math.max(20, Math.min(rect.width - 20, jit(snap[id].x, 54))),
       Math.max(20, Math.min(rect.height - 20, jit(snap[id].y, 54))),
     ]; // 근처만(정확히 안 앉음)
 
     // 전원(타깃 포함)을 골고루 근처까지 훑어 누가 걸릴지 못 알아채게. 인원 많을수록 더 오래.
-    const rounds = replay?.redraw ? 4 : Math.max(6, eligible.length * 2);
+    const rounds = Math.max(8, ids.length * 2);
     let seq: number[] = [];
-    while (seq.length < rounds) seq = seq.concat(shuffle(eligible));
+    while (seq.length < rounds) seq = seq.concat(shuffle(ids));
     seq = seq.slice(0, rounds);
     // 마지막 로밍이 곧장 타깃이 되지 않도록: 끝에서 두 번째는 타깃이 아닌 손가락으로
     if (ids.length > 1 && seq[seq.length - 1] === target) {
@@ -264,16 +256,11 @@ export default function FingerRoulette() {
     }
     way.push(center, [snap[target].x, snap[target].y]); // 마지막에만 정확히 물기
 
-    // 세그먼트 길이
-    const seg: number[] = [0];
-    let total = 0;
-    for (let i = 1; i < way.length; i++) {
-      total += Math.hypot(way[i][0] - way[i - 1][0], way[i][1] - way[i - 1][1]);
-      seg.push(total);
-    }
-
-    // 10초 + 인원당 증가
-    const DUR = replay?.redraw ? 4100 : 7600 + ids.length * 750;
+    const at = chasePath(way, rect.width, rect.height);
+    const targets = Object.values(snap);
+    const h: Pt = [0, 0];
+    impact.current = 0;
+    const DUR = 9600 + ids.length * 750;
     cursor.current = [0.5, 0.5];
     setPh("hunting");
     setChosen(null);
@@ -286,24 +273,22 @@ export default function FingerRoulette() {
       if (doneRef.current) return;
       doneRef.current = true;
       if (biteT.current) clearTimeout(biteT.current);
-      if (raf.current) cancelAnimationFrame(raf.current);
+      pathStep.current = null;
       if (beatT.current) clearTimeout(beatT.current);
-      cursor.current = [
-        snap[target].x / rect.width,
-        snap[target].y / rect.height,
-      ];
-      if (!replay?.redraw)
-        assign(
-          shuffle([
-            "동물 흉내로 퀴즈 내기",
-            "친구 한 명 칭찬하기",
-            "손으로 하트 세 가지 만들기",
-            "다음 모임 장소 추천하기",
-          ])[0],
-        );
+      cursor.current[0] = snap[target].x / rect.width;
+      cursor.current[1] = snap[target].y / rect.height;
+      assign(
+        shuffle([
+          "동물 흉내로 퀴즈 내기",
+          "친구 한 명 칭찬하기",
+          "손으로 하트 세 가지 만들기",
+          "다음 모임 장소 추천하기",
+        ])[0],
+      );
       setChosen(target);
+      impact.current = performance.now();
       setPh("bitten");
-      if (animal === "snake") sfx.snap();
+      if (animal === "snake") sfx.snap(STRIKE_SECONDS - 0.015);
       else {
         sfx.reveal();
         sfx.crawl(animal);
@@ -328,72 +313,32 @@ export default function FingerRoulette() {
     };
     beat();
 
-    const step = (now: number) => {
+    // Sample immediately before drawing, on the renderer's own frame clock.
+    pathStep.current = (now: number) => {
       const prog = Math.max(0, Math.min(1, (now - t0) / DUR));
-      // Slow into the final turn, then accelerate through the last segment.
-      const before = seg[seg.length - 2];
-      const sprint = Math.max(0, (prog - 0.86) / 0.14);
-      const d =
-        prog < 0.86
-          ? before *
-            (prog / 0.86 + 0.036 * Math.sin((prog / 0.86) * 6 * Math.PI))
-          : before + (total - before) * sprint * sprint;
-      let i = 1;
-      while (i < seg.length && seg[i] < d) i++;
-      const a = way[i - 1],
-        b = way[Math.min(i, way.length - 1)];
-      const sl = seg[i] - seg[i - 1] || 1;
-      const k = Math.min(1, (d - seg[i - 1]) / sl);
-      const prev = way[Math.max(0, i - 2)],
-        next = way[Math.min(way.length - 1, i + 1)];
-      const curve = (j: number, bound: number) => {
-        const p =
-          a[j] +
-          (b[j] - a[j]) * k * k * (3 - 2 * k) +
-          0.36 *
-            k *
-            (1 - k) *
-            ((1 - k) * (b[j] - prev[j]) - k * (next[j] - a[j]));
-        return Math.max(0, Math.min(bound, p));
-      };
-      const h: Pt = [curve(0, rect.width), curve(1, rect.height)];
-
-      nearFinger = Math.max(
-        0,
-        1 -
-          Math.min(
-            ...ids.map((id) =>
-              Math.hypot(h[0] - snap[id].x, h[1] - snap[id].y),
-            ),
-          ) /
-            120,
-      );
+      at(prog, h);
+      let nearest = Infinity;
+      for (const p of targets)
+        nearest = Math.min(nearest, (h[0] - p.x) ** 2 + (h[1] - p.y) ** 2);
+      const distance = Math.sqrt(nearest);
+      nearFinger = Math.max(0, 1 - distance / 120);
       cursor.current[0] = h[0] / rect.width;
       cursor.current[1] = h[1] / rect.height;
-      // 손가락에 가까워질수록 진동을 더 자주·강하게 → 긴장감 UP
-      vibeNear(
-        h,
-        ids.map((id) => snap[id]),
-      );
-      if (prog < 1) {
-        raf.current = requestAnimationFrame(step);
-      } else {
-        finalize();
-      }
+      if (prog < 1) vibeNear(distance);
+      else finalize();
     };
-    raf.current = requestAnimationFrame(step);
   }
 
   function reset() {
     stopAll();
-    rest(null);
-    reroll(false);
+    impact.current = 0;
     setFingers({});
     fingersRef.current = {};
     setFrozen({});
     cursor.current = [0.5, 0.5];
     silence();
     setChosen(null);
+    assign("");
     setPh("idle");
     order.current = 0;
   }
@@ -402,8 +347,8 @@ export default function FingerRoulette() {
   const board = coords.current;
 
   return (
-    <div className="chase-panel mx-auto max-w-[520px]">
-      <div className="grid grid-cols-2 gap-2 text-sm">
+    <div className="chase-panel mx-auto max-w-[520px]" data-phase={phase}>
+      <div className="chase-mode grid grid-cols-2 gap-2 text-sm">
         {["동시에 터치", "한 명씩 자리 선택"].map((label, i) => (
           <button
             key={i}
@@ -447,11 +392,12 @@ export default function FingerRoulette() {
       >
         <Stage
           id="finger"
+          sample={(now) => pathStep.current?.(now)}
           bug={animal === "snake" ? undefined : animal}
           motion={{
             phase,
             value: 0,
-            pulse: 0,
+            pulse: impact.current,
             mild,
             bite: phase === "bitten",
             points:
@@ -489,7 +435,6 @@ export default function FingerRoulette() {
           <div className="pointer-events-none absolute inset-x-0 top-4 text-center">
             <p className="text-[14px] font-black text-emerald-300 drop-shadow-[0_0_10px_rgba(0,255,157,0.6)]">
               {animals[animal]} 추적 중 · 손을 떼도 돼요{" "}
-              {resting !== null ? "흐린 자리는 이번 판 휴식" : ""}
             </p>
           </div>
         )}
@@ -503,7 +448,7 @@ export default function FingerRoulette() {
           {/* 손가락 */}
           {Object.entries(shown).map(([id, f]) => {
             const on = Number(id) === chosen;
-            const dim = (phase === "bitten" && !on) || Number(id) === resting;
+            const dim = phase === "bitten" && !on;
             return (
               <g key={id} opacity={dim ? 0.25 : 1}>
                 <circle
@@ -545,7 +490,7 @@ export default function FingerRoulette() {
       {seats && phase === "idle" && (
         <button
           disabled={n < 2}
-          className="mt-3 w-full rounded-xl bg-lime-300 py-3 font-bold text-black disabled:opacity-50"
+          className="chase-start mt-3 w-full rounded-xl bg-lime-300 py-3 font-bold text-black disabled:opacity-50"
           onClick={startCount}
         >
           {n}명 추적 시작
@@ -557,43 +502,9 @@ export default function FingerRoulette() {
             {seats ? chosen : Object.keys(shown).indexOf(String(chosen)) + 1}번
             · 이번 벌칙은 {task}
           </p>
-          <div className="mt-3 flex flex-wrap justify-center gap-3">
-            {!redrawn &&
-              chosen !== null &&
-              n - (resting === null ? 0 : 1) > 1 && (
-                <button
-                  className="rounded-xl bg-white/10 px-4 py-3 text-sm"
-                  onClick={() => {
-                    if (phaseRef.current === "bitten")
-                      startHunt({
-                        skip: resting === null ? [chosen] : [resting, chosen],
-                        redraw: true,
-                      });
-                  }}
-                >
-                  다른 자리로 다시 뽑기 · 1회
-                </button>
-              )}
-            {chosen !== null && (
-              <button
-                className="rounded-xl bg-lime-300 px-4 py-3 font-bold text-black"
-                onClick={() => {
-                  if (phaseRef.current === "bitten")
-                    startHunt({ skip: n >= 3 ? [chosen] : [], redraw: false });
-                }}
-              >
-                같은 자리로 한 판 더
-              </button>
-            )}
-          </div>
-          <p className="mt-2 text-center text-sm">
-            {n >= 3
-              ? "같은 자리로 이어서 하면 직전 담당자 자리는 한 판 쉬어요."
-              : "두 명이면 다음 판에도 두 자리 모두 참여해요."}
-          </p>
         </>
       )}
-      <div className="mt-4 flex items-center justify-center gap-2">
+      <div className="chase-reset mt-4 flex items-center justify-center gap-2">
         <button
           onClick={() => {
             reset();
@@ -601,7 +512,7 @@ export default function FingerRoulette() {
           }}
           className="rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-[14px] font-bold text-white/80 transition hover:bg-white/10"
         >
-          {phase === "bitten" ? "새로 자리 잡기" : "초기화"}
+          {phase === "bitten" ? "초기화하고 새로 시작" : "초기화"}
         </button>
       </div>
       <p className="mt-3 text-center text-[12px] text-white/40">

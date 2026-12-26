@@ -1,3 +1,4 @@
+import { trips } from "./packing";
 import { Game } from "./catalog";
 import { spinTime, wheelAngle } from "./round";
 
@@ -14,8 +15,6 @@ const palette = [
   "#cfafff",
 ];
 const places = ["126509", "987810", "2611140", "264512"];
-const kit = ["장갑", "모자", "물병", "카메라"];
-const icons = ["🧤", "🧢", "💧", "📷"];
 export function Dial({
   names,
   selected,
@@ -101,6 +100,7 @@ type BoardProps = {
   open: number[];
   count: number;
   secret: number;
+  trip: number;
   act: (i: number) => void;
 };
 export function PlayBoard({
@@ -113,11 +113,41 @@ export function PlayBoard({
   open,
   count,
   secret,
+  trip,
   act,
 }: BoardProps) {
   const play = phase === "play",
     show = phase === "show",
     done = phase === "done";
+  if (id === "russian" && trip >= 0) {
+    const { title, items } = trips[trip];
+    const list = show ? seq : items.map((_, i) => i);
+    return (
+      <div className="pack-board">
+        <b>
+          {title} ·{" "}
+          {show ? "챙길 짐 6개" : done ? "마지막 짐 목록" : "짐을 담으세요"}
+        </b>
+        <div className={"pack-grid" + (show ? " preview-kit" : "")}>
+          {list.map((i) => {
+            const [icon, name] = items[i].split(" ");
+            const chosen = used.includes(i);
+            return (
+              <button
+                key={i}
+                disabled={!play || (!chosen && used.length === 6)}
+                aria-pressed={chosen}
+                onClick={() => act(i)}
+              >
+                <span aria-hidden>{icon}</span>
+                {name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
   if (id === "pick" || id === "slot") {
     const photo = id === "slot";
     const size = photo ? 8 : count;
@@ -231,14 +261,7 @@ export function PlayBoard({
           style={{ "--pad": color } as React.CSSProperties}
           onClick={() => act(i)}
         >
-          {id === "russian" ? (
-            <>
-              <span aria-hidden>{icons[i]}</span>
-              {kit[i]}
-            </>
-          ) : (
-            i + 1
-          )}
+          {i + 1}
         </button>
       ))}
     </div>

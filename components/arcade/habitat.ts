@@ -6,6 +6,7 @@ export function habitat(
   scene: T.Scene,
   gl: T.WebGLRenderer,
   light: T.DirectionalLight,
+  snake = false,
 ) {
   const surface = new T.MeshStandardMaterial({
     color: 0x50615a,
@@ -41,7 +42,7 @@ export function habitat(
       );
   };
   const bed = new T.Mesh(new T.PlaneGeometry(56, 10), surface);
-  bed.position.z = -1.03;
+  bed.position.z = snake ? -0.29 : -1.03;
   bed.receiveShadow = true;
   scene.traverse((o) => {
     if (o instanceof T.Mesh) o.castShadow = true;

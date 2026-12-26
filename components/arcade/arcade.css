@@ -328,19 +328,6 @@
   touch-action: manipulation;
 }
 
-.cabinet .redraw,
-.cabinet .resting {
-  color: #c8f6bf;
-  padding: 10px 14px;
-  background: #163832;
-  border-radius: 12px;
-  font-weight: 700;
-  margin-top: 8px;
-}
-.cabinet .redraw {
-  min-height: 48px;
-  margin: 4px auto 12px;
-}
 .cabinet nav {
   flex-wrap: wrap;
   gap: 6px;
@@ -683,7 +670,7 @@
 }
 .arena .aim {
   position: absolute;
-  width: max(64px, 23.2cqh);
+  width: clamp(56px, 16.6cqh, 108px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border: 2px dashed #fffb;
@@ -1160,22 +1147,6 @@
   transform: translateY(3px);
   box-shadow: 0 1px 0 #070c20;
 }
-.cabinet .arena .redo-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-}
-.redo-face b {
-  font-size: clamp(32px, 12cqmin, 78px);
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-  animation: result-enter 0.38s both;
-}
 .cabinet .play-panel form label {
   max-width: 230px;
   font-variant-numeric: tabular-nums;
@@ -1214,5 +1185,481 @@
 @media (max-width: 450px) {
   .cabinet .play-panel form {
     margin-top: 4px;
+  }
+}
+
+/* Keep the handoff and its action together, inside the playing surface. */
+.relay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3cqmin;
+  gap: clamp(4px, 2cqh, 14px);
+  background: radial-gradient(ellipse at 50% 48%, #121a33c9, #070b18f2);
+  backdrop-filter: blur(4px);
+}
+.relay span {
+  font-size: clamp(15px, 6cqmin, 30px);
+  font-weight: 700;
+}
+.relay b {
+  font-size: clamp(26px, 12cqmin, 74px);
+  color: var(--accent);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  animation: result-enter 0.3s both;
+}
+[data-phase="countdown"] .relay b {
+  font-size: clamp(68px, 38cqmin, 230px);
+  font-variant-numeric: tabular-nums;
+}
+.relay small {
+  color: #d8dff6;
+  font-size: clamp(13px, 4.6cqmin, 22px);
+}
+.relay .last-turn {
+  font-size: clamp(12px, 4.25cqmin, 18px);
+  color: #b9c3db;
+  overflow-wrap: anywhere;
+}
+.cabinet .relay .turn-start {
+  width: min(87%, 370px);
+  margin: 1cqh 0;
+  min-height: clamp(46px, 16cqh, 84px);
+  font-size: clamp(18px, 7cqmin, 30px);
+  box-shadow:
+    0 3px 0 #020b1b88,
+    0 9px 36px #0005;
+}
+.arena[data-phase="between"] .turn-start,
+.arena[data-phase="pass"] .turn-start {
+  animation: unlock 0.32s;
+}
+@keyframes unlock {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+.cabinet .play-panel[hidden] {
+  display: none;
+}
+.pack-board {
+  position: absolute;
+  inset: 4%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 3cqh;
+}
+.pack-board b {
+  font-size: clamp(14px, 4.7cqmin, 28px);
+  text-wrap: balance;
+}
+.pack-grid {
+  display: grid;
+  gap: clamp(5px, 2cqmin, 14px);
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+}
+.pack-grid.preview-kit {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.cabinet .pack-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: clamp(10px, 4cqmin, 24px);
+  background: linear-gradient(155deg, #374766, #1a2541);
+  color: white;
+  border: 2px solid #b1c4f120;
+  font-size: clamp(13px, 5cqmin, 26px);
+  font-weight: 750;
+  box-shadow: 0 3px 0 #050a1855;
+}
+.pack-grid span {
+  font-size: clamp(23px, 10cqmin, 64px);
+  line-height: 1.22;
+  filter: drop-shadow(0 3px 4px #11172766);
+}
+.cabinet .pack-grid button[aria-pressed="true"] {
+  border-color: #ffb38b;
+  background: #864228;
+}
+.cabinet .preview-kit button:disabled {
+  opacity: 1;
+}
+.cabinet .preview-kit span {
+  font-size: clamp(24px, 14cqmin, 82px);
+}
+.chase-panel:is([data-phase="hunting"], [data-phase="bitten"])
+  :is(.chase-mode, fieldset, label) {
+  display: none;
+}
+.chase-panel[data-phase="bitten"] .chase-reset button {
+  background: #c2ff65;
+  color: #0d2015;
+  min-height: 48px;
+  width: 100%;
+}
+
+/* Size the arena from the remaining viewport after navigation and controls.
+   A fixed viewport is also used on browsers without element fullscreen. */
+.party.expanded {
+  min-height: 0;
+  height: 100dvh;
+  background-color: #090d1b;
+}
+.party.expanded .cabinet {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  padding: 6px clamp(6px, 1.4vw, 22px);
+  gap: 6px;
+}
+.party.expanded .cabinet nav {
+  flex: none;
+  padding: 2px 5px;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.party.expanded .cabinet nav > a {
+  white-space: nowrap;
+}
+.party.expanded .cabinet .brief h1 {
+  margin: 0;
+  font-size: clamp(17px, 3.3dvh, 29px);
+}
+.party.expanded .brief summary {
+  padding: 3px;
+}
+.party.expanded .cabinet .brief p {
+  font-size: clamp(12px, 2dvh, 17px);
+}
+.party.expanded
+  .cabinet:has(
+    .arena:not(.preview),
+    .chase-panel:is([data-phase="hunting"], [data-phase="bitten"])
+  )
+  .brief {
+  display: none;
+}
+.party.expanded .cabinet .arena {
+  flex: 1 1 0;
+  min-height: 160px;
+  height: auto;
+  width: 100%;
+  margin: 0;
+}
+.party.expanded .cabinet .arena.preview {
+  min-height: 85px;
+}
+.party.expanded .cabinet section {
+  margin: 0;
+  padding: clamp(7px, 1.45dvh, 16px);
+  flex: none;
+}
+.party.expanded .cabinet section p {
+  font-size: clamp(13px, 2.1dvh, 19px);
+  line-height: 1.35;
+}
+.party.expanded .cabinet .primary {
+  margin: 6px 0;
+  min-height: clamp(44px, 7.2dvh, 68px);
+  font-size: clamp(16px, 2.8dvh, 24px);
+}
+.party.expanded .cabinet .sub {
+  padding: 5px 10px;
+  min-height: 33px;
+}
+.party.expanded .cabinet h2 {
+  font-size: clamp(19px, 3dvh, 31px);
+}
+.party.expanded .cabinet .roster {
+  max-height: 22dvh;
+  overflow: auto;
+  margin-top: 6px;
+  gap: 5px;
+}
+.party.expanded .cabinet .task {
+  margin-top: 5px;
+}
+.party.expanded .cabinet .choices:not(.deck, .ice-keys, .pads) button {
+  height: auto;
+  min-height: clamp(44px, 7dvh, 70px);
+}
+.party.expanded .outcome {
+  max-height: 53dvh;
+  overflow: auto;
+}
+.party.expanded .chase-panel {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.party.expanded .chase-panel .chase-field {
+  height: auto;
+  min-height: 135px;
+  aspect-ratio: auto;
+  width: 100%;
+  max-height: none;
+  flex: 1;
+}
+.party.expanded .chase-panel .chase-reset,
+.party.expanded .chase-panel .chase-start {
+  margin: 0;
+}
+.party.expanded .chase-panel .chase-reset button {
+  padding: 8px 18px;
+}
+.party.expanded .chase-panel .chase-mode button,
+.party.expanded .chase-panel fieldset button {
+  padding: 9px 2px;
+}
+.party.expanded .chase-panel fieldset > div {
+  margin: 0;
+}
+.party.expanded .chase-panel > p,
+.party.expanded .chase-panel > div:last-child {
+  display: none;
+}
+.party.expanded .chase-panel .chase-start:disabled {
+  opacity: 0.5;
+}
+.party.expanded .chase-panel .chase-start {
+  padding: 10px;
+}
+@media (max-height: 740px) {
+  .party.expanded .cabinet .roster input,
+  .party.expanded .cabinet header button {
+    min-height: 38px;
+  }
+  .party.expanded .cabinet .brief h1 {
+    font-size: 17px;
+  }
+  .party.expanded .cabinet .task select {
+    min-height: 36px;
+  }
+  .party.expanded .cabinet section:has(.roster) p {
+    display: none;
+  }
+  .party.expanded .cabinet [aria-label="추격자 선택"] {
+    margin: 3px 0;
+  }
+  .party.expanded .cabinet [aria-label="추격자 선택"] button {
+    padding: 8px 0;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .party .cabinet nav {
+    gap: 4px;
+  }
+  .party .cabinet nav .level {
+    display: none;
+  }
+}
+@media (min-width: 600px) and (orientation: landscape) {
+  .party.expanded:not(.chase) .cabinet {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 5px 12px;
+  }
+  .party.expanded:not(.chase) .cabinet nav {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .party.expanded:not(.chase) .cabinet .arena {
+    grid-column: 1;
+    grid-row: 2/7;
+    height: 100%;
+    min-height: 0;
+  }
+  .party.expanded:not(.chase) .cabinet .brief {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+  }
+  .party.expanded:not(.chase) .cabinet section {
+    grid-column: 2;
+    grid-row: 3;
+    max-height: calc(100dvh - 106px);
+    overflow: auto;
+  }
+  .party.expanded:not(.chase) .cabinet:has(.preview) section {
+    grid-row: 3/7;
+    align-self: start;
+    max-height: calc(100dvh - 185px);
+  }
+  .party.expanded:not(.chase) .cabinet .sub {
+    grid-column: 2;
+    grid-row: 5;
+  }
+  .party.expanded:not(.chase) .cabinet [role="alert"] {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .party.expanded:not(.chase) .cabinet:has(.relay) .arena {
+    grid-column: 1/-1;
+    grid-row: 2/5;
+  }
+  .party.expanded:not(.chase) .cabinet:has(.relay) {
+    grid-template-rows: auto 1fr auto auto auto;
+  }
+  .party.expanded:not(.chase) .cabinet:has(.relay) .sub {
+    grid-column: 1/-1;
+  }
+  .party.expanded:not(.chase) .cabinet:has(.relay) [role="alert"] {
+    grid-column: 1/-1;
+    grid-row: 4;
+  }
+  .party.expanded.chase .cabinet .brief {
+    display: none;
+  }
+  .party.expanded
+    .chase-panel:is([data-phase="idle"], [data-phase="counting"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.95fr) minmax(245px, 1fr);
+    grid-template-rows: 1fr repeat(5, auto) 1fr;
+    align-items: center;
+    gap: 5px 12px;
+  }
+  .party.expanded
+    .chase-panel:is([data-phase="idle"], [data-phase="counting"])
+    .chase-field {
+    grid-column: 1;
+    grid-row: 1/8;
+    height: 100%;
+    min-height: 0;
+  }
+  .party.expanded
+    .chase-panel:is([data-phase="idle"], [data-phase="counting"])
+    > *:not(.chase-field) {
+    grid-column: 2;
+  }
+  .party.expanded
+    .chase-panel:is([data-phase="idle"], [data-phase="counting"])
+    .chase-mode {
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 600px) and (orientation: landscape) {
+  .party.expanded:not(.chase) .cabinet:has(.preview) {
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  }
+  .party.expanded:not(.chase) .cabinet:has(.preview) section {
+    max-height: 100%;
+    grid-row: 3/7;
+  }
+  .party.expanded:not(.chase) .cabinet:has(.preview) .brief {
+    align-self: start;
+  }
+  .party.expanded .cabinet .brief {
+    position: relative;
+    z-index: 5;
+  }
+  .party.expanded .brief details[open] ol {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: #171f39;
+    max-height: 51dvh;
+    overflow: auto;
+  }
+}
+@media (max-height: 485px) and (orientation: landscape) {
+  .party.expanded .brief p,
+  .party.expanded .cabinet:has(.preview) section > .sub {
+    display: none;
+  }
+  .party.expanded .cabinet .brief {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .party.expanded .cabinet .brief h1 {
+    font-size: 14px;
+    margin: 0;
+  }
+  .party.expanded .brief summary {
+    font-size: 12px;
+  }
+  .party.expanded .cabinet .roster {
+    max-height: 17dvh;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .party.expanded .cabinet .roster input {
+    min-height: 35px;
+  }
+  .party.expanded .cabinet .task {
+    font-size: 12px;
+  }
+  .party.expanded .cabinet [aria-label="추격자 선택"] button {
+    font-size: 12px;
+    padding: 6px 0;
+  }
+  .party.expanded .cabinet nav {
+    height: 39px;
+  }
+  .party.expanded .cabinet section {
+    padding: 6px;
+  }
+  .party.expanded .cabinet h2 {
+    font-size: 17px;
+  }
+  .party.expanded .cabinet .primary {
+    margin: 4px 0;
+  }
+  .party.expanded .cabinet .play-panel .choices {
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .party.expanded .cabinet .play-panel p {
+    font-size: 12px;
+    min-height: 0;
+  }
+}
+.party.expanded .cabinet .outcome .primary {
+  position: sticky;
+  bottom: 0;
+}
+
+.party.expanded .cabinet section:has(.roster) > .sub {
+  display: none;
+}
+.cabinet .arena.hunt strong {
+  bottom: 1.2%;
+  font-size: clamp(14px, 4cqh, 22px);
+  padding: 3px 12px;
+}
+.cabinet .arena .caught {
+  color: #ffdb94;
+  bottom: 3%;
+  overflow-wrap: anywhere;
+  max-width: 94%;
+  width: max-content;
+}
+.party:not(.expanded) .cabinet .arena.board-catch.final {
+  height: min(40svh, 94vw, 520px);
+}
+.party.expanded .cabinet .relay .turn-start {
+  min-height: clamp(48px, 13cqh, 80px);
+  font-size: clamp(19px, 6cqmin, 32px);
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .party.expanded .cabinet .relay .turn-start {
+    min-height: 45px;
   }
 }

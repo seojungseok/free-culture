@@ -170,12 +170,12 @@ export const sfx = {
     tone(427, 0.072, "triangle", 0.082);
     noise(620, 110, 0.36, 0.17, 0.065);
   },
-  snap: () => {
+  snap: (impact = 0.094) => {
     silence();
     noise(360, 1600, 0.135, 0.21);
-    noise(3000, 190, 0.17, 0.48, 0.094, 0.68);
-    tone(93, 0.35, "sine", 0.19, 0.11);
-    noise(560, 120, 0.62, 0.34, 0.17);
+    noise(3000, 190, 0.17, 0.48, impact, 0.68);
+    tone(93, 0.35, "sine", 0.19, impact + 0.016);
+    noise(560, 120, 0.62, 0.34, impact + 0.076);
   },
   crawl: (animal: string) => {
     if (animal === "snake") {

@@ -5,15 +5,36 @@ export default function Stage({
   id,
   motion,
   bug,
+  sample,
 }: {
   id: Game;
   motion: Motion;
   bug?: import("./bugs").Bug;
+  sample?: (now: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null),
     live = useRef(motion);
   const [fallback, set] = useState(false);
+  const callbacks = useRef(sample);
+  const marker = useRef<HTMLDivElement>(null);
+  callbacks.current = sample;
   live.current = motion;
+  useEffect(() => {
+    if (!fallback) return;
+    let raf = 0;
+    function move(now: number) {
+      raf = requestAnimationFrame(move);
+      if (document.hidden) return;
+      callbacks.current?.(now);
+      const pt = live.current.points?.at(-1);
+      if (pt && marker.current) {
+        marker.current.style.left = pt[0] * 100 + "%";
+        marker.current.style.top = pt[1] * 100 + "%";
+      }
+    }
+    raf = requestAnimationFrame(move);
+    return () => cancelAnimationFrame(raf);
+  }, [fallback]);
   useEffect(() => {
     if (!canvas.current) return;
     const el = canvas.current!;
@@ -52,13 +73,14 @@ export default function Stage({
         const update = build(scene, id, bug);
         const clean =
           key && (id === "finger" || id === "catch")
-            ? habitat(scene, gl, key)
+            ? habitat(scene, gl, key, !bug)
             : undefined;
         let raf = 0,
           last = -100,
           aspect = 1;
         const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
         let limit = matchMedia("(pointer:coarse)").matches ? 1.45 : 1.75;
+        let prevPhase = "";
         let visible = true,
           slow = 0,
           dirty = true;
@@ -96,26 +118,46 @@ export default function Stage({
             el.dataset.drawn
           )
             return;
-          const idle = [
-            "ready",
-            "setup",
-            "done",
-            "between",
-            "idle",
-            "bitten",
-          ].includes(phase);
+          const strike = phase === "bitten" && now - live.current.pulse < 1200;
+          const idle =
+            phase === "ready" ||
+            phase === "setup" ||
+            phase === "done" ||
+            phase === "between" ||
+            phase === "pass" ||
+            phase === "countdown" ||
+            phase === "idle" ||
+            (phase === "bitten" && !strike);
           const elapsed = now - last;
-          if (!dirty && elapsed < (idle ? (reduced ? 130 : 40) : 14)) return;
-          if (!idle && elapsed > 38 && elapsed < 150) {
+          const changed = prevPhase !== phase;
+          prevPhase = phase;
+          if (
+            !dirty &&
+            !changed &&
+            elapsed < (idle ? (reduced ? 130 : 40) : 14)
+          )
+            return;
+          const chase = id === "finger" || id === "catch";
+          if (
+            !dirty &&
+            !changed &&
+            !idle &&
+            !strike &&
+            elapsed > (chase ? 27 : 38)
+          )
             slow++;
-          } else slow = Math.max(0, slow - 1);
-          if (slow > 14 && limit > 1) {
+          else slow = Math.max(0, slow - 1);
+          if (slow > 12 && limit > 1) {
             limit = 1;
             fit();
             slow = 0;
+            if (!chase) gl.shadowMap.enabled = false;
+          } else if (chase && slow > 24 && gl.shadowMap.enabled) {
             gl.shadowMap.enabled = false;
+            slow = 0;
           }
           dirty = false;
+          callbacks.current?.(now);
           update(now / 1000, live.current, aspect);
           gl.render(scene, cam);
           last = now;
@@ -161,6 +203,7 @@ export default function Stage({
     >
       {pt && (
         <div
+          ref={marker}
           style={{
             position: "absolute",
             left: pt[0] * 100 + "%",

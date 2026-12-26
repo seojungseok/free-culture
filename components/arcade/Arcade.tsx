@@ -4,6 +4,8 @@ import GameScreen from "./GameScreen";
 import CreaturePicker, { Creature } from "./CreaturePicker";
 import Stage from "./Stage";
 import { Game, mix, random, toothCount } from "./catalog";
+import { packRound, checkPack } from "./packing";
+import { STRIKE_SECONDS } from "./chase";
 import { Dial, PlayBoard } from "./PlayBoard";
 import {
   makeLadder,
@@ -32,7 +34,8 @@ const initial = () => ({
   phase: "setup",
   turn: 0,
   loser: -1,
-  redrawn: false,
+  trip: -1,
+  route: 0,
   repeats: 1,
   spinNames: [] as string[],
   target: -1,
@@ -42,7 +45,6 @@ const initial = () => ({
   liveLevel: 0,
   notes: [] as string[],
   active: [] as string[],
-  resting: "",
   secret: 0,
   used: [] as number[],
   seq: [] as number[],
@@ -57,7 +59,6 @@ const initial = () => ({
   open: [] as number[],
   face: 0,
   step: 0,
-  point: [0.5, 0.5],
   error: "",
 });
 type State = ReturnType<typeof initial>;
@@ -76,6 +77,27 @@ export default function Arcade({
   const [mission, assign] = useState("");
   const [s, render] = useState(initial);
   const state = useRef(s);
+  const hitPoint = useRef([0.5, 0.5]);
+  const aim = useRef<HTMLElement>(null);
+  function sampleCatch(now: number) {
+    const round = state.current;
+    if (round.phase !== "play" || !aim.current) return;
+    const seconds = Math.max(0, now - round.started) / 1000;
+    // Each player faces the same speed profile on a mirrored course.
+    const t = seconds + 0.09 * Math.sin(seconds * 2.1);
+    const route = (round.route + round.turn) % 4;
+    const pt = hitPoint.current;
+    pt[0] =
+      0.5 +
+      (route % 2 ? -1 : 1) *
+        (0.325 * Math.sin(t * 2.12) + 0.06 * Math.sin(t * 4.19));
+    pt[1] =
+      0.45 +
+      (route < 2 ? -1 : 1) *
+        (0.292 * Math.sin(t * 2.94) + 0.047 * Math.sin(t * 4.27));
+    aim.current.style.left = pt[0] * 100 + "%";
+    aim.current.style.top = pt[1] * 100 + "%";
+  }
   const sound = useRef<{
     stream: MediaStream;
     ctx: AudioContext;
@@ -87,7 +109,13 @@ export default function Arcade({
   const done = phase === "done",
     play = phase === "play",
     setup = phase === "setup";
-  const recall = ["bridge", "memory", "russian"].includes(id);
+  const recall = id === "bridge" || id === "memory";
+  const handoff =
+    phase === "between" ||
+    phase === "ready" ||
+    phase === "pass" ||
+    phase === "countdown";
+  const upcoming = phase === "between" ? turn + 1 : turn;
   const group = [
     "pick",
     "ladder",
@@ -118,7 +146,7 @@ export default function Arcade({
       ? id === "reef"
         ? used.length / toothCount(count)
         : id === "balloon"
-          ? value / 17
+          ? value / (count + Math.ceil(9 / count) * count)
           : id === "pick"
             ? used.length / count
             : id === "vault"
@@ -140,16 +168,16 @@ export default function Arcade({
   const wheel = id === "mission" || id === "roulette";
   const keypad = play && (id === "vault" || id === "number");
   const playingBoard =
-    board &&
-    !setup &&
-    phase !== "ready" &&
-    phase !== "between" &&
-    (!done || id === "pick" || id === "slot");
+    board && !setup && !handoff && (!done || id === "pick" || id === "slot");
   const remaining = names.map((_, i) => i).filter((i) => !used.includes(i));
   useEffect(() => {
     function hide() {
       if (!document.hidden) return;
       const a = state.current;
+      if (a.phase === "countdown") {
+        update({ phase: "ready", step: 0, error: "준비되면 다시 시작하세요." });
+        return;
+      }
       if (
         ["wait", "show", "permission", "calibrate", "play"].includes(a.phase) &&
         [
@@ -188,7 +216,7 @@ export default function Arcade({
     if (container.classList.contains("expanded")) container.scrollTop = 0;
     else if (container.getBoundingClientRect().top < 0)
       container.scrollIntoView({ block: "start" });
-  }, [setup, done]);
+  }, [setup, done, handoff]);
 
   const label = (i: number) => names[i]?.trim() || String(i + 1) + "번";
   function update(p: Partial<State>) {
@@ -223,22 +251,12 @@ export default function Arcade({
     assign(task || missions[random(missions.length)]);
     stopMic();
     update({ loser, info, phase: "done", pulse: performance.now() });
-    if (id === "reef") sfx.snap();
+    if (id === "catch" && animal === "snake") sfx.snap(STRIKE_SECONDS - 0.015);
+    else if (id === "reef") sfx.snap();
     else if (id === "bridge") sfx.reveal();
     else if (id === "balloon") sfx.splash();
     else if (id === "bomb") sfx.boom();
     else sfx.reveal();
-  }
-  function redraw() {
-    const a = state.current;
-    if (a.phase !== "done" || a.redrawn) return;
-    const pool = a.active.map((_, i) => i).filter((i) => i !== a.loser);
-    update({
-      redrawn: true,
-      loser: pool[random(pool.length)],
-      info: "다시 뽑기 완료 · " + label(a.loser) + " 제외",
-    });
-    sfx.pop();
   }
   function score(n: number, reason = "") {
     const a = state.current,
@@ -250,7 +268,6 @@ export default function Arcade({
       value: id === "stop" || id === "timer" ? a.value : n,
     });
     if (scores.length < count) {
-      update({ blocked: performance.now() + 440 });
       update({
         phase: "between",
         info:
@@ -259,7 +276,7 @@ export default function Arcade({
           (id === "number" ? "선택 완료" : n + unit) +
           (reason ? " · " + reason : ""),
       });
-      if (reason) sfx.miss();
+      if (reason && !(id === "russian" && n === 6)) sfx.miss();
       else sfx.safe();
       return;
     }
@@ -270,8 +287,34 @@ export default function Arcade({
         (ties > 1 ? "동점 " + ties + "명 중 무작위 추첨" : worst + unit),
     );
   }
+  function ready() {
+    const a = state.current;
+    if (a.phase === "pass") {
+      sfx.click();
+      update({ phase: "play", blocked: 0, info: id === "vault" ? a.info : "" });
+      return;
+    }
+    if (a.phase !== "ready" && a.phase !== "between") return;
+    silence();
+    sfx.prime();
+    sfx.count();
+    update({
+      phase: "countdown",
+      turn: a.turn + (a.phase === "between" ? 1 : 0),
+      step: 3,
+      started: performance.now(),
+      info: "",
+      error: "",
+      pulse: 0,
+      value: 0,
+      blocked: 0,
+      used: [],
+      open: [],
+      face: 0,
+    });
+  }
   async function start(players = state.current.active.length) {
-    if (state.current.phase !== "ready") return;
+    if (!["ready", "countdown"].includes(state.current.phase)) return;
     sfx.prime();
     const now = performance.now();
     if (id === "voice") {
@@ -315,26 +358,31 @@ export default function Arcade({
       }
     }
     const started = id === "voice" ? performance.now() : now;
-    const seq = recall
-      ? recallPath(id === "bridge", state.current.repeats, state.current.seq)
-      : id === "ladder"
-        ? makeLadder(players)
-        : id === "slot"
-          ? mix([0, 0, 1, 1, 2, 2, 3, 3])
-          : [];
+    const pack = id === "russian" ? packRound(state.current.trip) : null;
+    const seq = pack
+      ? pack.seq
+      : recall
+        ? recallPath(id === "bridge", state.current.repeats, state.current.seq)
+        : id === "ladder"
+          ? makeLadder(players)
+          : id === "slot"
+            ? mix([0, 0, 1, 1, 2, 2, 3, 3])
+            : [];
     const duration =
-      id === "bomb"
-        ? 4500 + random(6800)
-        : id === "reaction"
-          ? 1300 + random(3200)
-          : id === "voice"
-            ? 3000
-            : 5000;
+      id === "catch"
+        ? 10000
+        : id === "bomb"
+          ? 4500 + random(6800)
+          : id === "reaction"
+            ? 1300 + random(3200)
+            : id === "voice"
+              ? 3000
+              : 5000;
     update({
       phase:
         id === "voice"
           ? "calibrate"
-          : recall
+          : recall || pack
             ? "show"
             : id === "reaction"
               ? "wait"
@@ -347,13 +395,13 @@ export default function Arcade({
       pulse: 0,
       blocked: 0,
       used: [],
+      trip: pack?.trip ?? -1,
       seq: id === "number" ? state.current.seq : seq,
       step: 0,
       value: recall ? -1 : 0,
       open: [],
       face: 0,
       info: "",
-      point: [0.5, 0.5],
     });
     if (id === "reef") sfx.ocean();
     else if (id === "catch") sfx.crawl(animal);
@@ -364,8 +412,7 @@ export default function Arcade({
     sfx.prime();
     enter("");
     const team = roster.map((n, i) => n.trim() || String(i + 1) + "번");
-    const resting = done && team.length >= 3 ? label(s.loser) : "";
-    const active = mix(team.filter((n) => n !== resting));
+    const active = team;
     const count = active.length;
     if (new Set(team).size < team.length) {
       update({ error: "같은 이름이 있어요. 별명이나 번호로 구분해 주세요." });
@@ -383,15 +430,15 @@ export default function Arcade({
           : id === "reef"
             ? random(toothCount(count))
             : id === "balloon"
-              ? 5 + random(13)
+              ? count + 1 + random(Math.ceil(9 / count) * count)
               : random(count);
     update({
       ...initial(),
       repeats: 1 + random(2),
       secret,
       active,
-      resting,
-      turn: group ? random(count) : 0,
+      route: random(4),
+      turn: 0,
       phase: "ready",
     });
     if (group && id !== "bomb") void start(count);
@@ -400,6 +447,7 @@ export default function Arcade({
   useEffect(() => {
     if (
       ![
+        "countdown",
         "trace",
         "wait",
         "show",
@@ -429,6 +477,15 @@ export default function Arcade({
       last = now;
       const elapsed = Math.max(0, now - a.started),
         v = elapsed / 1000;
+      if (phase === "countdown") {
+        const left = 3 - Math.floor(elapsed / 1000);
+        if (left <= 0) void start();
+        else if (a.step !== left) {
+          sfx.count();
+          update({ step: left });
+        }
+        return;
+      }
       if (phase === "calibrate" && sound.current) {
         const { analyser, buf } = sound.current;
         analyser.getByteTimeDomainData(buf);
@@ -453,7 +510,7 @@ export default function Arcade({
         else {
           sfx.safe();
           update({
-            phase: "play",
+            phase: "pass",
             turn: (a.turn + 1) % count,
             info: label(a.turn) + " 통과!",
           });
@@ -477,7 +534,7 @@ export default function Arcade({
           sfx.safe();
           update({
             turn: (a.turn + 1) % count,
-            phase: "play",
+            phase: "pass",
             info: label(a.turn) + " 통과!",
           });
         }
@@ -487,6 +544,17 @@ export default function Arcade({
         if (now >= a.until) {
           update({ phase: "play", started: performance.now() });
           sfx.go();
+        }
+        return;
+      }
+      if (phase === "show" && id === "russian") {
+        const left = Math.ceil((a.until - now) / 1000);
+        if (left <= 0) {
+          sfx.card();
+          update({ phase: "play", step: 0 });
+        } else if (left !== a.step) {
+          sfx.tick();
+          update({ step: left });
         }
         return;
       }
@@ -550,7 +618,11 @@ export default function Arcade({
           if (left.length === 1) finish(left[0], label(safe) + " 탈출!");
           else {
             sfx.pop();
-            update({ phase: "play", info: label(safe) + " 탈출!" });
+            update({
+              phase: "pass",
+              turn: left.find((i) => i > a.turn) ?? left[0],
+              info: label(safe) + " 탈출!",
+            });
           }
         }
         return;
@@ -583,14 +655,8 @@ export default function Arcade({
       }
       if (id === "catch") {
         if (step !== a.step && step % 9 === 0) sfx.crawl(animal);
-        const t = v;
-        update({
-          step,
-          point: [
-            0.5 + 0.345 * Math.sin(t * 2.75),
-            0.45 + 0.285 * Math.sin(t * 3.43 + 0.3),
-          ],
-        });
+        if (step !== a.step && step <= 25 && step % 5 === 0) sfx.heartbeat();
+        if (step !== a.step) update({ step });
       } else if (id === "voice" && sound.current) {
         const { analyser, buf } = sound.current;
         analyser.getByteTimeDomainData(buf);
@@ -628,6 +694,20 @@ export default function Arcade({
       (a.used.includes(k) || a.open.includes(k))
     )
       return;
+    if (id === "russian") {
+      if (k === -1) {
+        if (a.used.length !== 6) return;
+        const result = checkPack(a.trip, a.seq, a.used);
+        score(result.hits, result.note);
+      } else if (a.used.includes(k)) {
+        sfx.click();
+        update({ used: a.used.filter((v) => v !== k) });
+      } else if (a.used.length < 6) {
+        sfx.card();
+        update({ used: [...a.used, k] });
+      }
+      return;
+    }
     if (id === "tap" && a.pulse && stamp - a.pulse < 35) return;
     if (id === "catch" && a.pulse && stamp - a.pulse < 165) return;
     if (id === "balloon" || id === "reef") update({ blocked: now + 330 });
@@ -698,6 +778,7 @@ export default function Arcade({
         if (k === a.secret) finish(a.turn, k + 1 + "번 선택!");
         else
           update({
+            phase: "pass",
             turn: next,
             info: label(a.turn) + " · " + (k + 1) + "번 통과!",
           });
@@ -721,6 +802,7 @@ export default function Arcade({
             low: n < a.secret ? n + 1 : a.low,
             high: n > a.secret ? n - 1 : a.high,
             value: n,
+            phase: "pass",
             turn: next,
             info: n + (n < a.secret ? "보다 커요 ↑" : "보다 작아요 ↓"),
           });
@@ -734,7 +816,8 @@ export default function Arcade({
         update({ value: a.value + 1 });
         if (a.value + 1 === a.secret)
           finish(a.turn, a.value + 1 + "번째에 펑!");
-        else update({ turn: next });
+        else
+          update({ phase: "pass", turn: next, info: label(a.turn) + " 통과!" });
         break;
       case "timer":
         {
@@ -797,12 +880,7 @@ export default function Arcade({
         {children}
       </>
     );
-  const labels =
-    id === "bridge"
-      ? ["왼쪽", "오른쪽"]
-      : id === "russian"
-        ? ["장갑", "모자", "물병", "카메라"]
-        : ["①", "②", "③", "④"];
+  const labels = id === "bridge" ? ["왼쪽", "오른쪽"] : ["①", "②", "③", "④"];
   const button: Partial<Record<Game, string>> = {
     bomb: "다음 사람에게 넘기기",
     balloon: "바람 한 번 넣기",
@@ -818,7 +896,6 @@ export default function Arcade({
   const grid = id === "reef" ? toothCount(count) : count;
   return (
     <GameScreen id={id}>
-      {s.resting && <p className="resting">{s.resting} · 이번 판은 쉬어요</p>}
       <div
         ref={panel}
         data-phase={phase}
@@ -827,7 +904,7 @@ export default function Arcade({
           id +
           " " +
           (setup ? "preview " : "") +
-          (playingBoard || keypad || s.redrawn ? "in-board " : "") +
+          (playingBoard || keypad ? "in-board " : "") +
           (done ? "final" : "") +
           (play && id === "catch" ? " hunt" : "")
         }
@@ -863,19 +940,14 @@ export default function Arcade({
           const r = e.currentTarget.getBoundingClientRect();
           if (
             Math.hypot(
-              e.clientX - r.left - r.width * s.point[0],
-              e.clientY - r.top - r.height * s.point[1],
-            ) < Math.max(32, r.height * 0.116)
+              e.clientX - r.left - r.width * hitPoint.current[0],
+              e.clientY - r.top - r.height * hitPoint.current[1],
+            ) < Math.max(28, Math.min(54, r.height * 0.083))
           )
             act();
         }}
       >
-        {s.redrawn ? (
-          <div className="redo-face">
-            <span>다시 뽑기</span>
-            <b>{label(s.loser)}</b>
-          </div>
-        ) : wheel && !setup ? (
+        {wheel && !setup ? (
           <Dial
             key={s.started}
             names={s.spinNames.length ? s.spinNames : remaining.map(label)}
@@ -886,6 +958,7 @@ export default function Arcade({
         ) : (
           <Stage
             id={id}
+            sample={id === "catch" && play ? sampleCatch : undefined}
             bug={animal === "snake" ? undefined : animal}
             motion={{
               phase,
@@ -898,11 +971,54 @@ export default function Arcade({
               pulse: s.pulse,
               face: s.face,
               used,
-              points: id === "catch" && play ? [s.point] : undefined,
+              points:
+                id === "catch" && (play || done)
+                  ? [hitPoint.current]
+                  : undefined,
+              bite: id === "catch" && done,
+              mild:
+                done &&
+                typeof window !== "undefined" &&
+                matchMedia("(prefers-reduced-motion: reduce)").matches,
             }}
           />
         )}
-        {playingBoard && !s.redrawn && (
+        {handoff && (
+          <div className="relay" role="status" aria-live="polite">
+            <span>
+              {phase === "countdown"
+                ? label(upcoming) + " 차례"
+                : phase === "ready"
+                  ? "이번 차례"
+                  : "다음 사람"}
+            </span>
+            <b key={phase === "countdown" ? step : "name"}>
+              {phase === "countdown" ? step : label(upcoming)}
+            </b>
+            {phase === "countdown" ? (
+              <small>
+                {id === "russian"
+                  ? "5초 동안 짐 6개를 기억하세요"
+                  : id === "reaction"
+                    ? "초록불이 켜질 때까지 기다리세요"
+                    : "잠시 후 시작해요"}
+              </small>
+            ) : (
+              <>
+                <small>
+                  {phase === "ready"
+                    ? "준비되면 눌러 주세요"
+                    : "기기를 넘겨받은 뒤 눌러 주세요"}
+                </small>
+                <button className="primary turn-start" onClick={ready}>
+                  게임 시작
+                </button>
+                {info && <small className="last-turn">{info}</small>}
+              </>
+            )}
+          </div>
+        )}
+        {playingBoard && (
           <PlayBoard
             {...{
               id,
@@ -914,6 +1030,7 @@ export default function Arcade({
               open,
               count,
               secret: s.secret,
+              trip: s.trip,
               act,
             }}
           />
@@ -958,13 +1075,7 @@ export default function Arcade({
           </div>
         )}
         {play && id === "catch" && (
-          <i
-            className="aim"
-            style={{
-              left: s.point[0] * 100 + "%",
-              top: s.point[1] * 100 + "%",
-            }}
-          />
+          <i ref={aim} className="aim" style={{ left: "50%", top: "50%" }} />
         )}
         {id === "voice" && play && (
           <div className="vu">
@@ -999,7 +1110,7 @@ export default function Arcade({
             })}
           </div>
         )}
-        {!s.redrawn && id === "ladder" && !setup && (
+        {id === "ladder" && !setup && (
           <div className="lane-tags">
             {names.map((_, i) => (
               <span
@@ -1018,12 +1129,12 @@ export default function Arcade({
             ))}
           </div>
         )}
-        {!s.redrawn && !setup && id === "stop" && phase !== "ready" && (
+        {!setup && id === "stop" && phase !== "ready" && (
           <div className="track">
             <i style={{ left: 50 + value * 48 + "%" }} />
           </div>
         )}
-        {!s.redrawn && !setup && id === "timer" && phase !== "ready" && (
+        {!setup && id === "timer" && phase !== "ready" && (
           <strong>
             {!play || value < 1.5 ? value.toFixed(play ? 2 : 3) : "?.??"} 초
           </strong>
@@ -1034,11 +1145,9 @@ export default function Arcade({
             {unit}
           </strong>
         )}
-        {!s.redrawn && phase !== "spin" && s.face > 0 && (
-          <strong>{s.face}점</strong>
-        )}
+        {phase !== "spin" && s.face > 0 && <strong>{s.face}점</strong>}
         {play && id === "balloon" && <strong>{value}번</strong>}
-        {done && !s.redrawn && ["bomb", "balloon"].includes(id) && (
+        {done && ["bomb", "balloon"].includes(id) && (
           <div className="burst-title">펑!</div>
         )}
         {play && id === "tap" && value > 0 && (
@@ -1046,8 +1155,11 @@ export default function Arcade({
             +1
           </i>
         )}
+        {done && id === "catch" && (
+          <strong className="caught">{label(s.loser)} 잡혔어요!</strong>
+        )}
         {phase === "calibrate" && <strong>잠깐, 주변 소리 측정 중</strong>}
-        {!s.redrawn && id === "slot" && playingBoard && (
+        {id === "slot" && playingBoard && (
           <strong>
             {used.length / 2} / 4쌍 · {value}장
           </strong>
@@ -1099,14 +1211,15 @@ export default function Arcade({
             </label>
           )}
           <button className="primary" onClick={begin}>
-            {count}명 시작하기
+            {count}명 {group && id !== "bomb" ? "시작하기" : "준비하기"}
           </button>
           <p>
-            {group
-              ? "순서는 매 판 섞어요."
-              : "순서는 매 판 섞어요. 동점이면 해당자끼리 추첨해요."}
+            {wheel
+              ? "결과가 정해지면 새 판을 시작할 수 있어요."
+              : group
+                ? "입력한 순서대로 돌아가며 진행해요."
+                : "입력한 순서대로 도전해요. 동점이면 해당자끼리 추첨해요."}
           </p>
-          <p>같은 멤버로 이어서 할 때 3명부터 직전 담당자는 한 판 쉬어요.</p>
           {children && (
             <button className="sub" onClick={() => switchMode(true)}>
               기존 방식으로 플레이
@@ -1119,40 +1232,29 @@ export default function Arcade({
           <h2>{label(s.loser)}</h2>
           <b>{mission}</b>
           <p>{info}</p>
-          {!s.redrawn &&
-            s.scores.map((n, i) => (
-              <div key={i} className={i === s.loser ? "bad" : ""}>
-                {label(i)} ·{" "}
-                {id === "number" ? s.seq[i] + " 선택 · 차이 " + n : n + unit}{" "}
-                {s.notes[i]}
-              </div>
-            ))}
-          <button className="primary" onClick={begin}>
-            같은 멤버로 한 판 더
+          {s.scores.map((n, i) => (
+            <div key={i} className={i === s.loser ? "bad" : ""}>
+              {label(i)} ·{" "}
+              {id === "number" ? s.seq[i] + " 선택 · 차이 " + n : n + unit}{" "}
+              {s.notes[i]}
+            </div>
+          ))}
+          <button className="primary" onClick={reset}>
+            처음부터 새 게임
           </button>
-          {!s.redrawn && (
-            <button className="redraw" onClick={redraw}>
-              다른 사람으로 다시 뽑기 · 1회
-            </button>
-          )}
-          <p>
-            {roster.length >= 3
-              ? label(s.loser) + "님은 다음 판에 쉬어요."
-              : "두 명일 때는 다음 판에도 둘 다 참여해요."}
-          </p>
         </section>
       ) : (
-        <section className="play-panel">
-          <h2 aria-live="polite">
-            {phase === "between"
-              ? info
-              : wheel
+        <section hidden={handoff} className="play-panel">
+          {!handoff && (
+            <h2 aria-live="polite">
+              {wheel
                 ? phase === "spin"
                   ? "돌아가는 중…"
                   : info || "누가 걸릴까요?"
                 : label(turn) + " 차례"}
-          </h2>
-          {!wheel && phase !== "between" && (
+            </h2>
+          )}
+          {!wheel && !handoff && (
             <p className="next-player">
               {info ||
                 (group
@@ -1160,36 +1262,20 @@ export default function Arcade({
                   : turn + 1 + " / " + count + "명")}
             </p>
           )}
-          {id === "voice" && s.error && (
-            <a href="/game/tap" className="sub">
-              마이크 없이 연타 대결로 이동
-            </a>
+          {id === "russian" && phase === "show" && (
+            <p>남은 시간 {step || 5}초 · 순서는 상관없어요</p>
           )}
-          {phase === "ready" && (
-            <button className="primary" onClick={() => void start()}>
-              {label(turn)} 도전 시작
+          {id === "russian" && play && (
+            <button
+              className="primary"
+              disabled={used.length !== 6}
+              onClick={() => act(-1)}
+            >
+              짐 싸기 완료 · {used.length}/6
             </button>
           )}
           {phase === "permission" && (
             <p>마이크 사용을 허용해 주세요. 음성은 저장하지 않아요.</p>
-          )}
-          {phase === "between" && (
-            <button
-              className="primary"
-              onClick={() =>
-                performance.now() >= state.current.blocked &&
-                update({
-                  phase: "ready",
-                  turn: turn + 1,
-                  info: "",
-                  value: 0,
-                  face: 0,
-                  used: [],
-                })
-              }
-            >
-              {label(turn + 1)}에게 넘기기
-            </button>
           )}
           {(phase === "wait" || play) && button[id] && (
             <button
@@ -1278,7 +1364,7 @@ export default function Arcade({
         </section>
       )}
       {s.error && <p role="alert">{s.error}</p>}
-      {!setup && (
+      {!setup && !done && (
         <button className="sub" onClick={reset}>
           처음으로
         </button>
