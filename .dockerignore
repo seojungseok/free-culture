@@ -16,3 +16,23 @@ public/food/badamaeul/mulhoe.webp
 public/food/badamaeul/ramyeon.webp
 # Keep the legacy static placeholder from shadowing app/ads.txt/route.ts on NAS.
 public/ads.txt
+
+# DSM merges incoming trees. Exclude retired mini-games from both image stages.
+app/game/balloon
+public/arcade/balloon.webp
+components/BalloonGame.tsx
+components/BombGame.tsx
+components/DiceGame.tsx
+components/LadderGame.tsx
+components/MemoryGame.tsx
+components/MissionRoulette.tsx
+components/NumberBombGame.tsx
+components/PickGame.tsx
+components/ReactionGame.tsx
+components/RouletteGame.tsx
+components/SnakeCatchGame.tsx
+components/StopBarGame.tsx
+components/TapBattleGame.tsx
+components/TimerStopGame.tsx
+components/TripPuzzle.tsx
+components/VoiceGame.tsx
