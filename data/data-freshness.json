@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T11:49:39.793Z",
+  "checkedAt": "2026-12-27T22:35:28.615Z",
   "healthy": false,
   "sources": [
     {
@@ -9,7 +9,7 @@
       "interval": "매일",
       "count": 850,
       "checkedAt": "2026-12-24T00:24:11.924Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "festivals",
@@ -18,7 +18,7 @@
       "interval": "매일",
       "count": 484,
       "checkedAt": "2026-12-24T00:19:50.471Z",
-      "status": "partial"
+      "status": "stale"
     },
     {
       "id": "pet-travel",
@@ -26,7 +26,7 @@
       "provider": "한국관광공사",
       "interval": "매일",
       "count": 535,
-      "checkedAt": "2026-12-24T00:27:57.148Z",
+      "checkedAt": "2026-12-27T22:34:51.606Z",
       "status": "fresh"
     },
     {
@@ -35,7 +35,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 10704,
-      "checkedAt": "2026-12-20T21:46:01.706Z",
+      "checkedAt": "2026-12-27T22:29:29.762Z",
       "status": "fresh"
     },
     {
@@ -44,7 +44,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 8000,
-      "checkedAt": "2026-12-20T21:46:36.885Z",
+      "checkedAt": "2026-12-27T22:29:55.131Z",
       "status": "fresh"
     },
     {
@@ -52,8 +52,8 @@
       "label": "캠핑장",
       "provider": "한국관광공사 고캠핑",
       "interval": "매주 월요일",
-      "count": 3298,
-      "checkedAt": "2026-12-20T21:46:25.919Z",
+      "count": 3307,
+      "checkedAt": "2026-12-27T22:29:50.851Z",
       "status": "fresh"
     },
     {
@@ -61,9 +61,9 @@
       "label": "주차장 위치·운영 표본",
       "provider": "한국교통안전공단",
       "interval": "매주 월요일 · 일부 주차장",
-      "count": 694,
-      "checkedAt": "2026-11-19T14:46:58.148Z",
-      "status": "stale"
+      "count": 10536,
+      "checkedAt": "2026-12-25T13:45:36.819Z",
+      "status": "fresh"
     },
     {
       "id": "photos",
@@ -71,7 +71,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일",
       "count": 6115,
-      "checkedAt": "2026-12-20T21:51:42.284Z",
+      "checkedAt": "2026-12-27T22:34:42.841Z",
       "status": "fresh"
     },
     {
@@ -80,7 +80,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 8000,
-      "checkedAt": "2026-12-20T21:49:30.725Z",
+      "checkedAt": "2026-12-27T22:32:35.824Z",
       "status": "fresh"
     },
     {
@@ -89,7 +89,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 6076,
-      "checkedAt": "2026-12-20T21:50:46.636Z",
+      "checkedAt": "2026-12-27T22:33:47.639Z",
       "status": "fresh"
     },
     {
@@ -98,7 +98,7 @@
       "provider": "한국관광공사",
       "interval": "매주 월요일 · 일부 상세 순차 확인",
       "count": 3836,
-      "checkedAt": "2026-12-20T21:51:32.683Z",
+      "checkedAt": "2026-12-27T22:34:31.874Z",
       "status": "fresh"
     },
     {
@@ -108,7 +108,7 @@
       "interval": "매일",
       "count": 1425,
       "checkedAt": "2026-12-24T00:53:15.490Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "accessible",
@@ -117,7 +117,7 @@
       "interval": "화~일요일 · 상세 순차 확인",
       "count": 1152,
       "checkedAt": "2026-12-24T00:54:20.558Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "rural-experiences",
@@ -126,7 +126,7 @@
       "interval": "매일 원자료 확인 · 원문 반기 갱신",
       "count": 1261,
       "checkedAt": "2026-12-24T00:28:44.797Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "youth-experiences",
@@ -135,7 +135,7 @@
       "interval": "매일",
       "count": 428,
       "checkedAt": "2026-12-24T00:29:03.575Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "science-experiences",
@@ -144,7 +144,7 @@
       "interval": "매일 공식 교육 일정 확인",
       "count": 3,
       "checkedAt": "2026-12-25T11:47:53.799Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "playgrounds",
@@ -153,7 +153,7 @@
       "interval": "매일",
       "count": 12566,
       "checkedAt": "2026-12-24T00:54:54.712Z",
-      "status": "fresh"
+      "status": "stale"
     },
     {
       "id": "playground-operations",
