@@ -1,15 +1,17 @@
+import { games } from "@/components/arcade/catalog";
 import Shelf from "@/components/arcade/Shelf";
 import CategoryHeader from "@/components/CategoryHeader";
 import type { Metadata } from "next";
 
 import GameShare from "@/components/GameShare";
 
+const total = Object.keys(games).length;
 export const metadata: Metadata = {
-  title:
-    "모임 벌칙 게임 — 돌림판·사다리·상어의 이빨·비밀 번호 찾기·빙하 건너기 등 21종 (무료)",
+  title: "가족 보드게임과 모임 미니게임 " + total + "종",
   description:
-    "친구·가족 모임에서 벌칙 정할 때! 한 기기에서 즐기는 무료 3D 모임 벌칙 게임 21종 — 돌림판·사다리·주사위·폭탄·미션돌림판·손가락·반응속도·짝 맞추기·풍선·타이머·바스톱·배낭 기억하기·연타·데시벨·숫자폭탄·기억력순서·뱀잡기. 설치 없이 바로.",
+    "한 기기로 즐기는 가족 보드게임 5종과 3D 미니게임. 꽃밭을 가꾸고, 별길을 찾고, 등대를 켜 보세요. 설치 없이 다 같이 가벼운 미션을 정해요.",
   keywords: [
+    "가족 보드게임",
     "모임 벌칙 게임",
     "벌칙게임",
     "돌림판 돌리기",
@@ -29,8 +31,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/game" },
   openGraph: {
-    title: "모임 벌칙 게임 — 돌림판·사다리로 벌칙 정하기",
-    description: "이름만 입력하면 끝! 무료 벌칙 뽑기 게임",
+    title: "가족 보드게임과 모임 미니게임",
+    description: "친구, 가족과 함께하는 보드게임과 미니게임",
     type: "website",
   },
 };
@@ -38,12 +40,12 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "모임 벌칙 게임 (돌림판·사다리타기)",
+  name: "가족 보드게임과 모임 미니게임",
   applicationCategory: "GameApplication",
   operatingSystem: "Web",
   offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
   description:
-    "이름을 입력하고 돌림판이나 사다리로 벌칙 당첨자를 뽑는 무료 온라인 게임.",
+    "한 기기에서 가족과 함께 보드게임과 미니게임을 즐기고 가벼운 미션을 맡을 한 명을 정해요.",
 };
 
 import "@/components/arcade/arcade.css";
@@ -52,7 +54,7 @@ export default function GameHub() {
     <>
       <CategoryHeader
         category="game"
-        description="휴대폰 한 대로 함께 놀고, 가벼운 벌칙을 맡을 한 명을 정해요."
+        description="휴대폰 한 대로 돌아가며 즐겨요. 보드게임에서는 가족이 함께 목표에 도전할 수 있어요."
       />
       <div className="lobby">
         <div>
@@ -62,11 +64,11 @@ export default function GameHub() {
           />
           <header>
             <h2>
-              모임 게임 <span>21</span>
+              모임 게임 <span>{total}</span>
             </h2>
             <GameShare
               label="공유하기"
-              text="오늘 누가 걸릴까? 3D 모임 게임 21종"
+              text={"다 같이 즐기는 가족 보드게임과 미니게임 " + total + "종"}
             />
           </header>
           <Shelf />

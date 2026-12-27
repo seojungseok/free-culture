@@ -49,14 +49,14 @@ try {
     Math.random = () =>
       (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
     window.renderIcon = studio();
-    return Object.keys((await import("/catalog")).games);
+    return [...Object.keys((await import("/catalog")).games), ...(await import("/boardModel")).pieces.map(k=>"piece-"+k)];
   });
   const targets = process.argv.slice(2);
   for (const id of targets.length ? targets : games) {
     if (!games.includes(id)) throw Error("Unknown game " + id);
     const source = await page.evaluate((id) => window.renderIcon(id), id);
-    const info = await sharp(Buffer.from(source.split(",")[1], "base64"))
-      .resize(600, 400)
+    const image = sharp(Buffer.from(source.split(",")[1], "base64"));
+    const info = await (id.startsWith("piece-") ? image.resize(160,160) : image.resize(600, 400))
       .webp({ quality: 88, effort: 6 })
       .toFile("public/arcade/" + id + ".webp");
     console.log(id, info.size);

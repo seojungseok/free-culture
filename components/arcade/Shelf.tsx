@@ -2,11 +2,12 @@
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
-import { games, Game, iconUrl } from "./catalog";
+import { games, Game, iconUrl, boards, isBoard } from "./catalog";
 const groups: Record<string, Game[]> = {
   전체: Object.keys(games) as Game[],
+  보드게임: [...boards],
   함께: ["finger", "roulette", "mission", "ladder", "pick", "dice"],
-  스릴: ["reef", "bomb", "balloon", "vault", "number"],
+  스릴: ["reef", "bomb", "vault", "number"],
   순발력: ["catch", "reaction", "timer", "stop", "tap", "voice"],
   기억력: ["bridge", "memory", "slot", "russian"],
 };
@@ -44,11 +45,13 @@ export default function Shelf() {
                 alt=""
               />
               <em>
-                {id === "finger" || id === "catch"
-                  ? "추격자 4종"
-                  : ["reef", "vault", "bridge"].includes(id)
-                    ? "NEW"
-                    : "3D"}
+                {isBoard(id)
+                  ? "보드게임"
+                  : id === "finger" || id === "catch"
+                    ? "추격자 4종"
+                    : ["reef", "vault", "bridge"].includes(id)
+                      ? "NEW"
+                      : "3D"}
               </em>
               <h3>
                 {name}

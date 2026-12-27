@@ -41,10 +41,12 @@ try {
       await p.locator("canvas[data-drawn]").waitFor();
     };
     await ready("number");
-    await p.locator(".roster input").nth(1).fill("1번");
-    await start();
+    await p.getByText("이름 변경").tap();
+    await p.locator(".name-fields input").nth(1).fill("1번");
+    await p.getByText("저장", { exact: true }).tap();
     await p.locator(".cabinet [role=alert]").waitFor();
-    await p.locator(".roster input").nth(1).fill("2번");
+    await p.locator(".name-fields input").nth(1).fill("2번");
+    await p.getByText("저장", { exact: true }).tap();
     await start();
     await start();
     await p.locator(".keypad button").nth(0).tap();
@@ -56,7 +58,7 @@ try {
     await p.locator("form button").tap();
     await p.locator("[data-phase=between]").waitFor();
     console.log("duplicate, keypad, handoff ok");
-    for (const id of ["memory", "russian", "bridge"]) {
+    for (const id of ["memory", "bridge"]) {
       await ready(id);
       await start();
       await p.evaluate(() => {
@@ -85,18 +87,19 @@ try {
       assert.equal(order.length, id === "bridge" ? 6 : 8);
       for (const i of order) await p.locator(".choices button").nth(i).tap();
       await p.locator("[data-phase=between]").waitFor();
-      const score = await p.locator(".play-panel h2").innerText();
+      const score = await p.locator(".relay .last-turn").innerText();
       assert(score.includes(id === "bridge" ? "6칸" : "8개"));
       console.log(id, order.join(""), score);
     }
     await ready("roulette");
-    for (let i = 0; i < 6; i++) await p.getByLabel("인원 늘리기").tap();
+    await p.getByLabel("참가 인원", { exact: true }).selectOption("10");
     await start();
     const names = new Set();
     for (let r = 10; r > 1; r--) {
+      if (r < 10) await p.locator(".turn-start").tap();
       await start();
       await p
-        .locator(r === 2 ? "[data-phase=done]" : "[data-phase=play]")
+        .locator(r === 2 ? "[data-phase=done]" : "[data-phase=pass]")
         .waitFor();
       const top = await p
         .locator(".spoke b")
@@ -108,9 +111,9 @@ try {
         );
       assert.equal(await p.locator(".spoke").count(), r);
       assert(
-        (
-          await p.locator(r === 2 ? ".outcome" : ".play-panel").innerText()
-        ).includes(top + " 탈출"),
+        (await p.locator(r === 2 ? ".outcome" : ".relay").innerText()).includes(
+          top + " 탈출",
+        ),
       );
       assert(!names.has(top));
       names.add(top);
@@ -151,24 +154,19 @@ try {
       p.locator('[data-phase="' + state + '"]').waitFor();
     const wait = (ms) => p.waitForTimeout(ms);
     const turn = async () => {
-      await phase("between");
-      await wait(525);
-      await primary();
-      await phase("ready");
+      await p.locator("[data-phase=between]").waitFor({ timeout: 16000 });
+      await wait(350);
     };
     const finish = async (id) => {
-      await phase("done");
+      await p.locator("[data-phase=done]").waitFor({ timeout: 16000 });
       const name = await p.locator(".outcome h2").innerText();
       assert.match(name, /^[12]번$/);
       assert.equal(await p.locator(".outcome h2").count(), 1);
       const msg = await p.locator(".outcome").innerText();
       assert(!/undefined|NaN/.test(msg));
       console.log(id, name, msg.split("\n").slice(3, 6).join(" "));
-      await p.locator(".redraw").click();
-      assert.notEqual(name, await p.locator(".outcome h2").innerText());
-      assert.equal(await p.locator(".redraw").count(), 0);
       await primary();
-      await p.locator(".cabinet > .sub").click();
+      await p.locator(".round-controls > .sub").click();
       await phase("setup");
     };
     await p.setViewportSize({ width: 360, height: 740 });
@@ -184,7 +182,6 @@ try {
       "vault",
       "reef",
       "bomb",
-      "balloon",
       "timer",
       "stop",
       "reaction",
@@ -197,10 +194,14 @@ try {
       "bridge",
       "slot",
     ]) {
+      if (process.argv[3] && !process.argv[3].split(",").includes(id)) continue;
       try {
         await go(id);
         await p.locator("canvas[data-drawn]").waitFor();
-        await p.getByText("2명 시작하기").waitFor();
+        await p
+          .locator(".setup-panel .primary")
+          .filter({ hasText: "2명" })
+          .waitFor();
         if (id === "catch")
           await p.getByRole("button", { name: "돈벌레", exact: true }).click();
         await primary();
@@ -221,6 +222,8 @@ try {
         } else if (id === "reef" || id === "ladder" || id === "pick") {
           for (let i = 0; i < 11; i++) {
             if (await p.locator(".outcome").count()) break;
+            if (await p.locator(".arena[data-phase=pass]").count())
+              await primary();
             if (id === "reef" && i === 0) {
               const r = await p
                 .locator(".tooth-guide span")
@@ -236,6 +239,7 @@ try {
             k < 8 && !(await p.locator(".outcome").count());
             k++
           ) {
+            if (k) await primary();
             const [lo, hi] = (await p.locator("form label").innerText())
               .split("~")
               .map(Number);
@@ -246,28 +250,26 @@ try {
           }
         } else if (id === "bomb") {
           await primary();
-          await wait(450);
+          await phase("play");
           await primary();
           await p.locator(".outcome").waitFor({ timeout: 14500 });
-        } else if (id === "balloon") {
-          for (
-            let i = 0;
-            i < 18 && !(await p.locator(".outcome").count());
-            i++
-          ) {
-            await primary();
-            await wait(385);
-          }
         } else {
           for (let j = 0; j < 2; j++) {
             if (j) await turn();
             await primary();
+            await p
+              .locator(
+                id === "reaction" ? "[data-phase=wait]" : "[data-phase=play]",
+              )
+              .waitFor({ timeout: 15000 });
             if (id === "number") {
               await p.locator("form input").fill(j ? "96" : "15");
               await p.locator("form button").tap();
               if (!j)
                 assert(
-                  !(await p.locator(".play-panel").innerText()).includes("15"),
+                  !(await p.locator(".relay .last-turn").innerText()).includes(
+                    "15",
+                  ),
                 );
             }
             if (id === "timer" || id === "stop") {
@@ -294,7 +296,12 @@ try {
               await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
             }
             if (id === "voice") await phase("play");
-            if (["russian", "memory", "bridge"].includes(id)) {
+            if (id === "russian") {
+              for (let k = 0; k < 6; k++)
+                await p.locator(".pack-grid button").nth(k).tap();
+              await primary();
+            }
+            if (["memory", "bridge"].includes(id)) {
               await phase("play");
               for (
                 let i = 0;
@@ -327,8 +334,10 @@ try {
             }
           }
         }
-        if (id === "number")
+        if (id === "number") {
+          await p.locator(".score-list summary").tap();
           assert((await p.locator(".outcome").innerText()).includes("15 선택"));
+        }
         await finish(id);
       } catch (e) {
         console.log(

@@ -204,12 +204,6 @@ export const sfx = {
     noise(1350, 490, 0.074, 0.18);
     noise(1850, 585, 0.065, 0.12, 0.05);
   },
-  pump: () => noise(580, 1850, 0.31, 0.16),
-  splash: () => {
-    noise(3600, 260, 0.24, 0.34);
-    tone(128, 0.17, "triangle", 0.113);
-  },
-
   tick: () => tone(1150, 0.035, "square", 0.05),
   click: () => tone(560, 0.05, "triangle", 0.08),
   pop: () => {

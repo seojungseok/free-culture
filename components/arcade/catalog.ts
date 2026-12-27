@@ -9,6 +9,31 @@ export const games = {
     "돌아가며 이빨을 하나씩 누르세요. 상어가 입을 닫으면 그 차례의 사람이 걸려요.",
     "#53d7ff",
   ],
+  bloom: [
+    "꽃밭 릴레이",
+    "빈 땅에 꽃을 심으세요. 같은 꽃이 옆에 많을수록 점수가 올라요.",
+    "#93efb5",
+  ],
+  orbit: [
+    "별길 탐사대",
+    "우주선을 세 번 옮겨 별을 모아요. 빛나는 고리에서는 두 칸도 갈 수 있어요.",
+    "#bfa6ff",
+  ],
+  orchard: [
+    "과일 가게",
+    "서로 이어진 과일 세 개를 골라 다 같이 주문을 완성해요.",
+    "#ffbc70",
+  ],
+  relic: [
+    "보석 발굴단",
+    "숫자는 주변 여덟 칸의 보석 수예요. 단서를 보고 한 칸을 파세요.",
+    "#ffda81",
+  ],
+  beacon: [
+    "등대에 불을 켜라",
+    "거울 하나를 돌려 왼쪽 불빛을 오른쪽 등대에 연결하세요.",
+    "#76e7ff",
+  ],
   vault: [
     "비밀 번호 찾기",
     "1~99 사이 번호를 좁혀 가세요. 비밀 번호를 맞힌 사람이 걸려요.",
@@ -64,11 +89,6 @@ export const games = {
     "사진 네 쌍을 모두 찾으세요. 카드를 가장 많이 뒤집으면 걸려요.",
     "#58e2bb",
   ],
-  balloon: [
-    "풍선 터뜨리기",
-    "차례로 한 번씩 바람을 넣어요. 풍선을 터뜨리면 걸려요.",
-    "#ff709f",
-  ],
   timer: [
     "근접 타이머",
     "숫자가 사라져도 속으로 5초를 세세요. 오차가 가장 크면 걸려요.",
@@ -105,6 +125,9 @@ export const games = {
     "#bc93ff",
   ],
 } as const;
+export const boards = ["bloom", "orbit", "orchard", "relic", "beacon"] as const;
+export type Board = (typeof boards)[number];
+export const isBoard = (id: Game): id is Board => boards.some((b) => b === id);
 export type Game = keyof typeof games;
 export const iconUrl = (id: Game) => `/arcade/${id}.webp?v=studio1`;
 export type Motion = {

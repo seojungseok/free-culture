@@ -1,3 +1,4 @@
+import { boardModel } from "./boardModel";
 import { emblem } from "./emblems";
 import { spinProgress } from "./round";
 import { ladder } from "./ladder";
@@ -5,12 +6,13 @@ import { shark } from "./shark";
 import { insect, Bug } from "./bugs";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { games, Game, Motion } from "./catalog";
+import { games, Game, Motion, isBoard } from "./catalog";
 import { viper } from "./viper";
 export function build(scene: T.Scene, id: Game, bug?: Bug) {
   if (id === "reef") return shark(scene);
   if (bug) return insect(scene, bug);
   if (id === "finger" || id === "catch") return viper(scene, id === "catch");
+  if (isBoard(id)) return boardModel(scene, id);
   const symbol = emblem(scene, id);
   if (symbol) return symbol;
   const root = new T.Group();
@@ -148,8 +150,7 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
       break;
     }
     case "bomb":
-    case "balloon":
-      if (id === "bomb") {
+      {
         ball("#31334b", 0, -0.45, 0, 1.89);
         box(gold, 0, 1.45, 0, 1, 0.5, 1);
         make(
@@ -183,11 +184,6 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
         for (const s of [-1, 1])
           box(red, s * 0.58, -0.27, 1.76, 0.68, 0.24, 0.16).rotation.z =
             s * 0.43;
-      } else {
-        ball(c, 0, 0.4, 0, 1.8).scale.y = 1.16;
-        make(new T.ConeGeometry(0.26, 0.45, 24), red, 0, -1.75, 0);
-        box(white, 0, -2.38, 0, 0.04, 0.89, 0.04);
-        ball(white, -0.85, 1.27, 1.32, 0.29).scale.set(0.45, 1.57, 0.31);
       }
       break;
     case "voice":
@@ -264,7 +260,7 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
     (-[0, 0, 1, -1, 0, 0, 2][face] * Math.PI) / 2 + 0.09,
   ];
   const burst =
-    id === "bomb" || id === "balloon"
+    id === "bomb"
       ? Array.from({ length: 32 }, (_, i) =>
           box(
             [c, gold, white, red][i % 4],
@@ -296,9 +292,7 @@ export function build(scene: T.Scene, id: Game, bug?: Bug) {
     root.rotation.y = tilt + 0.16 * Math.sin(t * 1.46);
     root.rotation.x = base + 0.21 + 0.07 * Math.sin(t);
     const hit = Math.max(0, 1 - (performance.now() - m.pulse) / 320);
-    root.scale.setScalar(
-      (id === "balloon" && active ? 0.54 + m.value * 0.034 : 1) + hit * 0.075,
-    );
+    root.scale.setScalar(1 + hit * 0.075);
 
     if (burst.length) {
       const age = Math.max(0, (performance.now() - m.pulse) / 1000);

@@ -1,3 +1,4 @@
+import { piece } from "./boardModel";
 // Imported by render-arcade-icons.mjs in headless Chrome, never in the app.
 import * as T from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -5,6 +6,7 @@ import { build } from "./models";
 import { sculpt } from "./emblems";
 
 const colors = {
+  bloom:"#187c59", orbit:"#5236ae", orchard:"#cf5b23", relic:"#a86223", beacon:"#108bba",
   finger: "#138877",
   reef: "#0c83b5",
   vault: "#394cb1",
@@ -18,7 +20,6 @@ const colors = {
   mission: "#de5f19",
   reaction: "#118683",
   slot: "#127f9d",
-  balloon: "#b82767",
   timer: "#2059c6",
   stop: "#0d88a5",
   russian: "#397a94",
@@ -265,37 +266,6 @@ function pose(id) {
     }
     rim("#ffe272", 0, 0, 0, 0.56, 0.082).rotation.x = 1.57;
     root.children.at(-1).position.y = 1.47;
-  } else if (id === "balloon") {
-    root.rotation.set(0.06, 0, -0.16);
-    root.children.find((o) => o.position.y === -2.38).visible = false;
-    line("#fff1d9", 0.04, [
-      [0, -1.76, 0],
-      [-0.18, -2.36, 0],
-      [0.33, -2.66, 0],
-      [0.42, -2.29, 0],
-      [0, -2.74, 0],
-      [0.29, -3.16, 0],
-    ]);
-    for (const s of [-1, 1]) {
-      line(gold, 0.086, [
-        [0, -1.59, 0.11],
-        [s * 0.58, -1.38, 0.05],
-        [s * 0.63, -1.71, 0.1],
-        [0, -1.62, 0.22],
-        [s * 0.32, -2.11, 0.12],
-      ]);
-      star("#ffdd48", s * 2.03, 0.12 + s * 0.71, 0.44, 0.32, 4);
-      for (let i = 0; i < 3; i++)
-        block(
-          [aqua, gold, "#ff6255"][i],
-          s * (1.7 + i * 0.23),
-          -1.69 + i * 1.71,
-          0,
-          0.17,
-          0.38,
-          0.17,
-        ).rotation.z = s * (i - 0.65);
-    }
   } else if (id === "timer") {
     root.rotation.set(0.22, -0.34, -0.29);
     disk("#1547a2", 0, 0, -0.22, 2.22, 0.5);
@@ -397,7 +367,9 @@ export function studio() {
   canvas.height = H;
   const ctx = canvas.getContext("2d");
   return (id) => {
-    const model = pose(id);
+    const token = id.startsWith("piece-");
+    const model = token ? new T.Group() : pose(id);
+    if(token) piece(model,id.slice(6));
     scene.add(model);
     model.updateMatrixWorld(true);
     const bounds = new T.Box3();
@@ -407,12 +379,13 @@ export function studio() {
       bounds.expandByObject(o, true);
     });
     const size = bounds.getSize(new T.Vector3());
-    const scale = Math.min(5.07 / size.y, 6.11 / size.x);
+    const scale = token ? 5.35/Math.max(size.x,size.y) : Math.min(5.07 / size.y, 6.11 / size.x);
     model.scale.setScalar(scale);
     model.position
       .copy(bounds.getCenter(new T.Vector3()))
       .multiplyScalar(-scale);
     gl.render(scene, camera);
+    if(!token){
     const sky = ctx.createRadialGradient(
       W * 0.49,
       H * 0.47,
@@ -446,12 +419,13 @@ export function studio() {
     ctx.shadowOffsetY = H * 0.042;
     ctx.drawImage(gl.domElement, 0, 0);
     ctx.restore();
+    }
     scene.remove(model);
     model.traverse((o) => {
       o.geometry?.dispose();
       o.material?.map?.dispose();
       o.material?.dispose();
     });
-    return canvas.toDataURL();
+    return (token ? gl.domElement : canvas).toDataURL();
   };
 }

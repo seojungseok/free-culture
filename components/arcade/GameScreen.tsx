@@ -3,11 +3,21 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import GameShare from "../GameShare";
 import SoundToggle from "../SoundToggle";
-import { Game, games } from "./catalog";
+import { Game, games, isBoard } from "./catalog";
 import { silence, volume, setVolume, sfx } from "@/lib/sfx";
 import "./arcade.css";
 
 const controls: Record<Game, string> = {
+  bloom:
+    "한 번에 한 송이씩 심어요. 기본 1점에 상하좌우 같은 꽃마다 1점, 두 송이 이상 이으면 2점 더 받아요. 이어 심을 자리가 없으면 새 화단이 열려요.",
+  orbit:
+    "상하좌우로 세 번, 이번에 들른 칸은 다시 갈 수 없어요. 별 하나당 1점이고, 고리 위에서는 한 칸을 건너뛸 수 있어요. 지나온 별은 다음 사람 차례에, 전체 별은 한 바퀴 뒤에 새로 떠요.",
+  orchard:
+    "상하좌우로 이어진 세 칸을 고르세요. 순서는 자유예요. 주문과 맞는 과일당 1점, 세 개가 모두 맞으면 2점 추가! 고른 자리에 새 과일이 놓여요.",
+  relic:
+    "밝혀진 숫자는 대각선을 포함한 주변 보석 수예요. 이미 찾은 보석도 포함해요. 보석은 4점, 보석과 이웃한 흙은 2점, 나머지는 1점이에요.",
+  beacon:
+    "반짝이는 거울 하나를 눌러 방향을 바꿔요. 새로 더 많은 거울에 빛이 닿으면 3점, 등대를 켜면 6점, 그 외에는 1점이에요. 성공하면 새 항구가 열려요.",
   finger:
     "동시 터치는 두 명부터 3초 동안 자리를 정해요. 마우스는 ‘한 명씩 자리 선택’에서 각자 한 곳을 누른 뒤 추적을 시작하세요.",
   reef: "왼쪽부터 윗니를 직접 누르거나 아래 번호를 고르세요. 이미 고른 이빨은 다시 누를 수 없어요.",
@@ -28,7 +38,6 @@ const controls: Record<Game, string> = {
   reaction:
     "게임 시작을 누른 뒤 빨간불에는 기다리고 초록불에 게임 화면이나 버튼을 한 번 누르세요. 5초가 지나도 종료돼요.",
   slot: "두 장을 차례로 여세요. 같은 사진은 열린 채로 남고 다른 사진은 다시 닫혀요.",
-  balloon: "한 명당 한 번씩 펌프를 누르세요. 터지는 크기는 매 판 달라요.",
   timer:
     "시작한 지 1.5초가 지나면 숫자가 가려져요. 5초가 됐다고 생각할 때 한 번 누르세요.",
   stop: "좌우로 움직이는 표시가 가운데 노란 칸의 중심에 닿을 때 멈추세요.",
@@ -110,7 +119,15 @@ export default function GameScreen({
       }
       style={{ "--accent": color } as React.CSSProperties}
     >
-      <div className="cabinet">
+      <div
+        className="cabinet"
+        onClickCapture={(e) => {
+          if (!(e.target as Element).closest("details"))
+            ref.current
+              ?.querySelector(".brief details[open]")
+              ?.removeAttribute("open");
+        }}
+      >
         <nav>
           <Link href="/game">← 미니게임</Link>
           <button
@@ -161,7 +178,7 @@ export default function GameScreen({
           <h1>{title}</h1>
           <p>{rule}</p>
           <details>
-            <summary>게임 방법과 벌칙 규칙</summary>
+            <summary>게임 방법과 미션</summary>
             <ol>
               <li>{controls[id]}</li>
               {[
@@ -182,22 +199,23 @@ export default function GameScreen({
                 </li>
               )}
               <li>
-                {id === "finger"
-                  ? "한 명이 정해지면 초기화하고 모두 새로 자리를 잡으세요."
-                  : id === "bomb"
-                    ? "준비 후 3초 뒤에 시작해요. 넘기는 동안에도 시간은 흘러요."
-                    : id === "mission"
-                      ? "이름은 입력한 순서로 표시돼요. 돌림판이 멈추면 결과가 확정돼요."
-                      : [
-                            "pick",
-                            "ladder",
-                            "reef",
-                            "balloon",
-                            "vault",
-                            "roulette",
-                          ].includes(id)
-                        ? "선택이 끝나면 다음 사람이 게임 시작을 눌러 이어 가세요."
-                        : "이름을 적은 순서대로 도전해요. 다음 사람이 게임 시작을 누르면 3초 뒤 시작해요. 동점이면 해당자끼리 한 명을 뽑아요."}
+                {isBoard(id)
+                  ? "입력 순서대로 같은 횟수만큼 도전해요. 한 바퀴를 마쳤을 때 최하위라면 다음 바퀴에 힌트를 쓸 수 있어요. 한 게임에 한 번만 가능해요. 가족 목표를 채우면 다 같이 미션을 도와요. 최저점 동점자는 3초에 가깝게 멈추는 결승을 치르고, 오차도 같으면 그중 한 명을 뽑아요."
+                  : id === "finger"
+                    ? "한 명이 정해지면 초기화하고 모두 새로 자리를 잡으세요."
+                    : id === "bomb"
+                      ? "준비 후 3초 뒤에 시작해요. 넘기는 동안에도 시간은 흘러요."
+                      : id === "mission"
+                        ? "이름은 입력한 순서로 표시돼요. 돌림판이 멈추면 결과가 확정돼요."
+                        : [
+                              "pick",
+                              "ladder",
+                              "reef",
+                              "vault",
+                              "roulette",
+                            ].includes(id)
+                          ? "선택이 끝나면 다음 사람이 게임 시작을 눌러 이어 가세요."
+                          : "이름을 적은 순서대로 도전해요. 다음 사람이 게임 시작을 누르면 3초 뒤 시작해요. 동점이면 해당자끼리 한 명을 뽑아요."}
               </li>
             </ol>
           </details>

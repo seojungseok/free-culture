@@ -16,11 +16,15 @@ export default function Stage({
     live = useRef(motion);
   const [fallback, set] = useState(false);
   const callbacks = useRef(sample);
+  const wake = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    wake.current?.();
+  }, [motion.phase]);
   const marker = useRef<HTMLDivElement>(null);
   callbacks.current = sample;
   live.current = motion;
   useEffect(() => {
-    if (!fallback) return;
+    if (!fallback || (id !== "finger" && id !== "catch")) return;
     let raf = 0;
     function move(now: number) {
       raf = requestAnimationFrame(move);
@@ -34,7 +38,7 @@ export default function Stage({
     }
     raf = requestAnimationFrame(move);
     return () => cancelAnimationFrame(raf);
-  }, [fallback]);
+  }, [fallback, id]);
   useEffect(() => {
     if (!canvas.current) return;
     const el = canvas.current!;
@@ -84,9 +88,17 @@ export default function Stage({
         let visible = true,
           slow = 0,
           dirty = true;
+        // A covered, hidden or finished board should not run an idle frame loop.
+        function resume() {
+          if (!dead && visible && !document.hidden && !raf)
+            raf = requestAnimationFrame(tick);
+        }
+        wake.current = resume;
+        document.addEventListener("visibilitychange", resume);
         const watch = new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting;
           dirty = true;
+          resume();
         });
         watch.observe(el);
         const fit = () => {
@@ -102,13 +114,14 @@ export default function Stage({
             Math.min(devicePixelRatio, limit, Math.sqrt(1450000 / (w * h))),
           );
           gl.setSize(w, h, false);
+          resume();
         };
         const resize = new ResizeObserver(fit);
         fit();
         resize.observe(el);
         function tick(now: number) {
-          raf = requestAnimationFrame(tick);
-          if (!visible || document.hidden) return;
+          raf = 0;
+          if (dead || !visible || document.hidden) return;
           const phase = live.current.phase;
           if (
             phase === "done" &&
@@ -128,6 +141,15 @@ export default function Stage({
             phase === "countdown" ||
             phase === "idle" ||
             (phase === "bitten" && !strike);
+          const still =
+            phase === "ready" ||
+            phase === "between" ||
+            phase === "pass" ||
+            phase === "countdown" ||
+            (reduced && idle && !strike);
+          if (still && !dirty && prevPhase === phase && el.dataset.drawn)
+            return;
+          if (!still) resume();
           const elapsed = now - last;
           const changed = prevPhase !== phase;
           prevPhase = phase;
@@ -163,8 +185,11 @@ export default function Stage({
           last = now;
           if (!el.dataset.drawn) el.dataset.drawn = "yes";
         }
-        raf = requestAnimationFrame(tick);
+        resume();
         dispose = () => {
+          wake.current = null;
+          document.removeEventListener("visibilitychange", resume);
+          dispose = () => {};
           cancelAnimationFrame(raf);
           resize.disconnect();
           watch.disconnect();

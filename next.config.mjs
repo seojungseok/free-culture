@@ -17,6 +17,7 @@ const nextConfig = {
   outputFileTracingRoot: __dirname,
   async redirects() {
     return [
+      { source: '/game/balloon', destination: '/game', statusCode: 301 },
       { source: '/places/spot/3353336', destination: '/places/spot/2774564', statusCode: 301 },
       { source: '/shopping/coffee', destination: '/shopping/winter-drinks', statusCode: 301 },
       ...programmeRedirects(__dirname),

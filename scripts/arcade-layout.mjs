@@ -107,7 +107,7 @@ try {
       }
       const play = await inspect();
       for (let i = 0; i < sizes.length; i++) compare(setup[i], play[i], sizes[i].join("x"));
-      if (id === "balloon") {
+      if (id === "roulette") {
         const first = await measure();
         await page.locator(".play-panel .primary").tap();
         await at("pass");

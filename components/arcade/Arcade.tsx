@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import PlayerSetup, { usePlayers } from "./PlayerSetup";
 import GameScreen from "./GameScreen";
 import CreaturePicker, { Creature } from "./CreaturePicker";
 import Stage from "./Stage";
@@ -22,14 +23,7 @@ import {
 import { sfx, silence } from "@/lib/sfx";
 import "./arcade.css";
 
-export const missions = [
-  "다음 모임 장소 추천하기",
-  "친구 한 명의 장점 세 가지 말하기",
-  "단체 사진 찍어주기",
-  "동물 흉내로 퀴즈 내기",
-  "모임 이름을 넣어 삼행시 짓기",
-  "손으로 하트 세 가지 만들기",
-];
+import { missions } from "./missions";
 const initial = () => ({
   phase: "setup",
   turn: 0,
@@ -62,16 +56,10 @@ const initial = () => ({
   error: "",
 });
 type State = ReturnType<typeof initial>;
-export default function Arcade({
-  id,
-  children,
-}: {
-  id: Game;
-  children?: React.ReactNode;
-}) {
+export default function Arcade({ id }: { id: Game }) {
   const [animal, pick] = useState<Creature>("snake");
-  const [classic, switchMode] = useState(false);
-  const [roster, rename] = useState(["1번", "2번", "3번", "4번"]);
+  const { names: roster, change: rename, remember } = usePlayers();
+  const [round, setRound] = useState(1);
   const [task, setTask] = useState("");
   const [input, enter] = useState("");
   const [mission, assign] = useState("");
@@ -122,7 +110,6 @@ export default function Arcade({
     "reef",
     "bomb",
     "vault",
-    "balloon",
     "mission",
     "roulette",
   ].includes(id);
@@ -145,19 +132,19 @@ export default function Arcade({
     phase === "play"
       ? id === "reef"
         ? used.length / toothCount(count)
-        : id === "balloon"
-          ? value / (count + Math.ceil(9 / count) * count)
-          : id === "pick"
-            ? used.length / count
-            : id === "vault"
-              ? 1 - (s.high - s.low) / 99
-              : -1
+        : id === "pick"
+          ? used.length / count
+          : id === "vault"
+            ? 1 - (s.high - s.low) / 99
+            : -1
       : -1;
 
   useEffect(() => {
     if (risk < 0) return;
     const timer = setInterval(
-      () => sfx.heartbeat(),
+      () => {
+        if (!document.hidden) sfx.heartbeat();
+      },
       Math.max(305, 1080 - 850 * risk),
     );
     return () => clearInterval(timer);
@@ -230,29 +217,19 @@ export default function Arcade({
     }
   }
   useEffect(() => {
-    try {
-      const v = JSON.parse(sessionStorage.getItem("party-players") || "null");
-      if (
-        Array.isArray(v) &&
-        v.length >= 2 &&
-        v.length <= 10 &&
-        v.every((t) => typeof t === "string")
-      )
-        rename(v);
-    } catch {}
     return () => {
       state.current = initial();
       stopMic();
     };
   }, []);
   function finish(loser: number, info: string) {
-    assign(task || missions[random(missions.length)]);
+    const fresh = missions.filter((m) => m !== mission);
+    assign(task || fresh[random(fresh.length)]);
     stopMic();
     update({ loser, info, phase: "done", pulse: performance.now() });
     if (id === "catch" && animal === "snake") sfx.snap(STRIKE_SECONDS - 0.015);
     else if (id === "reef") sfx.snap();
     else if (id === "bridge") sfx.reveal();
-    else if (id === "balloon") sfx.splash();
     else if (id === "bomb") sfx.boom();
     else sfx.reveal();
   }
@@ -416,10 +393,7 @@ export default function Arcade({
       update({ error: "같은 이름이 있어요. 별명이나 번호로 구분해 주세요." });
       return;
     }
-    try {
-      sessionStorage.setItem("party-players", JSON.stringify(team));
-    } catch {}
-    rename(team);
+    remember(team);
     const secret =
       id === "vault"
         ? random(99) + 1
@@ -427,9 +401,7 @@ export default function Arcade({
           ? random(100) + 1
           : id === "reef"
             ? random(toothCount(count))
-            : id === "balloon"
-              ? count + 1 + random(Math.ceil(9 / count) * count)
-              : random(count);
+            : random(count);
     update({
       ...initial(),
       repeats: 1 + random(2),
@@ -708,7 +680,7 @@ export default function Arcade({
     }
     if (id === "tap" && a.pulse && stamp - a.pulse < 35) return;
     if (id === "catch" && a.pulse && stamp - a.pulse < 165) return;
-    if (id === "balloon" || id === "reef") update({ blocked: now + 330 });
+    if (id === "reef") update({ blocked: now + 330 });
     if (id === "bomb" && a.pulse && now - a.pulse < 370) return;
     if (["tap", "catch", "bomb"].includes(id) && now >= a.until) return;
 
@@ -720,8 +692,7 @@ export default function Arcade({
         if (id === "bridge") sfx.crack();
         else sfx.miss();
       }
-    } else if (id === "balloon") sfx.pump();
-    else if (
+    } else if (
       [
         "vault",
         "ladder",
@@ -810,13 +781,6 @@ export default function Arcade({
         update({ turn: next, info: "" });
         sfx.tick();
         break;
-      case "balloon":
-        update({ value: a.value + 1 });
-        if (a.value + 1 === a.secret)
-          finish(a.turn, a.value + 1 + "번째에 펑!");
-        else
-          update({ phase: "pass", turn: next, info: label(a.turn) + " 통과!" });
-        break;
       case "timer":
         {
           const actual = Math.max(0, Math.round(stamp - a.started));
@@ -861,27 +825,15 @@ export default function Arcade({
     }
   }
   const reset = () => {
+    setRound(1);
     stopMic();
     silence();
     enter("");
     update(initial());
   };
-  if (classic)
-    return (
-      <>
-        <button
-          className="block w-full bg-indigo-900 p-3 font-bold text-white"
-          onClick={() => switchMode(false)}
-        >
-          3D 모임 대결로 돌아가기
-        </button>
-        {children}
-      </>
-    );
   const labels = id === "bridge" ? ["왼쪽", "오른쪽"] : ["①", "②", "③", "④"];
   const button: Partial<Record<Game, string>> = {
     bomb: "다음 사람에게 넘기기",
-    balloon: "바람 한 번 넣기",
     reaction: "지금!",
     tap: "연타!",
     dice: "주사위 던지기",
@@ -1144,10 +1096,7 @@ export default function Arcade({
           </strong>
         )}
         {phase !== "spin" && s.face > 0 && <strong>{s.face}점</strong>}
-        {play && id === "balloon" && <strong>{value}번</strong>}
-        {done && ["bomb", "balloon"].includes(id) && (
-          <div className="burst-title">펑!</div>
-        )}
+        {done && id === "bomb" && <div className="burst-title">펑!</div>}
         {play && id === "tap" && value > 0 && (
           <i key={value} className="tap-pulse">
             +1
@@ -1167,40 +1116,10 @@ export default function Arcade({
         {setup ? (
           <section className="setup-panel">
             {id === "catch" && <CreaturePicker animal={animal} pick={pick} />}
-            <header>
-              <b>참가자 {count}명</b>
-              <button
-                aria-label="인원 줄이기"
-                disabled={count <= 2}
-                onClick={() => rename(names.slice(0, -1))}
-              >
-                −
-              </button>
-              <button
-                aria-label="인원 늘리기"
-                disabled={count >= 10}
-                onClick={() => rename([...names, count + 1 + "번"])}
-              >
-                ＋
-              </button>
-            </header>
-            <div className="roster">
-              {names.map((n, i) => (
-                <input
-                  key={i}
-                  aria-label={i + 1 + "번째 참가자"}
-                  value={n}
-                  maxLength={10}
-                  onFocus={(e) => e.target.select()}
-                  onChange={(e) =>
-                    rename(names.map((v, j) => (j === i ? e.target.value : v)))
-                  }
-                />
-              ))}
-            </div>
+            <PlayerSetup names={names} change={rename} />
             {id !== "mission" && (
               <label className="task">
-                이번 벌칙
+                이번 미션
                 <select value={task} onChange={(e) => setTask(e.target.value)}>
                   <option value="">가벼운 미션 무작위 선택</option>
                   {missions.map((m) => (
@@ -1219,27 +1138,38 @@ export default function Arcade({
                   ? "입력한 순서대로 돌아가며 진행해요."
                   : "입력한 순서대로 도전해요. 동점이면 해당자끼리 추첨해요."}
             </p>
-            {children && (
-              <button className="sub" onClick={() => switchMode(true)}>
-                기존 방식으로 플레이
-              </button>
-            )}
           </section>
         ) : done ? (
           <section role="status" className="outcome" key={s.loser}>
-            <p>이번 판 벌칙 담당</p>
+            <p>{round}판 · 미션 담당</p>
             <h2>{label(s.loser)}</h2>
             <b>{mission}</b>
             <p>{info}</p>
-            {s.scores.map((n, i) => (
-              <div key={i} className={i === s.loser ? "bad" : ""}>
-                {label(i)} ·{" "}
-                {id === "number" ? s.seq[i] + " 선택 · 차이 " + n : n + unit}{" "}
-                {s.notes[i]}
-              </div>
-            ))}
-            <button className="primary" onClick={reset}>
-              처음부터 새 게임
+            {s.scores.length > 0 && (
+              <details className="score-list">
+                <summary>참가자별 기록</summary>{" "}
+                {s.scores.map((n, i) => (
+                  <div key={i} className={i === s.loser ? "bad" : ""}>
+                    {label(i)} ·{" "}
+                    {id === "number"
+                      ? s.seq[i] + " 선택 · 차이 " + n
+                      : n + unit}{" "}
+                    {s.notes[i]}
+                  </div>
+                ))}
+              </details>
+            )}
+            <button
+              className="primary"
+              onClick={() => {
+                setRound((n) => n + 1);
+                begin();
+              }}
+            >
+              같은 멤버로 한 판 더
+            </button>
+            <button className="sub" onClick={reset}>
+              인원과 미션 변경
             </button>
           </section>
         ) : handoff ? (
@@ -1247,7 +1177,10 @@ export default function Arcade({
             <p>{games[id][1]}</p>
             <div aria-label="참가 순서">
               {names.map((name, i) => (
-                <span key={i} aria-current={i === upcoming ? "step" : undefined}>
+                <span
+                  key={i}
+                  aria-current={i === upcoming ? "step" : undefined}
+                >
                   {name}
                 </span>
               ))}
@@ -1318,7 +1251,9 @@ export default function Arcade({
                 className="choices"
                 style={{
                   gridTemplateColumns:
-                    "repeat(" + (grid > 5 ? Math.ceil(grid / 2) : grid) + ",1fr)",
+                    "repeat(" +
+                    (grid > 5 ? Math.ceil(grid / 2) : grid) +
+                    ",1fr)",
                 }}
               >
                 {Array.from({ length: grid }, (_, i) => (
@@ -1366,7 +1301,8 @@ export default function Arcade({
             )}
             {id === "roulette" && (
               <p>
-                남은 사람 · {names.filter((_, i) => !used.includes(i)).join(", ")}
+                남은 사람 ·{" "}
+                {names.filter((_, i) => !used.includes(i)).join(", ")}
               </p>
             )}
           </section>

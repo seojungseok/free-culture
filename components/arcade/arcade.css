@@ -108,7 +108,6 @@
   background: #10162a;
   border: 1px solid #ffffff21;
 }
-.roster,
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -970,9 +969,6 @@
   .cabinet .task {
     margin-top: 8px;
   }
-  .cabinet .roster {
-    margin-top: 8px;
-  }
   .cabinet .chase-field {
     max-height: 49svh;
   }
@@ -1345,7 +1341,6 @@
   opacity: 0.5;
 }
 @media (max-height: 740px) {
-  .party.expanded .cabinet .roster input,
   .party.expanded .cabinet header button {
     min-height: 38px;
   }
@@ -1354,9 +1349,6 @@
   }
   .party.expanded .cabinet .task select {
     min-height: 36px;
-  }
-  .party.expanded .cabinet section:has(.roster) p {
-    display: none;
   }
   .party.expanded .cabinet [aria-label="추격자 선택"] {
     margin: 3px 0;
@@ -1416,13 +1408,6 @@
   .party.expanded .brief summary {
     font-size: 12px;
   }
-  .party.expanded .cabinet .roster {
-    max-height: 17dvh;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .party.expanded .cabinet .roster input {
-    min-height: 35px;
-  }
   .party.expanded .cabinet .task {
     font-size: 12px;
   }
@@ -1451,14 +1436,7 @@
     min-height: 0;
   }
 }
-.party.expanded .cabinet .outcome .primary {
-  position: sticky;
-  bottom: 0;
-}
 
-.party.expanded .cabinet section:has(.roster) > .sub {
-  display: none;
-}
 .cabinet .arena.hunt strong {
   bottom: 1.2%;
   font-size: clamp(14px, 4cqh, 22px);
@@ -1540,15 +1518,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
-.cabinet .setup-panel :is(header, .roster, .task, .primary, [aria-label="추격자 선택"]) {
+.cabinet .setup-panel :is(header, .task, .primary, [aria-label="추격자 선택"]) {
   margin: 0;
-}
-.cabinet .setup-panel .roster {
-  grid-template-columns: repeat(auto-fit, minmax(max(60px, 22%), 1fr));
-  gap: 5px;
-  min-height: 42px;
-  max-height: 90px;
-  overflow: auto;
 }
 .cabinet .setup-panel :is(input, header button, .task select) {
   min-height: 42px;
@@ -1623,13 +1594,6 @@
   gap: 5px;
   padding: 7px 10px;
 }
-.party.expanded .setup-panel .roster {
-  margin-top: 0;
-  min-height: 41px;
-  max-height: 41px;
-  grid-auto-rows: 41px;
-  scroll-snap-type: y proximity;
-}
 .party.expanded .round-controls .setup-panel :is(input, header button, .task select) {
   min-height: 40px;
   scroll-snap-align: start;
@@ -1683,10 +1647,6 @@
     grid-column: 2;
     grid-row: 3;
   }
-  .party.expanded .setup-panel .roster {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-height: min(32dvh, 230px);
-  }
 }
 @media (min-width: 970px) {
   .party:not(.expanded):not(.chase) .cabinet {
@@ -1712,10 +1672,6 @@
   }
 }
 @media (max-height: 530px) and (orientation: landscape) {
-  .party.expanded .round-controls .setup-panel .roster {
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    max-height: 41px;
-  }
   .party.expanded:not(.chase) .brief h1 {
     font-size: 15px;
   }
@@ -1738,7 +1694,7 @@
 }
 
 /* Short phones in landscape need their controls beside the board even
-   without the Fullscreen API. Scrolling the roster cannot move the game. */
+   without the Fullscreen API. Scrolling the controls cannot move the game. */
 @media (min-width: 600px) and (max-width: 969px) and (max-height: 530px) {
   .party:not(.expanded):not(.chase) .cabinet {
     max-width: none;
@@ -1772,10 +1728,6 @@
   .party:not(.expanded):not(.chase) .setup-panel > p {
     display: none;
   }
-  .cabinet .setup-panel .roster {
-    max-height: 42px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 @media (orientation: landscape) and (min-height: 550px) and (min-width: 600px) {
   .party.expanded.game-tap .round-controls:has(.play-panel) {
@@ -1787,3 +1739,48 @@
     font-size: clamp(26px, 5dvh, 52px);
   }
 }
+
+.cabinet .people {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr .83fr;
+  gap: 5px;
+  align-items: stretch;
+  word-break: keep-all;
+}
+.people label { display: grid; grid-template-columns: auto auto; gap: 2px; align-items: center; font-size: 13px; font-weight: 800 }
+.people select, .people button, .cabinet .name-editor footer button {
+  min-width:0; min-height:44px; border-radius:11px; font-weight:800;
+  font-size:14px; color:white; background:#303b58; padding:0 4px; touch-action:manipulation;
+}
+.people button:first-of-type {color:var(--accent);background:#233551}
+.people select {background:#10162a;color:var(--accent);font-size:16px}
+.cabinet .name-editor {
+  margin:auto; width:min(92vw,420px); max-height:88dvh; padding:16px;
+  border-radius:20px; background:#1a2340; color:white; border:1px solid #ffffff30;
+  overflow:auto; overscroll-behavior:contain;
+}
+.name-editor::backdrop {background:#040919db}
+.cabinet .name-editor form {display:grid;gap:12px;margin:0;grid-template-columns:1fr}
+.name-editor footer,.name-fields {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.name-editor footer {position:sticky;bottom:0;background:#1a2340}
+.cabinet .name-editor footer button:last-child {color:#121933;background:var(--accent)}
+.name-fields label {display:grid;gap:4px;font-size:13px;color:#c2d3f4}
+.cabinet .name-fields input {height:44px;font-size:16px;color:#fff}
+.cabinet .name-editor [role=alert] {color:#ffb397}
+.shelf-tabs {flex-wrap: wrap}
+@media(max-width:550px) {
+  .lobby .shelf-tabs {display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .lobby .shelf-tabs button {min-width:0;height:40px;padding-inline:0}
+}
+.cabinet .setup-panel {container-type:inline-size}
+@container (max-width:345px) {
+  .people label {grid-template-columns:1fr;gap:0;font-size:12px}
+  .people select {min-height:32px;text-align:center}
+  .people button {font-size:13px}
+}
+.cabinet .outcome .score-list {margin:5px 0;font-size:14px}
+.cabinet .score-list summary {cursor:pointer;color:var(--accent)}
+.cabinet .outcome .primary {margin:6px 0;min-height:44px}
+.cabinet .outcome .sub {padding:6px 10px}
+.cabinet .outcome b {margin-bottom:5px}
+.cabinet .outcome h2 {font-size:clamp(23px,5svh,36px);line-height:1.2}
