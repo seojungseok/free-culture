@@ -59,7 +59,33 @@ function promptFor(s: Match) {
       return "왼쪽에서 방향을 바꾸고 돌릴 렌즈를 눌러요.";
   }
 }
-type Session = { board: Match; team: string[]; mission: string };
+type Session = {
+  board: Match;
+  team: string[];
+  mission: string;
+  result?: { note: string; gain: number[]; fruits?: number[] };
+};
+// Advance on the finishing action. Retain only public results, never a
+// previous player's unfinished choice in the next player's controls.
+function nextSeat(session: Session): Session {
+  const { board } = session;
+  if (!board.complete || last(board)) return session;
+  const simultaneous = board.id === "orchard" || board.id === "orbit";
+  const disclose = !simultaneous || seat(board) === board.n - 1;
+  return {
+    ...session,
+    board: advance(board),
+    result: disclose
+      ? {
+          note: simultaneous
+            ? board.note
+            : session.team[seat(board)] + " · " + board.note,
+          gain: board.gain,
+          fruits: board.id === "orchard" ? board.orchard.votes : undefined,
+        }
+      : session.result,
+  };
+}
 export default function BoardGame({ id }: { id: Board }) {
   const { names, change, remember } = usePlayers();
   const [laps, length] = useState(6);
@@ -74,19 +100,12 @@ export default function BoardGame({ id }: { id: Board }) {
   const p = s ? seat(s) : 0;
   const done = !!(s?.complete && last(s));
   const active = started && !s?.complete;
-  const phase = !s
-    ? "setup"
-    : done
-      ? "done"
-      : s.complete
-        ? "pass"
-        : started
-          ? "play"
-          : "ready";
+  const phase = !s ? "setup" : done ? "done" : started ? "play" : "ready";
   const order = s ? ranking(s) : [];
-  const next = s?.complete ? (p + 1) % s.n : p;
+
   const team = game?.team || names;
-  const open = s?.complete && p === s.n - 1;
+  const result = game?.result;
+  const harvest = done ? s?.orchard.votes : result?.fruits;
   useEffect(() => {
     try {
       const copy = JSON.parse(
@@ -122,8 +141,8 @@ export default function BoardGame({ id }: { id: Board }) {
     };
     remember(session.team);
     length(session.board.laps);
-    save(session);
-    play(false);
+    save(nextSeat(session));
+    play(!!from);
     ask(false);
   }
   function ready() {
@@ -131,7 +150,7 @@ export default function BoardGame({ id }: { id: Board }) {
     silence();
     sfx.prime();
     sfx.go();
-    if (game.board.complete) save({ ...game, board: advance(game.board) });
+
     play(true);
     ask(false);
   }
@@ -139,7 +158,8 @@ export default function BoardGame({ id }: { id: Board }) {
     if (!game || !active || !s) return;
     const board = move(s, action);
     if (board === s) return;
-    save({ ...game, board });
+    save(nextSeat({ ...game, board }));
+    ask(false);
     if (board.complete && last(board)) sfx.win();
     else if (board.note.includes("낙석")) sfx.crack();
     else if (
@@ -163,6 +183,7 @@ export default function BoardGame({ id }: { id: Board }) {
     <GameScreen id={id}>
       <div
         data-phase={phase}
+        data-turn={s?.turn}
         className={"arena family-field " + (!s ? "preview" : "world-" + id)}
       >
         {!s ? (
@@ -180,14 +201,6 @@ export default function BoardGame({ id }: { id: Board }) {
             <button className="primary turn-start" onClick={ready}>
               {team[p]} 시작
             </button>
-          </div>
-        )}
-        {s && id === "orchard" && s.complete && !open && (
-          <div className="relay secret">
-            <span>
-              선택 완료 · {p + 1}/{s.n}명
-            </span>
-            <small>{team[next]} 님에게 넘겨 주세요</small>
           </div>
         )}
       </div>
@@ -239,8 +252,8 @@ export default function BoardGame({ id }: { id: Board }) {
                 <b>
                   {lap(s)} / {s.laps}라운드
                 </b>
-                <span>
-                  {team[p]} {s.complete ? "완료" : "차례"}
+                <span role="status" className="whose-turn">
+                  {team[p]} 차례
                 </span>
                 <button onClick={() => history.current?.showModal()}>
                   기록
@@ -250,10 +263,11 @@ export default function BoardGame({ id }: { id: Board }) {
             <div className="crew-note" role="status">
               {s.note || promptFor(s)}
             </div>
-            {phase === "pass" && (
-              <button className="primary turn-start" onClick={ready}>
-                {team[next]} 시작
-              </button>
+            {active && !s.note && result && (
+              <div className="crew-recap">
+                {id === "orbit" || id === "orchard" ? "지난 라운드 · " : ""}
+                {result.note}
+              </div>
             )}
             {active && id === "relic" && (
               <button
@@ -270,14 +284,23 @@ export default function BoardGame({ id }: { id: Board }) {
               {(done ? order : team.map((_, i) => i)).map((i) => (
                 <span
                   key={i}
-                  aria-current={!done && next === i ? "step" : undefined}
+                  aria-current={!done && p === i ? "step" : undefined}
                 >
                   <i style={{ backgroundColor: colors[i] }}>{i + 1}</i>
                   <b>{team[i] !== i + 1 + "번" && team[i]}</b>
-                  {open && id === "orchard" && (
-                    <em>{fruitNames[s.orchard.votes[i]]}</em>
+                  {harvest && id === "orchard" && (
+                    <em aria-label={(done ? "이번" : "지난") + " 수확"}>
+                      {fruitNames[harvest[i]]}
+                    </em>
                   )}
-                  {s.scores[i]}점{!!s.gain[i] && <small>+{s.gain[i]}</small>}
+                  {s.scores[i]}점
+                  {s.gain[i] > 0 ? (
+                    <small>+{s.gain[i]}</small>
+                  ) : (
+                    !done &&
+                    !s.note &&
+                    !!result?.gain[i] && <small>+{result.gain[i]}</small>
+                  )}
                 </span>
               ))}
             </div>

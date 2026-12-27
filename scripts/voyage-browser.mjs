@@ -61,10 +61,16 @@ try {
           .tap();
       votes++;
     }
-    assert.equal(await phase(), "ready");
-    if (k === 0 || k === 1) await shot("ready" + k);
     const rect = await l(".arena").boundingBox();
-    await click((k % n) + 1 + "번 시작");
+    if (k === 0) {
+      assert.equal(await phase(), "ready");
+      await shot("ready0");
+      await click("1번 시작");
+    } else {
+      assert.equal(await l(".turn-start").count(), 0);
+      if (k === 1) await shot("auto1");
+    }
+    assert.equal(Number(await l(".arena").getAttribute("data-turn")), k);
     assert.equal(await phase(), "play");
     assert.deepEqual(await l(".arena").boundingBox(), rect);
     if (k === 0) {

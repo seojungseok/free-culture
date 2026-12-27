@@ -125,3 +125,6 @@
 .cabinet .gates-info h2 {
   font-size: 22px;
 }
+
+.gates-info .last-gate{display:block;color:#bac9df;margin-top:4px}
+.gates-info .gate-turn{display:block;font-size:clamp(16px,4.8vw,21px);line-height:1.3}

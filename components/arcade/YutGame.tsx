@@ -244,18 +244,9 @@ export default function YutGame() {
   }, []);
   const s = game?.s,
     done = !!s && s.winner >= 0,
-    pass = !!s && passed(s),
     busy = roll || !!motion.length;
-  const phase = !s
-    ? "setup"
-    : done
-      ? "done"
-      : !started
-        ? "ready"
-        : pass
-          ? "pass"
-          : "play";
-  const next = s && handoff(s);
+  const phase = !s ? "setup" : done ? "done" : !started ? "ready" : "play";
+
   function store(g: Session | null) {
     set(g);
     resume(null);
@@ -276,14 +267,18 @@ export default function YutGame() {
     remember(session.names);
     length(session.s.size);
     split(session.s.roster.length);
-    store(session);
+    if (copy && passed(session.s)) rollFor(session, handoff(session.s));
+    else store(session);
     pick(0);
     start(!!copy);
     confirm(false);
   }
   function throwSticks() {
-    if (busy || !game || !next || !next.bonus || done) return;
+    if (busy || !game || !game.s.bonus || done) return;
     silence();
+    rollFor(game, game.s);
+  }
+  function rollFor(session: Session, next: Yut) {
     sfx.prime();
     sfx.roll();
     const thrown = toss(next, random(16));
@@ -291,7 +286,7 @@ export default function YutGame() {
     pick(0);
     rolling(true);
     confirm(false);
-    store({ ...game, s: thrown });
+    store({ ...session, s: thrown });
     timer.current = window.setTimeout(
       () => {
         rolling(false);
@@ -302,7 +297,7 @@ export default function YutGame() {
     );
   }
   function select(from: number) {
-    if (!s || !game || busy || s.bonus || pass || done) return;
+    if (!s || !game || busy || s.bonus || done) return;
     const t = walk(s, from, idx);
     if (t === s) return;
     const path = plan(s, from, idx);
@@ -324,7 +319,8 @@ export default function YutGame() {
         } else if (path.take || path.to === 30) sfx.reveal();
         else if (path.join) sfx.safe();
         else sfx.clack();
-        store({ ...game, s: t, helper });
+        if (passed(t)) rollFor(game, handoff(t));
+        else store({ ...game, s: t, helper });
       },
       reduced ? 65 : path.steps.length * 127 + 40,
     );
@@ -343,6 +339,7 @@ export default function YutGame() {
       <div
         className={"arena yut-world" + (!s ? " preview" : "")}
         data-phase={phase}
+        data-turn={s?.turn}
       >
         {!s ? (
           <Stage id="yut" motion={{ phase: "setup", pulse: 0, value: 0 }} />
@@ -425,8 +422,8 @@ export default function YutGame() {
             ) : (
               <>
                 <div className="yut-status">
-                  <span>
-                    {sides[s.team]} · {player(s)}
+                  <span role="status">
+                    {sides[s.team]} · {player(s)} 차례
                   </span>
                   {!!started && s.sticks >= 0 && !roll && (
                     <Sticks mask={s.sticks} />
@@ -435,21 +432,14 @@ export default function YutGame() {
                 </div>
                 <div role="status" className="yut-msg">
                   {roll
-                    ? "윷가락이 날아올라요!"
+                    ? s.events[0] || "윷가락이 날아올라요!"
                     : motion.length
                       ? "말 이동 중…"
                       : s.summary || "준비되면 시작하세요."}
                 </div>
                 {started &&
                   !busy &&
-                  (pass && next ? (
-                    <button
-                      className="turn-start primary"
-                      onClick={throwSticks}
-                    >
-                      {player(next)} 시작
-                    </button>
-                  ) : s.bonus ? (
+                  (s.bonus ? (
                     <button className="primary again" onClick={throwSticks}>
                       한 번 더 던지기
                     </button>

@@ -54,15 +54,23 @@ try {
       );
       await action.first().waitFor();
       if ((await phase()) === "done") break;
+
+      const turn = Number(await el(".arena").getAttribute("data-turn"));
+      if (turn === 1 && !reloaded) {
+        assert.equal(await el(".turn-start").count(), 0);
+        assert.equal(await phase(), "play");
+        assert.match(await el(".round-controls").innerText(), /2번 차례/);
+        await snap(id + "-auto");
+        await p.reload({ waitUntil: "domcontentloaded" });
+        await tap(id === "yut" ? ".load-yut" : ".gates-load");
+        await tap(".expand-btn");
+        reloaded = true;
+        assert.equal(await phase(), "play");
+        assert.equal(await el(".turn-start").count(), 0);
+        assert.match(await el(".round-controls").innerText(), /2번 차례/);
+      }
       if (await el(".turn-start").count()) {
-        if (!reloaded && (await phase()) === "pass") {
-          await p.reload({ waitUntil: "domcontentloaded" });
-          await tap(id === "yut" ? ".load-yut" : ".gates-load");
-          await tap(".expand-btn");
-          reloaded = true;
-          assert.equal(await phase(), "pass");
-          assert.equal(await el(".turn-start").textContent(), "2번 시작");
-        }
+        assert.equal(n, 1);
         await tap(".turn-start");
         assert.equal(await phase(), "play");
         if (id === "gates" && n === 1) await snap(id);
@@ -76,7 +84,12 @@ try {
       } else {
         if (await el(".skip").count()) {
           if (wall++ === 0) await snap(id + "-wall");
-          await tap(".runner.block");
+          await tap(wall === 2 ? ".skip" : ".runner.block");
+          if ((await phase()) !== "done")
+            assert.equal(
+              Number(await el(".arena").getAttribute("data-turn")),
+              turn + 1,
+            );
         } else {
           const pawns = el(".runner:enabled");
           if (
@@ -86,6 +99,11 @@ try {
           else await pawns.first().tap();
           if (n === 2) await snap(id + "-choice");
           await tap(".runner.goal");
+          if ((await phase()) !== "done")
+            assert.equal(
+              Number(await el(".arena").getAttribute("data-turn")),
+              turn + ((await el(".skip").count()) ? 0 : 1),
+            );
         }
       }
     }

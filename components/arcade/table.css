@@ -133,9 +133,7 @@
   color: white;
   background: #234633;
 }
-.family-field .secret {
-  background: radial-gradient(#264234, #0d271e);
-}
+
 .family-field .fork,
 .family-field .return-shaft {
   height: 17%;
@@ -382,3 +380,6 @@
     linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
   mask-composite: intersect;
 }
+
+.crew-title .whose-turn{color:var(--accent);font-weight:900}
+.crew-recap{color:#c5d4ee;font-size:13px;line-height:1.3;margin-bottom:4px}

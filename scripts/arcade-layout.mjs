@@ -110,9 +110,9 @@ try {
       if (id === "roulette") {
         const first = await measure();
         await page.locator(".play-panel .primary").tap();
-        await at("pass");
-        compare(first.rect, (await measure()).rect, "pass");
-        await page.locator(".turn-start").tap();
+        await at("play");
+        assert.equal(await page.locator(".turn-start").count(), 0);
+        assert.match(await page.locator(".play-panel .next-player").innerText(), /탈출/);
         assert.equal((await measure()).phase, "play");
         compare(first.rect, (await measure()).rect, "resumed");
       }

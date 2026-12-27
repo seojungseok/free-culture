@@ -32,17 +32,21 @@ try {
     });
     for (let i = 1; i <= 2; i++) {
       const begin = button(i + "번 시작");
-      await begin.waitFor({timeout:14000});
+      const automatic = i === 2 && (id === "number" || id === "bloom");
+      if (automatic) {
+        assert.equal(await board.getAttribute("data-turn"), "1");
+        assert.equal(await p.locator(".turn-start").count(),0);
+      } else await begin.waitFor({timeout:14000});
       if (i === 2 && id === "timer") {
         await p.waitForTimeout(3200);
         assert.equal(await phase(), "between");
         await p.setViewportSize({width:765, height:845});
       }
-      await begin.tap();
+      if(!automatic) await begin.tap();
       const expected = id === "reaction" ? "wait" : "play";
       assert.equal(await phase(), expected);
       const starts = await p.evaluate(() => window.starts);
-      assert.equal(starts.length, i);
+      assert.equal(starts.length, automatic ? 1 : i);
       assert.equal(starts.at(-1).phase, expected);
       assert(starts.at(-1).ms < 1000, JSON.stringify(starts));
       if (id === "timer" || id === "reaction") {

@@ -69,11 +69,18 @@ try {
         await tap(".resume-match");
         await tap(".expand-btn");
       }
+      if (!t) {
+        assert.equal(await el(".turn-start").textContent(), "1번 시작");
+        await tap(".turn-start");
+      }
+      const turn = async () =>
+        Number(await el(".arena").getAttribute("data-turn"));
+      assert.equal(await turn(), t);
+      assert.equal(await el(".turn-start").count(), 0);
       assert.equal(
-        await el(".turn-start").textContent(),
-        (t % 3) + 1 + "번 시작",
+        (await el(".whose-turn").innerText()).trim(),
+        (t % 3) + 1 + "번 차례",
       );
-      await tap(".turn-start");
       assert.equal(await phase(), "play");
       if (!t) {
         await p.waitForTimeout(420);
@@ -83,32 +90,46 @@ try {
         await p.setViewportSize({ width: 360, height: 800 });
       }
       if (id === "bloom") {
-        for (let j = 0; j < 2 && (await phase()) === "play"; j++)
+        for (
+          let j = 0;
+          j < 2 && (await phase()) === "play" && (await turn()) === t;
+          j++
+        )
           await tap(".rail");
       } else if (id === "orbit") {
         await el(".ice-space svg").tap({ position: { x: 128 + t * 5, y: 88 } });
         await tap(".fire");
-        await p.waitForSelector('.arena:not([data-phase="play"])');
+        await p.waitForSelector(
+          '.arena[data-turn="' + (t + 1) + '"],.arena[data-phase="done"]',
+        );
       } else if (id === "orchard") {
         await el(".fruit")
           .nth(t % 4)
           .tap();
         await tap(".basket");
         if (t % 3 !== 2) {
-          assert.equal(await el(".fruit,.basket,.crew-list em").count(), 0);
-          assert.equal(await el(".secret").count(), 1);
+          assert.equal(
+            await el(".fruit[aria-pressed=true],.secret").count(),
+            0,
+          );
+          assert.equal(await el(".crew-list em").count(), t < 2 ? 0 : 3);
         } else assert.equal(await el(".crew-list em").count(), 3);
       } else if (id === "relic") {
         await tap(".fork-0");
         if (t < 3) await tap(".lock-box");
         await tap(".fork-1");
-        if ((await phase()) === "play") await tap(".return-shaft");
+        if ((await phase()) === "play" && (await turn()) === t)
+          await tap(".return-shaft");
       } else {
         if (t % 3 === 0) await tap(".rudder button");
-        for (let j = 0; j < 2 && (await phase()) === "play"; j++)
+        for (
+          let j = 0;
+          j < 2 && (await phase()) === "play" && (await turn()) === t;
+          j++
+        )
           await tap(".turn-wheel:enabled");
       }
-      assert.equal(await phase(), t === 11 ? "done" : "pass", id + " #" + t);
+      assert.equal(await phase(), t === 11 ? "done" : "play", id + " #" + t);
       if (t === 2) await snap(id + "-round");
     }
     await snap(id + "-end");

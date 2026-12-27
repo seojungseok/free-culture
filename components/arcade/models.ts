@@ -1,3 +1,4 @@
+import { mindModel } from "./mindModel";
 import { gateModel } from "./gateModel";
 import { yutModel } from "./yutModel";
 import { harborModel } from "./harborModel";
@@ -12,6 +13,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { games, Game, Motion, isBoard } from "./catalog";
 import { viper } from "./viper";
 export function build(scene: T.Scene, id: Game, bug?: Bug) {
+  if (id === "floe" || id === "spires" || id === "sleuth") return mindModel(scene,id);
   if (id === "gates") return gateModel(scene);
   if (id === "yut") return yutModel(scene);
   if (id === "voyage") return harborModel(scene);

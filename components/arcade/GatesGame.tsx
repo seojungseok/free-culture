@@ -45,15 +45,7 @@ export default function GatesGame() {
     } catch {}
   }, []);
   const done = !!s && s.winner >= 0;
-  const phase = !s
-    ? "setup"
-    : done
-      ? "done"
-      : playing
-        ? "play"
-        : s.turn
-          ? "pass"
-          : "ready";
+  const phase = !s ? "setup" : done ? "done" : playing ? "play" : "ready";
   const side = s?.side ?? first;
   function save(state: Game | null, roster = names) {
     show(state);
@@ -74,7 +66,7 @@ export default function GatesGame() {
     sfx.prime();
     remember(roster);
     lead(state.lead);
-    play(state.building);
+    play(state.turn > 0 || state.building);
     save(state, roster);
   }
   function ready() {
@@ -95,7 +87,7 @@ export default function GatesGame() {
     const t = s.building ? block(s, i) : run(s, from, i);
     if (t === s) return;
     save(t);
-    play(t.building);
+
     if (t.winner >= 0) sfx.win();
     else if (runs(t, side) > runs(s, side)) sfx.reveal();
     else if (t.barrier !== -1) sfx.snap();
@@ -114,6 +106,7 @@ export default function GatesGame() {
       <div
         className={"arena fort " + (!s ? "preview" : "march")}
         data-phase={phase}
+        data-turn={s?.turn}
         style={
           { "--army": side === 0 ? "#ff9862" : "#96e0ff" } as CSSProperties
         }
@@ -296,18 +289,22 @@ export default function GatesGame() {
               </>
             ) : (
               <>
-                <b>
-                  {s.turn + 1}수 · {sides[side]} · {actor(s)}
+                <b
+                  key={s.turn}
+                  role="status"
+                  className="gate-turn"
+                  style={{ color: side === 0 ? "#ffb67c" : "#a0e1ff" }}
+                >
+                  {s.turn + 1}수 · {sides[side]} · {actor(s)} 차례
                 </b>
                 <div role="status">
                   {playing
                     ? rule
                     : s.note || "한 칸 전진하거나 한 말을 뛰어넘어요."}
                 </div>
-                {phase === "pass" && (
-                  <button className="turn-start primary" onClick={ready}>
-                    {actor(s)} 시작
-                  </button>
+
+                {playing && !s.building && from < 0 && s.turn > 0 && (
+                  <small className="last-gate">{s.history[0]}</small>
                 )}
                 {s.building && (
                   <button className="primary skip" onClick={() => act(-1)}>

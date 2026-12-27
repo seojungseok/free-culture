@@ -1,0 +1,319 @@
+.mind {
+  display: grid;
+  place-items: center;
+}
+.mind.map-floe {
+  background: radial-gradient(#168fc5, #032441);
+}
+.mind.map-spires {
+  background: radial-gradient(ellipse at 50% 28%, #9284d0, #342355 82%);
+}
+.mind.map-sleuth {
+  background: radial-gradient(ellipse at 40% 55%, #36c2be, #075565 84%);
+}
+.mind-stage {
+  position: relative;
+  width: min(100cqw, 107cqh);
+  aspect-ratio: 1;
+  align-self: center;
+  top: 0;
+  transform: translateY(-0.9%);
+}
+.cabinet .mind .mind-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.map-spires .mind-cell.village {
+  border-radius: 50%;
+}
+.mind-grid {
+  position: absolute;
+  inset: 9.26% 3.704%;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.cabinet .mind .mind-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  font-size: clamp(10px, 3.55cqmin, 21px);
+  font-weight: 850;
+  line-height: 1.18;
+  padding: 0 0 4%;
+  color: white;
+  touch-action: manipulation;
+  border-radius: 16%;
+  transition: box-shadow 0.14s;
+}
+.cabinet .mind .mind-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.mind-cell span,
+.mind-cell i {
+  background: #122035e6;
+  border-radius: 6px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  font-style: normal;
+}
+.mind-cell i {
+  display: none;
+}
+.cabinet .mind .mind-cell:is(:focus-visible, [aria-pressed="true"]),
+.cabinet .mind .mind-cell:enabled:hover {
+  box-shadow: inset 0 0 0 3px #fff9b1;
+  background: #fff2a438;
+}
+.cabinet .mind .mind-cell[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 4px #ffe84f;
+  z-index: 1;
+}
+.cabinet .mind .mind-cell[aria-pressed="true"] span,
+.mind-cell.answer span {
+  background: #ffed73;
+  color: #26164b;
+}
+.cabinet .mind .mind-cell.nearby {
+  box-shadow: inset 0 0 0 2px #fff997;
+}
+.mind-cell.village.sun span {
+  background: #912600;
+}
+.mind-cell.village.moon span {
+  background: #162593;
+}
+.mind-cell.plot.built span {
+  letter-spacing: -0.06em;
+  font-size: 0.89em;
+}
+.cabinet .mind .mind-cell:is(.meadow, .plot:not(.built), .eliminated) {
+  justify-content: center;
+  padding: 0;
+}
+.mind-cell.meadow span {
+  color: #184027;
+  background: #ddffb26e;
+  font-size: 1.2em;
+}
+.mind-cell.plot:not(.built) span {
+  background: #362e74a6;
+  font-size: 1.4em;
+  line-height: 1.08;
+}
+.mind-cell.eliminated {
+  background: #112b29a3;
+}
+.mind-cell.eliminated span {
+  opacity: 0.45;
+}
+.mind-cell.sailed {
+  background: #1637515c;
+}
+.mind-cell.sailed:after {
+  content: "";
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1;
+  top: 39%;
+  background: #b3fff5;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #1b3f62;
+}
+.cabinet .mind .mind-cell.lane {
+  box-shadow: inset 0 0 0 2px #b3fff8;
+}
+.mind-cell.lane span {
+  font-size: 1.25em;
+  color: #0c3649;
+  background: #9cfff3;
+  line-height: 1.1;
+  border-radius: 50%;
+}
+.mind-cell.port:not(.lane) span {
+  background: #873912;
+  color: #fff6a5;
+}
+.mind-cell.port {
+  box-shadow: inset 0 0 0 3px gold;
+}
+.mind-cell.port.lane span {
+  background: gold;
+}
+.mind-canvas[hidden] + .mind-grid .mind-cell {
+  border: 1px solid #ffffff54;
+  background: #1d506b;
+}
+.mind-canvas[hidden] + .mind-grid .mind-cell i {
+  display: inline;
+}
+.party.expanded:is(.game-spires, .game-sleuth, .game-floe) .cabinet {
+  --controls: clamp(232px, 31dvh, 300px);
+}
+.cabinet .mind-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #ffffff08;
+  border-radius: 18px;
+  scrollbar-width: thin;
+}
+.cabinet .mind-panel > * {
+  flex-shrink: 0;
+}
+.mind-status,
+.mind-footer,
+.mind-act {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.mind-status {
+  justify-content: space-between;
+  color: var(--accent);
+  font-size: clamp(16px, 4.6vw, 22px);
+  line-height: 1.2;
+}
+.mind-status span {
+  font-size: 13px;
+  white-space: nowrap;
+  color: #bfd3ee;
+}
+.mind-guide,
+.mind-clues {
+  font-size: clamp(13px, 3.68vw, 16px);
+  line-height: 1.48;
+  color: #e2e9ff;
+}
+.mind-clues {
+  list-style: none;
+  counter-reset: clue;
+  display: grid;
+  text-align: left;
+  gap: 3px;
+}
+.mind-clues li:before {
+  counter-increment: clue;
+  content: counter(clue);
+  color: var(--accent);
+  background: #24473e;
+  display: inline-block;
+  border-radius: 50%;
+  width: 1.45em;
+  text-align: center;
+  margin-right: 8px;
+}
+.mind-clues li.applied {
+  color: #a2e9b4;
+}
+.mind-clues li.applied:before {
+  content: "✓";
+}
+.mind-stop {
+  display: inline-block;
+  min-width: 2.4em;
+  border-radius: 7px;
+  background: #364b72;
+  color: #a9edff;
+  padding: 2px 0;
+  margin: 1px 2px 5px;
+}
+.cabinet .mind-act button:not(.primary),
+.cabinet .mind-footer button,
+.cabinet .mind-resume {
+  border-radius: 11px;
+  background: #344263;
+  padding: 4px 9px;
+  white-space: nowrap;
+  font-weight: 750;
+  font-size: 13px;
+  min-height: 44px;
+}
+.cabinet .mind-panel .primary {
+  min-height: 44px;
+  margin: 0;
+  font-size: 16px;
+  padding: 5px 7px;
+  flex: 1;
+}
+.cabinet .mind-panel > button.primary {
+  flex: 0 0 auto;
+}
+.mind-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: auto;
+  flex: 1;
+}
+.mind-footer span {
+  font-size: 12px;
+  background: #121a30;
+  border-radius: 8px;
+  white-space: nowrap;
+  padding: 4px 3px;
+}
+.mind-footer span[aria-current] {
+  color: var(--accent);
+}
+.cabinet .mind-footer button {
+  min-height: 36px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+.mind-recap {
+  font-size: 13px;
+  color: #ffdf9b;
+  line-height: 1.22;
+}
+.cabinet .mind-result h2 {
+  font-size: 22px;
+  color: var(--accent);
+}
+.mind-log {
+  margin: auto;
+  background: #19213c;
+  color: white;
+  text-align: left;
+  max-height: 78dvh;
+  width: min(415px, 92vw);
+  border-radius: 20px;
+  padding: 20px;
+}
+.mind-log hr {
+  margin: 10px 0;
+  border-color: #506780;
+}
+.mind-log::backdrop {
+  background: #03091bbb;
+}
+.cabinet .mind-log .primary {
+  position: sticky;
+  bottom: 0;
+  margin: 10px 0 0;
+  width: 100%;
+}
+@media (max-height: 500px) {
+  .cabinet .mind-panel {
+    padding: 5px;
+    gap: 4px;
+  }
+  .mind-status {
+    font-size: 15px;
+  }
+  .mind-guide,
+  .mind-clues {
+    font-size: 12px;
+  }
+  .mind-recap {
+    font-size: 11px;
+  }
+}

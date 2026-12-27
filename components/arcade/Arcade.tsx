@@ -100,8 +100,7 @@ export default function Arcade({ id }: { id: Game }) {
   const recall = id === "bridge" || id === "memory";
   const handoff =
     phase === "between" ||
-    phase === "ready" ||
-    phase === "pass";
+    phase === "ready";
   const upcoming = phase === "between" ? turn + 1 : turn;
   const group = [
     "pick",
@@ -238,8 +237,12 @@ export default function Arcade({ id }: { id: Game }) {
       value: id === "stop" || id === "timer" ? a.value : n,
     });
     if (scores.length < count) {
+      // Untimed rounds wait for the next real move instead of a confirmation.
+      const direct = id === "number" || id === "dice" || id === "slot";
       update({
-        phase: "between",
+        phase: direct ? "play" : "between",
+        ...(direct ? { turn: a.turn + 1, used: [], open: [], value: 0, face: 0, error: "",
+          ...(id==="slot"?{seq:mix([0,0,1,1,2,2,3,3])}:{}) } : {}),
         info:
           label(a.turn) +
           " · " +
@@ -258,12 +261,6 @@ export default function Arcade({ id }: { id: Game }) {
     );
   }
   function ready() {
-    const a = state.current;
-    if (a.phase === "pass") {
-      sfx.click();
-      update({ phase: "play", blocked: 0, info: id === "vault" ? a.info : "" });
-      return;
-    }
     void start();
   }
   async function start() {
@@ -415,7 +412,7 @@ export default function Arcade({ id }: { id: Game }) {
           else {
             sfx.safe();
             update({
-              phase: "pass",
+              phase: "play",
               turn: (a.turn + 1) % count,
               info: label(a.turn) + " 통과!",
             });
@@ -487,7 +484,7 @@ export default function Arcade({ id }: { id: Game }) {
           sfx.safe();
           update({
             turn: (a.turn + 1) % count,
-            phase: "pass",
+            phase: "play",
             info: label(a.turn) + " 통과!",
           });
         }
@@ -554,7 +551,7 @@ export default function Arcade({ id }: { id: Game }) {
           else {
             sfx.pop();
             update({
-              phase: "pass",
+              phase: "play",
               turn: left.find((i) => i > a.turn) ?? left[0],
               info: label(safe) + " 탈출!",
             });
@@ -646,7 +643,7 @@ export default function Arcade({ id }: { id: Game }) {
     }
     if (id === "tap" && a.pulse && stamp - a.pulse < 35) return;
     if (id === "catch" && a.pulse && stamp - a.pulse < 165) return;
-    if (id === "reef") update({ blocked: now + 330 });
+    if (id === "reef") update({ blocked: now + 160 });
     if (id === "bomb" && a.pulse && now - a.pulse < 370) return;
     if (["tap", "catch", "bomb"].includes(id) && now >= a.until) return;
 
@@ -713,7 +710,7 @@ export default function Arcade({ id }: { id: Game }) {
         if (k === a.secret) finish(a.turn, k + 1 + "번 선택!");
         else
           update({
-            phase: "pass",
+            phase: "play",
             turn: next,
             info: label(a.turn) + " · " + (k + 1) + "번 통과!",
           });
@@ -737,7 +734,7 @@ export default function Arcade({ id }: { id: Game }) {
             low: n < a.secret ? n + 1 : a.low,
             high: n > a.secret ? n - 1 : a.high,
             value: n,
-            phase: "pass",
+            phase: "play",
             turn: next,
             info: n + (n < a.secret ? "보다 커요 ↑" : "보다 작아요 ↓"),
           });
@@ -814,7 +811,7 @@ export default function Arcade({ id }: { id: Game }) {
     <GameScreen id={id}>
       <div
         ref={panel}
-        data-phase={phase}
+        data-phase={phase} data-turn={turn}
         className={
           "arena board-" +
           id +
@@ -1144,9 +1141,10 @@ export default function Arcade({ id }: { id: Game }) {
               {wheel
                 ? phase === "spin"
                   ? "돌아가는 중…"
-                  : info || "누가 걸릴까요?"
+                  : id === "roulette" ? label(turn)+" 차례" : info || "누가 걸릴까요?"
                 : label(turn) + " 차례"}
             </h2>
+            {id === "roulette" && play && info && <p className="next-player">{info}</p>}
             {!wheel && (
               <p className="next-player">
                 {info ||

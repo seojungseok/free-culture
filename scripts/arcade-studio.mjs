@@ -6,6 +6,7 @@ import { build } from "./models";
 import { sculpt } from "./emblems";
 
 const colors = {
+  spires:"#b95b3b", sleuth:"#248b58", floe:"#0463a7",
   gates:"#365ab9",
   yut:"#be6a2c",
   voyage:"#00aabd",

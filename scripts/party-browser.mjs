@@ -1,10 +1,10 @@
 // Run against a production build on localhost with Playwright on NODE_PATH.
-// node scripts/party-browser.mjs [port] [--edges]
+// node scripts/party-browser.mjs [port|live] [--edges]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const base = "http://127.0.0.1:" + (Number(process.argv[2]) || 3000);
+const base = process.argv[2] === "live" ? "https://mwohaji.kr" : "http://127.0.0.1:" + (Number(process.argv[2]) || 3000);
 const out = ".cache/party-browser/";
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch({
@@ -56,7 +56,8 @@ try {
     assert.equal(await p.locator("form input").inputValue(), "100");
     await p.screenshot({ path: out + "keypad.png" });
     await p.locator("form button").tap();
-    await p.locator("[data-phase=between]").waitFor();
+    await p.locator('[data-phase=play][data-turn="1"]').waitFor();
+    assert.equal(await p.locator(".turn-start").count(),0);
     console.log("duplicate, keypad, handoff ok");
     for (const id of ["memory", "bridge"]) {
       await ready(id);
@@ -96,10 +97,10 @@ try {
     await start();
     const names = new Set();
     for (let r = 10; r > 1; r--) {
-      if (r < 10) await p.locator(".turn-start").tap();
+      assert.equal(await p.locator(".turn-start").count(),0);
       await start();
       await p
-        .locator(r === 2 ? "[data-phase=done]" : "[data-phase=pass]")
+        .locator(r === 2 ? "[data-phase=done]" : "[data-phase=play]")
         .waitFor();
       const top = await p
         .locator(".spoke b")
@@ -111,7 +112,7 @@ try {
         );
       assert.equal(await p.locator(".spoke").count(), r);
       assert(
-        (await p.locator(r === 2 ? ".outcome" : ".relay").innerText()).includes(
+        (await p.locator(r === 2 ? ".outcome" : ".play-panel").innerText()).includes(
           top + " 탈출",
         ),
       );
@@ -218,8 +219,8 @@ try {
         } else if (id === "reef" || id === "ladder" || id === "pick") {
           for (let i = 0; i < 11; i++) {
             if (await p.locator(".outcome").count()) break;
-            if (await p.locator(".arena[data-phase=pass]").count())
-              await primary();
+            assert.equal(await p.locator(".turn-start").count(), 0);
+            assert.equal(await p.locator(".arena").getAttribute("data-turn"),String(i%2));
             if (id === "reef" && i === 0) {
               const r = await p
                 .locator(".tooth-guide span")
@@ -235,7 +236,8 @@ try {
             k < 8 && !(await p.locator(".outcome").count());
             k++
           ) {
-            if (k) await primary();
+            assert.equal(await p.locator(".turn-start").count(), 0);
+            assert.equal(await p.locator(".arena").getAttribute("data-turn"),String(k%2));
             const [lo, hi] = (await p.locator("form label").innerText())
               .split("~")
               .map(Number);
@@ -251,8 +253,13 @@ try {
           await p.locator(".outcome").waitFor({ timeout: 14500 });
         } else {
           for (let j = 0; j < 2; j++) {
-            if (j) await turn();
-            await p.getByRole("button", { name: (j + 1) + "번 시작", exact: true }).tap();
+            if (j && ["number", "dice", "slot"].includes(id)) {
+              await p.locator('[data-phase=play][data-turn="1"]').waitFor();
+              assert.equal(await p.locator(".turn-start").count(), 0);
+            } else {
+              if (j) await turn();
+              await p.getByRole("button", { name: (j + 1) + "번 시작", exact: true }).tap();
+            }
             const now = await p.locator(".arena").getAttribute("data-phase");
             assert(["wait", "show", "play", "permission", "calibrate"].includes(now), id + " " + now);
             await p
@@ -265,7 +272,7 @@ try {
               await p.locator("form button").tap();
               if (!j)
                 assert(
-                  !(await p.locator(".relay .last-turn").innerText()).includes(
+                  !(await p.locator(".play-panel .next-player").innerText()).includes(
                     "15",
                   ),
                 );
@@ -322,7 +329,7 @@ try {
                 if (k % 2) await wait(820);
               }
               for (const [x, y] of Object.values(seen)) {
-                if (!(await p.locator("[data-phase=play]").count())) break;
+                if (!(await p.locator('[data-phase=play][data-turn="' + j + '"]').count())) break;
                 if (await cards.nth(x).isEnabled()) {
                   await cards.nth(x).tap();
                   await cards.nth(y).tap();

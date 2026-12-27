@@ -243,7 +243,7 @@ export default function VoyageGame() {
     silence();
     sfx.prime();
     remember(s.players.map((p) => p.name));
-    update(s);
+    update(s.turn > 0 ? depart(s) : s);
     resume(null);
     setRounds(s.rounds);
     boosting(false);
@@ -294,12 +294,12 @@ export default function VoyageGame() {
     else sfx.clack();
     move(0);
     boosting(false);
-    update(next);
+    update(depart(next));
   }
   function elect(i: number) {
     if (!game) return;
     const next = vote(game, i);
-    update(next);
+    update(depart(next));
     if (next.phase === "ready") sfx.reveal();
     else sfx.click();
   }
@@ -330,6 +330,7 @@ export default function VoyageGame() {
       <div
         className={"arena sea-stage" + (s ? "" : " preview")}
         data-phase={phase}
+        data-turn={s?.turn}
       >
         {!s || !active ? (
           <>
@@ -364,7 +365,7 @@ export default function VoyageGame() {
               )}
               {phase === "play" && (
                 <>
-                  <small>{active.name} · 항로 선택</small>
+                  <small role="status">{active.name} · 항로 선택</small>
                   <Die n={face(s)} />
                   <b>{face(s) + Number(boost)}칸 이동</b>
                   <small>빛나는 섬을 고르세요</small>
@@ -536,11 +537,7 @@ export default function VoyageGame() {
                     <p className="sea-news" role="status">
                       {s.history[0] ?? "어느 섬부터 개척할까요?"}
                     </p>
-                    <p>
-                      {s.turn === 0
-                        ? "항구를 지으면 다른 사람이 방문할 때마다 별을 받아요."
-                        : active.name + "에게 기기를 넘겨주세요."}
-                    </p>
+                    <p>항구를 지으면 다른 사람이 방문할 때마다 별을 받아요.</p>
                   </>
                 )}
                 {phase === "play" && (
@@ -595,6 +592,7 @@ export default function VoyageGame() {
                           ? "돛 접기 · 원래 거리로"
                           : "돛 펴기 · 한 칸 더 가기"}
                     </button>
+                    {s.history[0] && <p className="sea-news">{s.history[0]}</p>}
                   </>
                 )}
                 {phase === "land" && land && (
