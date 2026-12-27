@@ -1,0 +1,577 @@
+/* A square nautical chart stays inside the shared, fixed-size game surface. */
+.party.game-voyage .cabinet .sea-stage {
+  container-type: size;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 24% 8%, #71fff458, transparent 50%),
+    radial-gradient(ellipse at 90% 90%, #03ede239, transparent 42%),
+    repeating-radial-gradient(
+      ellipse at bottom left,
+      transparent 0 27px,
+      #c6fffc10 28px 29px,
+      transparent 30px 47px
+    ),
+    linear-gradient(160deg, #088fa9, #044978 65%, #102f60);
+  box-shadow: inset 0 0 38px #071d4680;
+}
+.sea-preview {
+  position: absolute;
+  bottom: 4%;
+  font-size: clamp(12px, 4.1cqmin, 19px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #09203acc;
+  color: white;
+  font-weight: 800;
+}
+.sea-map {
+  position: relative;
+  width: 99cqmin;
+  height: 99cqmin;
+  isolation: isolate;
+}
+.sea-route {
+  position: absolute;
+  inset: 10%;
+  border: 0.58cqmin dashed #e6ffffab;
+  border-radius: 3cqmin;
+}
+.cabinet button.sea-isle,
+.sea-boat {
+  position: absolute;
+  width: 19%;
+  height: 19%;
+  translate: -50% -50%;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  line-height: 1;
+  opacity: 1;
+  background: transparent;
+  min-height: 0;
+  border-radius: 25%;
+}
+.sea-isle > i,
+.sea-boat i,
+.sea-sail {
+  display: block;
+  position: absolute;
+  inset: -6% -6% 3%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 0.75cqmin 0.25cqmin #07365599);
+}
+.sea-isle span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  color: #092747;
+  background: var(--isle);
+  padding: 0.5cqmin 1cqmin;
+  font-weight: 900;
+  font-size: clamp(10px, 3.2cqmin, 18px);
+  border-radius: 1.3cqmin;
+  white-space: nowrap;
+  box-shadow: 0 2px 3px #09245180;
+}
+.sea-isle.sunny span {
+  background: #ffda65;
+}
+.sea-isle em {
+  position: absolute;
+  top: 5%;
+  right: 0;
+  font-size: clamp(11px, 4.7cqmin, 26px);
+  color: #ffeb69;
+  text-shadow:
+    0 1px 2px #c03f12,
+    1px 1px 3px #924118;
+  font-style: normal;
+}
+.sea-isle b,
+.sea-boat b,
+.sea-isle u,
+.sea-standings b,
+.sea-ranking em {
+  border-radius: 50%;
+  color: #072447;
+  background: var(--captain);
+  border: 1.3px solid #153251;
+  font-weight: 950;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+  font-style: normal;
+}
+.sea-isle b,
+.sea-boat b {
+  position: absolute;
+  left: 0;
+  top: 3%;
+  font-size: clamp(10px, 3.7cqmin, 23px);
+  width: 5.8cqmin;
+  height: 5.8cqmin;
+  box-shadow: 0 1px 3px #0009;
+}
+.sea-isle b {
+  border-radius: 22% 22% 45% 45%;
+  border-color: white;
+}
+.sea-isle small {
+  position: absolute;
+  right: 0;
+  bottom: 24%;
+  display: flex;
+  z-index: 3;
+}
+.sea-isle u {
+  width: 4.5cqmin;
+  height: 4.5cqmin;
+  font-size: clamp(9px, 3cqmin, 18px);
+}
+.sea-map .sea-isle.pickable {
+  background: #c6ffb24d;
+  outline: 0.7cqmin solid #fff779;
+  box-shadow: 0 0 4cqmin #f4ff93cc;
+  z-index: 2;
+  animation: sea-pick 1.1s ease-in-out infinite alternate;
+}
+@keyframes sea-pick {
+  to {
+    box-shadow: 0 0 1.5cqmin #ffe46580;
+    background: #fffcac1c;
+    outline-color: #fff;
+  }
+}
+.sea-boat {
+  pointer-events: none;
+  transition:
+    top 0.115s ease-in-out,
+    left 0.115s ease-in-out;
+  z-index: 4;
+}
+.sea-boat i {
+  inset: -2% 5% 14%;
+  filter: drop-shadow(0.25cqmin 0.5cqmin 0.25cqmin #0b1832)
+    drop-shadow(0 0 3px #fff);
+}
+.sea-boat b {
+  left: unset;
+  right: 0;
+  top: 19%;
+  border-color: white;
+}
+.sea-center {
+  position: absolute;
+  inset: 21.6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at top, #155b78, #0c365c 65%, #092751);
+  border-radius: 21%;
+  border: 0.4cqmin solid #9beedf88;
+  box-shadow:
+    0 1cqmin 0 #06254780,
+    inset 0 0 2cqmin #42ffff29;
+  color: white;
+  gap: 1.4cqmin;
+  padding: 2cqmin;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.sea-center b {
+  font-size: clamp(15px, 6.1cqmin, 32px);
+  color: #ffe684;
+}
+.sea-center .sea-sail {
+  position: static;
+  width: 44%;
+  height: 40%;
+  flex-shrink: 1;
+  min-height: 3cqmin;
+}
+.sea-center small {
+  font-size: clamp(10px, 3.65cqmin, 21px);
+  line-height: 1.15;
+  color: #d8fffa;
+}
+.cabinet .sea-center strong {
+  position: static;
+  white-space: normal;
+  transform: none;
+  background: none;
+  padding: 0;
+  color: var(--captain);
+  font-size: clamp(11px, 4cqmin, 24px);
+}
+.sea-center button.sea-go {
+  min-height: clamp(40px, 13cqmin, 74px);
+  padding: 0.32em 0.64em;
+  background: #fff1a2;
+  color: #14293c;
+  font-weight: 950;
+  box-shadow:
+    0 0.85cqmin 0 #b6953f,
+    0 1.5cqmin 1.5cqmin #061e40aa;
+  line-height: 1.13;
+  border-radius: 3cqmin;
+  font-size: clamp(14px, 5.2cqmin, 30px);
+  width: 96%;
+  margin-bottom: 1cqmin;
+}
+.sea-dice {
+  height: 21cqmin;
+  display: grid;
+  place-items: center;
+  perspective: 80cqmin;
+}
+.sea-cube {
+  position: relative;
+  transform-style: preserve-3d;
+  width: 15cqmin;
+  height: 15cqmin;
+  transform: rotateX(-10deg) rotateY(11deg) var(--angle);
+  animation: sea-roll 0.63s cubic-bezier(0.15, 0.48, 0.31, 1);
+}
+@keyframes sea-roll {
+  0% {
+    transform: translateY(-7cqmin) rotateX(-520deg) rotateZ(245deg) scale(0.4);
+  }
+  75% {
+    transform: translateY(0.8cqmin) rotateX(3deg) var(--angle);
+  }
+}
+.sea-cube > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 12%;
+  background: linear-gradient(150deg, #fffdf3, #ffdf94);
+  border-radius: 18%;
+  box-shadow: inset 0 0 0.65cqmin #c57928;
+  backface-visibility: hidden;
+  place-items: center;
+  transform: translateZ(7.45cqmin);
+}
+.sea-cube > span:nth-child(2) {
+  transform: rotateY(90deg) translateZ(7.45cqmin);
+}
+.sea-cube > span:nth-child(3) {
+  transform: rotateX(-90deg) translateZ(7.45cqmin);
+}
+.sea-cube > span:nth-child(4) {
+  transform: rotateX(90deg) translateZ(7.45cqmin);
+}
+.sea-cube > span:nth-child(5) {
+  transform: rotateY(-90deg) translateZ(7.45cqmin);
+}
+.sea-cube > span:nth-child(6) {
+  transform: rotateY(180deg) translateZ(7.45cqmin);
+}
+.sea-cube i {
+  display: block;
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  background: #17344e;
+  box-shadow: inset 1px 1px 2px #060f22;
+}
+.sea-cube > span:first-child i {
+  background: #e54133;
+  width: 135%;
+  height: 135%;
+}
+.cabinet .round-controls .sea-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  font-size: 14px;
+  background: linear-gradient(148deg, #172b46, #101f38);
+}
+.sea-panel > * {
+  flex-shrink: 0;
+}
+.sea-summary,
+.sea-weather,
+.sea-standings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.25;
+}
+.sea-summary b {
+  color: var(--captain);
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sea-summary span {
+  color: #ffdc8d;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sea-summary button,
+.sea-boost {
+  font-size: 13px;
+  min-height: 34px;
+  white-space: nowrap;
+  background: #294766;
+  border-radius: 10px;
+  color: #d1f5ff;
+  padding: 4px 9px;
+  font-weight: 800;
+}
+.sea-weather {
+  color: #ffec8d;
+  font-size: 13px;
+  text-align: left;
+}
+.sea-weather small {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  color: #f6fffe;
+  font-size: 12px;
+}
+.sea-weather i {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  border: 1.5px solid;
+}
+.sea-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.sea-options button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  background: linear-gradient(155deg, #136f82, #104764);
+  box-shadow:
+    inset 0 0 0 1px #70ffdf66,
+    0 3px 0 #051729;
+  min-height: 79px;
+  color: white;
+  line-height: 1.2;
+  font-size: 15px;
+  font-weight: 850;
+  padding: 6px;
+  border-radius: 13px;
+}
+.sea-options button:nth-child(2) {
+  background: linear-gradient(150deg, #444c98, #383974);
+  box-shadow:
+    inset 0 0 0 1px #b1adff60,
+    0 3px 0 #051729;
+}
+.sea-options button small {
+  font-weight: 600;
+  color: #d9ebff;
+  font-size: 12px;
+}
+.sea-options button span {
+  color: #ffe290;
+  font-size: 13px;
+}
+.sea-boost[aria-pressed="true"] {
+  background: #ffde89;
+  color: #0b2f3a;
+}
+.sea-standings {
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.sea-standings span {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  gap: 3px;
+}
+.sea-standings b,
+.sea-ranking em {
+  width: 20px;
+  height: 20px;
+}
+.sea-standings span[aria-current="step"] {
+  color: var(--captain);
+}
+.cabinet .sea-panel .sea-news {
+  border-radius: 12px;
+  background: #284366;
+  padding: 8px;
+  color: #fff7cb;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ship-log {
+  border-radius: 20px;
+  background: #132541;
+  border: 1px solid #426280;
+  color: white;
+  padding: 18px;
+  margin: auto;
+  max-height: 84dvh;
+  width: min(430px, 94vw);
+  text-align: center;
+  overscroll-behavior: contain;
+}
+.ship-log::backdrop {
+  background: #020917bc;
+}
+.ship-log .sub {
+  position: sticky;
+  bottom: 0;
+  background: #162849;
+  width: 100%;
+}
+.ship-log p {
+  margin: 7px auto;
+}
+.sea-ranking li {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  font-size: 13px;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  border-bottom: 1px solid #ffffff18;
+  text-align: left;
+}
+.sea-ranking li strong {
+  color: #ffe590;
+}
+.sea-ranking li span {
+  overflow-wrap: anywhere;
+}
+.sea-ranking em {
+  margin-right: 4px;
+}
+@media (max-width: 599px) {
+  .party.game-voyage:not(.expanded) .cabinet {
+    --field: min(100vw, 460px);
+    --controls: 305px;
+  }
+  .party.game-voyage.expanded:not(.chase) .cabinet {
+    --controls: clamp(246px, 34dvh, 282px);
+  }
+}
+@media (max-height: 740px), (orientation: landscape) and (max-width: 969px) {
+  .cabinet .round-controls .sea-panel {
+    gap: 4px;
+    padding: 5px 7px;
+    font-size: 13px;
+  }
+  .sea-options button {
+    min-height: 67px;
+    gap: 2px;
+    font-size: 14px;
+    padding: 5px;
+  }
+  .sea-boost,
+  .sea-summary button {
+    min-height: 30px;
+  }
+  .sea-standings span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sea-cube,
+  .sea-isle.pickable {
+    animation: none !important;
+  }
+  .sea-boat {
+    transition: none;
+  }
+}
+
+.sea-options.joint {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.sea-options.joint button {
+  font-size: 13px;
+  padding: 6px 2px;
+}
+.sea-options.joint button span {
+  font-size: 12px;
+}
+.sea-options.joint button:last-child {
+  background: linear-gradient(160deg, #895226, #6f3432);
+}
+@media (min-width: 600px) and (max-width: 969px) and (orientation: portrait) {
+  .party.expanded.game-voyage:not(.chase) .cabinet {
+    --controls: 278px;
+  }
+}
+@media (max-width: 599px) and (max-height: 740px) {
+  .party.expanded.game-voyage:not(.chase) .cabinet {
+    --controls: 247px;
+  }
+}
+
+.sea-standings.fleet {
+  flex-wrap: nowrap;
+  gap: 1px;
+  justify-content: space-evenly;
+}
+.sea-standings.fleet span {
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1;
+  min-width: 20px;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sea-building {
+    animation: sea-build 0.47s ease-out;
+  }
+  @keyframes sea-build {
+    0% {
+      transform: scale(0.65);
+      opacity: 0.15;
+    }
+    65% {
+      transform: scale(1.13);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+@media (max-height: 350px) {
+  .sea-standings.fleet span {
+    gap: 0;
+  }
+  .sea-standings.fleet b {
+    height: 16px;
+    width: 16px;
+  }
+  .sea-options button {
+    min-height: 60px;
+    font-size: 13px;
+  }
+  .sea-options button small,
+  .sea-options button span {
+    font-size: 11px;
+  }
+}

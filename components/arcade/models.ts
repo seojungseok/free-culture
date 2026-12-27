@@ -1,3 +1,4 @@
+import { harborModel } from "./harborModel";
 import { boardModel } from "./boardModel";
 import { emblem } from "./emblems";
 import { spinProgress } from "./round";
@@ -9,6 +10,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { games, Game, Motion, isBoard } from "./catalog";
 import { viper } from "./viper";
 export function build(scene: T.Scene, id: Game, bug?: Bug) {
+  if (id === "voyage") return harborModel(scene);
   if (id === "reef") return shark(scene);
   if (bug) return insect(scene, bug);
   if (id === "finger" || id === "catch") return viper(scene, id === "catch");

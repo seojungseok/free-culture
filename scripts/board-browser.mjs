@@ -51,7 +51,7 @@ try {
   assert.equal(await l(".shelf a").count(), Object.keys(games).length);
   await button("보드게임").tap();
   await p.waitForFunction(
-    () => document.querySelectorAll(".shelf a").length === 5,
+    () => document.querySelectorAll(".shelf a").length === 6,
   );
   await p.waitForFunction(() =>
     [...document.querySelectorAll(".shelf img")].every(

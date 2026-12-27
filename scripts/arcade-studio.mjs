@@ -6,6 +6,7 @@ import { build } from "./models";
 import { sculpt } from "./emblems";
 
 const colors = {
+  voyage:"#00aabd",
   bloom:"#187c59", orbit:"#5236ae", orchard:"#cf5b23", relic:"#a86223", beacon:"#108bba",
   finger: "#138877",
   reef: "#0c83b5",

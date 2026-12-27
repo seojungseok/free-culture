@@ -1,6 +1,12 @@
 # 한 기기로 하는 가족 보드게임
 
-## 다섯 가지 게임
+## 별바다 항해단
+
+한 기기로 2명부터 10명까지 6, 10, 14라운드 중 하나를 정한다. 출항할 때 섬의 위치와 주사위 순서가 정해진다. 각자 시작을 누르고 두 항로 중 한 곳을 고른다. 돛을 쓰면 한 칸 더 간다. 햇빛이 비치는 바다와 새 도장을 노리거나 목재를 모아 이웃 항구를 잇는다. 다른 선장에게 공동 등대를 제안하면 주인이 수락할 때만 방문자가 목재를 낸다. 등대는 원래 주인의 항구에 남는다. 3라운드마다 모두 투표로 축제를 정한다. 투표 때 돛도 돌아온다.
+
+진행 중인 항해는 같은 탭에서 이어갈 수 있다. 순위는 별, 항구 수, 도장책 수, 게임 시작 때 무작위로 정한 순서로 결정한다. 꼴찌 한 명이 가족 미션을 맡는다. 항구 주인의 응답과 모든 참가자의 투표는 [boardgame.io의 차례 안 참여 방식](https://github.com/boardgameio/boardgame.io/blob/main/docs/documentation/stages.md)을 참고해 별도 단계로 구현했다. 지도와 규칙, 입체 모형은 이 사이트용으로 제작했다.
+
+## 짧은 퍼즐 다섯 가지
 
 | 게임 | 한 차례에 하는 일 | 다음 사람에게 남는 것 |
 | --- | --- | --- |
@@ -26,6 +32,8 @@
 Node 24와 Chrome, Playwright를 이용한다. 포트는 로컬 운영 빌드 주소에 맞춘다.
 
 ```sh
+node scripts/voyage-rules.test.mjs
+node scripts/voyage-browser.mjs 3000 4 10
 node scripts/table-rules.test.mjs
 node scripts/party-rules.test.mjs
 node scripts/turn-start.mjs 3000
@@ -36,4 +44,4 @@ node scripts/arcade-layout.mjs 3000 normal
 node scripts/finger-layout.mjs 3000
 ```
 
-공개 화면을 확인할 때 turn-start, board-browser, arcade-layout, finger-layout은 포트 대신 live를 받는다. 페이지 요청은 해당 호스트로 한정한다. 테스트 결과의 화면 크기는 CSS 픽셀 단위이며 휴대폰 실측치나 실제 기기의 성능 수치가 아니다.
+공개 화면을 확인할 때 voyage-browser, turn-start, board-browser, arcade-layout, finger-layout은 포트 대신 live를 받는다. 페이지 요청은 해당 호스트로 한정한다. 테스트 결과의 화면 크기는 CSS 픽셀 단위이며 휴대폰 실측치나 실제 기기의 성능 수치가 아니다.

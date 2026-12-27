@@ -1779,3 +1779,7 @@
 .cabinet .outcome .sub {padding:6px 10px}
 .cabinet .outcome b {margin-bottom:5px}
 .cabinet .outcome h2 {font-size:clamp(23px,5svh,36px);line-height:1.2}
+
+.lobby .board-guide { margin: 0 0 16px; color: #c6ddff; font-size:14px; line-height:1.5; }
+.shelf .long-board { border-color:#f6c661; background:#14273e; }
+.shelf .long-board h3 {color:#ffe196;}

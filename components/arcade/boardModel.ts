@@ -1,3 +1,4 @@
+import { island, flagship } from "./harborModel";
 import * as T from "three";
 import { sculpt } from "./emblems";
 import type { Board } from "./catalog";
@@ -23,9 +24,21 @@ export const pieces = [
   "tower",
   "star",
   "spade",
+  "sailboat",
+  ...Array.from({ length: 12 }, (_, i) => "isle" + i),
 ];
 export function piece(node: T.Group, key: string) {
   const { orb, block, disk, rim, solid, star, group } = sculpt(node);
+  if (key === "sailboat") {
+    flagship(node);
+    node.rotation.set(0.18, 0.22, -0.04);
+    return;
+  }
+  if (key.startsWith("isle")) {
+    const i = Number(key.slice(4));
+    island(node, i % 4, Math.floor(i / 4));
+    return;
+  }
   const flower = pieces.indexOf(key);
   if (flower >= 0 && flower < 3) {
     const n = [6, 10, 5][flower];

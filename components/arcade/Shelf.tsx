@@ -5,7 +5,7 @@ import Link from "next/link";
 import { games, Game, iconUrl, boards, isBoard } from "./catalog";
 const groups: Record<string, Game[]> = {
   전체: Object.keys(games) as Game[],
-  보드게임: [...boards],
+  보드게임: ["voyage", ...boards],
   함께: ["finger", "roulette", "mission", "ladder", "pick", "dice"],
   스릴: ["reef", "bomb", "vault", "number"],
   순발력: ["catch", "reaction", "timer", "stop", "tap", "voice"],
@@ -26,12 +26,19 @@ export default function Shelf() {
           </button>
         ))}
       </div>
+      {tab === "보드게임" && (
+        <p className="board-guide">
+          별바다 항해단에서 섬을 개척하거나, 아래 다섯 퍼즐에서 한 수씩 번갈아
+          두세요.
+        </p>
+      )}
       <div className="shelf">
         {groups[tab].map((id, i) => {
           const [name, rule, color] = games[id];
           return (
             <Link
               key={id}
+              className={id === "voyage" ? "long-board" : undefined}
               prefetch={false}
               href={"/game/" + id}
               style={{ "--accent": color } as React.CSSProperties}
@@ -45,13 +52,15 @@ export default function Shelf() {
                 alt=""
               />
               <em>
-                {isBoard(id)
-                  ? "보드게임"
-                  : id === "finger" || id === "catch"
-                    ? "추격자 4종"
-                    : ["reef", "vault", "bridge"].includes(id)
-                      ? "NEW"
-                      : "3D"}
+                {id === "voyage"
+                  ? "가족 전략 · 2~10명"
+                  : isBoard(id)
+                    ? "한 수 퍼즐"
+                    : id === "finger" || id === "catch"
+                      ? "추격자 4종"
+                      : ["reef", "vault", "bridge"].includes(id)
+                        ? "NEW"
+                        : "3D"}
               </em>
               <h3>
                 {name}

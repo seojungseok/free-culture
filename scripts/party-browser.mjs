@@ -41,7 +41,7 @@ try {
       await p.locator("canvas[data-drawn]").waitFor();
     };
     await ready("number");
-    await p.getByText("이름 변경").tap();
+    await p.getByRole("button", { name: "이름 변경", exact: true }).tap();
     await p.locator(".name-fields input").nth(1).fill("1번");
     await p.getByText("저장", { exact: true }).tap();
     await p.locator(".cabinet [role=alert]").waitFor();
