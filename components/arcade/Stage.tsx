@@ -24,7 +24,9 @@ export default function Stage({
   callbacks.current = sample;
   live.current = motion;
   useEffect(() => {
-    if (!fallback || (id !== "finger" && id !== "catch")) return;
+    if (!fallback) return;
+    if (id === "finger" ? motion.phase !== "hunting" : id !== "catch" || motion.phase !== "play")
+      return;
     let raf = 0;
     function move(now: number) {
       raf = requestAnimationFrame(move);
@@ -38,7 +40,7 @@ export default function Stage({
     }
     raf = requestAnimationFrame(move);
     return () => cancelAnimationFrame(raf);
-  }, [fallback, id]);
+  }, [fallback, id, motion.phase]);
   useEffect(() => {
     if (!canvas.current) return;
     const el = canvas.current!;
@@ -138,16 +140,17 @@ export default function Stage({
             phase === "done" ||
             phase === "between" ||
             phase === "pass" ||
-            phase === "countdown" ||
             phase === "idle" ||
+            phase === "counting" ||
             (phase === "bitten" && !strike);
+          const masked = id === "timer" && phase === "play" && live.current.value >= 1.5;
           const still =
+            masked ||
             phase === "ready" ||
             phase === "between" ||
             phase === "pass" ||
-            phase === "countdown" ||
             (reduced && idle && !strike);
-          if (still && !dirty && prevPhase === phase && el.dataset.drawn)
+          if (still && !masked && !dirty && prevPhase === phase && el.dataset.drawn)
             return;
           if (!still) resume();
           const elapsed = now - last;
@@ -156,6 +159,7 @@ export default function Stage({
           if (
             !dirty &&
             !changed &&
+            !still &&
             elapsed < (idle ? (reduced ? 130 : 40) : 14)
           )
             return;

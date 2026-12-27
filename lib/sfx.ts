@@ -215,7 +215,6 @@ export const sfx = {
     tone(180, 0.45, "sine", 0.04, 0.02);
   },
   suspense: () => tone(130, 0.11, "sawtooth", 0.07),
-  count: () => tone(680, 0.09, "square", 0.09),
   go: () => tone(980, 0.22, "triangle", 0.14),
   // 짧은 승리 아르페지오
   win: () =>

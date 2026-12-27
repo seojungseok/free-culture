@@ -101,8 +101,7 @@ export default function Arcade({ id }: { id: Game }) {
   const handoff =
     phase === "between" ||
     phase === "ready" ||
-    phase === "pass" ||
-    phase === "countdown";
+    phase === "pass";
   const upcoming = phase === "between" ? turn + 1 : turn;
   const group = [
     "pick",
@@ -161,10 +160,6 @@ export default function Arcade({ id }: { id: Game }) {
     function hide() {
       if (!document.hidden) return;
       const a = state.current;
-      if (a.phase === "countdown") {
-        update({ phase: "ready", step: 0, error: "준비되면 다시 시작하세요." });
-        return;
-      }
       if (
         ["wait", "show", "permission", "calibrate", "play"].includes(a.phase) &&
         [
@@ -269,32 +264,17 @@ export default function Arcade({ id }: { id: Game }) {
       update({ phase: "play", blocked: 0, info: id === "vault" ? a.info : "" });
       return;
     }
-    if (a.phase !== "ready" && a.phase !== "between") return;
-    silence();
-    sfx.prime();
-    sfx.count();
-    update({
-      phase: "countdown",
-      turn: a.turn + (a.phase === "between" ? 1 : 0),
-      step: 3,
-      started: performance.now(),
-      info: "",
-      error: "",
-      pulse: 0,
-      value: 0,
-      blocked: 0,
-      used: [],
-      open: [],
-      face: 0,
-    });
+    void start();
   }
-  async function start(players = state.current.active.length) {
-    if (!["ready", "countdown"].includes(state.current.phase)) return;
+  async function start() {
+    const a = state.current;
+    if (a.phase !== "ready" && a.phase !== "between") return;
+    const turn = a.phase === "between" ? a.turn + 1 : a.turn;
+    silence();
     sfx.prime();
     const now = performance.now();
     if (id === "voice") {
-      silence();
-      update({ phase: "permission", error: "" });
+      update({ phase: "permission", turn, error: "", info: "" });
       const current = state.current;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -339,7 +319,7 @@ export default function Arcade({ id }: { id: Game }) {
       : recall
         ? recallPath(id === "bridge", state.current.repeats, state.current.seq)
         : id === "ladder"
-          ? makeLadder(players)
+          ? makeLadder(a.active.length)
           : id === "slot"
             ? mix([0, 0, 1, 1, 2, 2, 3, 3])
             : [];
@@ -362,6 +342,7 @@ export default function Arcade({ id }: { id: Game }) {
             : id === "reaction"
               ? "wait"
               : "play",
+      turn,
       started,
       until: started + duration,
       baseNoise: 0,
@@ -372,7 +353,7 @@ export default function Arcade({ id }: { id: Game }) {
       used: [],
       trip: pack?.trip ?? -1,
       seq: id === "number" ? state.current.seq : seq,
-      step: 0,
+      step: id === "tap" || id === "catch" ? duration / 100 : 0,
       value: recall ? -1 : 0,
       open: [],
       face: 0,
@@ -411,32 +392,58 @@ export default function Arcade({ id }: { id: Game }) {
       turn: 0,
       phase: "ready",
     });
-    if (group && id !== "bomb") void start(count);
+    if (group && id !== "bomb") void start();
   }
-  // Each timed phase has a single clock. Read live state to avoid scoring a previous turn.
   useEffect(() => {
+    // One-shot transitions do not need a second animation loop behind the scene.
+    const a = state.current;
     if (
-      ![
-        "countdown",
-        "trace",
-        "wait",
-        "show",
-        "spin",
-        "pause",
-        "play",
-        "calibrate",
-        "flip",
-      ].includes(phase)
-    )
+      phase === "wait" || phase === "flip" || phase === "pause" ||
+      (phase === "play" && id === "reaction")
+    ) {
+      const timeout = window.setTimeout(() => {
+        if (state.current !== a) return;
+        if (phase === "wait") {
+          const started = performance.now();
+          update({ phase: "play", started, until: started + 5000 });
+          sfx.go();
+          return;
+        }
+        if (phase === "flip") {
+          if (a.choice === a.secret)
+            finish(a.turn, a.choice + 1 + "번 카드에 폭탄이 있었어요!");
+          else {
+            sfx.safe();
+            update({
+              phase: "pass",
+              turn: (a.turn + 1) % count,
+              info: label(a.turn) + " 통과!",
+            });
+          }
+          return;
+        }
+        if (phase === "pause") {
+          const [x, y] = a.open;
+          const used = a.seq[x] === a.seq[y] ? [...a.used, x, y] : a.used;
+          if (a.seq[x] === a.seq[y]) sfx.safe();
+          else sfx.card();
+          update({ used, open: [] });
+          if (used.length === 8) score(a.value);
+          else update({ phase: "play" });
+          return;
+        }
+        score(5000, "시간 초과");
+      }, Math.max(0, a.until - performance.now()));
+      return () => window.clearTimeout(timeout);
+    }
+    if (!["trace", "show", "spin", "play", "calibrate"].includes(phase))
       return;
     if (
       phase === "play" &&
-      !["catch", "bomb", "voice", "timer", "tap", "stop", "reaction"].includes(
-        id,
-      )
+      !["catch", "bomb", "voice", "timer", "tap", "stop"].includes(id)
     )
       return;
-    let nextTick = -1;
+    let nextTick = -1, noiseFloor = 0;
     let frame = 0,
       last = 0;
     function tick(now: number) {
@@ -447,44 +454,20 @@ export default function Arcade({ id }: { id: Game }) {
       last = now;
       const elapsed = Math.max(0, now - a.started),
         v = elapsed / 1000;
-      if (phase === "countdown") {
-        const left = 3 - Math.floor(elapsed / 1000);
-        if (left <= 0) void start();
-        else if (a.step !== left) {
-          sfx.count();
-          update({ step: left });
-        }
-        return;
-      }
       if (phase === "calibrate" && sound.current) {
         const { analyser, buf } = sound.current;
         analyser.getByteTimeDomainData(buf);
         let sum = 0;
         for (const x of buf) sum += (x - 128) ** 2;
-        const baseNoise = a.baseNoise * 0.9 + 0.1 * Math.sqrt(sum / buf.length);
+        noiseFloor = noiseFloor * 0.9 + 0.1 * Math.sqrt(sum / buf.length);
         if (elapsed >= 950)
           update({
             phase: "play",
             started: now,
             until: now + 3000,
-            baseNoise,
+            baseNoise: noiseFloor,
             step: 30,
           });
-        else update({ baseNoise });
-        return;
-      }
-      if (phase === "flip") {
-        if (now < a.until) return;
-        if (a.choice === a.secret)
-          finish(a.turn, a.choice + 1 + "번 카드에 폭탄이 있었어요!");
-        else {
-          sfx.safe();
-          update({
-            phase: "pass",
-            turn: (a.turn + 1) % count,
-            info: label(a.turn) + " 통과!",
-          });
-        }
         return;
       }
       if (phase === "trace") {
@@ -507,13 +490,6 @@ export default function Arcade({ id }: { id: Game }) {
             phase: "pass",
             info: label(a.turn) + " 통과!",
           });
-        }
-        return;
-      }
-      if (phase === "wait") {
-        if (now >= a.until) {
-          update({ phase: "play", started: performance.now() });
-          sfx.go();
         }
         return;
       }
@@ -542,17 +518,6 @@ export default function Arcade({ id }: { id: Game }) {
             update({ value, step: i });
           }
         }
-        return;
-      }
-      if (phase === "pause") {
-        if (now < a.until) return;
-        const [x, y] = a.open;
-        const used = a.seq[x] === a.seq[y] ? [...a.used, x, y] : a.used;
-        if (a.seq[x] === a.seq[y]) sfx.safe();
-        else sfx.card();
-        update({ used, open: [] });
-        if (used.length === 8) score(a.value);
-        else update({ phase: "play" });
         return;
       }
       if (phase === "spin") {
@@ -598,12 +563,13 @@ export default function Arcade({ id }: { id: Game }) {
         return;
       }
       if (id === "timer" || id === "stop") {
-        if (id === "timer" && v >= 1.5 && a.value >= 1.5) return;
+        if (id === "timer" && v >= 1.5) {
+          // Once the dial is masked, score directly from the input timestamp.
+          update({ value: 1.5 });
+          cancelAnimationFrame(frame);
+          return;
+        }
         update({ value: id === "timer" ? v : gauge(v) });
-        return;
-      }
-      if (id === "reaction") {
-        if (elapsed >= 5000) score(5000, "시간 초과");
         return;
       }
       if (now >= a.until) {
@@ -935,37 +901,21 @@ export default function Arcade({ id }: { id: Game }) {
         )}
         {handoff && (
           <div className="relay" role="status" aria-live="polite">
-            <span>
-              {phase === "countdown"
-                ? label(upcoming) + " 차례"
-                : phase === "ready"
-                  ? "이번 차례"
-                  : "다음 사람"}
-            </span>
-            <b key={phase === "countdown" ? step : "name"}>
-              {phase === "countdown" ? step : label(upcoming)}
-            </b>
-            {phase === "countdown" ? (
-              <small>
-                {id === "russian"
-                  ? "5초 동안 짐 6개를 기억하세요"
-                  : id === "reaction"
-                    ? "초록불이 켜질 때까지 기다리세요"
-                    : "잠시 후 시작해요"}
-              </small>
-            ) : (
-              <>
-                <small>
-                  {phase === "ready"
-                    ? "준비되면 눌러 주세요"
+            <span>{phase === "ready" ? "이번 차례" : "다음 차례"}</span>
+            <b className={label(upcoming).length > 6 ? "long-name" : ""}>{label(upcoming)}</b>
+            <small>
+              {id === "russian"
+                ? "시작하면 5초 동안 짐 6개를 기억하세요"
+                : id === "reaction"
+                  ? "시작 후 초록불이 켜지면 누르세요"
+                  : phase === "ready"
+                    ? "준비되면 바로 시작하세요"
                     : "기기를 넘겨받은 뒤 눌러 주세요"}
-                </small>
-                <button className="primary turn-start" onClick={ready}>
-                  게임 시작
-                </button>
-                {info && <small className="last-turn">{info}</small>}
-              </>
-            )}
+            </small>
+            <button className="primary turn-start" onClick={ready}>
+              {label(upcoming)} 시작
+            </button>
+            {info && <small className="last-turn">{info}</small>}
           </div>
         )}
         {playingBoard && (
@@ -1129,7 +1079,9 @@ export default function Arcade({ id }: { id: Game }) {
               </label>
             )}
             <button className="primary" onClick={begin}>
-              {count}명 {group && id !== "bomb" ? "시작하기" : "준비하기"}
+              {group && id !== "bomb"
+                ? id === "mission" ? "미션 시작" : label(0) + " 시작"
+                : count + "명 준비하기"}
             </button>
             <p>
               {wheel

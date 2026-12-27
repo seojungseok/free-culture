@@ -1143,9 +1143,16 @@
   overflow-wrap: anywhere;
   animation: result-enter 0.3s both;
 }
-[data-phase="countdown"] .relay b {
-  font-size: clamp(68px, 38cqmin, 230px);
-  font-variant-numeric: tabular-nums;
+.relay b.long-name {
+  font-size: min(7.8cqw, 10cqh, 48px);
+}
+.cabinet .relay b.long-name ~ .turn-start {
+  font-size: min(5.3cqw, 8cqh, 25px);
+}
+.cabinet .turn-start {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.2;
 }
 .relay small {
   color: #d8dff6;
@@ -1164,18 +1171,6 @@
   box-shadow:
     0 3px 0 #020b1b88,
     0 9px 36px #0005;
-}
-.arena[data-phase="between"] .turn-start,
-.arena[data-phase="pass"] .turn-start {
-  animation: unlock 0.32s;
-}
-@keyframes unlock {
-  from {
-    visibility: hidden;
-  }
-  to {
-    visibility: hidden;
-  }
 }
 .pack-board {
   position: absolute;
@@ -1459,7 +1454,7 @@
   }
 }
 
-/* The same tracks stay mounted for setup, handoff, countdown and play.
+/* The same tracks stay mounted for setup, handoff and play.
    Only viewport size, never phase or score text, determines the playfield. */
 .party:not(.chase) .cabinet {
   display: grid;

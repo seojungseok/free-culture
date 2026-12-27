@@ -155,7 +155,6 @@ try {
     const wait = (ms) => p.waitForTimeout(ms);
     const turn = async () => {
       await p.locator("[data-phase=between]").waitFor({ timeout: 16000 });
-      await wait(350);
     };
     const finish = async (id) => {
       await p.locator("[data-phase=done]").waitFor({ timeout: 16000 });
@@ -198,10 +197,7 @@ try {
       try {
         await go(id);
         await p.locator("canvas[data-drawn]").waitFor();
-        await p
-          .locator(".setup-panel .primary")
-          .filter({ hasText: "2명" })
-          .waitFor();
+        await p.waitForFunction(() => document.querySelector(".people select")?.value === "2");
         if (id === "catch")
           await p.getByRole("button", { name: "돈벌레", exact: true }).click();
         await primary();
@@ -256,7 +252,9 @@ try {
         } else {
           for (let j = 0; j < 2; j++) {
             if (j) await turn();
-            await primary();
+            await p.getByRole("button", { name: (j + 1) + "번 시작", exact: true }).tap();
+            const now = await p.locator(".arena").getAttribute("data-phase");
+            assert(["wait", "show", "play", "permission", "calibrate"].includes(now), id + " " + now);
             await p
               .locator(
                 id === "reaction" ? "[data-phase=wait]" : "[data-phase=play]",

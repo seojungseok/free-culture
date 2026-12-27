@@ -164,9 +164,7 @@ try {
     for (const point of points) await page.touchscreen.tap(point.x, point.y);
     await measure(box, points);
     await page.locator(".chase-start").tap();
-    await phase("counting");
-    await measure(box, points);
-    await phase("hunting");
+    assert.equal(await page.locator(".chase-panel").getAttribute("data-phase"), "hunting");
     await measure(box, points);
     console.log("seat selection stable", w, h);
   }

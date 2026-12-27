@@ -70,7 +70,6 @@ export default function FingerRoulette() {
   const [phase, setPhase] = useState<
     "idle" | "counting" | "hunting" | "bitten"
   >("idle");
-  const [count, setCount] = useState(3);
   const cursor = useRef<Pt>([0.5, 0.5]);
 
   const [chosen, setChosen] = useState<number | null>(null);
@@ -79,7 +78,7 @@ export default function FingerRoulette() {
   const markers = useRef<SVGSVGElement>(null);
   const pathStep = useRef<((now: number) => void) | null>(null);
   const impact = useRef(0);
-  const countT = useRef<ReturnType<typeof setInterval> | null>(null);
+  const joinTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const beatT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const biteT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const doneRef = useRef(false);
@@ -113,7 +112,7 @@ export default function FingerRoulette() {
   }, [seats]);
   function stopAll() {
     pathStep.current = null;
-    if (countT.current) clearInterval(countT.current);
+    if (joinTimer.current) clearTimeout(joinTimer.current);
     if (beatT.current) clearTimeout(beatT.current);
     if (biteT.current) clearTimeout(biteT.current);
   }
@@ -174,7 +173,7 @@ export default function FingerRoulette() {
     fingersRef.current = next;
     setFingers(next);
     if (Object.keys(next).length >= 2 && phaseRef.current === "idle")
-      startCount();
+      allowJoining();
   }
   function move(e: React.PointerEvent) {
     if (seats) return;
@@ -196,31 +195,22 @@ export default function FingerRoulette() {
     fingersRef.current = next;
     setFingers(next);
     if (Object.keys(next).length < 2 && phaseRef.current === "counting") {
-      if (countT.current) clearInterval(countT.current);
+      if (joinTimer.current) clearTimeout(joinTimer.current);
       setPh("idle");
     }
   }
 
-  function startCount() {
-    if (phaseRef.current !== "idle" && phaseRef.current !== "counting") return;
-    if (countT.current) clearInterval(countT.current);
+  // Only simultaneous touches need a window for the remaining hands to join.
+  function allowJoining() {
     setPh("counting");
-    setCount(3);
-    sfx.count();
-    let c = 3;
-    countT.current = setInterval(() => {
-      c -= 1;
-      if (c > 0) {
-        setCount(c);
-        sfx.count();
-      } else {
-        if (countT.current) clearInterval(countT.current);
-        startHunt();
-      }
-    }, 1000);
+    joinTimer.current = setTimeout(() => {
+      joinTimer.current = null;
+      if (phaseRef.current === "counting") startHunt();
+    }, 3000);
   }
 
   function startHunt() {
+    if (phaseRef.current !== (seats ? "idle" : "counting")) return;
     const snap = { ...fingersRef.current };
     const ids = Object.keys(snap).map(Number);
     if (ids.length < 2) {
@@ -429,19 +419,16 @@ export default function FingerRoulette() {
           </div>
         )}
         {phase === "counting" && (
-          <div className="pointer-events-none absolute left-1/2 top-6 -translate-x-1/2 text-center">
-            <div className="text-[52px] font-black text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.5)]">
-              {count}
-            </div>
-            <p className="text-[13px] font-bold text-white/70">
-              {seats ? "번호를 기억하세요" : "손 떼지 마세요!"} 깨어나요…
+          <div className="pointer-events-none absolute inset-x-0 top-4 text-center">
+            <p className="text-[14px] font-bold text-white">
+              {n}명 참여 중 · 손을 그대로 올려 두세요
             </p>
           </div>
         )}
         {phase === "hunting" && (
           <div className="pointer-events-none absolute inset-x-0 top-4 text-center">
             <p className="text-[14px] font-black text-emerald-300 drop-shadow-[0_0_10px_rgba(0,255,157,0.6)]">
-              {animals[animal]} 추적 중 · 손을 떼도 돼요{" "}
+              {animals[animal]} 추적 중{!seats && " · 손을 떼도 돼요"}
             </p>
           </div>
         )}
@@ -515,7 +502,7 @@ export default function FingerRoulette() {
           <button
             disabled={n < 2}
             className="chase-start flex-1 rounded-xl bg-lime-300 px-2 font-bold text-black disabled:opacity-50"
-            onClick={startCount}
+            onClick={startHunt}
           >
             {n}명 추적 시작
           </button>

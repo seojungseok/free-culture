@@ -26,7 +26,7 @@ import {
 } from "./table";
 import "./table.css";
 
-type Phase = "setup" | "ready" | "countdown" | "play" | "pass" | "done";
+type Phase = "setup" | "ready" | "play" | "pass" | "done";
 const flowers = ["rose", "daisy", "violet"],
   fruits = ["apple", "grapes", "orange", "pear"];
 const directions: Record<Board, string> = {
@@ -172,8 +172,7 @@ export default function BoardGame({ id }: { id: Board }) {
   const { names, change, remember } = usePlayers();
   const [laps, setLaps] = useState(3),
     [phase, setPhase] = useState<Phase>("setup");
-  const [clock, tick] = useState(3),
-    [turn, setTurn] = useState(0),
+  const [turn, setTurn] = useState(0),
     [scores, setScores] = useState<number[]>([]);
   const [board, draw] = useState<Table | null>(null),
     upcoming = useRef<Table | null>(null);
@@ -211,20 +210,7 @@ export default function BoardGame({ id }: { id: Board }) {
     } catch {}
   }, [recordKey]);
   useEffect(() => {
-    if (phase !== "countdown") return;
-    sfx.count();
-    const timer = setTimeout(() => {
-      if (clock > 1) tick(clock - 1);
-      else {
-        start.current = performance.now();
-        setPhase("play");
-        sfx.go();
-      }
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [phase, clock]);
-  useEffect(() => {
-    if (phase !== "countdown" && !(playing && duel.length)) return;
+    if (!playing || !duel.length) return;
     const pause = () => {
       if (document.hidden) {
         silence();
@@ -233,7 +219,7 @@ export default function BoardGame({ id }: { id: Board }) {
     };
     document.addEventListener("visibilitychange", pause);
     return () => document.removeEventListener("visibilitychange", pause);
-  }, [phase, playing, duel.length]);
+  }, [playing, duel.length]);
   function begin() {
     silence();
     sfx.prime();
@@ -254,13 +240,17 @@ export default function BoardGame({ id }: { id: Board }) {
     setPhase("ready");
   }
   function ready() {
+    if (phase !== "ready" && phase !== "pass") return;
     if (upcoming.current) draw(upcoming.current);
     upcoming.current = null;
     say("");
     mark(-1);
-    tick(3);
+    silence();
     sfx.prime();
-    setPhase("countdown");
+    last.current = 0;
+    start.current = performance.now();
+    setPhase("play");
+    sfx.go();
   }
   function finish(index: number, note: string, sum: number) {
     pick(index);
@@ -373,21 +363,16 @@ export default function BoardGame({ id }: { id: Board }) {
             />
           )
         )}
-        {(phase === "ready" || phase === "countdown") && (
+        {phase === "ready" && (
           <div className="relay" role="status">
-            <span>
-              {round} ·{" "}
-              {phase === "countdown" ? names[player] + " 차례" : "준비하세요"}
-            </span>
-            <b key={clock}>{phase === "ready" ? names[player] : clock}</b>
+            <span>{round} · 이번 차례</span>
+            <b className={names[player].length > 6 ? "long-name" : ""}>{names[player]}</b>
             <small>
               {duel.length ? "시작 후 3초에 맞춰 멈추세요" : directions[id]}
             </small>
-            {phase === "ready" && (
-              <button className="primary turn-start" onClick={ready}>
-                게임 시작
-              </button>
-            )}
+            <button className="primary turn-start" onClick={ready}>
+              {names[player]} 시작
+            </button>
           </div>
         )}
         {playing && duel.length > 0 && (
@@ -402,6 +387,7 @@ export default function BoardGame({ id }: { id: Board }) {
         {phase === "pass" && (
           <div className="turn-result" key={turn} role="status">
             {notice}
+            <small>{duel.length ? "결승 · 시작 후 3초에 맞춰 멈추세요" : "다음 사람에게 넘겨 주세요"}</small>
           </div>
         )}
         {done && (
@@ -478,7 +464,7 @@ export default function BoardGame({ id }: { id: Board }) {
               />
               {phase === "pass" ? (
                 <button className="primary turn-start" onClick={ready}>
-                  {names[player]}에게 넘긴 뒤 게임 시작
+                  {names[player]} 시작
                 </button>
               ) : duel.length ? (
                 <p>3초에서 가장 멀면 미션 담당이에요.</p>

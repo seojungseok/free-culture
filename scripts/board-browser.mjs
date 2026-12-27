@@ -96,9 +96,10 @@ try {
       assert.match(await l(".relay b").innerText(), /가족A/);
       for (let k = 0; k < 8; k++) {
         const start = l(".turn-start");
+        if (k < 6)
+          assert.equal(await start.innerText(), (k % 2 ? "2번" : "가족A") + " 시작");
         await start.tap();
-        await phase("countdown");
-        await phase("play");
+        assert.equal(await l(".arena").getAttribute("data-phase"), "play");
         if (k === 0) {
           await p.waitForTimeout(350);
           await shot(id);

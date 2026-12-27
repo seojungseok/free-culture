@@ -83,10 +83,10 @@ try {
       await page.locator(".arena:not(.preview)").waitFor();
       await check();
       if ((await measure()).phase === "ready") {
-        await page.locator(".turn-start").tap();
-        await at("countdown");
-        await check();
-        await page.locator(".arena:not([data-phase=ready]):not([data-phase=countdown]):not([data-phase=permission])").waitFor();
+        await page.getByRole("button", { name: "1번 시작", exact: true }).tap();
+        const firstPhase = (await measure()).phase;
+        assert(["play", "show", "wait", "permission", "calibrate"].includes(firstPhase), id + " " + firstPhase);
+        if (firstPhase === "permission") await page.locator(".arena:not([data-phase=permission])").waitFor();
         await check();
       }
       if (id === "tap") {
@@ -95,7 +95,7 @@ try {
         await page.locator(".arena strong").filter({hasText: "1회"}).waitFor({timeout: 2800});
         if (full) {
           await page.waitForTimeout(90);
-          // This was part of the old countdown area but used to miss after GO.
+          // Check the area previously covered by the handoff.
           await page.touchscreen.tap(726, 655);
           await page.locator(".arena strong").filter({hasText: "2회"}).waitFor({timeout: 2800});
         }
@@ -113,7 +113,7 @@ try {
         await at("pass");
         compare(first.rect, (await measure()).rect, "pass");
         await page.locator(".turn-start").tap();
-        await at("play");
+        assert.equal((await measure()).phase, "play");
         compare(first.rect, (await measure()).rect, "resumed");
       }
       console.log(id, mode, [...phases].filter(x => !x.includes("x")).join("/"), sizes.length, "sizes", worst.toFixed(3), "px");
