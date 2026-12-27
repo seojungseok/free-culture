@@ -6,547 +6,315 @@ import Stage from "./Stage";
 import { sfx, silence } from "@/lib/sfx";
 import { random, type Board } from "./catalog";
 import { missions } from "./missions";
+import { Garden, Orchard } from "./Gardens";
+import { Mine, Beacon } from "./Depths";
+import Orbit from "./Orbit";
 import {
-  choices,
-  col,
-  finalPick,
-  flowerNames,
-  fruitNames,
-  goalFor,
-  light,
-  lowest,
-  makeTable,
+  create,
+  advance,
   move,
-  nextTable,
-  remaining,
-  row,
-  suggest,
-  tiles,
-  type Table,
+  ranking,
+  last,
+  lap,
+  seat,
+  fruitNames,
+  colors,
+  type Match,
+  type Action,
 } from "./table";
 import "./table.css";
 
-type Phase = "setup" | "ready" | "play" | "pass" | "done";
-const flowers = ["rose", "daisy", "violet"],
-  fruits = ["apple", "grapes", "orange", "pear"];
-const directions: Record<Board, string> = {
-  bloom: "같은 꽃 옆의 빈 땅을 눌러요",
-  orbit: "빛나는 칸을 따라 세 번 이동해요",
-  orchard: "상하좌우로 이어진 과일 3개를 골라요",
-  relic: "숫자 옆에서 보석을 찾아요",
-  beacon: "거울 하나를 눌러 빛을 등대로 보내요",
+const games = {
+  bloom: Garden,
+  orchard: Orchard,
+  relic: Mine,
+  orbit: Orbit,
+  beacon: Beacon,
 };
-function Piece({ name }: { name: string }) {
-  return (
-    <i
-      className={"piece p-" + name}
-      style={{ backgroundImage: "url(/arcade/piece-" + name + ".webp)" }}
-      aria-hidden="true"
-    />
-  );
-}
-function tile(name: string, body: React.ReactNode) {
-  return { name, body };
-}
-function cell(t: Table, i: number) {
-  const n = t.cells[i],
-    index = t.picked.indexOf(i);
-  switch (t.id) {
+const guides = {
+  bloom: "울타리 두 개로 꽃밭의 마지막 틈을 막아요.",
+  orbit: "목표를 짚고 발사! 다른 말도 밀어낼 수 있어요.",
+  orchard: "다른 분은 잠시 눈을 감아 주세요.",
+  relic: "길을 골라 보석을 싣고 무사히 귀환하세요.",
+  beacon: "세 렌즈의 틈을 배 쪽으로 맞춰요.",
+};
+function promptFor(s: Match) {
+  const p = seat(s);
+  switch (s.id) {
     case "bloom":
-      return n
-        ? tile(flowerNames[n - 1], <Piece name={flowers[n - 1]} />)
-        : tile("빈 땅", <i className="soil" />);
-    case "orchard":
-      return tile(fruitNames[n], <Piece name={fruits[n]} />);
-    case "orbit": {
-      const gate = t.gates.includes(i);
-      const here = (t.picked.at(-1) ?? t.position) === i;
-      return tile(
-        (here ? "우주선" : n + "점") + (gate ? " 지름길" : ""),
-        <>
-          {gate && <i className="portal" />}
-          {here ? (
-            <Piece name="ship" />
-          ) : n > 0 && index < 0 ? (
-            <>
-              <Piece name="star" />
-              <b className="star-value">{n}</b>
-            </>
-          ) : (
-            <i className="stardust" />
-          )}
-        </>,
+      return "빈 곳의 + 를 눌러요 · 마지막 울타리를 놓으면 꽃밭 획득";
+    case "orbit":
+      return "과녁을 짚거나 끌어 조준 · 안쪽부터 7 / 4 / 2점";
+    case "orchard": {
+      const missing = fruitNames.filter(
+        (f, i) => !(s.orchard.baskets[p] & (1 << i)),
       );
+      return missing.length === 4
+        ? "같은 과일은 나눠요 · 네 종류를 모으면 8점 추가"
+        : "세트 완성까지 " + missing.join(" · ") + " 필요";
     }
     case "relic":
-      return t.opened.includes(i)
-        ? t.gems.includes(i)
-          ? tile("보석", <Piece name="gem" />)
-          : tile("주변 보석 " + n + "개", <b className="clue">{n}</b>)
-        : tile("발굴하기", <i className="sand" />);
+      return "낙석이 오면 보관한 보석만 남아요 · 5층 완주 +5점";
     case "beacon":
-      return n
-        ? tile(
-            n === 1 ? "오른쪽 아래로 기운 거울" : "오른쪽 위로 기운 거울",
-            <i className={"mirror " + (n > 0 ? "reverse" : "")} />,
-          )
-        : i === 14
-          ? tile("등대", <Piece name="tower" />)
-          : tile("바다", <i className="waves" />);
+      return "왼쪽에서 방향을 바꾸고 돌릴 렌즈를 눌러요.";
   }
 }
-
-function Field({
-  t,
-  enabled,
-  hint,
-  tap,
-}: {
-  t: Table;
-  enabled: boolean;
-  hint: number;
-  tap: (i: number) => void;
-}) {
-  const options = choices(t),
-    beam = t.id === "beacon" ? light(t.cells) : null;
-  const path =
-    t.id === "orbit"
-      ? [t.position, ...t.picked]
-      : t.id === "orchard"
-        ? t.picked
-        : [];
-  const line =
-    beam?.line ?? path.map((i) => [col(i) * 20 + 10, row(i) * 20 + 10]);
-  return (
-    <div
-      className={"game-table " + t.id + (beam?.hit ? " lit" : "")}
-      role="group"
-      aria-label="공용 게임판"
-    >
-      {tiles.map((i) => {
-        const { name, body } = cell(t, i),
-          can = options.includes(i),
-          index = t.picked.indexOf(i);
-        return (
-          <button
-            type="button"
-            key={i}
-            disabled={!enabled || !can}
-            className={
-              "tile" +
-              (can ? " available" : "") +
-              (index >= 0 ? " chosen" : "") +
-              (i === hint ? " hint" : "")
-            }
-            aria-label={
-              row(i) +
-              1 +
-              "행 " +
-              (col(i) + 1) +
-              "열 " +
-              name +
-              (i === hint ? " 힌트" : "")
-            }
-            onClick={() => tap(i)}
-          >
-            {body}
-            {index >= 0 && path.length > 0 && <small>{index + 1}</small>}
-          </button>
-        );
-      })}
-      {line.length > 1 && (
-        <svg viewBox="0 0 100 100" className="beam" aria-hidden>
-          <polyline
-            fill="none"
-            points={line.map((p) => p.join(",")).join(" ")}
-            strokeLinejoin="round"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
-    </div>
-  );
-}
-
+type Session = { board: Match; team: string[]; mission: string };
 export default function BoardGame({ id }: { id: Board }) {
   const { names, change, remember } = usePlayers();
-  const [laps, setLaps] = useState(3),
-    [phase, setPhase] = useState<Phase>("setup");
-  const [turn, setTurn] = useState(0),
-    [scores, setScores] = useState<number[]>([]);
-  const [board, draw] = useState<Table | null>(null),
-    upcoming = useRef<Table | null>(null);
-  const [duel, setDuel] = useState<number[]>([]),
-    [errors, setErrors] = useState<number[]>([]);
-  const [hint, mark] = useState(-1),
-    [helped, help] = useState<number[]>([]);
-  const [mission, assign] = useState(""),
-    [loser, pick] = useState(-1),
-    [notice, say] = useState("");
-  const [eligible, setEligible] = useState<number[]>([]);
-  const [record, saveRecord] = useState(0);
-  const start = useRef(0),
-    last = useRef(0);
-  const count = names.length,
-    player = duel.length ? duel[turn] : turn % count;
-  const total = scores.reduce((n, v) => n + v, 0),
-    goal = goalFor(id, count, laps);
-  const setup = phase === "setup",
-    playing = phase === "play",
-    done = phase === "done";
-  const recordKey = "party-best-" + id + "-" + count + "-" + laps;
-  const canHelp =
-    !duel.length &&
-    turn >= count &&
-    eligible.includes(player) &&
-    !helped.includes(player);
-  const round = duel.length
-    ? "결승"
-    : 1 + Math.floor(turn / count) + " / " + laps + "바퀴";
-
+  const [laps, length] = useState(6);
+  const [game, update] = useState<Session | null>(null);
+  const [saved, resume] = useState<Session | null>(null);
+  const [started, play] = useState(false);
+  const [confirmReset, ask] = useState(false);
+  const history = useRef<HTMLDialogElement>(null);
+  const key = "family-board-2-" + id;
+  const Field = games[id];
+  const s = game?.board;
+  const p = s ? seat(s) : 0;
+  const done = !!(s?.complete && last(s));
+  const active = started && !s?.complete;
+  const phase = !s
+    ? "setup"
+    : done
+      ? "done"
+      : s.complete
+        ? "pass"
+        : started
+          ? "play"
+          : "ready";
+  const order = s ? ranking(s) : [];
+  const next = s?.complete ? (p + 1) % s.n : p;
+  const team = game?.team || names;
+  const open = s?.complete && p === s.n - 1;
   useEffect(() => {
     try {
-      saveRecord(Number(localStorage.getItem(recordKey)) || 0);
+      const copy = JSON.parse(
+        sessionStorage.getItem(key) || "null",
+      ) as Session | null;
+      if (
+        copy &&
+        copy.board.id === id &&
+        copy.team.length === copy.board.n &&
+        copy.team.length >= 2 &&
+        copy.team.length <= 10 &&
+        copy.board.scores.length === copy.team.length
+      )
+        resume(copy);
     } catch {}
-  }, [recordKey]);
-  useEffect(() => {
-    if (!playing || !duel.length) return;
-    const pause = () => {
-      if (document.hidden) {
-        silence();
-        setPhase("ready");
-      }
-    };
-    document.addEventListener("visibilitychange", pause);
-    return () => document.removeEventListener("visibilitychange", pause);
-  }, [playing, duel.length]);
-  function begin() {
+  }, [key, id]);
+  function save(g: Session | null) {
+    update(g);
+    resume(null);
+    try {
+      if (!g || (g.board.complete && last(g.board)))
+        sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, JSON.stringify(g));
+    } catch {}
+  }
+  function begin(from?: Session) {
     silence();
     sfx.prime();
-    remember(names);
-    draw(makeTable(id));
-    upcoming.current = null;
-    help([]);
-    setEligible([]);
-    mark(-1);
-    say("");
-    setTurn(0);
-    setDuel([]);
-    setErrors([]);
-    setScores(names.map(() => 0));
-    pick(-1);
-    const choices = missions.filter((m) => m !== mission);
-    assign(choices[random(choices.length)]);
-    setPhase("ready");
+    const session = from ?? {
+      board: create(id, names.length, laps),
+      team: names,
+      mission: missions[random(missions.length)],
+    };
+    remember(session.team);
+    length(session.board.laps);
+    save(session);
+    play(false);
+    ask(false);
   }
   function ready() {
-    if (phase !== "ready" && phase !== "pass") return;
-    if (upcoming.current) draw(upcoming.current);
-    upcoming.current = null;
-    say("");
-    mark(-1);
+    if (!game || done || active) return;
     silence();
     sfx.prime();
-    last.current = 0;
-    start.current = performance.now();
-    setPhase("play");
     sfx.go();
+    if (game.board.complete) save({ ...game, board: advance(game.board) });
+    play(true);
+    ask(false);
   }
-  function finish(index: number, note: string, sum: number) {
-    pick(index);
-    say(note);
-    setPhase("done");
-    sfx.reveal();
-    if (sum > record) {
-      saveRecord(sum);
-      try {
-        localStorage.setItem(recordKey, String(sum));
-      } catch {}
-    }
-  }
-  function stop() {
-    if (!playing || !duel.length || document.hidden) return;
-    const elapsed = Math.round(performance.now() - start.current);
-    const e = errors.slice();
-    e[player] = Math.abs(elapsed - 3000);
-    setErrors(e);
-    const text = names[player] + " · " + (elapsed / 1000).toFixed(3) + "초";
-    if (turn + 1 === duel.length) {
-      const final = finalPick(e, duel);
-      finish(
-        final.index,
-        final.tied
-          ? "결승 오차도 같아 동점자 중 한 명을 뽑았어요."
-          : "결승에서 3초와 가장 멀었어요.",
-        total,
-      );
-    } else {
-      setTurn(turn + 1);
-      say(text);
-      sfx.clack();
-      setPhase("pass");
-    }
-  }
-  function tap(i: number) {
-    const now = performance.now();
-    if (!playing || !board || duel.length || now - last.current < 90) return;
-    const result = move(board, i);
-    if (!result) return;
-    last.current = now;
-    mark(-1);
-    draw(result.board);
-    if (!result.note) {
-      sfx.clack();
-      return;
-    }
-    const next = scores.slice();
-    next[player] += result.points;
-    setScores(next);
-    const text =
-      names[player] + " · " + result.note + " +" + result.points + "점";
-    if (turn + 1 === count * laps) {
-      const finalists = lowest(next);
-      if (finalists.length === 1) {
-        finish(finalists[0], text, total + result.points);
-        return;
-      }
-      setDuel(finalists);
-      setErrors(names.map(() => 0));
-      setTurn(0);
-      say(
-        "최저점 동점! " + finalists.map((i) => names[i]).join(", ") + " 결승",
-      );
-    } else {
-      setTurn(turn + 1);
-      say(
-        total < goal && total + result.points >= goal
-          ? "가족 목표 달성! · " + text
-          : text,
-      );
-      // Compare only completed laps so players late in the order are not favored.
-      const newLap = (turn + 1) % count === 0;
-      if (newLap)
-        setEligible(Math.min(...next) < Math.max(...next) ? lowest(next) : []);
-      upcoming.current = nextTable(result, newLap);
-    }
-    if (total < goal && total + result.points >= goal) sfx.reveal();
-    else if (result.points >= goalFor(id, 1, 1)) sfx.safe();
-    else if (id === "beacon") sfx.clack();
-    else if (id === "relic") sfx.crack();
+  function onMove(action: Action) {
+    if (!game || !active || !s) return;
+    const board = move(s, action);
+    if (board === s) return;
+    save({ ...game, board });
+    if (board.complete && last(board)) sfx.win();
+    else if (board.note.includes("낙석")) sfx.crack();
+    else if (
+      board.note.includes("완성") ||
+      board.note.includes("구조") ||
+      board.note.includes("돌파")
+    )
+      sfx.reveal();
+    else if (id === "bloom" || id === "beacon") sfx.clack();
+    else if (id === "relic") sfx.roll();
+    else if (id === "orbit") sfx.bounce();
     else sfx.pop();
-    setPhase("pass");
   }
   function reset() {
     silence();
-    setPhase("setup");
-    draw(null);
-    upcoming.current = null;
-    setDuel([]);
-    say("");
-    setScores([]);
+    ask(false);
+    save(null);
+    play(false);
   }
   return (
     <GameScreen id={id}>
       <div
         data-phase={phase}
-        className={"arena table-arena" + (setup ? " preview" : "")}
+        className={"arena family-field " + (!s ? "preview" : "world-" + id)}
       >
-        {setup ? (
+        {!s ? (
           <Stage id={id} motion={{ phase: "setup", pulse: 0, value: 0 }} />
         ) : (
-          board && (
-            <Field
-              t={board}
-              enabled={playing && !duel.length}
-              tap={tap}
-              hint={hint}
-            />
-          )
+          <Field key={s.turn} s={s} active={active} onMove={onMove} />
         )}
-        {phase === "ready" && (
-          <div className="relay" role="status">
-            <span>{round} · 이번 차례</span>
-            <b className={names[player].length > 6 ? "long-name" : ""}>{names[player]}</b>
-            <small>
-              {duel.length ? "시작 후 3초에 맞춰 멈추세요" : directions[id]}
-            </small>
-            <button className="primary turn-start" onClick={ready}>
-              {names[player]} 시작
-            </button>
-          </div>
-        )}
-        {playing && duel.length > 0 && (
+        {s && phase === "ready" && (
           <div className="relay">
-            <span>{names[player]} · 결승</span>
-            <b>3초 도전</b>
-            <button className="primary turn-start" onClick={stop}>
-              멈추기
+            <span>
+              {lap(s)} / {s.laps}라운드
+            </span>
+            <b className={team[p].length > 6 ? "long-name" : ""}>{team[p]}</b>
+            <small>{guides[id]}</small>
+            <button className="primary turn-start" onClick={ready}>
+              {team[p]} 시작
             </button>
           </div>
         )}
-        {phase === "pass" && (
-          <div className="turn-result" key={turn} role="status">
-            {notice}
-            <small>{duel.length ? "결승 · 시작 후 3초에 맞춰 멈추세요" : "다음 사람에게 넘겨 주세요"}</small>
-          </div>
-        )}
-        {done && (
-          <div className="table-finish" role="status">
-            <small>
-              {total >= goal
-                ? "가족 목표 달성! 미션을 함께 도와주세요"
-                : "이번 판 미션 담당"}
-            </small>
-            <b>{names[loser]}</b>
-            <span>{mission}</span>
-            <small>{notice}</small>
+        {s && id === "orchard" && s.complete && !open && (
+          <div className="relay secret">
+            <span>
+              선택 완료 · {p + 1}/{s.n}명
+            </span>
+            <small>{team[next]} 님에게 넘겨 주세요</small>
           </div>
         )}
       </div>
       <div className="round-controls">
-        {setup ? (
+        {!s ? (
           <section className="setup-panel">
             <PlayerSetup names={names} change={change} />
             <label className="task">
               게임 길이
-              <select value={laps} onChange={(e) => setLaps(+e.target.value)}>
-                {[3, 5, 7].map((n) => (
-                  <option key={n} value={n}>
-                    {n}바퀴 · 1인 {n}번
+              <select value={laps} onChange={(e) => length(+e.target.value)}>
+                {[4, 6, 10].map((i) => (
+                  <option key={i} value={i}>
+                    {i}라운드 · 한 명당 {i}차례
                   </option>
                 ))}
               </select>
             </label>
-            <button className="primary" onClick={begin}>
-              {count}명 준비하기
+            {saved && (
+              <button className="resume-match" onClick={() => begin(saved)}>
+                이전 판 이어하기 · {saved.team.length}명 {lap(saved.board)}
+                라운드
+              </button>
+            )}
+            <button className="primary" onClick={() => begin()}>
+              {names.length}명 준비하기
             </button>
             <p>
-              가족 목표 {goal}점 · 최저점 한 명이 미션을 맡아요.
-              {record > 0 ? " · 최고 " + record + "점" : ""}
+              {saved
+                ? "새로 준비하면 이전 판은 사라져요."
+                : "한 기기로 돌아가며 즐겨요. 마지막 한 명은 가족 미션!"}
             </p>
           </section>
-        ) : done ? (
-          <section className="outcome board-end" role="status">
-            <h2 className="sr-only">{names[loser]}</h2>
-            <p>
-              가족 합계 {total} / {goal}점 · 최고 {record}점
-            </p>
-            <button className="primary" onClick={begin}>
-              새 판으로 다시 도전
-            </button>
-            <button className="sub" onClick={reset}>
-              인원과 게임 길이 변경
-            </button>
-            <div className="table-scores">
-              {names.map((name, i) => (
-                <span key={i}>
-                  {name} {scores[i]}점
-                  {duel.includes(i) ? " · 결승 오차 " + errors[i] + "ms" : ""}
+        ) : (
+          <section className="crew">
+            {done ? (
+              <div className="board-end" role="status">
+                <h2>
+                  우승 · {team[order[0]]} {s.scores[order[0]]}점
+                </h2>
+                <div>
+                  미션 담당 · {team[order.at(-1)!]} <b>{game?.mission}</b>
+                </div>
+                {new Set(s.scores).size < s.n && (
+                  <small>동점 순위는 시작할 때 뽑은 순서로 정했어요.</small>
+                )}
+              </div>
+            ) : (
+              <div className="crew-title">
+                <b>
+                  {lap(s)} / {s.laps}라운드
+                </b>
+                <span>
+                  {team[p]} {s.complete ? "완료" : "차례"}
+                </span>
+                <button onClick={() => history.current?.showModal()}>
+                  기록
+                </button>
+              </div>
+            )}
+            <div className="crew-note" role="status">
+              {s.note || promptFor(s)}
+            </div>
+            {phase === "pass" && (
+              <button className="primary turn-start" onClick={ready}>
+                {team[next]} 시작
+              </button>
+            )}
+            {active && id === "relic" && (
+              <button
+                className="lock-box"
+                disabled={!s.special[p] || !s.mine.bag}
+                onClick={() => onMove({ type: "brace" })}
+              >
+                {!s.special[p]
+                  ? "보관함 사용 완료"
+                  : "한 판에 한 번 · 보석 " + s.mine.bag + "개 보호"}
+              </button>
+            )}
+            <div className="crew-list" aria-label="참가자 점수">
+              {(done ? order : team.map((_, i) => i)).map((i) => (
+                <span
+                  key={i}
+                  aria-current={!done && next === i ? "step" : undefined}
+                >
+                  <i style={{ backgroundColor: colors[i] }}>{i + 1}</i>
+                  <b>{team[i] !== i + 1 + "번" && team[i]}</b>
+                  {open && id === "orchard" && (
+                    <em>{fruitNames[s.orchard.votes[i]]}</em>
+                  )}
+                  {s.scores[i]}점{!!s.gain[i] && <small>+{s.gain[i]}</small>}
                 </span>
               ))}
             </div>
-          </section>
-        ) : (
-          <>
-            <section className="board-info">
-              <div className="table-head">
-                <b>
-                  {round} · {names[player]}
-                </b>
-                <span>
-                  {total >= goal ? "달성!" : "가족"} {total} / {goal}점
-                </span>
-              </div>
-              <progress
-                aria-label="가족 합산 점수"
-                max={goal}
-                value={Math.min(total, goal)}
-              />
-              {phase === "pass" ? (
-                <button className="primary turn-start" onClick={ready}>
-                  {names[player]} 시작
+            {done ? (
+              <>
+                <button className="primary" onClick={() => begin()}>
+                  같은 멤버로 새 판
                 </button>
-              ) : duel.length ? (
-                <p>3초에서 가장 멀면 미션 담당이에요.</p>
-              ) : (
-                board && (
-                  <>
-                    <div className="objective">
-                      {id === "bloom" ? (
-                        <>
-                          <Piece name={flowers[board.order[0] - 1]} />
-                          {flowerNames[board.order[0] - 1]} 심기 · 같은 꽃 옆에
-                          보너스
-                        </>
-                      ) : id === "orchard" ? (
-                        <>
-                          주문{" "}
-                          {remaining(board).map((n, i) => (
-                            <span key={i} aria-label={fruitNames[n]}>
-                              <Piece name={fruits[n]} />
-                            </span>
-                          ))}{" "}
-                          · {board.picked.length}/3 선택
-                        </>
-                      ) : id === "orbit" ? (
-                        "별 " +
-                        board.picked.reduce((s, i) => s + board.cells[i], 0) +
-                        "개 · 이동 " +
-                        board.picked.length +
-                        "/3 · 고리에서 점프 가능"
-                      ) : id === "relic" ? (
-                        "숫자는 주변 8칸의 보석 수 · 보석 4점"
-                      ) : (
-                        "거울을 돌려 등대를 켜면 6점!"
-                      )}
-                    </div>
-                    {playing && (
-                      <div className="board-tools">
-                        {canHelp && (
-                          <button
-                            onClick={() => {
-                              mark(suggest(board));
-                              help([...helped, player]);
-                              sfx.click();
-                            }}
-                          >
-                            도움 한 번
-                          </button>
-                        )}
-                        {board.picked.length > 0 && (
-                          <button
-                            onClick={() => {
-                              mark(-1);
-                              draw({
-                                ...board,
-                                picked: board.picked.slice(0, -1),
-                              });
-                              sfx.tick();
-                            }}
-                          >
-                            한 칸 취소
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </>
-                )
-              )}
-              <div className="table-scores">
-                {names.map((name, i) => (
-                  <span
-                    key={i}
-                    aria-current={player === i ? "step" : undefined}
-                  >
-                    {name} {scores[i]}
-                  </span>
-                ))}
+                <button className="sub" onClick={reset}>
+                  인원과 게임 길이 변경
+                </button>
+              </>
+            ) : confirmReset ? (
+              <div className="restart-check">
+                판을 지울까요? <button onClick={reset}>지우기</button>
+                <button onClick={() => ask(false)}>계속하기</button>
               </div>
-            </section>
-            <button className="sub" onClick={reset}>
-              처음으로
-            </button>
-          </>
+            ) : (
+              <button className="sub" onClick={() => ask(true)}>
+                처음으로
+              </button>
+            )}
+            <dialog ref={history} className="game-journal">
+              <h2>최근 차례</h2>
+              {s.history.length ? (
+                s.history.map((h, i) => <p key={i}>{h}</p>)
+              ) : (
+                <p>첫 차례를 기다려요.</p>
+              )}
+              <button
+                className="primary"
+                onClick={() => history.current?.close()}
+              >
+                판으로 돌아가기
+              </button>
+            </dialog>
+          </section>
         )}
       </div>
     </GameScreen>

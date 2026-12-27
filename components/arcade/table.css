@@ -1,378 +1,384 @@
-.cabinet .arena.table-arena {
+/* Each scene draws into its own coordinate system. No layout changes between turns. */
+.family-field {
   display: grid;
   place-items: center;
+}
+.family-field:not(.preview) {
+  box-shadow: inset 0 0 36px #02091966;
+}
+.world-bloom {
   background: radial-gradient(
-    ellipse at 50% 38%,
-    color-mix(in srgb, var(--accent) 25%, #15203c),
-    #0a1022 84%
+    ellipse at 48% 35%,
+    #94cf48,
+    #34763b 62%,
+    #155349
   );
 }
-.game-table {
-  --base: #203456;
-  --top: #5a7497;
-  --side: #253b5c;
-  --shine: #eefcff;
+.world-orbit {
+  background: radial-gradient(ellipse at top, #442974, #090e28);
+}
+.world-orchard {
+  background: linear-gradient(#51c1f7, #ffeda7 53%, #8dc847 72%, #326036);
+}
+.world-relic {
+  background: linear-gradient(90deg, #442026, #180e21 50%, #442026);
+}
+.world-beacon {
+  background: radial-gradient(ellipse at top, #176598, #0b2547 74%, #06132c);
+}
+.family-field > :is(.garden-bed, .grove, .mine, .lens, .ice-space) {
   position: relative;
-  width: min(92cqw, 91cqh, 640px);
-  aspect-ratio: 1;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  border-radius: 5%;
-  background: var(--base);
-  box-shadow:
-    0 0 0 1.4cqmin var(--base),
-    0 1.7cqmin 0 1.35cqmin #06091f99,
-    0 4cqmin 7cqmin #0007;
-  transform: perspective(160cqmin) rotateX(7deg);
-  transform-style: preserve-3d;
+  width: 100cqmin;
+  height: 100cqmin;
   isolation: isolate;
 }
-.game-table.bloom {
-  --base: #153d38;
-  --top: #85c478;
-  --side: #286450;
-}
-.game-table.orbit {
-  --base: #101634;
-  --top: #4b4888;
-  --side: #241e4d;
-}
-.game-table.orchard {
-  --base: #63342d;
-  --top: #ffe4ad;
-  --side: #b4734b;
-}
-.game-table.relic {
-  --base: #4b2c23;
-  --top: #dfa763;
-  --side: #95512b;
-}
-.game-table.beacon {
-  --base: #102756;
-  --top: #157ab0;
-  --side: #0c437e;
-}
-.cabinet .game-table .tile {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: 0;
-  border-radius: 18%;
-  margin: 4%;
-  opacity: 1;
-  color: white;
-  background: linear-gradient(
-    145deg,
-    var(--top),
-    color-mix(in srgb, var(--side), var(--top) 52%)
-  );
-  box-shadow:
-    inset 0 0.55cqmin 0.35cqmin #fff5,
-    0 0.79cqmin 0 var(--side),
-    0 1cqmin 1.2cqmin #0007;
-  transform: translateZ(0.45cqmin);
-  touch-action: manipulation;
-}
-.game-table .tile.available:enabled {
-  cursor: pointer;
-}
-.cabinet .game-table .tile:enabled:active {
-  transform: translateY(0.72cqmin);
-}
-.game-table .tile.chosen,
-.game-table .tile.hint,
-.game-table:is(.orchard, .orbit) .tile.available:enabled {
-  outline: solid 0.76cqmin var(--shine);
-  outline-offset: -0.32cqmin;
-}
-.game-table .tile.chosen {
-  --shine: #ffdb49;
-}
-.game-table.orchard .tile:not(.chosen):disabled {
-  filter: brightness(0.68);
-}
-.game-table .tile.hint {
-  --shine: #fbff66;
-  box-shadow: 0 0 3cqmin #ffec00;
-  z-index: 2;
-}
-.game-table .tile.hint:after {
-  content: "여기";
-  position: absolute;
-  top: -12%;
-  padding: 0 10%;
-  font-size: clamp(10px, 3.5cqmin, 20px);
-  background: #fbff66;
-  color: #152141;
-  border-radius: 1cqmin;
-  font-weight: 900;
-}
-.piece {
+.family-field svg {
+  width: 100%;
+  height: 100%;
   display: block;
-  position: absolute;
-  inset: 6%;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  filter: drop-shadow(0 0.7cqmin 0.55cqmin #24172652);
+  text-anchor: middle;
+  font-weight: 900;
   pointer-events: none;
 }
-.game-table .tile.chosen .piece {
-  animation: piece-in 0.35s ease-out;
+.family-field .sculpt {
+  filter: drop-shadow(0 3px 1.8px #05031465);
 }
-@keyframes piece-in {
+.family-field .bud {
+  animation: bud-in 0.3s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes bud-in {
   from {
-    transform: translateY(-22%) scale(1.25);
-  }
-  to {
-    transform: none;
+    opacity: 0;
+    transform: scale(0.72) translateY(10px);
   }
 }
-.game-table .tile small,
-.game-table .star-value {
+.family-field button {
+  font-weight: 850;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+.family-field button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.cabinet .family-field button:active {
+  filter: brightness(1.16);
+}
+.family-field .rail,
+.family-field .fruit {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  min-width: 38%;
-  border-radius: 38%;
-  background: #131c3b;
-  color: white;
-  font-size: min(4.1cqmin, 26px);
-  font-weight: 900;
-}
-.game-table .tile small {
-  background: #ffdf50;
-  color: #1c203c;
-}
-.orbit .tile .piece {
-  inset: 16%;
-}
-.orbit .tile .p-ship {
-  inset: -5%;
-}
-.portal {
-  position: absolute;
-  inset: 4%;
+  translate: -50% -50%;
   border-radius: 50%;
-  border: 0.8cqmin solid #57ffff;
-  box-shadow: 0 0 2cqmin #57ffff;
 }
-.stardust,
-.soil,
-.sand {
-  width: 32%;
-  height: 12%;
-  background: #1422436b;
-  border-radius: 50%;
-  box-shadow: 0 0.4cqmin 0.15cqmin #fff5;
-}
-.stardust {
-  background: white;
+.family-field .rail {
   width: 10%;
   height: 10%;
+  font-size: clamp(15px, 5.6cqmin, 35px);
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  color: white;
+  line-height: 1;
 }
-.sand {
-  width: 13%;
-  height: 10%;
-  box-shadow:
-    2cqmin -2cqmin #a96533,
-    -1.6cqmin 1.4cqmin #eed69d;
-  background: #ffdf97;
-}
-.relic .tile:not(.available) {
-  background: #4d302a;
-  box-shadow: inset 0 0.7cqmin 1.2cqmin #291613;
-}
-.clue {
-  font-size: min(8cqmin, 50px);
-  color: #ffe59d;
-}
-.waves {
-  height: 12%;
-  width: 53%;
-  border-bottom: 0.55cqmin solid #8ae1f4aa;
+.family-field .rail:before {
+  content: "";
+  position: absolute;
+  inset: 12%;
   border-radius: 50%;
+  background: linear-gradient(150deg, #3c9d56, #094335);
+  border: 1.5px solid #d8ff9b;
+  box-shadow: 0 2px 2px #292a17;
+  z-index: -1;
 }
-.mirror {
-  width: 92%;
-  height: 15%;
-  background: linear-gradient(white, #adedff);
-  border-radius: 10px;
-  transform: rotate(-45deg);
-  transition: transform 0.25s;
+.family-field .rail:hover:before {
+  background: #ae5326;
+}
+.family-field .fruit {
+  width: 32%;
+  height: 30%;
+  background: transparent;
+}
+.family-field .fruit[aria-pressed="true"],
+.family-field .fruit:hover {
+  outline: 4px solid #ffef6d;
+  box-shadow: inset 0 0 18px #ffff88;
+}
+.family-field .basket,
+.family-field .fork,
+.family-field .return-shaft,
+.family-field .fire,
+.rudder button {
+  position: absolute;
+  border: 1px solid #fff6;
   box-shadow:
-    0 0.85cqmin 0 #3785a6,
-    0 1cqmin 1.3cqmin #0007;
+    0 4px 0 #0005,
+    inset 0 2px #fff5;
+  background: linear-gradient(#ffe790, #ffb944);
+  color: #2c160f;
+  line-height: 1.16;
+  min-height: 40px;
+  font-size: clamp(13px, 4.5cqmin, 22px);
+  border-radius: 16px;
 }
-.mirror.reverse {
-  transform: rotate(45deg);
+.family-field .basket {
+  bottom: 2%;
+  left: 20%;
+  width: 60%;
+  height: 13%;
 }
-.beacon .tile.available {
-  background: linear-gradient(150deg, #6554ac, #243c72);
-  outline: 0.6cqmin solid #bbd9ff;
+.cabinet .family-field .basket:disabled {
+  opacity: 1;
+  color: white;
+  background: #234633;
 }
-.beacon.lit .p-tower {
-  filter: drop-shadow(0 0 2cqmin yellow);
+.family-field .secret {
+  background: radial-gradient(#264234, #0d271e);
 }
-.beam {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  stroke: #ffe579;
-  stroke-width: 1.5;
-  filter: drop-shadow(0 0 0.9cqmin orange);
-  z-index: 2;
-  transform: translateZ(0.9cqmin);
+.family-field .fork,
+.family-field .return-shaft {
+  height: 17%;
+  bottom: 4%;
+  width: 34%;
 }
-.orbit .beam,
-.orchard .beam {
-  stroke-dasharray: 2 3;
-  stroke-width: 1;
-  opacity: 0.7;
-}
-.turn-result small {
+.family-field .fork small {
   display: block;
-  font-size: max(12px, 0.7em);
-  color: #c8d4f1;
+  font-size: 0.85em;
 }
-.turn-result {
+.family-field .fork-0 {
+  left: 2%;
+  background: linear-gradient(#a7ffe3, #47dfc3);
+}
+.family-field .fork-1 {
+  right: 2%;
+  background: linear-gradient(#ffbd85, #ff8155);
+}
+.family-field .return-shaft {
+  left: 38%;
+  width: 24%;
+}
+.family-field .cart {
+  transition: transform 0.32s cubic-bezier(0.16, 0.75, 0.24, 1);
+}
+.family-field .wheel {
+  transition: transform 0.34s ease-out;
+  transform-origin: 180px 180px;
+}
+.family-field .lens,
+.family-field .ice-space {
+  align-self: center;
+  position: relative;
+  bottom: 24px;
+  width: min(100cqw, 100cqh - 52px);
+  height: min(100cqw, 100cqh - 52px);
+}
+.family-field .ice-space svg {
+  touch-action: none;
+  cursor: crosshair;
+  pointer-events: auto;
+}
+.family-field .rudder,
+.family-field .launch-pad {
   position: absolute;
-  pointer-events: none;
-  max-width: 96%;
-  overflow-wrap: anywhere;
-  top: 4%;
-  z-index: 4;
-  background: #091028ed;
-  color: #fff;
-  padding: 0.45em 1em;
-  border-radius: 30px;
-  font-size: clamp(13px, 4.4cqmin, 28px);
-  font-weight: 800;
-  animation: result-enter 0.32s both;
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+  bottom: 7px;
+  width: min(98cqw, 600px);
+  left: 50%;
+  translate: -50% 0;
+  height: 42px;
 }
-.table-head,
-.objective,
-.table-scores,
-.board-tools {
+.family-field .rudder {
+  top: calc(100% + 2px);
+  bottom: auto;
+}
+.family-field .rudder button,
+.family-field .fire {
+  position: relative;
+  flex: 1;
+  border-radius: 12px;
+  font-size: clamp(12px, 3.9cqmin, 19px);
+}
+.rudder .turn-wheel {
+  background: #23456d;
+  color: white;
+}
+.rudder .turn-wheel:nth-child(2) {
+  background: #994720;
+}
+.rudder .turn-wheel:nth-child(3) {
+  background: #434b9b;
+}
+.cabinet .rudder .turn-wheel:disabled {
+  background: #136055;
+  opacity: 0.85;
+}
+.launch-pad label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  flex: 2;
+  background: #292949;
+  border-radius: 11px;
+  font-size: clamp(12px, 3.8cqmin, 17px);
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+.cabinet .launch-pad input {
+  width: 100%;
+  min-height: 36px;
+  accent-color: #dab0ff;
+  margin: 0;
+  padding: 0;
+}
+.cabinet .crew {
+  container-type: inline-size;
+}
+.crew-title,
+.restart-check,
+.crew-list,
+.crew-list span {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  flex-wrap: wrap;
+  gap: 6px;
 }
-.table-head {
+.crew-title {
+  font-size: clamp(13px, 4.5cqw, 18px);
   justify-content: space-between;
-  font-size: 14px;
 }
-.table-head b,
-.table-scores span[aria-current] {
+.crew-title b,
+.crew-list small,
+.crew-list em {
   color: var(--accent);
-}
-.cabinet .board-info progress {
-  display: block;
-  accent-color: var(--accent);
-  height: 9px;
-  width: 100%;
-  margin: 4px 0;
-}
-.cabinet .board-info .primary {
-  margin: 3px 0;
-  min-height: 48px;
-  font-size: 17px;
-}
-.objective {
-  font-size: 14px;
+  font-style: normal;
   font-weight: 800;
-  min-height: 32px;
 }
-.objective .piece {
-  position: relative;
-  width: 30px;
-  height: 30px;
-  inset: auto;
-  display: inline-block;
-  vertical-align: middle;
+.crew-title button,
+.restart-check button,
+.lock-box,
+.resume-match {
+  background: #344160;
+  border: 1px solid #7886ae55;
+  border-radius: 14px;
+  padding: 6px 11px;
+  min-height: 35px;
+  font-size: 14px;
 }
-.table-scores {
-  margin-top: 5px;
+.crew-note {
+  font-size: clamp(13px, 4.3cqw, 18px);
+  margin: 4px 0 6px;
+  color: #e5efff;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+.crew-list {
+  margin: 6px 0;
+  flex-wrap: wrap;
   gap: 4px;
 }
-.table-scores span,
-.board-tools button {
-  font-size: 13px;
-  padding: 4px 8px;
-  background: #0b1125;
-  border-radius: 10px;
+.crew-list span {
+  gap: 3px;
+  font-size: clamp(12px, 4cqw, 16px);
+  border-radius: 18px;
+  padding: 3px 6px 3px 3px;
+  min-height: 28px;
+  background: #080f25;
 }
-.board-tools button {
-  font-weight: 800;
-  min-height: 38px;
-  padding-inline: 16px;
-  background: #2c4165;
+.crew-list span[aria-current] {
+  box-shadow: 0 0 0 1.5px var(--accent);
 }
-.table-scores span[aria-current] {
-  background: #283856;
-  box-shadow: inset 0 0 0 1px var(--accent);
+.crew-list i {
+  font-style: normal;
+  font-size: 0.88em;
+  border-radius: 50%;
+  font-weight: 900;
+  color: #081031;
+  background: #fff;
+  width: 1.62em;
+  height: 1.62em;
+  display: grid;
+  place-items: center;
 }
-.cabinet .board-end h2 {
-  font-size: 25px;
+.crew-list b:empty {
+  display: none;
 }
-.cabinet .board-end .primary {
-  margin: 4px 0;
+.crew-list em {
+  font-size: 0.88em;
+}
+.crew-list small {
+  font-size: 0.78em;
+}
+.cabinet .crew .primary {
+  font-size: clamp(16px, 5cqw, 22px);
   min-height: 44px;
+  margin: 0;
+  padding: 6px 10px;
+  height: auto;
+  white-space: normal;
 }
-.cabinet .board-end .sub {
-  padding: 6px;
+.cabinet .crew .sub {
+  margin: 0;
+  padding: 4px 12px;
+  min-height: 30px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .game-table .tile.chosen .piece,
-  .turn-result {
-    animation: none;
-  }
-  .mirror {
-    transition: none;
-  }
-}
-.table-finish {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 4;
-  gap: 2cqmin;
-  padding: 4%;
-  background: radial-gradient(ellipse, #0d1433ef, #080f22cd);
-  font-size: clamp(15px, 5cqmin, 30px);
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-.table-finish b {
-  font-size: clamp(24px, 9cqmin, 48px);
-  line-height: 1.12;
+.crew .board-end h2 {
+  font-size: clamp(18px, 6cqw, 25px);
   color: var(--accent);
 }
-.table-finish small {
-  color: #deeaff;
-  font-size: clamp(12px, 4cqmin, 19px);
+.crew .board-end b {
+  display: block;
 }
-.cabinet .board-info progress {
-  border: 0;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #39405c;
-  appearance: none;
+.crew .board-end {
+  margin: 0 0 5px;
+  font-size: 14px;
 }
-.board-info progress::-webkit-progress-bar {
-  background: #39405c;
+.game-journal {
+  margin: auto;
+  max-width: min(90vw, 460px);
+  width: 96%;
+  color: white;
+  background: #141f36;
+  border-radius: 18px;
+  padding: 20px;
+  max-height: 76svh;
+  overflow: auto;
 }
-.board-info progress::-webkit-progress-value {
-  background: var(--accent);
-  border-radius: 8px;
+.game-journal::backdrop {
+  background: #040817b3;
 }
-.board-info progress::-moz-progress-bar {
-  background: var(--accent);
+.cabinet .game-journal p {
+  padding: 7px 0;
+  border-bottom: 1px solid #ffffff25;
+  text-align: left;
+}
+.cabinet .game-journal button {
+  margin-top: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .family-field * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.world-orchard .grove svg,
+.world-relic .mine svg {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 8%,
+    black 90%,
+    transparent
+  );
+}
+.world-orchard .grove svg {
+  mask-image:
+    linear-gradient(to bottom, transparent, black 9%, black 91%, transparent),
+    linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+  mask-composite: intersect;
 }

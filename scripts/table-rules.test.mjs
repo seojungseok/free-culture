@@ -1,75 +1,92 @@
-// node scripts/table-rules.test.mjs
 import assert from "node:assert/strict";
 import { boards } from "../components/arcade/catalog.ts";
 import {
-  choices,
-  light,
+  beds,
+  edges,
+  create,
   move,
-  makeTable,
-  nextTable,
-  lowest,
-  finalPick,
-  suggest,
-  goalFor,
+  advance,
+  last,
+  seat,
+  ranking,
+  slots,
+  shot,
+  harvest,
 } from "../components/arcade/table.ts";
-let seed = 1481;
-Math.random = () =>
-  (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-assert.deepEqual(lowest([8, 1, 2, 1]), [1, 3]);
-assert.equal(finalPick([500, 10, 40], [1, 2]).index, 2);
-assert.equal(finalPick([200, 200, 100], [0, 1]).tied, true);
+assert.equal(beds.length, 7);
+assert.equal(edges.length, 30);
+for (const b of beds) assert.equal(new Set(b.sides).size, 6);
+assert.deepEqual(harvest([9, 10, 11, 12], [0, 1, 0, 1], 1), [4, 6, 11, 12]);
+let seed = 321;
+const pick = (a) =>
+  a[(seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) % a.length];
 for (const id of boards) {
-  let turns = 0,
-    goals = 0,
-    best = 0,
-    games = 0;
+  let count = 0,
+    turns = 0;
   for (let n = 2; n <= 10; n++)
-    for (const laps of [3, 5, 7])
-      for (let run = 0; run < 12; run++) {
-        let b = makeTable(id),
-          sum = 0;
-        const scores = Array(n).fill(0);
+    for (const laps of [4, 6, 10])
+      for (let trial = 0; trial < 4; trial++) {
+        let s = create(id, n, laps);
         for (let i = 0; i < n * laps; i++) {
-          let result;
-          if (id === "beacon") assert(!light(b.cells).hit);
-          assert.equal(move(b, -1), null);
-          for (let k = 0; k < 3; k++) {
-            const before = JSON.stringify(b),
-              options = choices(b);
-            assert(options.length > 0);
-            const hint = suggest(b);
-            assert(options.includes(hint));
-            const j =
-              run % 2
-                ? hint
-                : options[Math.floor(Math.random() * options.length)];
-            result = move(b, j);
-            assert.equal(JSON.stringify(b), before);
-            b = result.board;
-            if (!["orbit", "orchard"].includes(id) || b.picked.length === 3)
-              break;
-            assert(!choices(b).includes(j));
+          assert.equal(s.turn, i);
+          assert.equal(seat(s), i % n);
+          let actions = 0;
+          while (!s.complete) {
+            assert(++actions <= 7);
+            const before = s;
+            if (id === "bloom") {
+              const choices = s.garden.fence.flatMap((x, j) =>
+                x === -1 ? [j] : [],
+              );
+              s = move(s, { type: "fence", index: pick(choices) });
+            } else if (id === "orchard") {
+              s = move(s, { type: "fruit", index: pick([0, 1, 2, 3, 2]) });
+              if (i % n < n - 1) assert.deepEqual(s.scores, before.scores);
+            } else if (id === "beacon") {
+              const l = s.lens;
+              const index = l.rot.findIndex(
+                (d) => !slots(d).includes(l.target),
+              );
+              const direction = slots(l.rot[index] + 1).includes(l.target)
+                ? 1
+                : -1;
+              s = move(s, { type: "wheel", index, direction });
+            } else if (id === "relic") {
+              if (s.mine.depth === 1 && s.special[seat(s)])
+                s = move(s, { type: "brace" });
+              else if (s.mine.depth === 3 && i % 2 === 0)
+                s = move(s, { type: "surface" });
+              else s = move(s, { type: "tunnel", index: pick([0, 1]) });
+            } else {
+              const { frames } = shot(
+                s.rink,
+                seat(s),
+                pick([-50, -7, 0, 2, 47]),
+                pick([32, 55, 74, 99]),
+              );
+              const discs = frames.at(-1);
+              assert.equal(discs.length, seat(s) + 1);
+              assert(
+                discs.every(
+                  (d) =>
+                    Number.isFinite(d.x + d.y) &&
+                    Math.min(d.x, d.y) >= 10 &&
+                    Math.max(d.x, d.y) <= 350,
+                ),
+              );
+              s = move(s, { type: "launch", discs });
+            }
+            assert.notEqual(s, before);
+            assert(s.scores.every((v) => Number.isInteger(v) && v >= 0));
           }
-          if (id === "orchard" && run % 2) assert.equal(result.points, 5);
-          assert(Number.isFinite(result.points) && result.points >= 0);
-          scores[i % n] += result.points;
-          sum += result.points;
-          b = nextTable(result, (i + 1) % n === 0);
+          assert.equal(move(s, { type: "fence", index: 0 }), s);
+          if (!last(s)) s = advance(s);
           turns++;
         }
-        assert(lowest(scores).length > 0);
-        if (sum >= goalFor(id, n, laps)) {
-          goals++;
-          if (run % 2) best++;
-        }
-        games++;
+        assert(last(s));
+        assert.equal(advance(s), s);
+        assert.equal(new Set(ranking(s)).size, n);
+        count++;
       }
-  console.log({ id, games, turns, goals, best });
+  console.log(id, count, "games", turns, "turns");
 }
-for (let k = 0; k < 400; k++) {
-  let b = makeTable("beacon");
-  for (let n = 0; n < 4 && !light(b.cells).hit; n++)
-    b = move(b, suggest(b)).board;
-  assert(light(b.cells).hit);
-}
-console.log("OK");

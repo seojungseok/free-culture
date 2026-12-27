@@ -1,287 +1,455 @@
+// The five boards share seats and scoring, never a grid or a set of face-down pieces.
 import type { Board } from "./catalog";
-
-export const tiles = Array.from({ length: 25 }, (_, i) => i);
-export const col = (i: number) => i % 5;
-export const row = (i: number) => Math.floor(i / 5);
-const distance = (i: number, j: number) =>
-  Math.abs(col(i) - col(j)) + Math.abs(row(i) - row(j));
-const near = tiles.map((i) => tiles.filter((j) => distance(i, j) === 1));
-const around = tiles.map((i) =>
-  tiles.filter(
-    (j) =>
-      j !== i &&
-      Math.abs(col(i) - col(j)) <= 1 &&
-      Math.abs(row(i) - row(j)) <= 1,
-  ),
-);
 const rand = (n: number) => Math.floor(Math.random() * n);
-function sample<T>(a: T[]) {
-  return a[rand(a.length)];
-}
-function shuffle<T>(values: T[]) {
-  const a = values.slice();
+export const list = (n: number) => Array.from({ length: n }, (_, i) => i);
+function shuffle<T>(items: T[]) {
+  const a = items.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = rand(i + 1);
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
 }
-export type Table = {
-  id: Board;
-  cells: number[];
-  picked: number[];
-  order: number[];
-  position: number;
-  gems: number[];
-  opened: number[];
-  gates: number[];
-};
-type Result = { board: Table; points: number; note: string; renew: boolean };
-export const goalRate: Record<Board, number> = {
-  bloom: 2.5,
-  orbit: 6.5,
-  orchard: 4,
-  relic: 2.5,
-  beacon: 2.4,
-};
-export const flowerNames = ["장미", "데이지", "제비꽃"];
-export const fruitNames = ["사과", "포도", "귤", "배"];
-export const goalFor = (id: Board, n: number, laps: number) =>
-  Math.ceil(goalRate[id] * n * laps);
-export function lowest(scores: number[]) {
-  const min = Math.min(...scores);
-  return scores.flatMap((s, i) => (s === min ? [i] : []));
-}
-export function finalPick(errors: number[], participants: number[]) {
-  const worst = Math.max(...participants.map((i) => errors[i]));
-  const tied = participants.filter((i) => errors[i] === worst);
-  return { index: sample(tied), tied: tied.length > 1 };
-}
-
-// Encode mirrors as +1 (backslash), -1 (slash). Trace from the left edge.
-// A new port always has a four-corner solution, including both top/bottom variants.
-export function light(cells: number[]) {
-  let x = 0,
-    y = 2,
-    dx = 1,
-    dy = 0;
-  const lit: number[] = [],
-    line = [[0, 50]];
-  while (x >= 0 && x < 5 && y >= 0 && y < 5 && lit.length < 100) {
-    const i = y * 5 + x,
-      m = cells[i];
-    if (i === 14) break;
-    if (m) {
-      lit.push(i);
-      line.push([10 + x * 20, 10 + y * 20]);
-      [dx, dy] = [m * dy, m * dx];
-    }
-    x += dx;
-    y += dy;
-  }
-  const hit = x === 4 && y === 2;
-  line.push([
-    Math.max(0, Math.min(100, 10 + x * 20)),
-    Math.max(0, Math.min(100, 10 + y * 20)),
-  ]);
-  return { line, lit, hit };
-}
-
-export function makeTable(id: Board): Table {
-  const t: Table = {
-    id,
-    cells: tiles.map(() => 0),
-    picked: [],
-    order: [],
-    position: 12,
-    gems: [],
-    opened: [],
-    gates: [],
+export const colors = [
+  "#ff7f93",
+  "#59ddff",
+  "#ffcf55",
+  "#ae9aff",
+  "#77edab",
+  "#ffa261",
+  "#f8a9f9",
+  "#c6f761",
+  "#9fbfff",
+  "#ffe4ae",
+];
+export const fruitNames = ["사과", "포도", "오렌지", "배"];
+export const fruitIds = ["apple", "grapes", "orange", "pear"];
+export const flowers = ["daisy", "violet", "rose"];
+export function polar(x: number, y: number, r: number, d: number) {
+  return {
+    x: x + Math.sin((d * Math.PI) / 180) * r,
+    y: y - Math.cos((d * Math.PI) / 180) * r,
   };
-  if (id === "bloom") {
-    const seed = shuffle([0, 2, 4, 10, 12, 14, 20, 22, 24]);
-    seed.forEach((i, k) => (t.cells[i] = 1 + (k % 3)));
-    t.order = [1 + rand(3)];
-  } else if (id === "orbit") {
-    t.cells = tiles.map(() => rand(3) + 1);
-    t.gates = shuffle(tiles.filter((i) => i !== 12)).slice(0, 5);
-    t.cells[12] = 0;
-  } else if (id === "orchard") {
-    t.cells = tiles.map(() => rand(4));
-    t.order = newOrder(t.cells);
-  } else if (id === "relic") {
-    t.opened = [0, 4, 12, 20, 24];
-    t.gems = shuffle(tiles.filter((i) => !t.opened.includes(i))).slice(0, 6);
-    t.cells = around.map((a) => a.filter((i) => t.gems.includes(i)).length);
-  } else {
-    const d = sample([-1, 1]),
-      y = 2 + d * (1 + rand(2)),
-      a = rand(2),
-      b = 2 + rand(2);
-    const path = [10 + a, 5 * y + a, 5 * y + b, 10 + b];
-    path.forEach((i, k) => (t.cells[i] = k < 2 ? d : -d));
-    for (const i of shuffle(path).slice(0, 2 + rand(3))) t.cells[i] *= -1;
+}
+type Point = { x: number; y: number };
+export const edges: { a: Point; b: Point }[] = [];
+export const beds = [
+  { x: 180, y: 180 },
+  ...list(6).map((i) => polar(180, 180, 56 * Math.sqrt(3), i * 60)),
+].map((center) => {
+  const vertices = list(6).map((i) =>
+    polar(center.x, center.y, 56, i * 60 + 30),
+  );
+  const sides = vertices.map((a, i) => {
+    const b = vertices[(i + 1) % 6];
+    const common = edges.findIndex(
+      (e) =>
+        Math.hypot(e.a.x - b.x, e.a.y - b.y, e.b.x - a.x, e.b.y - a.y) < 0.01,
+    );
+    return common < 0 ? edges.push({ a, b }) - 1 : common;
+  });
+  return { ...center, vertices, sides };
+});
+function garden() {
+  const fence = edges.map(() => -1);
+  // Start with at most four rails per garden. Never auto-claim a bed.
+  for (const i of shuffle(list(edges.length))) {
+    if (
+      beds.every(
+        (b) =>
+          !b.sides.includes(i) ||
+          b.sides.filter((j) => fence[j] === -2).length < 4,
+      )
+    )
+      fence[i] = -2;
+    if (fence.filter((x) => x === -2).length === 14) break;
   }
-  return t;
+  return {
+    fence,
+    owner: beds.map(() => -1),
+    prizes: shuffle([3, 3, 4, 4, 5, 5, 6]),
+    left: 2,
+    season: 1,
+  };
 }
 
-function newOrder(cells: number[]) {
-  // Construct a reachable recipe, including orders with duplicate fruit.
-  const a = rand(25),
-    b = sample(near[a]),
-    c = sample(near[b].filter((i) => i !== a));
-  return shuffle([cells[a], cells[b], cells[c]]);
+// Fixed-step disc dynamics, independent of refresh rate. World units match the SVG viewBox.
+export type Disc = Point & { seat: number };
+export const launch = { x: 180, y: 315 };
+function rink() {
+  const target = { x: 130 + rand(101), y: 93 + rand(46) };
+  const rocks = [
+    { x: 64 + rand(51), y: 200 + rand(32) },
+    { x: 249 + rand(46), y: 192 + rand(45) },
+  ];
+  return { target, rocks, discs: [] as Disc[] };
 }
-export function remaining(t: Table) {
-  const order = t.order.slice();
-  for (const i of t.picked) {
-    const j = order.indexOf(t.cells[i]);
-    if (j >= 0) order.splice(j, 1);
-  }
-  return order;
-}
-export function choices(t: Table): number[] {
-  switch (t.id) {
-    case "bloom":
-      return tiles.filter((i) => !t.cells[i]);
-    case "orchard":
-      return t.picked.length
-        ? near[t.picked.at(-1)!].filter((i) => !t.picked.includes(i))
-        : tiles;
-    case "relic":
-      return tiles.filter((i) => !t.opened.includes(i));
-    case "beacon":
-      return tiles.filter((i) => !!t.cells[i]);
-    case "orbit": {
-      const last = t.picked.at(-1) ?? t.position;
-      return tiles.filter(
-        (i) =>
-          i !== t.position &&
-          !t.picked.includes(i) &&
-          (distance(i, last) === 1 ||
-            (t.gates.includes(last) &&
-              distance(i, last) === 2 &&
-              (col(i) === col(last) || row(i) === row(last)))),
-      );
+export const distance = (a: Point, b: Point) =>
+  Math.hypot(a.x - b.x, a.y - b.y);
+export function shot(
+  r: ReturnType<typeof rink>,
+  seat: number,
+  angle: number,
+  power: number,
+) {
+  const v = polar(0, 0, 1.25 + power * 0.04, angle);
+  const p = [
+    ...r.discs.map((d) => ({ ...d, vx: 0, vy: 0 })),
+    { ...launch, seat, vx: v.x, vy: v.y },
+  ];
+  const frames: Disc[][] = [],
+    impacts: number[] = [];
+  const capture = () =>
+    frames.push(p.map(({ seat, x, y }) => ({ seat, x, y })));
+  capture();
+  for (let step = 0; step < 340; step++) {
+    let hit = false;
+    for (const a of p) {
+      a.x += a.vx;
+      a.y += a.vy;
+      a.vx *= 0.985;
+      a.vy *= 0.985;
+      for (const axis of ["x", "y"] as const) {
+        const k = axis === "x" ? "vx" : "vy";
+        if (a[axis] < 20 || a[axis] > 340) {
+          a[axis] = Math.max(20, Math.min(340, a[axis]));
+          a[k] *= -0.85;
+          hit = true;
+        }
+      }
+      for (const rock of r.rocks) {
+        const d = distance(a, rock) || 0.001;
+        if (d >= 31) continue;
+        const x = (a.x - rock.x) / d,
+          y = (a.y - rock.y) / d,
+          vel = a.vx * x + a.vy * y;
+        a.x = rock.x + 31 * x;
+        a.y = rock.y + 31 * y;
+        if (vel < 0) {
+          a.vx -= 1.86 * vel * x;
+          a.vy -= 1.86 * vel * y;
+          hit = true;
+        }
+      }
     }
+    for (let i = 0; i < p.length; i++)
+      for (let j = i + 1; j < p.length; j++) {
+        const a = p[i],
+          b = p[j],
+          d = distance(a, b);
+        if (d >= 26) continue;
+        const x = d ? (a.x - b.x) / d : 1,
+          y = d ? (a.y - b.y) / d : 0;
+        const u = (a.vx - b.vx) * x + (a.vy - b.vy) * y;
+        a.x += (x * (26 - d)) / 2;
+        a.y += (y * (26 - d)) / 2;
+        b.x -= (x * (26 - d)) / 2;
+        b.y -= (y * (26 - d)) / 2;
+        if (u < 0) {
+          a.vx -= x * u * 0.96;
+          a.vy -= y * u * 0.96;
+          b.vx += x * u * 0.96;
+          b.vy += y * u * 0.96;
+          hit = true;
+        }
+      }
+    if (hit && (!impacts.length || frames.length - impacts.at(-1)! > 5))
+      impacts.push(frames.length);
+    if (step % 3 === 2) capture();
+    if (step > 60 && p.every((d) => Math.hypot(d.vx, d.vy) < 0.04)) break;
   }
+  capture();
+  return { frames, impacts };
 }
-function petals(t: Table, i: number) {
-  return near[i].filter((j) => t.cells[j] === t.order[0]).length;
+export function rings(dist: number) {
+  return dist < 22 ? 7 : dist < 48 ? 4 : dist < 77 ? 2 : 0;
 }
-function rotate(t: Table, i: number) {
-  return t.cells.map((v, k) => (k === i ? -v : v));
+function orchard(n: number) {
+  return {
+    crop: shuffle([5, 7, 9, 11]).map((v) => v + Math.floor(n / 2)),
+    votes: list(n).map(() => -1),
+    baskets: list(n).map(() => 0),
+    weather: rand(4),
+  };
 }
-export function suggest(t: Table): number {
-  const options = choices(t);
-  if (t.id === "beacon") {
-    const lit = light(t.cells).lit;
-    return (
-      lit.find((i) => {
-        const next = light(rotate(t, i));
-        return next.hit || next.lit.length > lit.length;
-      }) ?? lit.at(-1)!
+export function harvest(crop: number[], votes: number[], weather: number) {
+  const crowd = crop.map((_, i) => votes.filter((v) => v === i).length);
+  return crop.map((c, i) =>
+    Math.floor((c + (weather === i ? 3 : 0)) / Math.max(1, crowd[i])),
+  );
+}
+function mine() {
+  return {
+    depth: 0,
+    bag: 0,
+    rope: false,
+    protected: 0,
+    cart: 0,
+    vein: rand(2),
+    rescues: 0,
+    route: [] as number[],
+  };
+}
+export function track(m: ReturnType<typeof mine>, way: number) {
+  const hard = way === 1;
+  return {
+    risk: Math.min(85, (hard ? 23 : 0) + m.depth * 11),
+    yield: (hard ? 5 : 2) + (m.vein === way ? 2 : 0) + Math.floor(m.depth / 2),
+  };
+}
+// A convoy waits on three bearings. Each wheel has three openings, one per sector.
+export const slots = (phase: number) =>
+  [0, 3, 8].map((v) => (v + phase + 120) % 12);
+export function reach(rot: number[], target: number) {
+  const i = rot.findIndex((p) => !slots(p).includes(target));
+  return i < 0 ? 3 : i;
+}
+function lens(exclude = -1) {
+  const target = shuffle(list(12).filter((i) => i !== exclude))[0];
+  const rot = shuffle([target - 1, target + 1, target + 2]).map(
+    (i) => i + rand(2) * -3,
+  );
+  return {
+    target,
+    rot: rot.map((i) => (slots(i).includes(target) ? target + 1 : i)),
+    left: 2,
+    assist: -1,
+    rescued: 0,
+  };
+}
+export function create(id: Board, n: number, laps: number) {
+  return {
+    id,
+    n,
+    laps,
+    turn: 0,
+    scores: list(n).map(() => 0),
+    priority: shuffle(list(n)),
+    special: list(n).map(() => true),
+    note: "",
+    history: [] as string[],
+    gain: list(n).map(() => 0),
+    garden: garden(),
+    rink: rink(),
+    orchard: orchard(n),
+    mine: mine(),
+    lens: lens(),
+    complete: false,
+  };
+}
+export type Match = ReturnType<typeof create>;
+export const seat = (s: Match) => s.turn % s.n;
+export const last = (s: Match) => s.turn + 1 === s.laps * s.n;
+export const lap = (s: Match) => 1 + Math.floor(s.turn / s.n);
+export const ranking = (s: Match) =>
+  list(s.n).sort(
+    (a, b) => s.scores[b] - s.scores[a] || s.priority[a] - s.priority[b],
+  );
+export type Action =
+  | {
+      type: "fence" | "fruit" | "tunnel" | "wheel";
+      index: number;
+      direction?: number;
+    }
+  | { type: "surface" | "brace" }
+  | { type: "launch"; discs: Disc[] };
+export function move(state: Match, action: Action): Match {
+  if (state.complete) return state;
+  const s = structuredClone(state),
+    p = seat(s);
+  function give(value: number, i = p) {
+    s.gain[i] += value;
+    s.scores[i] += value;
+  }
+  function finish(note: string) {
+    s.complete = true;
+    s.note = note;
+    s.history = [lap(s) + "R · " + (p + 1) + "번 " + note, ...s.history].slice(
+      0,
+      12,
     );
+    return s;
   }
-  if (t.id === "relic") {
-    // Use only publicly known clues to suggest a likely square.
-    const rank = (i: number) =>
-      around[i].reduce((v, k) => {
-        if (!t.opened.includes(k) || t.gems.includes(k)) return v;
-        const left =
-          t.cells[k] -
-          around[k].filter((j) => t.opened.includes(j) && t.gems.includes(j))
-            .length;
-        const unseen = around[k].filter((j) => !t.opened.includes(j)).length;
-        return left === 0 ? -10 : v + left / unseen;
-      }, 0);
-    return options.sort((a, b) => rank(b) - rank(a))[0];
-  }
-  if (t.id === "bloom")
-    return options.sort((a, b) => petals(t, b) - petals(t, a))[0];
-  function value(b: Table): number {
-    if (b.picked.length === 3)
-      return b.id === "orchard"
-        ? 3 - remaining(b).length
-        : b.picked.reduce((v, k) => v + b.cells[k], 0);
-    return Math.max(
-      ...choices(b).map((i) => value({ ...b, picked: [...b.picked, i] })),
-    );
-  }
-  const ratings = options.map((i) => value({ ...t, picked: [...t.picked, i] }));
-  return options[ratings.indexOf(Math.max(...ratings))];
-}
-
-// A tap either extends the visible path or commits exactly one turn. The
-// completed table remains visible until the next player takes the device.
-export function move(t: Table, i: number): Result | null {
-  if (!choices(t).includes(i)) return null;
-  const b = { ...t, cells: t.cells.slice(), picked: [...t.picked, i] };
-  function end(points: number, note: string, renew = false) {
-    return { board: b, points, note, renew };
-  }
-  switch (t.id) {
+  switch (s.id) {
     case "bloom": {
-      const links = petals(t, i);
-      b.cells[i] = t.order[0];
-      return end(
-        1 + links + (links >= 2 ? 2 : 0),
-        links > 1 ? "꽃길 완성!" : links ? "꽃 연결" : "새 꽃 심기",
-        !b.cells.includes(0),
+      if (action.type !== "fence" || s.garden.fence[action.index] !== -1)
+        return state;
+      const g = s.garden;
+      g.fence[action.index] = p;
+      g.left--;
+      const closed = beds.filter((b, i) => {
+        if (g.owner[i] !== -1 || b.sides.some((j) => g.fence[j] === -1))
+          return false;
+        g.owner[i] = p;
+        give(g.prizes[i]);
+        return true;
+      });
+      give(1);
+      s.note =
+        (closed.length
+          ? "꽃밭 " + closed.length + "곳 완성! "
+          : "울타리 설치 ") +
+        "이번 차례 +" +
+        s.gain[p];
+      return g.left && g.fence.includes(-1) ? s : finish(s.note);
+    }
+    case "orbit": {
+      if (action.type !== "launch" || action.discs.length !== p + 1)
+        return state;
+      const r = s.rink;
+      r.discs = action.discs;
+      if (p < s.n - 1) return finish("착륙! 모두 던지면 점수를 계산해요.");
+      const sorted = r.discs
+        .slice()
+        .sort((a, b) => distance(a, r.target) - distance(b, r.target));
+      for (const d of sorted)
+        give(rings(distance(d, r.target)) + (d === sorted[0] ? 3 : 0), d.seat);
+      return finish(
+        "과녁에 가장 가까운 " + (sorted[0].seat + 1) + "번에게 추가 3점!",
       );
     }
-    case "orbit":
-      if (b.picked.length < 3) return end(0, "");
-      return end(
-        b.picked.reduce((v, k) => v + b.cells[k], 0),
-        "별 수집",
-      );
     case "orchard": {
-      if (b.picked.length < 3) return end(0, "");
-      const matches = 3 - remaining(b).length;
-      return end(
-        matches === 3 ? 5 : matches,
-        matches === 3 ? "주문 완성!" : matches + "개 일치",
+      if (
+        action.type !== "fruit" ||
+        !Number.isInteger(action.index) ||
+        action.index < 0 ||
+        action.index > 3
+      )
+        return state;
+      const o = s.orchard;
+      o.votes[p] = action.index;
+      if (p < s.n - 1)
+        return finish("선택을 숨겼어요. 다음 분만 화면을 보세요.");
+      const portions = harvest(o.crop, o.votes, o.weather);
+      const full: number[] = [];
+      o.votes.forEach((f, i) => {
+        o.baskets[i] |= 1 << f;
+        give(portions[f], i);
+        if (o.baskets[i] === 15) {
+          full.push(i + 1);
+          give(8, i);
+          o.baskets[i] = 0;
+        }
+      });
+      return finish(
+        full.length
+          ? full.join("·") + "번이 네 과일 완성! +8점"
+          : "수확 공개! 같은 나무는 나눠 가졌어요.",
       );
     }
     case "relic": {
-      b.opened = [...t.opened, i];
-      const found = t.gems.includes(i);
-      return end(
-        found ? 4 : b.cells[i] ? 2 : 1,
-        found ? "보석 발견!" : b.cells[i] ? "단서 발견" : "빈 땅",
-        b.gems.every((g) => b.opened.includes(g)),
-      );
+      const m = s.mine;
+      if (action.type === "brace" && m.bag > 0 && s.special[p]) {
+        s.special[p] = false;
+        m.protected = m.bag;
+        s.note = "보관함에 " + m.bag + "개를 지켰어요.";
+        return s;
+      }
+      if (action.type === "surface" && m.depth > 0) {
+        give(m.bag);
+        m.rope = m.depth >= 2;
+        return finish(
+          "보석 " +
+            m.bag +
+            "개 회수!" +
+            (m.rope && !last(s) ? " 다음 사람에게 안전줄 전달" : ""),
+        );
+      }
+      if (action.type !== "tunnel" || ![0, 1].includes(action.index))
+        return state;
+      const t = track(m, action.index);
+      const fall = rand(100) < t.risk;
+      m.cart = action.index;
+      m.route.push(m.cart);
+      m.depth++;
+      m.vein = rand(2);
+      if (fall && !m.rope) {
+        give(m.protected);
+        m.rope = true;
+        return finish(
+          "낙석! " +
+            m.protected +
+            "개 보관" +
+            (!last(s) ? " · 다음 사람에게 안전줄" : ""),
+        );
+      }
+      if (fall) {
+        m.rope = false;
+        m.rescues++;
+      }
+      m.bag += t.yield;
+      s.note =
+        (fall ? "안전줄로 구조! " : "") +
+        t.yield +
+        "개 발견 · 광차에 " +
+        m.bag +
+        "개";
+      if (m.depth < 5) return s;
+      m.rope = true;
+      give(m.bag + 5);
+      return finish("광맥 돌파! " + m.bag + "개 회수 + 완주 5점");
     }
     case "beacon": {
-      b.cells = rotate(t, i);
-      const path = light(b.cells),
-        more = path.lit.length > light(t.cells).lit.length;
-      return end(
-        path.hit ? 6 : more ? 3 : 1,
-        path.hit ? "등대 점등!" : more ? "빛 연장" : "거울 회전",
-        path.hit,
-      );
+      if (
+        action.type !== "wheel" ||
+        ![0, 1, 2].includes(action.index) ||
+        Math.abs(action.direction ?? 0) !== 1
+      )
+        return state;
+      const l = s.lens,
+        i = action.index;
+      const had = slots(l.rot[i]).includes(l.target);
+      if (had) return state;
+      l.rot[i] += action.direction!;
+      l.left--;
+      const open = slots(l.rot[i]).includes(l.target);
+      if (open) give(2);
+      if (reach(l.rot, l.target) === 3) {
+        give(4);
+        l.rescued++;
+        const assist = l.assist >= 0 && l.assist !== p;
+        if (assist) give(2, l.assist);
+        return finish(
+          "구조 성공! +4점" +
+            (assist ? " · " + (l.assist + 1) + "번도 도움 +2점" : ""),
+        );
+      }
+      if (open) l.assist = p;
+      s.note = open ? "통로 고정! +2점" : "렌즈 한 칸 회전";
+      return l.left ? s : finish(s.note + " · 이번 차례 +" + s.gain[p]);
     }
   }
 }
-
-export function nextTable(result: Result, newLap = false): Table {
-  const t = result.board;
-  if (result.renew) return makeTable(t.id);
-  const b = { ...t, picked: [] as number[], cells: t.cells.slice() };
-  if (t.id === "bloom") {
-    const colors = [1, 2, 3].filter((c) =>
-      choices(b).some((i) => near[i].some((j) => b.cells[j] === c)),
-    );
-    b.order = [sample(colors)];
-  } else if (t.id === "orbit") {
-    b.position = t.picked.at(-1)!;
-    for (const i of newLap ? tiles : [t.position, ...t.picked])
-      b.cells[i] = i === b.position ? 0 : rand(3) + 1;
-  } else if (t.id === "orchard") {
-    t.picked.forEach((i) => (b.cells[i] = rand(4)));
-    b.order = newOrder(b.cells);
+export function advance(state: Match) {
+  if (!state.complete || last(state)) return state;
+  const s = structuredClone(state);
+  s.turn++;
+  s.complete = false;
+  s.note = "";
+  s.gain.fill(0);
+  if (s.id === "bloom") {
+    if (!s.garden.fence.includes(-1))
+      s.garden = { ...garden(), season: s.garden.season + 1 };
+    s.garden.left = 2;
   }
-  return b;
+  if (s.id === "orbit" && seat(s) === 0) s.rink = rink();
+  if (s.id === "orchard" && seat(s) === 0) {
+    const o = s.orchard;
+    o.crop = o.crop.map((v, i) =>
+      o.votes.includes(i)
+        ? 4 + rand(4) + Math.floor(s.n / 2)
+        : Math.min(22, v + 4),
+    );
+    o.weather = rand(4);
+    o.votes.fill(-1);
+  }
+  if (s.id === "relic")
+    s.mine = { ...mine(), rope: s.mine.rope, rescues: s.mine.rescues };
+  if (s.id === "beacon") {
+    const l = s.lens;
+    if (reach(l.rot, l.target) === 3)
+      s.lens = { ...lens(l.target), rescued: l.rescued };
+    else l.left = 2;
+  }
+  return s;
 }

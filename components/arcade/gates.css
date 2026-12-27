@@ -1,0 +1,127 @@
+.fort {
+  display: grid;
+  place-items: center;
+}
+.fort.march {
+  background:
+    repeating-linear-gradient(60deg, #111b3611 0 6px, #111b362b 6px 10px),
+    radial-gradient(#375c75, #0a2138);
+}
+.passes {
+  width: 98cqmin;
+  height: 98cqmin;
+  position: relative;
+}
+.passes svg {
+  width: 100%;
+  height: 100%;
+}
+.cabinet .runner {
+  position: absolute;
+  translate: -50% -50%;
+  width: 13%;
+  height: 13%;
+  display: grid;
+  place-items: center;
+  color: white;
+  line-height: 1;
+  font-weight: 900;
+  font-size: clamp(18px, 7cqmin, 44px);
+  border-radius: 50%;
+  isolation: isolate;
+  opacity: 1;
+}
+.runner:before {
+  position: absolute;
+  content: "";
+  inset: 9%;
+  border-radius: 50%;
+  border: 2px solid #fff3bf;
+  background: linear-gradient(#ff9951, #c52527);
+  box-shadow:
+    0 4px #612216,
+    inset 0 -3px #0003,
+    0 6px 6px #0006;
+  z-index: -1;
+}
+.runner.piece-1:before {
+  background: linear-gradient(#62cfff, #2862c7);
+  box-shadow:
+    0 4px #133674,
+    inset 0 -3px #0002,
+    0 6px 6px #0006;
+}
+.runner:is(.piece-0, .piece-1):enabled {
+  outline: 2px solid var(--army);
+}
+.runner.marked {
+  background: #ffe975;
+  box-shadow: 0 0 16px #fff8ad;
+  z-index: 1;
+}
+.runner.goal:before {
+  background: #4fc990;
+  border: 3px solid #fff4aa;
+  box-shadow: 0 0 17px #bfff90;
+}
+.runner.block:before,
+.runner.wall:before {
+  border-radius: 7px;
+  background: #4b5260;
+  border-color: #bcad82;
+}
+.runner.block:before {
+  background: #e89931;
+  border-color: #ffe76d;
+}
+.army-list {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(12px, 3.8vw, 16px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.army-list span:first-child {
+  color: #ffb67c;
+}
+.army-list span:last-child {
+  color: #a0e1ff;
+}
+.gates-info .army-list {
+  margin: 6px auto;
+}
+.cabinet .gates-info .primary {
+  font-size: 17px;
+  min-height: 44px;
+  margin: 6px auto;
+}
+.cabinet .gates-info .sub {
+  padding: 4px 12px;
+  min-height: 32px;
+}
+.gates-info div[role="status"] {
+  margin-top: 4px;
+  color: #e2dece;
+  font-size: 14px;
+}
+.gates-load {
+  min-height: 36px;
+  border-radius: 9px;
+  background: #3b4761;
+}
+
+.party.expanded.game-gates .cabinet {
+  --controls: clamp(228px, 31dvh, 285px);
+}
+.cabinet .fort .runner:disabled {
+  opacity: 1;
+  color: #fff;
+}
+.cabinet .fort .runner:disabled:before {
+  filter: saturate(0.8);
+}
+.cabinet .gates-info h2 {
+  font-size: 22px;
+}

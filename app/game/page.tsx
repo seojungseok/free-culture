@@ -9,9 +9,11 @@ const total = Object.keys(games).length;
 export const metadata: Metadata = {
   title: "가족 보드게임과 모임 미니게임 " + total + "종",
   description:
-    "한 기기로 항구를 키우는 가족 보드게임 별바다 항해단과 짧게 즐기는 퍼즐 5종, 3D 미니게임. 설치 없이 다 같이 가벼운 미션을 정해요.",
+    "한 기기로 즐기는 윷놀이 등 가족 보드게임 8종과 모임 게임 20종. 섬을 개척하고 우주 컬링을 하거나 꽃밭을 차지해 보세요. 설치 없이 다 같이 가벼운 미션을 정해요.",
   keywords: [
     "가족 보드게임",
+    "윷놀이",
+    "두뇌 대결",
     "모임 벌칙 게임",
     "벌칙게임",
     "돌림판 돌리기",
@@ -54,7 +56,7 @@ export default function GameHub() {
     <>
       <CategoryHeader
         category="game"
-        description="한 기기로 함께 즐겨요. 길게 즐길 땐 별바다 항해단, 짧은 한 판은 모임 게임에서 골라 보세요."
+        description="윷놀이부터 성문 돌파까지, 한 기기로 즐기는 보드게임 8종과 모임 게임 20종을 만나 보세요."
       />
       <div className="lobby">
         <div>

@@ -52,7 +52,7 @@ try {
         }
         await p.locator(".play-panel .primary").tap();
       } else if (id === "bloom") {
-        await p.locator(".tile:enabled").first().tap();
+        for(let k=0;k<2;k++) await p.locator(".rail:enabled").first().tap();
       } else if (id === "number") {
         await p.locator(".keypad button").nth(i).tap();
         await button("결정").tap();
