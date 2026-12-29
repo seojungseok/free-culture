@@ -1,3 +1,4 @@
+import CampGuide from "@/components/CampGuide";
 import VisitShortcuts from "@/components/VisitShortcuts";
 import LocalChoices from '@/components/LocalChoices';
 import { withSearchMetadata } from '@/lib/searchMetadata';
@@ -130,27 +131,15 @@ export default async function CampDetailPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      {/* 소개글 — 원출처에서 받은 실제 안내 */}
-      {story && <section className="mt-6">
-        <h2 className="mb-3 flex items-center gap-1.5 text-[17px] font-extrabold text-ink">
-          <span>📖</span> 이런 곳이에요
-        </h2>
-        {story.length > 360 ? <details className="group">
-          <summary className="cursor-pointer list-none text-base leading-7">
-            <span className="line-clamp-3 group-open:hidden">{story.slice(0, 170)}…</span>
-            <span className="inline-flex min-h-11 items-center font-bold text-freedark group-open:hidden">소개 전체 보기 ↓</span>
-            <span className="hidden min-h-11 items-center font-bold text-freedark group-open:inline-flex">소개 접기 ↑</span>
-          </summary>
-          <p className="text-base leading-7">{story}</p>
-        </details> : <p className="text-base leading-7">{story}</p>}
-        {visit?.story && <p className="mt-2 text-xs text-ink-faint">소개 자료 제공 · 한국관광공사 고캠핑</p>}
-      </section>}
+      <CampGuide id={c.id} name={c.name} story={story} rows={visit?.rows ?? []}
+        active={c.listed !== false && c.operationStatus !== "휴장"} />
 
-      <dl id="visit-info" className="mt-7 divide-y divide-line rounded-2xl border border-line bg-white">
+      <h2 id="visit-info" className="mb-3 mt-8 text-xl font-extrabold tracking-tight text-ink sm:text-[22px]">위치와 이용 안내</h2>
+      <dl className="divide-y divide-line rounded-2xl border border-line bg-white">
         {c.addr && <Row label="주소" value={c.addr} />}
         {c.tel && <Row label="전화" value={c.tel} />}
         {c.operPd && <Row label="운영기간" value={c.operPd} />}
-        {visit?.rows.map(([label, value]) => <Row key={label} label={label} value={value} />)}
+        {visit?.rows.filter(([key]) => key === "운영 요일").map(([label, value]) => <Row key={label} label={label} value={value} />)}
         {c.resve && <Row label="예약" value={c.resve} />}
         {(isUsefulVisitText(c.petRaw) || c.pet) && <Row label="반려동물" value={isUsefulVisitText(c.petRaw) ? c.petRaw : "가능"} />}
         {c.homepage && (

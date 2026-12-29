@@ -30,6 +30,16 @@ function CategoryIcon({ icon }: { icon: string }) {
 }
 
 export default function HomeExplorer({ extraGroups, performances, upcoming, experienceContent, regional, eventItems, freeItems, kidItems, dateItems, campItems, courseItems, winterContent, prepItems, placeItems, newItems, regions, siteName }: Props) {
+  const [regionsOpen, setRegionsOpen] = useState(false);
+  useEffect(() => {
+    const reveal = () => {
+      if (location.hash === "#home-region-title") setRegionsOpen(true);
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
+
   const routes = [
     ['서울', '덕수궁에서 정동길까지', 'seoul-jeongdong-winter-daytrip', 'home-winter-0-v1.webp', '눈 덮인 덕수궁'],
     ['속초', '외옹치에서 속초해변까지', 'gangwon-sokcho-oeongchi-winter','home-winter-1-v1.webp','외옹치에서 바라본 속초 해안선'],
@@ -95,7 +105,7 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
       <div role="group" aria-label="나들이 조건" className={styles.intentRow}>{homeFilters.map(([value,label])=><button type="button" key={value} onClick={()=>setIntent(value)} aria-pressed={intent===value} className={styles.intentChip}>{label}</button>)}</div>
       <p className={styles.resultsLabel} aria-live="polite">{region} · {intent==='all'?'가볼 만한 곳':homeFilters.find(([value])=>value===intent)?.[1]}</p>
       <Rail items={picks} limit={4} saved={saved} toggleSave={toggleSave} emptyMessage="선택한 지역·조건의 후보가 없습니다. 아래 지역 전체 목록에서 더 찾아보세요."/>
-      <nav className={styles.regionLinks} aria-label={region+' 지역 전체 둘러보기'}>{regionLinks.map(item=><Link key={item.name} href={item.href} prefetch={false}>{item.name} 전체 둘러보기 →</Link>)}{region==='전국'&&<Link href="#home-region-title">방문할 지역 고르기 ↓</Link>}</nav>
+      <nav className={styles.regionLinks} aria-label={region+' 지역 전체 둘러보기'}>{regionLinks.map(item=><Link key={item.name} href={item.href} prefetch={false}>{item.name} 전체 둘러보기 →</Link>)}{region==='전국'&&<a href="#home-region-title" onClick={() => setRegionsOpen(true)}>방문할 지역 고르기 ↓</a>}</nav>
     </Section>
 
 
@@ -110,7 +120,7 @@ export default function HomeExplorer({ extraGroups, performances, upcoming, expe
     {extraGroups.map(group => group.items.length ? <Section key={group.href} title={group.title} href={group.href}>
       <Rail items={group.items} saved={saved} toggleSave={toggleSave}/>
     </Section> : null)}
-    <HomeRegionPicker regions={regions}/>
+    <HomeRegionPicker regions={regions} open={regionsOpen} setOpen={setRegionsOpen} />
   </div>;
 }
 function Section({title,href,description,children}:{title:string;href:string;description?:string;children:React.ReactNode}){
